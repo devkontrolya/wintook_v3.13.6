@@ -12,6 +12,7 @@ import CrmQuotes from 'dashboard/api/crmQuotes';
 import CrmOrganizations from 'dashboard/api/crmOrganizations';
 import CrmCatalogs from 'dashboard/api/crmCatalogs';
 import Spinner from 'shared/components/Spinner.vue';
+import { copyTextToClipboard } from 'shared/helpers/clipboard';
 import { formatMoney } from 'dashboard/helper/caseCommercial';
 import OrganizationPicker from './OrganizationPicker.vue';
 import QuoteItemModal from './QuoteItemModal.vue';
@@ -490,6 +491,19 @@ export default {
         query: { from: this.quoteId },
       });
     },
+    // Q4.2 — la página que ve el cliente (/cotizacion-crm/:token) muestra lo guardado;
+    // ahí está «Descargar PDF» (imprimir del navegador).
+    openPublicPage() {
+      window.open(this.info.public_url, '_blank', 'noopener');
+    },
+    async copyPublicLink() {
+      try {
+        await copyTextToClipboard(this.info.public_url);
+        useAlert(this.$t('CRM_ZEUS.QUOTE_FORM.LINK_COPIED'));
+      } catch (error) {
+        useAlert(this.$t('CRM_ZEUS.ERROR'));
+      }
+    },
     back() {
       this.$router.push({ name: 'crmzeus_quotes' });
     },
@@ -556,6 +570,27 @@ export default {
         >
           {{ $t('CRM_ZEUS.QUOTE_FORM.DUPLICATE') }}
         </woot-button>
+        <template v-if="!isNew && info.public_url">
+          <woot-button
+            size="small"
+            variant="smooth"
+            color-scheme="secondary"
+            icon="open"
+            :title="$t('CRM_ZEUS.QUOTE_FORM.PRINT_HINT')"
+            @click="openPublicPage"
+          >
+            {{ $t('CRM_ZEUS.QUOTE_FORM.PRINT') }}
+          </woot-button>
+          <woot-button
+            size="small"
+            variant="smooth"
+            color-scheme="secondary"
+            icon="link"
+            @click="copyPublicLink"
+          >
+            {{ $t('CRM_ZEUS.QUOTE_FORM.COPY_LINK') }}
+          </woot-button>
+        </template>
         <woot-button
           v-if="editable"
           size="small"

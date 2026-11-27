@@ -9,8 +9,13 @@ import CrmCatalogs from 'dashboard/api/crmCatalogs';
 import Spinner from 'shared/components/Spinner.vue';
 import { errorMessage } from './crmHelpers';
 
-// Parámetros de master2: VALIDAR_FECHA_ENTREGA y MOSTRAR_NOTAS.
-const KEYS = ['require_delivery_date', 'show_article_notes'];
+// Parámetros de master2: VALIDAR_FECHA_ENTREGA y MOSTRAR_NOTAS; Q4 — componentes de kit
+// en la página que ve el cliente (/cotizacion-crm/:token).
+const KEYS = [
+  'require_delivery_date',
+  'show_article_notes',
+  'show_kit_components',
+];
 
 export default {
   name: 'CrmQuoteSettingsPanel',

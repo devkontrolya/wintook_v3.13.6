@@ -52,6 +52,16 @@ RSpec.describe 'CrmZeus Quotes API' do
     expect(response.parsed_body['quote']['amount_in_words']).to eq('Cien PESOS 00/100 M.N.')
   end
 
+  it 'el detalle trae la liga de la página pública (Q4.2)' do
+    allow(ENV).to receive(:fetch).and_call_original
+    allow(ENV).to receive(:fetch).with('FRONTEND_URL', '').and_return('https://app.wintook.test')
+    created = create_quote
+    token = account.crm_quotes.find(created['id']).public_token
+
+    get "#{url}/#{created['id']}", headers: agent.create_new_auth_token, as: :json
+    expect(response.parsed_body['quote']['public_url']).to eq("https://app.wintook.test/cotizacion-crm/#{token}")
+  end
+
   it 'el borrador trae los defaults del cliente y la serie del agente' do
     get "#{url}/new", params: { organization_id: organization.id }, headers: agent.create_new_auth_token, as: :json
 

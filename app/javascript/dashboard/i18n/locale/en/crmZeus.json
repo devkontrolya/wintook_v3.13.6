@@ -402,6 +402,10 @@
       "EDIT_TITLE": "Quote {folio}",
       "CREATED_BY": "Created by: {name}",
       "CREATED": "Quote {folio} saved",
+      "PRINT": "Print / PDF",
+      "PRINT_HINT": "Opens the quote as the customer sees it, with the last saved changes",
+      "COPY_LINK": "Copy link",
+      "LINK_COPIED": "Link copied: it is the quote the customer sees",
       "DUPLICATE": "Duplicate",
       "ADD_ARTICLE_NOTES": "Article notes",
       "DUPLICATE_ACCEPT": "Yes, duplicate",
@@ -527,7 +531,9 @@
       "REQUIRE_DELIVERY_DATE": "Delivery date is required",
       "REQUIRE_DELIVERY_DATE_HINT": "When off, a quote can be saved without a delivery date.",
       "SHOW_ARTICLE_NOTES": "Fill the line notes with the article notes",
-      "SHOW_ARTICLE_NOTES_HINT": "When an article is picked, the line notes are replaced with its notes. If off, they stay empty; the «Article notes» button adds them when needed."
+      "SHOW_ARTICLE_NOTES_HINT": "When an article is picked, the line notes are replaced with its notes. If off, they stay empty; the «Article notes» button adds them when needed.",
+      "SHOW_KIT_COMPONENTS": "Show kit components on the quote the customer sees",
+      "SHOW_KIT_COMPONENTS_HINT": "On the quote page (Print / PDF and the link sent to the customer) each kit lists its components underneath, without prices. When off, only the kit shows."
     }
   }
 }

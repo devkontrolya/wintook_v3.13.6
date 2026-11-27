@@ -402,6 +402,10 @@
       "EDIT_TITLE": "Cotización {folio}",
       "CREATED_BY": "Creó: {name}",
       "CREATED": "Cotización {folio} guardada",
+      "PRINT": "Imprimir / PDF",
+      "PRINT_HINT": "Abre la cotización como la ve el cliente, con lo último guardado",
+      "COPY_LINK": "Copiar enlace",
+      "LINK_COPIED": "Enlace copiado: es la cotización que ve el cliente",
       "DUPLICATE": "Duplicar",
       "ADD_ARTICLE_NOTES": "Notas del artículo",
       "DUPLICATE_ACCEPT": "Sí, duplicar",
@@ -527,7 +531,9 @@
       "REQUIRE_DELIVERY_DATE": "La fecha de entrega es obligatoria",
       "REQUIRE_DELIVERY_DATE_HINT": "Si está apagado, la cotización se puede guardar sin fecha de entrega.",
       "SHOW_ARTICLE_NOTES": "Poner las notas del artículo en la partida",
-      "SHOW_ARTICLE_NOTES_HINT": "Al elegir el artículo, las notas de la partida se reemplazan por las suyas. Si está apagado quedan vacías; el botón «Notas del artículo» las agrega cuando se necesiten."
+      "SHOW_ARTICLE_NOTES_HINT": "Al elegir el artículo, las notas de la partida se reemplazan por las suyas. Si está apagado quedan vacías; el botón «Notas del artículo» las agrega cuando se necesiten.",
+      "SHOW_KIT_COMPONENTS": "Mostrar los componentes de los kits en la cotización que ve el cliente",
+      "SHOW_KIT_COMPONENTS_HINT": "En la página de la cotización (Imprimir / PDF y el enlace que se le manda) cada kit lista sus componentes debajo, sin precio. Si está apagado solo se ve el kit."
     }
   }
 }
