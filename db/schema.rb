@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
+ActiveRecord::Schema[7.0].define(version: 2026_12_03_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -762,6 +762,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
     t.decimal "default_tax_percent", precision: 5, scale: 2, default: "0.0", null: false
     t.jsonb "organization_rules", default: {"customer_on_won"=>true, "customer_on_contract"=>true, "prospect_on_quote_sent"=>false, "prospect_on_opportunity"=>true, "customer_on_quote_accepted"=>false}, null: false
     t.jsonb "company_profile", default: {}, null: false
+    t.jsonb "client_portal", default: {}, null: false
     t.index ["account_id"], name: "index_case_settings_on_account_id", unique: true
   end
 
@@ -1717,8 +1718,16 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "organization_id"
+    t.bigint "equipment_type_id"
+    t.string "identifier"
+    t.string "identifier_key"
+    t.jsonb "fields", default: {}, null: false
+    t.decimal "meter_value", precision: 12, scale: 1
+    t.datetime "meter_read_at"
+    t.index ["account_id", "identifier_key"], name: "index_customer_assets_on_account_identifier", unique: true, where: "(identifier_key IS NOT NULL)"
     t.index ["account_id"], name: "index_customer_assets_on_account_id"
     t.index ["contact_id"], name: "index_customer_assets_on_contact_id"
+    t.index ["equipment_type_id"], name: "index_customer_assets_on_equipment_type_id"
     t.index ["organization_id"], name: "index_customer_assets_on_organization_id"
   end
 
@@ -1775,6 +1784,59 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
     t.index ["name", "account_id"], name: "index_email_templates_on_name_and_account_id", unique: true
+  end
+
+  create_table "equipment_readings", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "customer_asset_id", null: false
+    t.bigint "case_ticket_id"
+    t.bigint "user_id"
+    t.decimal "value", precision: 12, scale: 1, null: false
+    t.datetime "read_at", null: false
+    t.string "source", default: "manual", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_equipment_readings_on_account_id"
+    t.index ["case_ticket_id"], name: "index_equipment_readings_on_case_ticket_id"
+    t.index ["customer_asset_id", "read_at"], name: "index_equipment_readings_on_customer_asset_id_and_read_at"
+    t.index ["customer_asset_id"], name: "index_equipment_readings_on_customer_asset_id"
+    t.index ["user_id"], name: "index_equipment_readings_on_user_id"
+  end
+
+  create_table "equipment_receptions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "case_ticket_id", null: false
+    t.bigint "customer_asset_id"
+    t.bigint "user_id"
+    t.decimal "meter_value", precision: 12, scale: 1
+    t.jsonb "answers", default: {}, null: false
+    t.text "reported_fault"
+    t.datetime "promised_at"
+    t.text "signature"
+    t.string "signed_by"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_equipment_receptions_on_account_id"
+    t.index ["case_ticket_id"], name: "index_equipment_receptions_on_case_ticket_id", unique: true
+    t.index ["customer_asset_id"], name: "index_equipment_receptions_on_customer_asset_id"
+    t.index ["user_id"], name: "index_equipment_receptions_on_user_id"
+  end
+
+  create_table "equipment_types", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.string "plural"
+    t.string "identifier_label", default: "Serie", null: false
+    t.string "meter_unit"
+    t.string "technician_label", default: "Técnico", null: false
+    t.jsonb "fields", default: [], null: false
+    t.jsonb "intake_items", default: [], null: false
+    t.string "preset"
+    t.integer "position", default: 0, null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_equipment_types_on_account_id"
   end
 
   create_table "erp_collection_bots", force: :cascade do |t|
@@ -2092,6 +2154,8 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "organization_id"
+    t.integer "every_usage"
+    t.decimal "next_due_usage", precision: 12, scale: 1
     t.index ["account_id"], name: "index_maintenance_plans_on_account_id"
     t.index ["active", "next_due_on"], name: "index_maintenance_plans_on_active_and_next_due_on"
     t.index ["assignee_id"], name: "index_maintenance_plans_on_assignee_id"
@@ -2285,6 +2349,26 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
     t.index ["owner_id"], name: "index_organizations_on_owner_id"
   end
 
+  create_table "part_orders", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "case_ticket_id", null: false
+    t.bigint "catalog_item_id"
+    t.bigint "user_id"
+    t.string "description", null: false
+    t.decimal "quantity", precision: 12, scale: 2, default: "1.0", null: false
+    t.string "supplier"
+    t.decimal "unit_cost", precision: 14, scale: 2
+    t.date "expected_on"
+    t.integer "status", default: 0, null: false
+    t.datetime "arrived_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_part_orders_on_account_id"
+    t.index ["case_ticket_id"], name: "index_part_orders_on_case_ticket_id"
+    t.index ["catalog_item_id"], name: "index_part_orders_on_catalog_item_id"
+    t.index ["user_id"], name: "index_part_orders_on_user_id"
+  end
+
   create_table "payment_claims", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "receivable_customer_id", null: false
@@ -2444,6 +2528,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
     t.datetime "updated_at", null: false
     t.bigint "tax_rate_id"
     t.jsonb "withholdings", default: [], null: false
+    t.boolean "accepted"
     t.index ["account_id"], name: "index_quote_items_on_account_id"
     t.index ["catalog_item_id"], name: "index_quote_items_on_catalog_item_id"
     t.index ["quote_id"], name: "index_quote_items_on_quote_id"
@@ -3345,9 +3430,19 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
   add_foreign_key "conversations", "kanban_type_processes"
   add_foreign_key "customer_assets", "accounts"
   add_foreign_key "customer_assets", "contacts", on_delete: :cascade
+  add_foreign_key "customer_assets", "equipment_types", on_delete: :nullify
   add_foreign_key "customer_assets", "organizations", on_delete: :nullify
   add_foreign_key "demo_imports", "accounts", on_delete: :cascade
   add_foreign_key "demo_imports", "users", on_delete: :nullify
+  add_foreign_key "equipment_readings", "accounts", on_delete: :cascade
+  add_foreign_key "equipment_readings", "case_tickets", on_delete: :nullify
+  add_foreign_key "equipment_readings", "customer_assets", on_delete: :cascade
+  add_foreign_key "equipment_readings", "users", on_delete: :nullify
+  add_foreign_key "equipment_receptions", "accounts", on_delete: :cascade
+  add_foreign_key "equipment_receptions", "case_tickets", on_delete: :cascade
+  add_foreign_key "equipment_receptions", "customer_assets", on_delete: :nullify
+  add_foreign_key "equipment_receptions", "users", on_delete: :nullify
+  add_foreign_key "equipment_types", "accounts", on_delete: :cascade
   add_foreign_key "event_attendees", "accounts"
   add_foreign_key "event_attendees", "contacts", on_delete: :cascade
   add_foreign_key "event_attendees", "events", on_delete: :cascade
@@ -3383,6 +3478,10 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
   add_foreign_key "organization_events", "users", on_delete: :nullify
   add_foreign_key "organizations", "accounts"
   add_foreign_key "organizations", "users", column: "owner_id", on_delete: :nullify
+  add_foreign_key "part_orders", "accounts", on_delete: :cascade
+  add_foreign_key "part_orders", "case_tickets", on_delete: :cascade
+  add_foreign_key "part_orders", "catalog_items", on_delete: :nullify
+  add_foreign_key "part_orders", "users", on_delete: :nullify
   add_foreign_key "payment_claims", "accounts"
   add_foreign_key "payment_claims", "receivable_customers", on_delete: :cascade
   add_foreign_key "payment_promises", "accounts"

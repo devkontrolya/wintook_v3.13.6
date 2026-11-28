@@ -124,6 +124,7 @@ class Api::V1::Accounts::CaseTicketsController < Api::V1::Accounts::BaseControll
     @parent_projects = parent_projects_for(tickets) # una consulta para toda la página
     @next_steps = Cases::NextSteps.for(tickets) # tareas y agendadas: dos consultas para la página
     @agent_statuses = Cases::AgentStatus.for(tickets) # el robot: ¿un agente atiende su conversación?
+    @workshop_cards = Workshop::Board.cards(tickets.includes(:case_type, :assignee, customer_asset: :equipment_type).to_a) # taller
     render json: {
       case_tickets: tickets.map { |t| ticket_json(t) },
       meta: pagination_meta(tickets).merge(
@@ -1039,8 +1040,16 @@ class Api::V1::Accounts::CaseTicketsController < Api::V1::Accounts::BaseControll
       work_order_items: ticket.work_order? ? ticket.work_order_items.ordered.map { |i| work_order_item_json(i) } : [],
       work_order_total: ticket.work_order? ? ticket.work_order_total.to_f : nil,
       next_visit_at:    (ticket.next_visit_at if ticket.work_order?),
-      visit_overdue:    ticket.work_order? && ticket.visit_overdue?
+      visit_overdue:    ticket.work_order? && ticket.visit_overdue?,
+      workshop:         workshop_card(ticket) # Plan-Servicio-Taller-Equipos T8 — la tarjeta del taller
     }
+  end
+
+  def workshop_card(ticket)
+    return nil unless ticket.work_order?
+    return @workshop_cards[ticket.id] if @workshop_cards
+
+    Workshop::Board.cards([ticket])[ticket.id]
   end
 
   def work_order_item_json(item)

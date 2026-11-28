@@ -1,7 +1,7 @@
 ---
 tags: [plan, servicio, ordenes, taller, equipos]
 fecha: 2026-11-26
-estado: propuesta (sin empezar)
+estado: hecho T0–T8 (rama 28nov, 2026-11-28; sin commit ni desplegar)
 ---
 
 # Plan — Servicio en taller con tipos de equipo
@@ -165,6 +165,20 @@ Hoy Mantenimientos programa solo por fecha («cada 3 meses»). Hay que agregar:
 4. **T6** antes que el resto si el cliente es de maquinaria.
 
 Cada fase actualiza su guía de Dali (`ordenes_trabajo`, `despacho_mantenimientos`, una guía nueva `tipos_equipo`).
+
+## Decisiones de implementación (2026-11-28)
+1. **El taller es un tipo de caso** de la clase Orden de trabajo con `field_settings.workshop = true` y «en oficina» por omisión. Lo crea **«Activar taller»** en Catálogos › Tipos de equipo: el tipo «Servicio en taller» con sus etapas, las plantillas de equipo que falten y el servicio «Mano de obra (hora)» en el Catálogo. T0 queda como ese botón: se puede repetir en cualquier cuenta.
+2. **Etapas del taller** (cubren los 13 estados): Recibido (open, classified) · En diagnóstico (assigned, in_diagnosis) · Esperando autorización (waiting_on_customer) · Esperando refacción (waiting_on_third_party, waiting_on_internal) · En reparación (in_progress, escalated) · Control de calidad (validating) · Listo para entregar (resolved) · Entregado (closed) · Cancelado (cancelled).
+3. **Fecha promesa = `due_at`** del caso (ya sale en listas y avisa si se pasa).
+4. **Identificador**: `customer_assets.identifier` tal cual y `identifier_key` normalizado (mayúsculas, sin espacios ni guiones), único por cuenta. Se busca por él en la recepción, la lupa y Dali.
+5. **Lecturas** en `equipment_readings` (recepción, manual, portal, WhatsApp); la última queda en el equipo. Si es menor que la anterior se avisa y no se bloquea.
+6. **Recepción** en `equipment_receptions` (una por orden): respuestas de la hoja, falla, fecha promesa, firma y fotos (Active Storage).
+7. **Autorizar por partes**: `quote_items.accepted` (nulo = sin decidir). En la liga de la cotización de una orden, el cliente palomea qué autoriza; a la orden solo pasan las aceptadas. Al aceptar, la orden de taller pasa sola a «Esperando refacción» (si hay refacciones pedidas sin llegar) o a «En reparación».
+8. **Refacciones pedidas** en `part_orders` (pedida/llegó/cancelada); al llegar la última, la orden que esperaba pasa a «En reparación» y se avisa. Margen = cobrado (partidas) − costo (catálogo + refacciones).
+9. **Avisos al cliente** por WhatsApp con las palabras del tipo de equipo al recibir, al pedir autorización, al llegar la refacción y al quedar listo. Con la ventana de 24 h cerrada no se manda texto libre: queda la nota en la orden (las plantillas aprobadas se eligen después).
+10. **Mantenimiento por uso**: `maintenance_plans.every_usage` y `next_due_usage`; vence por fecha o por uso (lo que llegue primero), con el uso estimado por el promedio de las lecturas.
+11. **IA**: Dali busca equipos por identificador y lista los que esperan refacción; Atención a clientes contesta el estado de la orden del contacto; Atención a prospectos pide los datos del equipo según el tipo.
+12. **Garantía**: al entregar, la orden guarda su garantía (meses y uso del tipo de caso). Si el equipo regresa dentro de la garantía, la recepción lo marca como garantía y cuenta como retrabajo.
 
 ## Preguntas para el cliente
 1. ¿Qué equipos recibe (autos, maquinaria, electrónicos)? ¿Atiende también en campo?

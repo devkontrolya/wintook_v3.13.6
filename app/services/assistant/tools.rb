@@ -30,6 +30,7 @@ class Assistant::Tools
   include Assistant::PendingTools # menciones, chat interno y sin asignar
   include Assistant::SetupTools # «Arma tu cuenta con Dali»
   include Assistant::CallTools # llamar por WhatsApp
+  include Assistant::WorkshopTools # taller: equipos por identificador y órdenes
 
   LIST_LIMIT = 6
   ACTIVITY_LINES = 15
@@ -37,7 +38,7 @@ class Assistant::Tools
   READ_TOOLS = %w[search get_case get_contact my_agenda team_members open_page list_agents tracking_status
                   list_case_types case_options search_guides read_guide report_gap].freeze +
                QUOTE_READ_TOOLS + CONVERSATION_READ_TOOLS + FIELD_READ_TOOLS + EVENT_READ_TOOLS +
-               CLIENT_TASK_READ_TOOLS + FOLLOW_UP_PRESET_READ_TOOLS + PROGRESS_READ_TOOLS
+               CLIENT_TASK_READ_TOOLS + FOLLOW_UP_PRESET_READ_TOOLS + PROGRESS_READ_TOOLS + WORKSHOP_READ_TOOLS
   PROPOSAL_TOOLS = %w[propose_note propose_task propose_meeting propose_scheduled_message propose_draft
                       propose_delegate propose_tracking_action propose_create_case propose_move_stage
                       propose_outcome propose_postpone propose_resume_case propose_update_opportunity

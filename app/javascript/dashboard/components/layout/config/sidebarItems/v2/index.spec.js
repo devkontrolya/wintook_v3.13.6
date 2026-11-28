@@ -106,7 +106,7 @@ describe('Menú v2', () => {
     const menus = getSidebarItemsV2(ACCOUNT, route('home')).secondaryMenu;
     const item = key => menus.find(m => m.parentNav === key).menuItems;
     expect(item('ventas')[0].toState).toContain('tickets/commercial/metrics');
-    expect(item('servicio')).toHaveLength(4);
+    expect(item('servicio')).toHaveLength(5);
     expect(item('servicio')[0].toState).toContain('tickets/support/board');
     const primary = primaryMenuV2(ACCOUNT, route('home'));
     expect(primary.find(i => i.key === 'servicio').toState).toContain(
@@ -155,18 +155,18 @@ describe('Menú v2', () => {
     const catalogos = menuFor(route('labels_list'));
     expect(catalogos.parentNav).toBe('catalogos');
     expect(catalogos.menuItems.map(i => i.label)).toEqual([
+      'CATALOG_PRODUCTS',
       'LABELS',
       'CUSTOM_ATTRIBUTES',
-      'CANNED_RESPONSES',
       'WHATSAPP_TEMPLATES',
-      'CATALOG_PRODUCTS',
+      'CANNED_RESPONSES',
       'TICKET_CLOSE_REASONS',
       'TICKET_TASK_OUTCOMES',
-      'CONTACT_FUNNELS',
-      'TICKET_TYPES',
       'CATALOG_CLASSIFICATIONS',
       'CATALOG_SLA_POLICIES',
       'CONTRACT_TYPES',
+      'TICKET_TYPES',
+      'EQUIPMENT_TYPES',
     ]);
     [
       'labels_list',
@@ -179,11 +179,11 @@ describe('Menú v2', () => {
       'whatsapp_templates_show',
       'gestorTickets_catalog',
       'gestorTickets_close_reasons',
-      'kanban_types_list',
       'gestorTickets_types',
       'gestorTickets_type_detail',
       'gestorTickets_classification',
       'gestorTickets_sla',
+      'workshop_equipment_types',
       'contract_types',
     ].forEach(name => expect(menuFor(route(name)).parentNav).toBe('catalogos'));
     // Salen de Ajustes y de Casos y etapas.
@@ -194,8 +194,13 @@ describe('Menú v2', () => {
       'CANNED_RESPONSES',
       'WHATSAPP_TEMPLATES',
       'CUSTOM_ATTRIBUTES',
-      'CONTACT_FUNNELS',
     ].forEach(label => expect(labels).not.toContain(label));
+    // Embudos de contactos es configuración: en Ajustes, después de Bandejas.
+    const inboxes = ajustes.findIndex(
+      i => i.toStateName === 'settings_inbox_list'
+    );
+    expect(ajustes[inboxes + 1].toStateName).toBe('kanban_types_list');
+    expect(menuFor(route('kanban_types_list')).parentNav).toBe('settings');
     const grupo = ajustes.find(i => i.label === 'CASES_AND_STAGES');
     expect(grupo.toStateName).toBe('gestorTickets_rules');
     expect(grupo.children.map(c => c.toStateName)).not.toEqual(
@@ -210,27 +215,36 @@ describe('Menú v2', () => {
     const primary = primaryMenuV2(ACCOUNT, route('home')).find(
       i => i.key === 'catalogos'
     );
-    expect(primary.toStateName).toBe('labels_list');
+    expect(primary.toStateName).toBe('gestorTickets_catalog');
     expect(primary.alternatives.map(a => a.toStateName)).toEqual(
       catalogos.menuItems.slice(1).map(i => i.toStateName)
     );
   });
 
-  it('Servicio: casos, despacho, mantenimientos y portales', () => {
+  it('Servicio: casos, recibir equipo (con taller), equipos, agenda de técnicos y mantenimientos', () => {
     const servicio = menuFor(
       route('gestorTickets_class_list', { caseClass: 'support' })
     );
     expect(servicio.menuItems.map(i => i.toStateName)).toEqual([
       'gestorTickets_class_list',
+      'workshop_reception',
+      'workshop_equipment',
       'gestorTickets_dispatch',
       'gestorTickets_maintenance',
-      'gestorTickets_portals',
     ]);
+    expect(servicio.menuItems[1].visibleGetter).toBe(
+      'caseTickets/getWorkshopActive'
+    );
     [
       'gestorTickets_dispatch',
+      'workshop_reception',
+      'workshop_equipment',
       'gestorTickets_maintenance',
-      'gestorTickets_portals',
     ].forEach(name => expect(menuFor(route(name)).parentNav).toBe('servicio'));
+    // El portal de soporte es configuración: en Ajustes, junto a Casos y etapas.
+    expect(menuFor(route('gestorTickets_portals')).parentNav).toBe('settings');
+    const ajustes = menuFor(route('agent_list')).menuItems.map(i => i.label);
+    expect(ajustes).toContain('SUPPORT_PORTAL');
     // El Centro de ayuda está en Agentes IA, junto a Bases de conocimiento; dentro manda su
     // propio menú y se marca Agentes IA en el menú principal.
     const ayuda = menuFor({

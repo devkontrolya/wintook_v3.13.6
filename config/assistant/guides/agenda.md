@@ -142,7 +142,7 @@ Los reportes (cierre, avance y actividad) salen en la actividad del caso como re
 - ¿Es obligatorio el tiempo dedicado? Por omisión sí. El administrador lo cambia en Catálogos › Resultados de tareas («Exigir el tiempo dedicado en los reportes»); ahí también da de alta los resultados.
 - Si concluyes varias tareas a la vez, el tiempo se reparte por igual entre ellas.
 - ¿Cómo se decide el orden de Mi día? Por los pesos de Ajustes › Puntaje de tareas (administrador).
-- Una visita entra a Mi ruta en campo del técnico y a Servicio › Despacho.
+- Una visita entra a Mi ruta en campo del técnico y a Servicio › Agenda de técnicos.
 
 ## Quién puede
 - Con Agenda en «Todo» ves todas las pestañas y los reportes de todos.

@@ -14,7 +14,7 @@ El área Ventas lleva al cliente desde la primera conversación hasta la venta g
 
 ## Dónde está
 - Ventas › Oportunidades: las ventas en curso, en Lista, Tablero o Dashboard.
-- Ventas › Embudo de contactos: las conversaciones con prospectos, antes de ser oportunidad. Los embudos se crean en Catálogos › Embudos de contactos (administrador).
+- Ventas › Embudo de contactos: las conversaciones con prospectos, antes de ser oportunidad. Los embudos se crean en Ajustes › Embudos de contactos (administrador).
 - Ventas › Cotizaciones: las propuestas con precios que se le mandan al cliente (también desde la oportunidad, en «Más ▾» › Cotizaciones).
 - Inicio › Presupuesto: las metas de venta y su avance.
 - Informes › Dashboard de ventas: las cifras de la venta.

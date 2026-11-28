@@ -130,7 +130,7 @@ class Motor2::Functions::Prospects
   # El puesto y lo que contestó la empresa, en el orden del agente listo de antes.
   def prompt(conversation = nil)
     blocks = [Motor2::Functions.puesto(KEY), business_block, ad_block(conversation), company_block, questions_block,
-              objections_block, contact_block, appointment_block, Motor2::Functions::ProspectRules.block(answers)]
+              objections_block, contact_block, appointment_block, equipment_block, Motor2::Functions::ProspectRules.block(answers)]
     blocks.map { |b| b.to_s.strip }.compact_blank.join("\n\n")
   end
 

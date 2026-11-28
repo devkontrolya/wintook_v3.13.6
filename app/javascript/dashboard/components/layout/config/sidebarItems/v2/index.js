@@ -116,10 +116,11 @@ const MOVED_SETTINGS_ROUTES = [
   ...DUPLICATED_SETTINGS,
 ];
 
-// Lo que soporte ajusta mientras opera: pasa de Ajustes › Casos y etapas a Servicio.
-const SERVICE_TOOLS = ['gestorTickets_portals'];
-// Lo que sale de Ajustes › Casos y etapas hacia las áreas y Catálogos.
-const MOVED_CASE_SETTINGS = [...SERVICE_TOOLS, ...CATALOG_CASE_SETTINGS];
+// El portal de soporte (páginas públicas donde el cliente abre casos) es configuración: en
+// Ajustes, como opción propia junto a «Casos y etapas» (2026-11-28; antes en Servicio).
+const SUPPORT_PORTALS = 'gestorTickets_portals';
+// Lo que sale de Ajustes › Casos y etapas hacia las áreas, Catálogos o su propia opción.
+const MOVED_CASE_SETTINGS = [SUPPORT_PORTALS, ...CATALOG_CASE_SETTINGS];
 // El puntaje de tareas («Mi día») es una regla, no una lista: se queda en
 // Ajustes, como opción propia (ordena tareas, no es configuración de casos).
 const TASK_SCORING = 'gestorTickets_task_settings';
@@ -169,11 +170,28 @@ const caseSettingsItems = (accountId, names, labels = {}) =>
       featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
     }));
 
-// Catálogos, agrupados por uso: generales, de Ventas, de Servicio y de Clientes.
-// Cada quien ve solo los que su permiso deja abrir (Secondary filtra por ruta).
+// Catálogos, en el orden que pidió el usuario (2026-11-28). Cada quien ve solo los que su
+// permiso deja abrir (Secondary filtra por ruta).
+const CATALOG_ORDER = [
+  'gestorTickets_catalog',
+  'labels_list',
+  'attributes_list',
+  'whatsapp_templates_index',
+  'canned_list',
+  'gestorTickets_close_reasons',
+  'gestorTickets_task_outcomes',
+  'gestorTickets_classification',
+  'gestorTickets_sla',
+  'contract_types',
+  'gestorTickets_types',
+  'workshop_equipment_types',
+];
+const byCatalogOrder = (a, b) =>
+  CATALOG_ORDER.indexOf(a.toStateName) - CATALOG_ORDER.indexOf(b.toStateName);
+
 const catalogItems = accountId => {
   const url = path => frontendURL(`accounts/${accountId}/${path}`);
-  return [
+  const items = [
     ...settingsItems(accountId, CATALOG_SETTINGS),
     {
       icon: 'book',
@@ -183,17 +201,18 @@ const catalogItems = accountId => {
       toStateName: 'gestorTickets_catalog',
     },
     ...caseSettingsItems(accountId, [CLOSE_REASONS, TASK_OUTCOMES]),
-    {
-      icon: 'kanban',
-      label: 'CONTACT_FUNNELS',
-      toState: url('settings/kanban'),
-      toStateName: 'kanban_types_list',
-      meta: { permissions: ['administrator'] },
-    },
     ...caseSettingsItems(accountId, SERVICE_CATALOGS, {
       gestorTickets_classification: 'CATALOG_CLASSIFICATIONS',
       gestorTickets_sla: 'CATALOG_SLA_POLICIES',
     }),
+    // Plan-Servicio-Taller-Equipos T1 — lo que recibe el taller.
+    {
+      icon: 'content-settings',
+      label: 'EQUIPMENT_TYPES',
+      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
+      toState: url('tickets/equipment-types'),
+      toStateName: 'workshop_equipment_types',
+    },
     {
       icon: 'document',
       label: 'CONTRACT_TYPES',
@@ -201,6 +220,7 @@ const catalogItems = accountId => {
       toStateName: 'contract_types',
     },
   ];
+  return items.sort(byCatalogOrder);
 };
 
 // Una sola opción por área para sus casos: adentro se elige la forma de ver
@@ -473,6 +493,8 @@ const ventas = accountId => {
 const FIELD_SERVICE_ROUTES = [
   'gestorTickets_dispatch',
   'gestorTickets_maintenance',
+  'workshop_reception',
+  'workshop_equipment',
 ];
 
 const servicio = (accountId, route) => {
@@ -481,15 +503,33 @@ const servicio = (accountId, route) => {
     parentNav: 'servicio',
     routes: [],
     matches: route_ => {
-      if (SERVICE_TOOLS.includes(routeName(route_))) return true;
       // Plan-Trabajo-Campo R3/R4
       if (FIELD_SERVICE_ROUTES.includes(routeName(route_))) return true;
       const current = caseClassOf(route_, accountId);
       return !!current && current !== COMMERCIAL;
     },
+    // Por uso diario: casos, recibir equipo (solo con taller), equipos, agenda de técnicos,
+    // mantenimientos (2026-11-28).
     menuItems: [
       casesItem(accountId, klass, 'SERVICE_CASES', 'list'),
-      // Plan-Trabajo-Campo R3 — el día de los técnicos.
+      // Plan-Servicio-Taller-Equipos T2 — recibir un equipo en el taller (solo con el taller activo).
+      {
+        icon: 'mail-inbox',
+        label: 'WORKSHOP_RECEPTION',
+        featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
+        visibleGetter: 'caseTickets/getWorkshopActive',
+        toState: frontendURL(`accounts/${accountId}/tickets/workshop/receive`),
+        toStateName: 'workshop_reception',
+      },
+      // Los equipos de todos los clientes, con buscador por placas o serie.
+      {
+        icon: 'content-settings',
+        label: 'EQUIPMENT',
+        featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
+        toState: frontendURL(`accounts/${accountId}/tickets/equipment`),
+        toStateName: 'workshop_equipment',
+      },
+      // Plan-Trabajo-Campo R3 — el día de los técnicos («Agenda de técnicos», antes «Despacho»).
       {
         icon: 'calendar-clock',
         label: 'DISPATCH',
@@ -506,8 +546,6 @@ const servicio = (accountId, route) => {
         toState: frontendURL(`accounts/${accountId}/tickets/maintenance`),
         toStateName: 'gestorTickets_maintenance',
       },
-      // Mismos ítems (íconos y permisos de administrador) que en Casos y etapas.
-      ...caseSettingsItems(accountId, SERVICE_TOOLS),
     ],
   };
 };
@@ -650,7 +688,7 @@ const catalogos = accountId => ({
     ...CATALOG_CASE_SETTINGS,
     'gestorTickets_type_detail',
     'gestorTickets_catalog',
-    'kanban_types_list',
+    'workshop_equipment_types',
     'contract_types',
   ],
   menuItems: catalogItems(accountId),
@@ -813,6 +851,23 @@ const campanas = accountId => ({
 
 // Ajustes = la configuración de antes + el puntaje de tareas de «Mi día» + la de
 // casos (el mismo grupo colapsable que tenía el menú de Casos).
+// Embudos de contactos (cómo se acomodan las conversaciones en su tablero): configuración,
+// en Ajustes después de Bandejas (2026-11-28; antes estaba en Catálogos).
+const contactFunnelsItem = accountId => ({
+  icon: 'kanban',
+  label: 'CONTACT_FUNNELS',
+  toState: frontendURL(`accounts/${accountId}/settings/kanban`),
+  toStateName: 'kanban_types_list',
+  meta: { permissions: ['administrator'] },
+});
+
+const afterInboxes = (items, extra) => {
+  const at = items.findIndex(i => i.toStateName === 'settings_inbox_list');
+  return at === -1
+    ? [...items, extra]
+    : [...items.slice(0, at + 1), extra, ...items.slice(at + 1)];
+};
+
 const ajustes = accountId => {
   const base = settings(accountId);
   const caseGroup = caseSettingsGroup(accountId);
@@ -825,13 +880,22 @@ const ajustes = accountId => {
       ),
       QUOTE_FORMATS,
       'demo_kits',
+      'kanban_types_list',
+      SUPPORT_PORTALS,
     ],
     menuItems: [
-      ...base.menuItems.filter(
-        item => !MOVED_SETTINGS.includes(item.toStateName)
+      ...afterInboxes(
+        base.menuItems.filter(
+          item => !MOVED_SETTINGS.includes(item.toStateName)
+        ),
+        contactFunnelsItem(accountId)
       ),
       ...caseSettingsItems(accountId, [TASK_SCORING], {
         [TASK_SCORING]: 'TASK_SCORING',
+      }),
+      // Portal de soporte: configuración, junto a «Casos y etapas».
+      ...caseSettingsItems(accountId, [SUPPORT_PORTALS], {
+        [SUPPORT_PORTALS]: 'SUPPORT_PORTAL',
       }),
       // Cotizaciones › Formatos: cómo se ve la cotización (liga del cliente y PDF).
       {

@@ -12,7 +12,7 @@ El Embudo de contactos es la antesala de la oportunidad: muestra las conversacio
 
 ## Dónde está
 - Ventas › Embudo de contactos: el tablero. Arriba eliges qué embudo ver en «Embudo», cuántos días ver en «Convertidas y descartadas:» y tienes «Actualizar» y «Métricas». Al abrir, se muestra el embudo marcado como por defecto.
-- Catálogos › Embudos de contactos: crear y configurar los embudos y sus columnas (administrador).
+- Ajustes › Embudos de contactos: crear y configurar los embudos y sus columnas (administrador).
 - En la conversación, en «Acciones de la conversación» › «Embudo de contactos»: meter o sacar esa conversación de un embudo a mano.
 
 ## Cómo se hace
@@ -50,7 +50,7 @@ Las tarjetas solo avanzan, nunca regresan solas. Si el embudo tiene «La IA muev
 3. Para sacarla del embudo, vuelve a elegir el mismo embudo (se quita la selección).
 
 ### Crear un embudo (administrador)
-1. Entra a Catálogos › Embudos de contactos y, en «Embudos de contactos», pulsa «Agregar».
+1. Entra a Ajustes › Embudos de contactos y, en «Embudos de contactos», pulsa «Agregar».
 2. Escribe el «Nombre del embudo» y, en «Bandejas que entran solas», marca por qué bandejas entran los contactos nuevos. Si no eliges ninguna, sale el aviso «Elige al menos una bandeja para que las conversaciones nuevas entren solas.».
 3. Si quieres que sea el que se abre en el tablero, marca «Establecer como embudo por defecto» (solo puede haber uno).
 4. Pulsa «Crear». El embudo nace con sus columnas, reglas y criterios de IA listos y con «Movimiento automático» encendido.
@@ -91,4 +91,4 @@ Las tarjetas solo avanzan, nunca regresan solas. Si el embudo tiene «La IA muev
 - Ya convertida, la venta sigue en Ventas › Oportunidades. Ver la guía Oportunidades de venta.
 
 ## Quién puede
-Usar el tablero: quien tiene acceso a Ventas en su rol. Crear, editar y eliminar embudos y columnas en Catálogos › Embudos de contactos: solo el Administrador.
+Usar el tablero: quien tiene acceso a Ventas en su rol. Crear, editar y eliminar embudos y columnas en Ajustes › Embudos de contactos: solo el Administrador.

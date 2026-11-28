@@ -164,6 +164,39 @@ es:
     tags:
       before: 'Antes'
       after: 'Después'
+  workshop_portal:
+    title: 'Tu %{equipment} en el taller'
+    stage: 'Va en'
+    promised: 'Fecha promesa'
+    waiting_parts: 'Esperando refacción'
+    warranty_claim: 'Esta orden se atiende como garantía de un servicio anterior.'
+    reception: 'Cómo lo recibimos'
+    fault: 'Lo que nos dijiste'
+    meter: 'Lectura'
+    signed: 'Firmó de recibido: %{name}'
+  workshop:
+    equipment: 'equipo'
+    events:
+      received: 'Recibimos el equipo'
+      authorization: 'Diagnóstico y cotización para autorizar'
+      part_arrived: 'Llegó la refacción'
+      ready: 'Listo para entregar'
+    notices:
+      received: "Hola %{name}, recibimos tu %{equipment} %{identifier} en el taller. Tu folio es %{folio} y la fecha promesa es %{promised}. Aquí puedes ver en qué va: %{url}"
+      authorization: "Hola %{name}, ya tenemos el diagnóstico de tu %{equipment} %{identifier}. Revisa la cotización y autoriza lo que quieras que hagamos: %{quote_url}"
+      part_arrived: "Hola %{name}, ya llegó la refacción de tu %{equipment} %{identifier} (%{part}). Seguimos con la reparación. Aquí ves en qué va: %{url}"
+      ready: "Hola %{name}, tu %{equipment} %{identifier} está listo para entregar. Total: %{total}. Detalles aquí: %{url}"
+    notes:
+      sent: 'Aviso al cliente («%{event}»): %{text}'
+      template: 'Aviso al cliente con plantilla («%{event}»): %{text}'
+      pending: 'Aviso pendiente («%{event}»): la ventana de 24 h de WhatsApp está cerrada y el tipo de caso no tiene plantilla de avisos. Avísale a mano: %{text}'
+      no_conversation: 'Aviso pendiente («%{event}»): el cliente no tiene conversación para escribirle. %{text}'
+    errors:
+      no_type: 'Activa el taller en Catálogos › Tipos de taller.'
+      no_contact: 'Elige el cliente o escribe su nombre.'
+      no_equipment: 'Elige el equipo o escribe su identificador.'
+      required_item: 'Falta «%{label}» en la hoja de recepción.'
+      lower_reading: 'La lectura (%{value}) es menor que la anterior (%{previous}). Revísala.'
   field:
     on_my_way_visit: "Hola %{name}, soy %{technician}. Voy en camino, llego aproximadamente a las %{eta}."
     on_my_way: "Hola %{name}, soy %{technician}. Voy en camino, llego aproximadamente a las %{eta}. Sigue tu servicio aquí: %{url}"
@@ -212,6 +245,26 @@ es:
       not_open: 'Ya no está abierta.'
   # Portal del cliente — tareas con el cliente (/cliente/:token)
   client_portal:
+    request:
+      title: 'Nueva solicitud'
+      hint: 'Cuéntanos qué necesitas y te damos seguimiento aquí mismo.'
+      type: 'Tipo'
+      subject: '¿Qué necesitas?'
+      details: 'Detalles (opcional)'
+      send: 'Enviar solicitud'
+      missing: 'Elige el tipo y escribe qué necesitas.'
+      created: 'Listo: tu solicitud %{folio} quedó registrada.'
+    quotes:
+      title: 'Tus cotizaciones'
+      open: 'Ver'
+    order_detail: 'Ver detalle'
+    help_center: '¿Tienes dudas? Mira el Centro de ayuda'
+    back_to_portal: '← Tu portal'
+    meters:
+      title: 'Tus equipos'
+      hint: 'Escribe los km u horas que marca hoy: así te avisamos cuando le toque servicio.'
+      last: 'última: %{value} %{unit} el %{date}'
+      save: 'Guardar'
     title: 'Tu portal'
     hello: 'Hola, %{name}'
     who_title: '¿Quién eres?'
@@ -408,6 +461,9 @@ es:
     signature: 'Firma'
     accepted_by: 'Aceptada por %{name} el %{date}.'
     accepted_note: 'Aceptada por el cliente (%{name}) desde el enlace'
+    by_parts: 'Palomea lo que autorizas:'
+    by_parts_none: 'Palomea al menos una partida, o usa «No, gracias».'
+    not_authorized: 'No autorizó: %{items}'
     rejected_note: 'Rechazada por el cliente desde el enlace'
     expired_notice: 'Esta cotización ya venció. Pide a tu asesor una versión actualizada.'
     accept_title: '¿Te parece bien?'
