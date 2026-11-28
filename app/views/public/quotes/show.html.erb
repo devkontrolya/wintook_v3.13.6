@@ -1,7 +1,9 @@
 <% content_for(:title, @quote.folio) %>
 <% content_for(:pdf_url, public_quote_pdf_path(@quote.public_token)) if Quotes::Pdf.available? %>
 <% brand_logo = Quotes::Company.logo(@account, @quote.quote_format) %>
-<% content_for(:logo_url, url_for(brand_logo)) if brand_logo %>
+<%# la banda (logo a todo el ancho) ya va en el documento: arriba se vería como una tira diminuta %>
+<% banner = QuoteFormat.for(@quote).config.dig('brand', 'logo_size') == 'full' %>
+<% content_for(:logo_url, url_for(brand_logo)) if brand_logo && !banner %>
 <%= render 'public/shared/portal_back', contact: @quote.contact %>
 <% status_classes = { 'won' => 'bg-green-100 text-green-800', 'lost' => 'bg-red-100 text-red-800',
                       'cancelled' => 'bg-slate-200 text-slate-700', 'postponed' => 'bg-yellow-100 text-yellow-800' } %>

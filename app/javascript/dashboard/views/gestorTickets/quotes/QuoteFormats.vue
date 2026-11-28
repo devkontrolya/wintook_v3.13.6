@@ -19,8 +19,12 @@ const COMPANY_FIELDS = [
   'website',
 ];
 const CLIENT_FIELDS = ['name', 'organization', 'tax_id', 'email', 'phone'];
+const SELLER_FIELDS = ['name', 'phone', 'email'];
 const ITEM_COLUMNS = ['sku', 'image', 'unit', 'discount', 'tax'];
 const TEXT_BLOCKS = ['intro', 'terms', 'bank', 'footer'];
+// Tamaño del logo: por alto (como siempre) o por ancho de la hoja. min: los px de ancho para que no se vea borroso.
+const LOGO_HEIGHTS = ['small', 'medium', 'large'];
+const LOGO_WIDTHS = { third: 800, half: 1200, two_thirds: 1600, full: 2000 };
 
 export default {
   name: 'QuoteFormats',
@@ -43,8 +47,11 @@ export default {
       timer: null,
       companyFields: COMPANY_FIELDS,
       clientFields: CLIENT_FIELDS,
+      sellerFields: SELLER_FIELDS,
       itemColumns: ITEM_COLUMNS,
       textBlocks: TEXT_BLOCKS,
+      logoHeights: LOGO_HEIGHTS,
+      logoWidths: Object.keys(LOGO_WIDTHS),
     };
   },
   computed: {
@@ -67,6 +74,32 @@ export default {
     },
     blocks() {
       return (this.settings && this.settings.blocks) || [];
+    },
+    // Los bloques de texto que se alinean, con su alineación de fábrica.
+    alignable() {
+      return (this.data && this.data.alignable) || {};
+    },
+    aligns() {
+      return (this.data && this.data.aligns) || [];
+    },
+    // El logo que sale: el del formato o el de la empresa, con sus px.
+    logoPx() {
+      const own = this.selected && this.selected.logo_url;
+      return (own ? this.selected.logo_px : this.company.logo_px) || null;
+    },
+    // Si la imagen es chica o poco horizontal para el tamaño escogido (no se deforma, pero se ve borrosa o no llena).
+    logoWarning() {
+      const size = this.settings && this.settings.brand.logo_size;
+      const min = LOGO_WIDTHS[size];
+      if (!min || !this.logoPx) return '';
+      const [width, height] = this.logoPx;
+      if (width < min) {
+        return this.t('BRAND.LOGO_SMALL', { width, height, min });
+      }
+      if (size === 'full' && width / height < 3) {
+        return this.t('BRAND.LOGO_NOT_WIDE', { width, height });
+      }
+      return '';
     },
   },
   mounted() {
@@ -234,6 +267,13 @@ export default {
       block.on = !block.on;
       this.touch();
     },
+    alignOf(block) {
+      return block.align || this.alignable[block.key] || 'left';
+    },
+    setAlign(block, align) {
+      this.$set(block, 'align', align);
+      this.touch();
+    },
     // Casillas de una lista (campos de la empresa, del cliente, columnas).
     has(path, key) {
       return (this.settings[path[0]][path[1]] || []).includes(key);
@@ -247,6 +287,18 @@ export default {
         list.includes(key) ? list.filter(k => k !== key) : [...list, key]
       );
       this.touch();
+    },
+    // Cuatro rayas como las de un procesador de texto.
+    alignIcon(align) {
+      const lines = {
+        left: [2, 12, 2, 9, 2, 12, 2, 7],
+        center: [2, 14, 4, 12, 2, 14, 5, 11],
+        right: [4, 14, 7, 14, 4, 14, 9, 14],
+        justify: [2, 14, 2, 14, 2, 14, 2, 14],
+      }[align];
+      return [3, 6.3, 9.6, 13]
+        .map((y, i) => `M${lines[i * 2]} ${y}H${lines[i * 2 + 1]}`)
+        .join('');
     },
     setOption(section, key, value) {
       this.$set(this.settings[section], key, value);
@@ -394,7 +446,7 @@ export default {
                     <option value="a4">{{ t('BRAND.A4') }}</option>
                   </select>
                 </label>
-                <label class="block">
+                <label v-if="settings.brand.logo_size !== 'full'" class="block">
                   <span class="fmt-label">{{ t('BRAND.LOGO_POSITION') }}</span>
                   <select
                     :value="settings.brand.logo_position"
@@ -421,13 +473,20 @@ export default {
                       setOption('brand', 'logo_size', $event.target.value)
                     "
                   >
-                    <option
-                      v-for="key in ['small', 'medium', 'large']"
-                      :key="key"
-                      :value="key"
-                    >
-                      {{ t(`BRAND.SIZES.${key}`) }}
-                    </option>
+                    <optgroup :label="t('BRAND.BY_HEIGHT')">
+                      <option
+                        v-for="key in logoHeights"
+                        :key="key"
+                        :value="key"
+                      >
+                        {{ t(`BRAND.SIZES.${key}`) }}
+                      </option>
+                    </optgroup>
+                    <optgroup :label="t('BRAND.BY_WIDTH')">
+                      <option v-for="key in logoWidths" :key="key" :value="key">
+                        {{ t(`BRAND.SIZES.${key}`) }}
+                      </option>
+                    </optgroup>
                   </select>
                 </label>
               </div>
@@ -461,6 +520,10 @@ export default {
                   </button>
                 </div>
                 <span class="fmt-hint">{{ t('BRAND.FORMAT_LOGO_HINT') }}</span>
+                <span class="fmt-hint">{{ t('BRAND.LOGO_SIZES_HINT') }}</span>
+                <p v-if="logoWarning" class="m-0 text-xs text-amber-700">
+                  {{ logoWarning }}
+                </p>
               </div>
             </section>
 
@@ -517,8 +580,63 @@ export default {
                   class="flex flex-col gap-2 px-3 pt-1 pb-3 border-t border-slate-50 dark:border-slate-800"
                 >
                   <p class="fmt-hint">{{ t(`BLOCKS.${block.key}.HINT`) }}</p>
+                  <!-- Alineación (solo los bloques de texto) -->
+                  <div
+                    v-if="alignable[block.key]"
+                    class="flex items-center gap-2"
+                  >
+                    <span class="mb-0 fmt-label">{{ t('ALIGN.TITLE') }}</span>
+                    <div
+                      class="inline-flex overflow-hidden border rounded-md border-slate-100 dark:border-slate-700"
+                      role="group"
+                    >
+                      <button
+                        v-for="align in aligns"
+                        :key="align"
+                        v-tooltip="t(`ALIGN.${align}`)"
+                        type="button"
+                        class="px-2 py-1"
+                        :class="
+                          alignOf(block) === align
+                            ? 'bg-woot-50 text-woot-700 dark:bg-woot-800 dark:text-woot-100'
+                            : 'text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'
+                        "
+                        :aria-label="t(`ALIGN.${align}`)"
+                        :aria-pressed="alignOf(block) === align"
+                        @click="setAlign(block, align)"
+                      >
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          aria-hidden="true"
+                        >
+                          <path :d="alignIcon(align)" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
                   <!-- Encabezado: qué datos de la empresa y cuáles cambian en este formato -->
                   <template v-if="block.key === 'header'">
+                    <label class="flex items-center gap-1 mb-0 text-sm">
+                      <input
+                        type="checkbox"
+                        class="m-0"
+                        :checked="settings.header.show_name"
+                        @change="
+                          setOption(
+                            'header',
+                            'show_name',
+                            $event.target.checked
+                          )
+                        "
+                      />
+                      {{ t('BLOCKS.header.SHOW_NAME') }}
+                    </label>
                     <div class="flex flex-wrap gap-x-3 gap-y-1">
                       <label
                         v-for="field in companyFields"
@@ -534,6 +652,27 @@ export default {
                         {{ t(`COMPANY.${field}`) }}
                       </label>
                     </div>
+                    <p class="mt-1 mb-0 fmt-label">
+                      {{ t('BLOCKS.header.SELLER') }}
+                    </p>
+                    <div class="flex flex-wrap gap-x-3 gap-y-1">
+                      <label
+                        v-for="field in sellerFields"
+                        :key="`s${field}`"
+                        class="flex items-center gap-1 mb-0 text-sm"
+                      >
+                        <input
+                          type="checkbox"
+                          class="m-0"
+                          :checked="has(['header', 'seller_fields'], field)"
+                          @change="toggleIn(['header', 'seller_fields'], field)"
+                        />
+                        {{ t(`SELLER.${field}`) }}
+                      </label>
+                    </div>
+                    <span class="fmt-hint">{{
+                      t('BLOCKS.header.SELLER_HINT')
+                    }}</span>
                     <p class="mt-1 fmt-label">
                       {{ t('BLOCKS.header.OVERRIDE') }}
                     </p>

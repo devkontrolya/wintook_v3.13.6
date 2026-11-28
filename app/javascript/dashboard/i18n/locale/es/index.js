@@ -36,6 +36,7 @@ import datePicker from './datePicker.json';
 // Importar todos los archivos JSON de inglés
 import kanban from './kanban.json';
 import contracts from './contracts.json'; // Plan-Contratos R1
+import crmZeus from './crmZeus.json'; // CrmZeus
 import organizations from './organizations.json'; // Plan-Organizaciones O1
 import events from './events.json'; // Plan-Eventos E1
 import contactTracking from './contactTracking.js';
@@ -54,6 +55,7 @@ import campaigns2 from './campaigns2.json'; // Campaña con Vendedor IA (Motor 2
 import collections from './collections.json'; // Cobranza
 import trackingAssistant from './trackingAssistant.json'; // proyecto@asistente_agentes_ia
 import whatsappCalls from './whatsappCalls.json'; // diag/llamadas_whatsapp
+import whatsappHealth from './whatsappHealth.json'; // diag/waba
 import internalChat from './internalChat.json';
 import academy from './academy.json'; // Academia Kontrolya // feat/chat_interno
 
@@ -112,6 +114,8 @@ export default {
   ...collections, // Cobranza
   ...trackingAssistant, // proyecto@asistente_agentes_ia
   ...whatsappCalls, // diag/llamadas_whatsapp
+  ...whatsappHealth, // diag/waba
   ...internalChat, // feat/chat_interno
+  ...crmZeus, // CrmZeus
   ...academy, // Academia Kontrolya
 };

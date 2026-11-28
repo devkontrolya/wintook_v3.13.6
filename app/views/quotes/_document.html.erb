@@ -30,25 +30,34 @@
   <% doc.blocks.each do |block| %>
     <% case block %>
     <% when 'header' %>
+      <%# El logo: arriba en su renglón (banda o al centro) o en una celda a un lado. Si es ancho (mitad o dos
+          tercios), los datos de la empresa bajan a un segundo renglón. A la derecha y por alto, como siempre:
+          arriba del título. %>
+      <% logo = doc.logo_src %>
+      <% above = logo && doc.logo_above? %>
+      <% side = doc.brand['logo_position'] if logo && !above %>
+      <% legacy_right = side == 'right' && doc.logo_mode == :height %>
+      <% cell = side && !legacy_right %>
+      <% data_below = cell && doc.logo_mode == :wide %>
+      <% company_html = capture do %>
+        <% if doc.option?('header', 'show_name') %><p class="q-company"><%= doc.company['legal_name'] %></p><% end %>
+        <% doc.company_fields.excluding('legal_name').each do |field| %>
+          <div class="q-small q-muted"><%= t("quote_formats.company.#{field}") %>: <%= doc.company[field] %></div>
+        <% end %>
+      <% end %>
       <div class="q-block">
-        <% logo = doc.logo_src %>
-        <% if logo && doc.brand['logo_position'] == 'center' %>
-          <div style="text-align: center; margin-bottom: 10px;"><img src="<%= logo %>" alt="" style="height: <%= doc.logo_height %>px;" /></div>
+        <% if above %>
+          <div style="text-align: center; margin-bottom: 10px;"><img src="<%= logo %>" alt="" style="<%= doc.logo_style %>" /></div>
         <% end %>
         <table>
           <tr>
-            <% if logo && doc.brand['logo_position'] == 'left' %>
-              <td style="width: 1%; padding-right: 14px;"><img src="<%= logo %>" alt="" style="height: <%= doc.logo_height %>px;" /></td>
+            <% if cell && side == 'left' %>
+              <td style="width: <%= doc.logo_cell_width %>; padding-right: 14px;"><img src="<%= logo %>" alt="" style="<%= doc.logo_style(cell: true) %>" /></td>
             <% end %>
-            <td>
-              <p class="q-company"><%= doc.company['legal_name'] %></p>
-              <% doc.company_fields.excluding('legal_name').each do |field| %>
-                <div class="q-small q-muted"><%= t("quote_formats.company.#{field}") %>: <%= doc.company[field] %></div>
-              <% end %>
-            </td>
-            <td style="text-align: right; width: 38%;">
-              <% if logo && doc.brand['logo_position'] == 'right' %>
-                <div style="margin-bottom: 8px;"><img src="<%= logo %>" alt="" style="height: <%= doc.logo_height %>px;" /></div>
+            <% unless data_below %><td><%= company_html %></td><% end %>
+            <td style="text-align: <%= data_below && side == 'right' ? 'left' : 'right' %>;<%= ' width: 38%;' unless data_below %>">
+              <% if legacy_right %>
+                <div style="margin-bottom: 8px;"><img src="<%= logo %>" alt="" style="<%= doc.logo_style %>" /></div>
               <% end %>
               <p class="q-title"><%= t('public_quotes.title').upcase %></p>
               <div style="font-size: 14px; font-weight: bold;"><%= doc.folio %></div>
@@ -56,17 +65,21 @@
               <% if doc.quote.valid_until %>
                 <div class="q-small q-muted"><%= t('public_quotes.valid_until') %>: <%= doc.quote.valid_until.strftime('%d/%m/%Y') %></div>
               <% end %>
-              <% if doc.quote.assignee %>
-                <div class="q-small q-muted"><%= t('public_quotes.seller') %>: <%= doc.quote.assignee.name %></div>
+              <% doc.seller_rows.each do |key, value| %>
+                <div class="q-small q-muted"><%= key == 'name' ? t('public_quotes.seller') : t("quote_formats.company.#{key}") %>: <%= value %></div>
               <% end %>
             </td>
+            <% if cell && side == 'right' %>
+              <td style="width: <%= doc.logo_cell_width %>; padding-left: 14px; text-align: right;"><img src="<%= logo %>" alt="" style="<%= doc.logo_style(cell: true) %>" /></td>
+            <% end %>
           </tr>
         </table>
+        <% if data_below %><div style="margin-top: 10px;"><%= company_html %></div><% end %>
       </div>
     <% when 'client' %>
       <% client = doc.client_rows %>
       <% if client.any? %>
-        <div class="q-block q-box">
+        <div class="q-block q-box" style="text-align: <%= doc.align('client') %>;">
           <p class="q-label"><%= t('quote_formats.client') %></p>
           <% client.each do |key, value| %>
             <div><% unless key == 'name' %><span class="q-muted"><%= t("quote_formats.client_fields.#{key}") %>: </span><% end %><%= key == 'name' ? tag.strong(value) : value %></div>
@@ -75,7 +88,7 @@
       <% end %>
     <% when 'intro' %>
       <% text = doc.text('intro') %>
-      <% if text.present? %><div class="q-block"><p class="q-pre"><%= text %></p></div><% end %>
+      <% if text.present? %><div class="q-block" style="text-align: <%= doc.align('intro') %>;"><p class="q-pre"><%= text %></p></div><% end %>
     <% when 'items' %>
       <div class="q-block">
         <table class="q-items">
@@ -157,7 +170,7 @@
       </div>
     <% when 'terms' %>
       <% if doc.terms.present? %>
-        <div class="q-block">
+        <div class="q-block" style="text-align: <%= doc.align('terms') %>;">
           <p class="q-label"><%= t('public_quotes.terms') %></p>
           <p class="q-pre q-small"><%= doc.terms %></p>
         </div>
@@ -165,7 +178,7 @@
     <% when 'bank' %>
       <% text = doc.text('bank') %>
       <% if text.present? %>
-        <div class="q-block q-box">
+        <div class="q-block q-box" style="text-align: <%= doc.align('bank') %>;">
           <p class="q-label"><%= t('quote_formats.bank') %></p>
           <p class="q-pre q-small"><%= text %></p>
         </div>
@@ -204,7 +217,7 @@
       <% end %>
     <% when 'footer' %>
       <% text = doc.text('footer') %>
-      <% if text.present? %><div class="q-block q-footer"><p class="q-pre"><%= text %></p></div><% end %>
+      <% if text.present? %><div class="q-block q-footer" style="text-align: <%= doc.align('footer') %>;"><p class="q-pre"><%= text %></p></div><% end %>
     <% end %>
   <% end %>
 </div>

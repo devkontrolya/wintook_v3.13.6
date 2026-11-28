@@ -19,4 +19,13 @@ RSpec.describe ContactTrackings::MediaNote do
     expect(described_class.rule('hola [el cliente envió una imagen]')).to include('NO puedes verlo')
     expect(described_class.rule('hola')).to be_nil
   end
+
+  it 'la regla prohíbe adivinar con lo ya hablado y dice qué contestar' do
+    expect(described_class::RULE).to include('lo que ya se habló en la conversación', 'No ofrezcas opciones')
+  end
+
+  it 'el recordatorio junto a la pregunta solo va si el turno trae una marca' do
+    expect(described_class.turn_note('¿lo tienen? [el cliente envió una imagen]')).to include('NO PUEDES VER')
+    expect(described_class.turn_note('¿lo tienen?')).to be_nil
+  end
 end

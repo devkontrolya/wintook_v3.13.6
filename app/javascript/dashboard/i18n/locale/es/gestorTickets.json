@@ -3178,6 +3178,13 @@
     "UPDATING": "Actualizando…",
     "NO_PDF": "Este servidor todavía no genera PDF: el cliente usará «Imprimir». Hay que instalar wkhtmltopdf.",
     "VARIABLES": "Puedes usar: {list}",
+    "ALIGN": {
+      "TITLE": "Alineación",
+      "left": "A la izquierda",
+      "center": "Al centro",
+      "right": "A la derecha",
+      "justify": "Justificado"
+    },
     "BRAND": {
       "TITLE": "Marca",
       "COLOR": "Color principal",
@@ -3195,10 +3202,19 @@
       "SIZES": {
         "small": "Chico",
         "medium": "Mediano",
-        "large": "Grande"
+        "large": "Grande",
+        "third": "Un tercio del ancho",
+        "half": "La mitad del ancho",
+        "two_thirds": "Dos tercios del ancho",
+        "full": "Todo el ancho (banda)"
       },
       "FORMAT_LOGO": "Logo de este formato (opcional)",
-      "FORMAT_LOGO_HINT": "Si no subes uno, usa el logo de la empresa. PNG, JPG o WEBP de hasta 2 MB."
+      "FORMAT_LOGO_HINT": "Si no subes uno, usa el logo de la empresa. PNG, JPG o WEBP de hasta 2 MB.",
+      "BY_HEIGHT": "Por alto",
+      "BY_WIDTH": "Por ancho de la hoja",
+      "LOGO_SIZES_HINT": "Por ancho, el logo crece en proporción (no se deforma) y sin pasar de un tope de alto. Para todo el ancho sube una banda horizontal de al menos 2000 px (por ejemplo 2400 × 400).",
+      "LOGO_SMALL": "Tu imagen mide {width} × {height} px: a este tamaño se verá borrosa al imprimir. Se recomiendan al menos {min} px de ancho.",
+      "LOGO_NOT_WIDE": "Tu imagen mide {width} × {height} px: es poco horizontal y no llenará todo el ancho (se queda en el tope de alto). Para una banda usa una imagen como de 2400 × 400 px."
     },
     "BLOCKS": {
       "TITLE": "Bloques",
@@ -3206,7 +3222,10 @@
       "header": {
         "TITLE": "Encabezado",
         "HINT": "Logo, datos de la empresa, folio, fecha, vigencia y vendedor. Marca qué datos de la empresa se ven.",
-        "OVERRIDE": "Cambiar datos solo en este formato (vacío = los de la empresa)"
+        "OVERRIDE": "Cambiar datos solo en este formato (vacío = los de la empresa)",
+        "SHOW_NAME": "Mostrar el nombre de la empresa (quítalo si tu logo o banda ya lo trae)",
+        "SELLER": "Vendedor (junto al folio)",
+        "SELLER_HINT": "El teléfono es el que tiene el usuario en Ajustes › Agentes."
       },
       "client": {
         "TITLE": "Cliente",
@@ -3262,6 +3281,11 @@
       "website": "Sitio web",
       "LOGO": "Logo de la empresa",
       "SAVE": "Guardar datos de la empresa"
+    },
+    "SELLER": {
+      "name": "Nombre",
+      "phone": "Teléfono",
+      "email": "Correo"
     },
     "CLIENT": {
       "name": "Nombre",

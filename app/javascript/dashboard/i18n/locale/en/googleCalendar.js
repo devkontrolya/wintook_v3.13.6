@@ -144,6 +144,23 @@ export default {
       CLOSE: 'Close',
     },
     COWORKERS: {
+      // fix/calendario_eliminar F4 — teammate colors (only the person who picks sees them).
+      COLOR: {
+        OPEN: 'Color settings',
+        TITLE: '{name} color',
+        BACKGROUND: 'Background',
+        TEXT: 'Text',
+        TEXT_AUTO: 'Automatic',
+        TEXT_WHITE: 'White',
+        TEXT_BLACK: 'Black',
+        SAMPLE: '{name} · Meeting 10:00',
+        DESCRIPTION:
+          'This is how their events look in your calendar. Only you see this color; nothing changes in Google.',
+        PREVIEW: 'Preview',
+        RESET: 'Reset',
+        CANCEL: 'Cancel',
+        SAVE: 'Save',
+      },
       TITLE: 'Teammates',
       HINT: 'Check a teammate to see their schedule. You only see what they shared with you in Google.',
       EMPTY: 'There are no other agents in this account.',
@@ -168,6 +185,10 @@ export default {
       EVENT_MODAL: {
         TITLE: "{name}'s schedule",
         READ_ONLY: "Read only: this event is on your teammate's calendar.",
+        // feat/ventana_evento_calendario F5
+        CAN_EDIT:
+          'It is on your teammate\'s calendar. They gave you "Make changes": you can cancel or delete it.',
+        DELETE_DESC: "It will be deleted from {name}'s calendar.",
         PRIVATE: "Your teammate doesn't share the details of this event.",
         WHEN: 'When',
         WHERE: 'Where',
@@ -225,11 +246,63 @@ export default {
         'Google is not connected: what you schedule stays in Kontrolya only.',
       LEGEND_NO_TASK: 'Dashed border: event without a task',
     },
+    // feat/ventana_evento_calendario F2 — one search for participants.
+    PEOPLE: {
+      LABEL: 'Add agents or guests',
+      LABEL_AGENTS: 'Add agents',
+      LABEL_GUESTS: 'Guests',
+      PLACEHOLDER_GUESTS: 'Search a contact or type an email',
+      AGENTS: 'Agents',
+      PLACEHOLDER: 'Type a name or an email',
+      PLACEHOLDER_AGENTS: 'Type an agent name',
+      HINT: 'Separate several emails with commas. You can also paste them all at once.',
+      AGENT: 'Agent',
+      GUEST: 'Guest',
+      CONTACT: 'contact',
+      INVITE_EMAIL: 'Invite "{email}" by email',
+      INVITE_CLIENT: 'Invite the client: {name} · {email}',
+      INVITE: 'Invite',
+      INVALID: '"{text}" is not a valid email',
+      INVALID_SUBMIT:
+        'There is a mistyped email in Participants: fix it or remove it.',
+      BUSY: '● busy: {what}',
+      DECLINED: 'Cannot go',
+      REMOVE: 'Remove',
+    },
+    // feat/ventana_evento_calendario F1
+    EVENT_TABS: {
+      CLIENT: 'Client',
+      PEOPLE: 'Participants',
+    },
     EDIT_EVENT: {
-      TITLE: 'Edit Event',
+      TITLE: 'Edit event',
+      TITLE_ITEM: 'Edit scheduled task',
       SUBMIT: 'Save Changes',
       SUCCESS: 'Event updated successfully',
       ERROR: 'Could not update event. Please try again.',
+      // fix/calendario_eliminar F2
+      CLOSE: 'Close',
+      CANCEL_ITEM: 'Cancel scheduled task',
+      CANCEL_ITEM_DONE: 'Scheduled task cancelled',
+    },
+    // fix/calendario_eliminar F3
+    DELETE_EVENT: {
+      DELETE: 'Delete event',
+      DELETE_TITLE: 'Delete "{title}"?',
+      DELETE_DESC: 'It will be deleted from your Google Calendar.',
+      DELETE_CONFIRM: 'Delete',
+      DELETE_DONE: 'Event deleted',
+      REMOVE: 'Remove from my calendar',
+      REMOVE_TITLE: 'Remove "{title}" from your calendar?',
+      REMOVE_DESC:
+        'You were invited to this event: it is only removed from your calendar. The organizer and the others keep it.',
+      REMOVE_CONFIRM: 'Remove',
+      REMOVE_DONE: 'Removed from your calendar',
+      ONLY_THIS: 'Only this one',
+      ALL_SERIES: 'The whole series',
+      NOTIFY: 'Notify guests ({count})',
+      BACK: 'Back',
+      ERROR: 'Could not delete the event. Please try again.',
     },
     CREATE_FROM_CONVERSATION: 'Create Calendar Event',
     SHARE_AGENDA: {
