@@ -40,6 +40,7 @@ import CaseTasksOnCloseModal from './tasks/CaseTasksOnCloseModal.vue';
 import PostponeModal from './commercial/PostponeModal.vue';
 import WorkOrderPanel from './workOrder/WorkOrderPanel.vue'; // Plan-Clase-Orden-de-Trabajo F2a
 import ServiceReportPanel from './workOrder/ServiceReportPanel.vue'; // Plan-Trabajo-Campo R1
+import WorkshopPanel from './workshop/WorkshopPanel.vue'; // Plan-Servicio-Taller-Equipos
 import QuotesPanel from './quotes/QuotesPanel.vue'; // Plan-Catalogo-Cotizaciones
 import { backKind, backPath } from './backLink';
 import QuotesAPI from 'dashboard/api/quotes';
@@ -56,7 +57,8 @@ import ClientPortalLinkCard from 'dashboard/components/clientPortal/ClientPortal
 
 // Plan Actividad del caso (P3) — pestañas siempre a la vista; las demás, en «Más».
 // En este orden en la barra: Actividad, Pendientes, Conversación y Avance (fija).
-const MAIN_TABS = ['activity', 'pending', 'detail', 'journey'];
+// 'workshop' solo existe en las órdenes de taller (Plan-Servicio-Taller-Equipos).
+const MAIN_TABS = ['activity', 'workshop', 'pending', 'detail', 'journey'];
 // Pestañas que ya no existen y a dónde llevan ahora.
 const TAB_ALIASES = {
   tasks: 'pending',
@@ -89,6 +91,7 @@ export default {
     PostponeModal,
     WorkOrderPanel,
     ServiceReportPanel,
+    WorkshopPanel,
     QuotesPanel,
     ProjectPanel,
     ProjectChildren,
@@ -507,6 +510,10 @@ export default {
       }
       // Plan-Clase-Orden-de-Trabajo — «Conceptos» de la orden (dirección, horas,
       // facturable, materiales y conformidad), después de Tareas agendadas.
+      // Plan-Servicio-Taller-Equipos — «Taller»: equipo, recepción, lecturas y refacciones, a la vista.
+      if (this.ticket?.workshop) {
+        tabs.push({ key: 'workshop', label: this.$t('WORKSHOP.PANEL.TITLE') });
+      }
       if (this.isWorkOrder) {
         tabs.push({
           key: 'concepts',
@@ -3688,6 +3695,15 @@ export default {
           @changed="onProjectChildrenChanged"
           @open="openRelatedTicket"
         />
+      </div>
+
+      <!-- ════ Pestaña Taller (Plan-Servicio-Taller-Equipos): equipo, recepción, lecturas, refacciones y margen ════ -->
+      <div
+        v-if="ticket && ticket.workshop"
+        v-show="currentTabKey === 'workshop'"
+        class="flex flex-col flex-1 min-h-0 gap-4 p-4 overflow-y-auto"
+      >
+        <WorkshopPanel :ticket="ticket" @updated="refetch" />
       </div>
 
       <!-- ════ Pestaña Conceptos (orden de trabajo) ════ -->

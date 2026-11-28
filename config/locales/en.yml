@@ -179,6 +179,39 @@ en:
     tags:
       before: 'Before'
       after: 'After'
+  workshop_portal:
+    title: 'Your %{equipment} at the shop'
+    stage: 'Current step'
+    promised: 'Promised date'
+    waiting_parts: 'Waiting for parts'
+    warranty_claim: 'This order is handled as warranty of a previous service.'
+    reception: 'How we received it'
+    fault: 'What you told us'
+    meter: 'Reading'
+    signed: 'Signed on receipt: %{name}'
+  workshop:
+    equipment: 'equipment'
+    events:
+      received: 'Equipment received'
+      authorization: 'Diagnosis and quote to authorize'
+      part_arrived: 'Part arrived'
+      ready: 'Ready for pickup'
+    notices:
+      received: "Hi %{name}, we received your %{equipment} %{identifier} at the shop. Your number is %{folio} and the promised date is %{promised}. Track it here: %{url}"
+      authorization: "Hi %{name}, the diagnosis of your %{equipment} %{identifier} is ready. Review the quote and authorize what you want us to do: %{quote_url}"
+      part_arrived: "Hi %{name}, the part for your %{equipment} %{identifier} arrived (%{part}). We're moving on with the repair: %{url}"
+      ready: "Hi %{name}, your %{equipment} %{identifier} is ready for pickup. Total: %{total}. Details: %{url}"
+    notes:
+      sent: 'Customer notice («%{event}»): %{text}'
+      template: 'Customer notice by template («%{event}»): %{text}'
+      pending: 'Notice pending («%{event}»): the WhatsApp 24 h window is closed and the case type has no notice template. Let them know manually: %{text}'
+      no_conversation: 'Notice pending («%{event}»): the customer has no conversation. %{text}'
+    errors:
+      no_type: 'Turn the shop on in Catalogs › Shop types.'
+      no_contact: 'Pick the customer or type their name.'
+      no_equipment: 'Pick the equipment or type its identifier.'
+      required_item: '«%{label}» is missing in the intake sheet.'
+      lower_reading: 'The reading (%{value}) is lower than the previous one (%{previous}). Check it.'
   field:
     on_my_way_visit: "Hi %{name}, this is %{technician}. I'm on my way, arriving at about %{eta}."
     on_my_way: "Hi %{name}, this is %{technician}. I'm on my way, arriving around %{eta}. Follow your service here: %{url}"
@@ -227,6 +260,26 @@ en:
       not_open: 'It is no longer open.'
   # Customer portal — customer tasks (/cliente/:token)
   client_portal:
+    request:
+      title: 'New request'
+      hint: "Tell us what you need and we'll follow up right here."
+      type: 'Type'
+      subject: 'What do you need?'
+      details: 'Details (optional)'
+      send: 'Send request'
+      missing: 'Pick the type and tell us what you need.'
+      created: 'Done: your request %{folio} was registered.'
+    quotes:
+      title: 'Your quotes'
+      open: 'View'
+    order_detail: 'See details'
+    help_center: 'Questions? See the Help center'
+    back_to_portal: '← Your portal'
+    meters:
+      title: 'Your equipment'
+      hint: "Enter today's km or hours: we'll let you know when it's due for service."
+      last: 'last: %{value} %{unit} on %{date}'
+      save: 'Save'
     title: 'Your portal'
     hello: 'Hi, %{name}'
     who_title: 'Who are you?'
@@ -423,6 +476,9 @@ en:
     signature: 'Signature'
     accepted_by: 'Accepted by %{name} on %{date}.'
     accepted_note: 'Accepted by the customer (%{name}) from the link'
+    by_parts: 'Tick what you authorize:'
+    by_parts_none: 'Tick at least one line, or use «No, thanks».'
+    not_authorized: 'Not authorized: %{items}'
     rejected_note: 'Rejected by the customer from the link'
     expired_notice: 'This quote has expired. Ask your advisor for an updated version.'
     accept_title: 'Looks good?'

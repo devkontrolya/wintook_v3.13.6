@@ -2,7 +2,7 @@
 key: campo_mi_ruta
 title: Mi ruta en campo (celular)
 areas: [agenda, service]
-keywords: [mi ruta, mi ruta en campo, campo, celular, tecnico, visitas de hoy, voy en camino, llegue, ubicacion, termine, terminar visita, firma, concluir, mis trabajos, como llegar, google maps, llamar, whatsapp, sin senal, visita sin orden, vendedor en campo, dali, dictar reporte, volver a dali, guardar nota, fotos, antes, despues, materiales, refacciones, cotizar trabajo adicional, cotizacion en campo, cierre con el cliente, quien recibe, calificacion, horas, ir a kontrolya, dia anterior, dia siguiente, participante, participas, ayudante, acompañante]
+keywords: [quien me asigna las visitas, agenda de tecnicos, mi ruta, mi ruta en campo, campo, celular, tecnico, visitas de hoy, voy en camino, llegue, ubicacion, termine, terminar visita, firma, concluir, mis trabajos, como llegar, google maps, llamar, whatsapp, sin senal, visita sin orden, vendedor en campo, dali, dictar reporte, volver a dali, guardar nota, fotos, antes, despues, materiales, refacciones, cotizar trabajo adicional, cotizacion en campo, cierre con el cliente, quien recibe, calificacion, horas, ir a kontrolya, dia anterior, dia siguiente, participante, participas, ayudante, acompañante]
 pages: [agenda, my_day, case, field_route, dispatch, task_reports]
 sources:
   - app/javascript/dashboard/views/field/**/*
@@ -26,6 +26,8 @@ Mi ruta en campo es la pantalla para el celular de quien sale a visitar clientes
 2. Cada tarjeta muestra hora, cliente, folio, título, dirección y estado: «Por visitar», «En camino», «Trabajando» o «Terminada».
 3. «Cómo llegar» abre la dirección en Google Maps (solo si la visita tiene dirección); «Llamar» y «WhatsApp» contactan al cliente (solo si tiene teléfono).
 4. Toca la tarjeta para abrir la visita.
+
+- ¿Quién te asigna las visitas? Tu coordinador, en Servicio › Agenda de técnicos: lo que reparte ahí es lo que ves aquí. Si un día no tienes visitas, pregúntale a él.
 
 ### Atender una visita de orden de trabajo
 1. Elige en «Llego en» los minutos (10, 20, 30, 45 o 60 min) y pulsa «Voy en camino»: el cliente recibe un mensaje con tu hora aproximada y el enlace para seguir su servicio.

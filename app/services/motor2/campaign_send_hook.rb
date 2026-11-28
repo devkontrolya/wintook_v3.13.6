@@ -29,15 +29,13 @@ module Motor2::CampaignSendHook
   end
 
   # Para «por toque» de los resultados: el número del último toque de la campaña que le salió (los recordatorios del
-  # seguimiento corto no cuentan: reinician attempt_count).
+  # seguimiento corto no cuentan: reinician attempt_count). Ya salió: deja de estar «en espera» (SendWaits).
   def record_touch(tracking, result)
     return result unless result == true && tracking.tracking_campaign&.motor2?
 
-    state = tracking.motor2_state.to_h
-    return result if state['follow_up']
-
-    sent = [state['touches_sent'].to_i, tracking.attempt_count + 1].max
-    tracking.update_columns(motor2_state: state.merge('touches_sent' => sent)) # rubocop:disable Rails/SkipsModelValidations
+    state = tracking.motor2_state.to_h.except(*TrackingCampaigns::SendWaits::STATE_KEYS)
+    state['touches_sent'] = [state['touches_sent'].to_i, tracking.attempt_count + 1].max unless state['follow_up']
+    tracking.update_columns(motor2_state: state) # rubocop:disable Rails/SkipsModelValidations
     result
   end
 end

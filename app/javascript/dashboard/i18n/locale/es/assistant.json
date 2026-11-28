@@ -1316,6 +1316,17 @@
       "SAVE_ERROR": "No se pudo guardar.",
       "IN_LIST": "{n} clientes con saldo · {contacted} contactados en 7 días",
       "OUTREACH_OFF": "cobrar solo: apagado"
+    },
+    "REPLY_WAIT": {
+      "LABEL": "Esperar antes de contestar",
+      "HINT": "Por si el cliente manda varios mensajes seguidos: contesta todo junto. En WhatsApp conviene 15 s (escriben en pedacitos); en el chat de la página bastan 5 s.",
+      "OPTIONS": {
+        "3": "3 segundos",
+        "5": "5 segundos",
+        "8": "8 segundos",
+        "15": "15 segundos (recomendado en WhatsApp)",
+        "30": "30 segundos"
+      }
     }
   }
 }

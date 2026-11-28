@@ -446,7 +446,8 @@
           "tone": "cercano",
           "after_hours": "Fuera de horario igual puedes agendar aquí; te confirmamos al abrir."
         },
-        "voice_mode": "own"
+        "voice_mode": "own",
+        "reply_wait": 5
       },
       "sources": [
         "catalog",

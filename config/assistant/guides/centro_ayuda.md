@@ -54,7 +54,7 @@ Mientras no lo publiques queda en «Borrador».
 - En «Configuraciones del portal» cada portal tiene «Visitar sitio» (abre su página pública), «Configuraciones», «Agregar idioma» y «Eliminar».
 - Para cambiar el nombre, el slug, el logo o los colores, entra a «Configuración» y usa las pestañas «Información básica» (botón «Actualizar configuraciones básicas») y «Personalización del portal».
 - Si eliminas un portal («Sí, eliminar portal»), su página pública deja de existir.
-- No confundas el Centro de ayuda con Servicio › Portales del cliente: ahí el cliente abre solicitudes y consulta su folio.
+- No confundas el Centro de ayuda con Ajustes › Portales › Portal de servicio: ahí el cliente abre solicitudes y consulta su folio.
 
 ## Quién puede
 Agentes IA › Centro de Ayuda solo le aparece en el menú al Administrador, que crea portales, idiomas, categorías y artículos. Insertar artículos al contestar lo puede hacer cualquiera que conteste conversaciones en una bandeja con Centro de ayuda ligado.

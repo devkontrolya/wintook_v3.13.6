@@ -417,6 +417,16 @@ RSpec.describe Motor2::Functions::Customers do
       expect(appointments).to include('on' => true, 'kind' => 'visita', 'user_ids' => [support_user.id])
     end
 
+    it '«Esperar antes de contestar»: el agente elige los segundos (15 si no eligió o no es válido)' do
+      message = instance_double(Message, conversation_id: nil)
+      allow(Motor2::InboxRouter).to receive(:agent_for).and_return(agent)
+      expect(Motor2.wait_for(message)).to eq(15.seconds)
+      save_agent(settings.merge('reply_wait' => 5), template: agent)
+      expect(Motor2.wait_for(message)).to eq(5.seconds)
+      save_agent(settings.merge('reply_wait' => 7), template: agent)
+      expect(agent.reload.motor2.dig('answers', 'reply_wait')).to be_nil
+    end
+
     it '«¿Qué quieres que logre?»: sin elegir, solo atiende; con cita, prende la meta' do
       expect(Motor2::Config.new(agent).function.skills['goal']).to include('on' => false)
       save_agent(settings.merge('goal' => 'appointment', 'goal_mode' => 'soft'), template: agent)

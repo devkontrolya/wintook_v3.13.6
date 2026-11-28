@@ -1,5 +1,6 @@
 <% content_for(:title, @ticket.folio) %>
 <% day = ->(time) { time&.strftime('%d/%m/%Y %H:%M') } %>
+<%= render 'public/shared/portal_back', contact: @ticket.contact %>
 <article class="p-6 bg-white shadow-sm rounded-xl">
   <p class="m-0 text-xs font-semibold tracking-wide uppercase text-slate-500"><%= t('public_reports.title') %></p>
   <h1 class="m-0 text-2xl font-bold"><%= @ticket.folio %> · <%= @ticket.title %></h1>

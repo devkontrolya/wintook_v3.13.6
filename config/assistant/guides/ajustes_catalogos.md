@@ -111,7 +111,7 @@ Ajustes › Facturación muestra tu «Plan Actual» y licencias. «Ir al portal 
 - No veo Ajustes en el menú: solo lo ve el Administrador.
 - En Catálogos veo menos listas que otra persona: cada quien ve las que su permiso deja abrir. La mayoría son del Administrador.
 - ¿Dónde quedaron Automatización, Macros, Base de Conocimiento y Análisis de sitio? En el menú Agentes IA.
-- ¿Dónde quedó Portales del cliente? En el menú Servicio.
+- ¿Dónde quedó Portales del cliente? Ahora está en Ajustes › Portales: la pestaña «Portal de servicio» es la página pública donde abren solicitudes y «Portal del cliente» configura la liga de cada cliente.
 - ¿Cambio mi nombre o contraseña aquí? No, en tu perfil (guía mi_perfil).
 
 ## Quién puede

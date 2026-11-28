@@ -36,7 +36,8 @@ class Api::V1::Accounts::CaseSettingsController < Api::V1::Accounts::BaseControl
                                                      :quotes_require_opportunity, :default_tax_percent, # Plan-Catalogo-Cotizaciones
                                                      task_priority_weights: Cases::TaskPriorityScore::DEFAULT_WEIGHTS.keys,
                                                      organization_rules: Organizations::StageRules::RULES, # Plan-Organizaciones O3
-                                                     business_summary_user_ids: [])
+                                                     business_summary_user_ids: [],
+                                                     client_portal: CaseSetting::CLIENT_PORTAL_DEFAULTS.keys)
     # La ventana no puede ser negativa; 0 = sin límite.
     permitted[:reopen_window_days] = [permitted[:reopen_window_days].to_i, 0].max if permitted.key?(:reopen_window_days)
     # Plan-Clase-Comercial F3 — código ISO de 3 letras (MXN, USD…).
@@ -58,7 +59,11 @@ class Api::V1::Accounts::CaseSettingsController < Api::V1::Accounts::BaseControl
       task_priority_defaults: Cases::TaskPriorityScore::DEFAULT_WEIGHTS,
       # «Resumen del negocio»: quién más puede verlo y si el usuario actual puede.
       business_summary_user_ids: @setting.business_summary_user_ids,
-      can_view_business_summary: @setting.business_summary_visible_to?(current_user)
+      can_view_business_summary: @setting.business_summary_visible_to?(current_user),
+      # Plan-Servicio-Taller-Equipos — con el taller activo el menú muestra «Recibir equipo».
+      workshop_active: Workshop::Setup.case_type_for(Current.account).present?,
+      # Ajustes › Portales › Portal del cliente
+      client_portal: @setting.client_portal_effective
     }
   end
 end

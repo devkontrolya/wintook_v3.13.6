@@ -3,6 +3,7 @@
 # Table name: quote_items
 #
 #  id               :bigint           not null, primary key
+#  accepted         :boolean
 #  description      :string           not null
 #  discount_percent :decimal(5, 2)    default(0.0), not null
 #  kind             :integer

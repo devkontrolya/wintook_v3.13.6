@@ -38,7 +38,9 @@ Una cotización es la propuesta con precios que le mandas al cliente. Puede ir s
 
 ### Pedírsela a Dali
 1. En la caja «Pregúntale a …» escribe qué y a quién, por ejemplo «cotízale a Mario 3 mantenimientos de minisplit y una instalación de 3500».
-2. Dali busca al cliente y cada producto en el Catálogo y toma su precio sin IVA. Lo que no esté en el catálogo lo pone como partida libre; si no le dijiste el precio, te lo pregunta.
+2. Dali busca al cliente y cada producto en el Catálogo y toma su precio sin IVA (si el precio del Catálogo ya incluye el IVA, se lo separa: el total queda igual al de lista). Lo que no esté en el catálogo lo pone como partida libre; si no le dijiste el precio, te lo pregunta.
+   - Si no le dices para quién es, te lo pregunta (no escoge un cliente por su cuenta). Si hay varios con ese nombre te los enlista; si no existe, te ofrece darlo de alta.
+   - Si lo que pediste encaja con varios productos («2 cortes» → de dama y de caballero), te pregunta cuál o cuántos de cada uno.
 3. Te muestra la tarjeta «Nueva cotización»: cliente, oportunidad a la que se liga (la abierta más reciente del cliente, o una nueva si la empresa exige oportunidad), cada partida con Cantidad y Precio sin IVA que puedes cambiar o quitar, y Subtotal sin IVA, IVA y Total.
 4. Pulsa «Confirmar»: se crea en Borrador con el impuesto, la vigencia y el folio de la empresa. «Ver» la abre.
 5. Después te pregunta «¿Se la mando?». Si dices que sí, sale la tarjeta «Enviar cotización»; al confirmar se manda como con «Enviar al cliente».

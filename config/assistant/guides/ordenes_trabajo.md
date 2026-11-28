@@ -3,7 +3,7 @@ key: ordenes_trabajo
 title: Órdenes de trabajo y reporte de servicio
 areas: [service]
 keywords: [orden de trabajo, ordenes, crear orden, tecnico, visita, programar visita, visita vencida, visitas vencidas, por programar, programadas, en ejecucion, checklist, lista de verificacion, bitacora, fotos antes despues, horas reales, horas estimadas, cronometro, materiales, refacciones, firma, conformidad, quien recibio, reporte de servicio, enviar reporte, trabajo adicional, cotizar en sitio, tecnico externo, facturable, enviar al tecnico, equipo de la orden, metricas de ordenes, retrabajos, a la primera]
-pages: [case, cases, service_cases, quotes, dispatch, field_route, maintenance]
+pages: [case, cases, service_cases, quotes, dispatch, field_route, maintenance, workshop_reception]
 sources: [app/javascript/dashboard/views/gestorTickets/workOrder/*.vue, app/javascript/dashboard/views/gestorTickets/CaseTicketInternalModal.vue, app/javascript/dashboard/views/gestorTickets/Index.vue, app/javascript/dashboard/helper/caseFilters.js, app/javascript/dashboard/views/gestorTickets/typeDetail/FieldWorkTab.vue]
 reviewed: 2026-11-23
 ---
@@ -14,6 +14,7 @@ Una orden de trabajo es un trabajo planeado para un cliente: tiene técnico (su 
 - Servicio › Casos, clase Órdenes (si tu cuenta la tiene activa).
 - En la orden: «Más ▾› Reporte de servicio» junta todo el trabajo de campo y los datos de la orden.
 - El técnico la trabaja desde el celular en Agenda › Mi ruta en campo.
+- Si el cliente trae el equipo al taller (autos, montacargas, computadoras), la orden se crea al recibirlo: se recibe en [[workshop_reception]] (guía «Taller»).
 
 ## Cómo se hace
 ### Crear una orden
@@ -67,7 +68,7 @@ En la computadora: «Más ▾› Cotizaciones» › «Cotizar trabajo adicional�
 - ¿Se manda solo el reporte? Depende del tipo: «Enviar solo al terminar» o «Revisar antes de enviar». Se configura en Catálogos › Tipos de caso › pestaña Trabajo en campo, junto con «Se ejecuta en campo» y pedir fotos o conformidad.
 - «Enviar al técnico» necesita el contacto del técnico en Ajustes › Usuarios.
 - Técnico sin usuario: en «Técnico externo» pulsa «Dar enlace», pon nombre y WhatsApp (opcional) y «Crear enlace». Luego «Enviar por WhatsApp» o «Quitar enlace». Sirve hasta que termina la visita o 7 días.
-- «Portal del cliente» (Copiar enlace): el cliente ve en qué va su orden, confirma la visita o pide otra fecha y califica al terminar. La tarjeta dice «Confirmó la visita» o «Pide otra fecha: …».
+- «Ligas para el cliente» (Copiar enlace): el seguimiento de esta orden, donde el cliente ve en qué va, confirma la visita o pide otra fecha y califica al terminar. La tarjeta dice «Confirmó la visita» o «Pide otra fecha: …».
 - El Dashboard de Órdenes (filtro «Todos los técnicos» o uno) muestra abiertas, visitas vencidas, cumplimiento, horas real vs. estimado, retrabajos, materiales facturables, «A la primera» y la calificación del cliente, por técnico y por tipo.
 - Una orden cerrada queda en solo lectura.
 

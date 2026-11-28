@@ -6,6 +6,7 @@
 #
 #  id                         :bigint           not null, primary key
 #  business_summary_user_ids  :bigint           default([]), not null, is an Array
+#  client_portal              :jsonb            not null
 #  company_profile            :jsonb            not null
 #  default_currency           :string(3)        default("MXN"), not null
 #  default_tax_percent        :decimal(5, 2)    default(0.0), not null
@@ -53,6 +54,17 @@ class CaseSetting < ApplicationRecord
     rules = value.respond_to?(:to_h) ? value.to_h.stringify_keys : {}
     super(rules.slice(*Organizations::StageRules::RULES).transform_values { |v| ActiveModel::Type::Boolean.new.cast(v) == true })
   end
+
+  # Ajustes › Portales › Portal del cliente — qué ve y qué puede hacer el cliente en su portal (/cliente).
+  CLIENT_PORTAL_DEFAULTS = { 'quotes' => true, 'equipment' => true, 'requests' => true, 'help_center_id' => nil }.freeze
+
+  def client_portal_effective
+    saved = client_portal.to_h.slice(*CLIENT_PORTAL_DEFAULTS.keys)
+    CLIENT_PORTAL_DEFAULTS.merge(saved.except('help_center_id').transform_values { |v| ActiveModel::Type::Boolean.new.cast(v) == true })
+                          .merge('help_center_id' => saved['help_center_id'].presence&.to_i)
+  end
+
+  def client_portal_on?(key) = client_portal_effective[key.to_s] == true
 
   def self.for_account(account)
     account.case_setting || account.create_case_setting!

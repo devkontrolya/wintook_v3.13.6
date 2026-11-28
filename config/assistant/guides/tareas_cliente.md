@@ -14,6 +14,7 @@ Llevar en el caso o proyecto las tareas que le tocan al cliente (probar, estudia
 - En el caso › Pendientes › Tareas: al crear o editar una tarea, «¿Quién la hace?».
 - El enlace del portal: arriba de la lista de tareas del caso («Portal del cliente»), en la ficha de la organización y en la del contacto.
 - El portal del cliente se abre con su enlace: la dirección de la plataforma con /cliente/ y un código.
+- Qué más ve en su portal (cotizaciones, equipos, abrir solicitudes, Centro de ayuda) se elige en Ajustes › Portales › Portal del cliente.
 
 ## Cómo se hace
 ### Asignarle una tarea al cliente

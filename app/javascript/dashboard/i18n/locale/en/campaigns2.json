@@ -33,7 +33,7 @@
     "HINTS": {
       "goal": "What the campaign is for, what counts as done and which channel it uses.",
       "audience": "Who gets it. You'll see how many it reaches and who is left out and why.",
-      "messages": "What is SENT: the first message, the full information when interested and the touches if there is no reply.",
+      "messages": "What each contact gets: the first message, reminders if they don't reply, the full information when interested and what happens if they reply and then go quiet.",
       "attend": "How it answers those who reply: name, voice, what it knows, how it quotes, follow-up and who gets the interested contact. Starts from your last campaign.",
       "when": "When it starts, ends, its pace and how often a contact can be written to.",
       "review": "We check everything before launching: red items are missing.",
@@ -207,25 +207,25 @@
         "Whatsapp": "WhatsApp",
         "Email": "Email"
       },
-      "TOUCHES": "If no reply, touches:",
+      "TOUCHES": "If they don't reply, reminders:",
       "EVERY": "one every",
       "HOURS": "hours",
       "DAYS": "days",
-      "TOUCHES_HINT": "0 = opener only. As soon as they reply, no more touches go out: the seller takes over.",
-      "TEMPLATE_FOR": "Template for touch {n}",
+      "TOUCHES_HINT": "0 = only the first message. As soon as they reply, no more reminders go out: the seller takes over.",
+      "TEMPLATE_FOR": "Template for reminder {n}",
       "TEMPLATE_PICK": "Choose the approved template",
       "NO_TEMPLATES": "This inbox has no approved templates. Create them in Settings › Inboxes › Templates (or «Create with Dali»).",
-      "NO_TEMPLATE_PREVIEW": "Pick the opener template to see how it arrives.",
+      "NO_TEMPLATE_PREVIEW": "Pick the first message template to see how it arrives.",
       "PICK_CHANNEL_FIRST": "Choose the channel to write the messages.",
       "TABS": {
-        "touches": "Opener and touches",
-        "emails": "Emails",
-        "info": "Full information",
-        "reminders": "Event reminders",
-        "silent": "If they go quiet",
+        "touches": "If they don't reply",
+        "emails": "If they don't reply (emails)",
+        "info": "When interested",
+        "reminders": "Before the event",
+        "silent": "If they reply and go quiet",
         "questions": "The questions",
-        "last_call": "Last call",
-        "appointment": "Appointment reminder"
+        "last_call": "Before it ends",
+        "appointment": "Before their appointment"
       }
     },
     "EMAIL": {
@@ -233,7 +233,7 @@
       "SUBJECT_PLACEHOLDER": "{{contacto}}, an idea for {{empresa}}",
       "SUBJECT_B": "Subject B (A/B test, optional)",
       "SUBJECT_B_PLACEHOLDER": "Another way to say it: the one with more replies wins",
-      "TOUCH": "Touch {n}",
+      "TOUCH": "Reminder {n}",
       "SEND_TEST": "Send me a test",
       "TEST_SENT": "We sent the test to {email}.",
       "TEST_ERROR": "The test couldn't be sent.",
@@ -292,23 +292,23 @@
       "ENDS_BEFORE": "The end date must be after the start."
     },
     "REVIEW": {
-      "SUMMARY": "{kind} · introduces itself as {seller} · goes out via {channel} · opener + {touches} touch(es)",
+      "SUMMARY": "{kind} · introduces itself as {seller} · goes out via {channel} · first message + {touches} reminder(s) if no reply",
       "AUDIENCE": "Reaches {n} contact(s).",
       "CHECKING": "Checking…",
       "CHECK_ERROR": "Could not review the campaign.",
       "RETRY": "Retry",
       "STARTS_AT": "Starts: {at}",
       "STARTS_NOW": "Starts as soon as you launch it",
-      "ENDS_AT": "Ends: {at} (pending touches are not sent)",
+      "ENDS_AT": "Ends: {at} (pending reminders no longer go out)",
       "NO_END": "No end date",
-      "PACE": "Opener and {n} touch(es), every {every} {unit} if no reply; once they reply, the rest are not sent",
-      "CAP": "Up to {n} messages a day (all touches count)",
+      "PACE": "First message and {n} reminder(s), one every {every} {unit} if no reply; once they reply, the rest stop",
+      "CAP": "Up to {n} messages a day (all count, reminders too)",
       "CAP_WARMUP": "Warming up: 50 the first day, rising to {n} a day",
       "NO_CAP": "No daily limit",
       "HOURS_ON": "Only during business hours (no inbox hours: 9 am to 7 pm, Monday to Friday)",
       "HOURS_OFF": "At any time",
       "ONE_A_DAY": "Never more than one campaign message a day per contact",
-      "PACE_NONE": "Opener only, no touches if no reply"
+      "PACE_NONE": "Only the first message; no follow-up if they don't reply"
     },
     "PREVIEW": {
       "TITLE": "How it arrives",
@@ -382,7 +382,7 @@
         "handed_off": "Asked for a person",
         "opted_out": "Unsubscribed",
         "failed": "Send failed",
-        "in_progress": "Still has touches pending",
+        "in_progress": "Reminders still pending",
         "bounced": "Email bounced",
         "auto_replied": "Only their auto-reply"
       },
@@ -435,13 +435,14 @@
         "declined": "Not going",
         "low_score": "Low score",
         "failed": "Send failed",
-        "in_progress": "Still has touches pending",
+        "in_progress": "Reminders still pending",
         "bounced": "Email bounced",
         "achieved": "Done",
         "not_now": "Not this time",
         "future_yes": "Next time OK",
         "auto_replied": "Only their auto-reply",
-        "unpaid": "Unpaid"
+        "unpaid": "Unpaid",
+        "held": "On hold"
       },
       "CLOSE": "Close",
       "LIST_TITLE": "List «{name}»",
@@ -450,13 +451,13 @@
       "LIST_QUARANTINE": "{n} still quarantined: deleted {days} days after the campaign ends.",
       "LIST_CLEANED": "Cleanup done: {n} who never replied were deleted.",
       "TOUCHES": {
-        "TITLE": "By touch",
-        "TOUCH": "Touch",
+        "TITLE": "By message",
+        "TOUCH": "Message",
         "SENT": "Sent",
         "REPLIED": "Replied after this one",
-        "N": "Touch {n}",
-        "HINT": "If a touch barely gets replies, change its text or remove it.",
-        "OPENER": "Opener"
+        "N": "Reminder {n}",
+        "HINT": "If a reminder barely gets replies, change its text or remove it.",
+        "OPENER": "First message"
       },
       "OUTCOMES": {
         "relayed": "Relayed",
@@ -480,7 +481,26 @@
       },
       "NPS": "NPS: {score} ({promoters} promoters · {passives} passives · {detractors} detractors)",
       "COMMENTS": "Comments ({n})",
-      "FINISH": "End"
+      "FINISH": "End",
+      "WAITING": {
+        "TITLE": "⏸ {n} on hold: their message hasn't gone out yet",
+        "frequency": "{n} got another campaign less than 24 h ago: they go out {until} (one campaign message per contact per day).",
+        "daily_cap": "{n} went over the daily sending cap: they go out {until}",
+        "hours": "{n} fell outside working hours: they go out {until}",
+        "SEE": "See who",
+        "SEND_NOW": "Send now ({n})",
+        "CONFIRM_TITLE": "Send now?",
+        "CONFIRM": "{n} contacts already got another campaign less than 24 h ago. Sending another one the same day may get the number blocked or reported. Send anyway? (this time only)",
+        "CONFIRM_YES": "Yes, send now",
+        "SENT": "{n} go out now (outside working hours they go out when it opens)",
+        "TODAY": "today at {time}",
+        "TOMORROW": "tomorrow at {time}",
+        "ROW": {
+          "frequency": "Another campaign < 24 h ago · goes out {until}",
+          "daily_cap": "Daily cap · goes out {until}",
+          "hours": "Outside working hours · goes out {until}"
+        }
+      }
     },
     "LIST": {
       "HINT": "For an audience that doesn't know you. The list is cleaned before creating anything: missing or malformed email, duplicates, role addresses (info@, sales@…), previously unsubscribed or bounced, and domains that don't receive mail. If the email already belongs to a contact, that one is used. New ones are quarantined: they don't show in Contacts until they reply or click; those who never reply are deleted automatically.",
@@ -512,7 +532,7 @@
       "more": "More tests"
     },
     "SIM": {
-      "INTRO": "See the whole campaign as a contact would get it: each touch with its text and when it goes out, and what happens depending on the reply. Nothing is sent.",
+      "INTRO": "See the whole campaign as a contact would get it: the first message and each reminder with its text and when it goes out, and what happens depending on the reply. Nothing is sent.",
       "SEARCH": "Search a contact…",
       "AS_ME": "Simulate with me",
       "NEEDS_SETUP": "Pick the channel to simulate.",
@@ -520,7 +540,7 @@
       "ERROR": "Could not simulate.",
       "FOR": "For {name} ({address})",
       "NO_ADDRESS": "no data for this channel",
-      "TOUCH": "Touch {n}",
+      "TOUCH": "Reminder {n}",
       "FIRST": "when the campaign starts",
       "AFTER": "if no reply yet, {n} {unit} later",
       "UNITS": {
@@ -534,17 +554,17 @@
       "SUBJECT": "Subject: {subject}",
       "AI_WRITES": "The seller writes it with whatever happened up to then.",
       "REPLY_HERE": "Reply here",
-      "STOPS_ON_REPLY": "If they reply, the remaining touches stop: the seller answers and, if they go quiet, follows up.",
+      "STOPS_ON_REPLY": "Once they reply, pending reminders stop: the seller answers and, if they go quiet, follows up.",
       "OUTCOMES_TITLE": "What happens depending on the reply",
       "NOBODY": "nobody chosen",
       "OUTCOMES": {
         "appointment": "Interested: the seller books the appointment with {to}.",
         "relay_agent": "Interested: goes to the agent «{to}» in the same conversation.",
         "relay_person": "Interested: goes to a person ({to}).",
-        "discarded": "Not interested: leaves the campaign and gets no more touches; the reason shows in «Why they leave».",
+        "discarded": "Not interested: leaves the campaign and gets nothing else; the reason shows in «Why they leave».",
         "handoff": "Asks for a person or gets upset: goes to {to} and the seller stops.",
         "done": "Finishes (confirmed, not coming or answered the survey): marked as done.",
-        "no_reply": "Never replies: after {n} touches it ends as «No reply».",
+        "no_reply": "Never replies: after {n} reminders ends as «No reply».",
         "later": "«Not now» or out of office: it writes once more on the date they say (30 days if not).",
         "info": "Interested: your full information is sent once, with images.",
         "achieved": "Done ({goal}).",
@@ -555,7 +575,7 @@
       "WARNINGS": {
         "no_address": "This contact has no data for the channel: it would not reach them.",
         "opted_out": "This contact asked not to be contacted: it would not reach them.",
-        "whatsapp_no_template": "Touches {touches} have no template: if the contact did not write in the last 24 hours, they are not sent."
+        "whatsapp_no_template": "Reminders {touches} have no template: if the contact hasn't written in the last 24 hours, they don't go out."
       },
       "FILES": "📎 {names}",
       "OPENER": "If they wrote in the last 24 h, instead of the template: «{text}»",
@@ -569,17 +589,17 @@
         "answers": "answers"
       },
       "LABEL": "Label: «{label}».",
-      "OPENER_TITLE": "Opener"
+      "OPENER_TITLE": "First message"
     },
     "TEST_RUN": {
-      "INTRO": "Send the real campaign only to you or your team, with touches every few minutes. Messages arrive, conversations and the relay are created as with a customer. It does not count in the results.",
+      "INTRO": "Sends the campaign for real, only to you or your team, with reminders every few minutes. Messages arrive, conversations and the handoff are created as with a customer. It doesn't count in the results.",
       "EMAILS": "Test emails",
       "PHONES": "Test WhatsApp numbers (with country code)",
       "EMAIL_PLACEHOLDER": "you@email.com",
       "PHONE_PLACEHOLDER": "+52 81 1234 5678",
       "ADD": "+ Add another",
       "REMOVE": "Remove",
-      "EVERY": "One touch every",
+      "EVERY": "One reminder every",
       "MINUTES": "minutes",
       "NOTE": "The seller's waits are shortened too: each hour is one minute. A new test ends the previous one.",
       "START": "Start the test",
@@ -587,7 +607,7 @@
       "NEED_RECIPIENT": "Add at least one test contact.",
       "STARTED": "Test running: check your WhatsApp or email.",
       "ERROR": "Could not start the test.",
-      "RUNNING": "Test running since {at} · one touch every {n} min",
+      "RUNNING": "Test running since {at} · one reminder every {n} min",
       "FINISHED": "Test from {at} finished",
       "REFRESH": "Refresh",
       "STOP": "End test",
@@ -596,7 +616,7 @@
       "SKIPPED": "Not enrolled: {reason}",
       "STATUS": {
         "pending": "About to go out",
-        "scheduled": "On touch {n} of {total}",
+        "scheduled": "On message {n} of {total}",
         "active": "Replied: the seller is handling it",
         "paused": "Passed to a person",
         "completed": "Finished",
@@ -655,12 +675,12 @@
       "INSTRUCTIONS_PLACEHOLDER": "E.g. do not give installation prices; offer the free visit"
     },
     "FLOW": {
-      "OPENER_TITLE": "Opener",
-      "OPENER_HINT": "The first message (not a touch): always goes out with its approved template, even if the contact wrote in the last 24 hours.",
+      "OPENER_TITLE": "First message",
+      "OPENER_HINT": "Always goes out with its approved template, even if the contact wrote in the last 24 hours.",
       "OPENER_TEMPLATE": "Template",
       "TEMPLATE_PICK": "Pick the approved template",
       "FIXED_TEXT": "Fixed text",
-      "TOUCHES_NOTE": "If they reply to any touch, the rest are not sent.",
+      "TOUCHES_NOTE": "If they reply at any point, pending reminders stop.",
       "INFO_TITLE": {
         "offer": "Full information · sent when interested",
         "reactivate": "Full information · sent when interested",
@@ -706,7 +726,7 @@
         "due_amount": "Amount due"
       },
       "PREVIEW": {
-        "STEP_1": "Opener",
+        "STEP_1": "First message",
         "REPLY": "Yes, send me the details",
         "REPLY_SURVEY": "Sure",
         "STEP_2": "Full information",
@@ -717,7 +737,7 @@
           "survey": "Then the other questions, one per message."
         }
       },
-      "TOUCH_TITLE": "Touch {n} · if no reply",
+      "TOUCH_TITLE": "Reminder {n} · if no reply",
       "TOUCH_HINT": "If they have not written in 24 hours its template goes out.",
       "TEMPLATE": "Template (if they have not written in 24 hours)",
       "TOUCH_PLACEHOLDER": {
@@ -883,7 +903,7 @@
       "EVENT_ERROR": "Could not open the event"
     },
     "REMINDERS": {
-      "TITLE": "Event reminders",
+      "TITLE": "Notices before the event",
       "HINT": "Only to people who have not said no. Choose who gets each one.",
       "KINDS": {
         "day_before": "One day before",
@@ -963,7 +983,7 @@
       },
       "ENDS_AT_VALIDITY": "It ends on its own when the promo expires.",
       "SILENT_TITLE": "If they replied and then went silent",
-      "SILENT_HINT": "Follow-ups are for those who never replied; this is for those who chatted and stopped replying.",
+      "SILENT_HINT": "For whoever already chatted and stopped replying. Whoever never replied gets the «If they don't reply» ones.",
       "WHO": "Who gets the offer"
     },
     "REACT_FLOW": {
@@ -1020,7 +1040,7 @@
       "REMOVE": "Remove",
       "ADD": "+ Another day",
       "WHEN_HINT": "Up to 4 days. Each contact comes in when their contract falls in the first one and gets a message on each day (10 a.m.). If they reply, the rest stop.",
-      "PACE": "Follow-ups: {days} days before due (by each contract date).",
+      "PACE": "Reminders: {days} days before it expires (by each contract's date).",
       "PAY": {
         "GOAL_TITLE": "What counts as achieved?",
         "GOALS": {
@@ -1143,7 +1163,7 @@
       "TEMPLATE_HINT": "After 24 hours WhatsApp only allows an approved template (Meta charges for it)."
     },
     "APPOINTMENT_REMINDER": {
-      "TITLE": "Appointment reminder",
+      "TITLE": "Notice before their appointment",
       "HINT": "One day before the appointment (or 2 hours before if booked for the same day), to whoever booked through the campaign.",
       "PLACEHOLDER": "Hi {{nombre}}! Just a reminder of your appointment on {{cuando}} with {{con}}. Can you confirm you're coming?",
       "AI_HINT": "For that contact: day, time and with whom, picking up what they talked about, and asking them to confirm.",

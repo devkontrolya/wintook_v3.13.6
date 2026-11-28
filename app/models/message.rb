@@ -511,7 +511,7 @@ class Message < ApplicationRecord
     # Motor 2.0: el seguimiento de esta conversación es de un agente 2.0, o la bandeja la atiende
     # un agente 2.0 (los agentes listos, §11.14) → contesta ese motor (Plan-Motor-Agentes.md
     # §11.11). El 1.0 sigue igual para los demás.
-    return Motor2::ReplyJob.set(wait: Motor2::WAIT).perform_later(id) if Motor2.takes?(self)
+    return Motor2::ReplyJob.set(wait: Motor2.wait_for(self)).perform_later(id) if Motor2.takes?(self)
 
     ContactTrackingResponseAnalyzerJob.set(wait: tracking_analysis_wait).perform_later(id)
   rescue StandardError => e

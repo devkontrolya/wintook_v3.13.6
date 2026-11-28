@@ -9,6 +9,7 @@
   El agente queda en la lista de agentes. Emite `saved` con el agente.
 -->
 <script>
+import ReplyWait from './ReplyWait.vue';
 import { mapGetters } from 'vuex';
 import { useAlert } from 'dashboard/composables';
 import ReadyAgentsAPI from 'dashboard/api/readyAgents';
@@ -122,6 +123,7 @@ const blank = kind => ({
     appointment_notice: { on: true, template: '' },
     // En cuántas horas hábiles le debe escribir el vendedor (0 = sin aviso).
     attend_hours: 1,
+    reply_wait: 15, // segundos antes de contestar (Motor2.wait_for)
     // Cotizar (Motor2::Skills::Quote): off | draft | send.
     quote: { mode: 'off', follow_days: 3 },
   },
@@ -130,6 +132,7 @@ const blank = kind => ({
 export default {
   name: 'ReadyAgentModal',
   components: {
+    ReplyWait,
     AgentFiles,
     SourceOrder,
     FollowUpPlan,
@@ -621,6 +624,7 @@ export default {
                 </option>
               </select>
             </label>
+            <ReplyWait v-model="form.settings.reply_wait" />
             <div>
               <span class="field-label">{{ t('FIELDS.INBOXES') }}</span>
               <div class="flex flex-wrap gap-1.5">

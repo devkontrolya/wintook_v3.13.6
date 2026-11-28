@@ -72,7 +72,15 @@ Rails.application.routes.draw do
             post :restore, on: :member
           end
           # Plan-Trabajo-Campo R4 — equipos del cliente y mantenimientos recurrentes
-          resources :customer_assets, only: [:index, :show, :create, :update]
+          resources :customer_assets, only: [:index, :show, :create, :update] do
+            get :lookup, on: :collection # Plan-Servicio-Taller-Equipos T1 — por su identificador (placas, serie)
+            get :list, on: :collection # Servicio › Equipos: los de todos los clientes
+          end
+          # Plan-Servicio-Taller-Equipos — tipos de equipo (Catálogos), «Activar taller» y recibir un equipo
+          resources :equipment_types, only: [:index, :create, :update, :destroy] do
+            post :setup, on: :collection
+          end
+          resources :workshop_receptions, only: [:create]
           resources :maintenance_plans, only: [:index, :create, :update, :destroy] do
             post :generate, on: :member
           end
@@ -473,6 +481,7 @@ Rails.application.routes.draw do
               post :launch
               get :results
               get :contacts
+              post :send_now
               post :insights
               post :follow_up
               post :duplicate
@@ -668,6 +677,11 @@ Rails.application.routes.draw do
             end
             # Plan-Clase-Orden-de-Trabajo F2a — materiales de la orden
             resources :case_work_order_items, only: [:create, :update, :destroy], path: 'work_order_items'
+            # Plan-Servicio-Taller-Equipos — panel de taller, lecturas y refacciones pedidas
+            resource :case_workshop, only: [:show], path: 'workshop' do
+              post :reading
+            end
+            resources :part_orders, only: [:create, :update, :destroy]
             # Plan-Clase-Proyecto P2 — casos dentro del proyecto (crear o ligar / quitar)
             resources :case_project_children, only: [:index, :create, :destroy], path: 'project_children' do
               collection { get :timeline } # Plan-Clase-Proyecto P3 — línea de tiempo
@@ -1420,6 +1434,8 @@ Rails.application.routes.draw do
   get  'cliente/:token',                 to: 'public/client_portals#show',   as: :public_client_portal
   post 'cliente/:token/quien',           to: 'public/client_portals#person', as: :public_client_portal_person
   post 'cliente/:token/tareas/:task_id', to: 'public/client_portals#task',   as: :public_client_portal_task
+  post 'cliente/:token/lectura/:asset_id', to: 'public/client_portals#reading', as: :public_client_portal_reading # Plan-Servicio-Taller-Equipos T6
+  post 'cliente/:token/solicitud', to: 'public/client_portals#request_case', as: :public_client_portal_request # Ajustes › Portales
   post 'servicio/:token/visita',     to: 'public/service_portals#visit', as: :public_service_portal_visit
   post 'servicio/:token/calificar',  to: 'public/service_portals#rate',  as: :public_service_portal_rate
   get  'tecnico/:token',             to: 'public/external_visits#show',   as: :public_external_visit

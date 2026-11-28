@@ -85,6 +85,28 @@ export const routes = [
     component: () =>
       import('../../../views/gestorTickets/maintenance/MaintenancePlans.vue'),
   },
+  // Plan-Servicio-Taller-Equipos — Servicio › Recibir equipo y Catálogos › Tipos de equipo.
+  {
+    path: frontendURL('accounts/:accountId/tickets/workshop/receive'),
+    name: 'workshop_reception',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/gestorTickets/workshop/Reception.vue'),
+  },
+  {
+    path: frontendURL('accounts/:accountId/tickets/equipment'),
+    name: 'workshop_equipment',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/gestorTickets/workshop/EquipmentList.vue'),
+  },
+  {
+    path: frontendURL('accounts/:accountId/tickets/equipment-types'),
+    name: 'workshop_equipment_types',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/gestorTickets/workshop/EquipmentTypes.vue'),
+  },
   // Presupuesto de ventas — Inicio › Presupuesto: avance y captura.
   {
     path: frontendURL('accounts/:accountId/tickets/budget'),
@@ -187,7 +209,8 @@ export const routes = [
     path: frontendURL('accounts/:accountId/tickets/portals'),
     name: 'gestorTickets_portals',
     meta: { permissions: ['administrator'] },
-    component: () => import('../../../views/gestorTickets/Portals.vue'),
+    // Ajustes › Portales: Portal de servicio | Portal del cliente
+    component: () => import('../../../views/gestorTickets/PortalsHub.vue'),
   },
   {
     path: frontendURL('accounts/:accountId/tickets/commercial-settings'),

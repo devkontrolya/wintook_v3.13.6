@@ -28,6 +28,7 @@ class Quotes::StatusService
     @quote.update!(attributes_for(to, opts))
     prompt = Quotes::OpportunitySync.from_quote(@quote, actor: @actor)
     Quotes::ApplyToOrigin.call(@quote) if @quote.won?
+    Workshop::Flow.quote_changed(@quote, to) # Plan-Servicio-Taller-Equipos T3: la orden de taller avanza sola
     { quote: @quote, prompt: prompt }
   end
 

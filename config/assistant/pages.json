@@ -31,9 +31,12 @@
     "collections": { "path": "collections", "label": "Ventas › Cobranza" },
 
     "service_cases": { "path": "tickets/support/list", "label": "Servicio › Casos" },
-    "dispatch": { "path": "tickets/dispatch", "label": "Servicio › Despacho" },
+    "dispatch": { "path": "tickets/dispatch", "label": "Servicio › Agenda de técnicos" },
+    "equipment": { "path": "tickets/equipment", "label": "Servicio › Equipos" },
     "maintenance": { "path": "tickets/maintenance", "label": "Servicio › Mantenimientos" },
-    "client_portals": { "path": "tickets/portals", "label": "Servicio › Portales del cliente" },
+    "workshop_reception": { "path": "tickets/workshop/receive", "label": "Servicio › Recibir equipo" },
+    "equipment_types": { "path": "tickets/equipment-types", "label": "Catálogos › Tipos de taller" },
+    "client_portals": { "path": "tickets/portals", "label": "Ajustes › Portales" },
     "help_center": { "path": "portals", "label": "Servicio › Centro de ayuda" },
 
     "contacts": { "path": "contacts", "label": "Clientes › Contactos" },
@@ -81,7 +84,7 @@
     "custom_attributes": { "path": "settings/custom-attributes/list", "label": "Catálogos › Atributos personalizados" },
     "canned_responses": { "path": "settings/canned-response/list", "label": "Catálogos › Respuestas predefinidas" },
     "whatsapp_templates": { "path": "settings/whatsapp-templates/list", "label": "Catálogos › Plantillas de WhatsApp" },
-    "contact_funnels": { "path": "settings/kanban", "label": "Catálogos › Embudos de contactos" },
+    "contact_funnels": { "path": "settings/kanban", "label": "Ajustes › Embudos de contactos" },
 
     "settings": { "path": "settings", "label": "Ajustes" },
     "account_settings": { "path": "settings/general", "label": "Ajustes › Configuración de cuenta" },

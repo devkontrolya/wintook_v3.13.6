@@ -120,6 +120,9 @@ class Quote < ApplicationRecord
     version > 1 ? "#{base} v#{version}" : base
   end
 
+  # Plan-Servicio-Taller-Equipos T3 — la de una orden de taller con varias partidas se autoriza por partes.
+  def by_parts? = origin_ticket&.workshop? == true && items.size > 1
+
   def open?
     OPEN_STATUSES.include?(status)
   end

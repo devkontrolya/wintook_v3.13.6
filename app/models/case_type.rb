@@ -55,6 +55,10 @@ class CaseType < ApplicationRecord
   FIELD_DEFAULTS = { 'on_site_default' => true, 'require_photos' => false, 'require_conformity' => false,
                      'report_delivery' => 'auto' }.freeze
 
+  # Plan-Servicio-Taller-Equipos — orden de taller: se recibe el equipo (Workshop::Reception), etapas de taller y
+  # garantía al entregar ({ 'workshop' => true, 'warranty_months' => 3, 'warranty_usage' => 5000 } en field_settings).
+  def workshop? = class_work_order? && ActiveModel::Type::Boolean.new.cast(field_settings.to_h['workshop']) == true
+
   def field_setting(key)
     value = (field_settings || {}).fetch(key.to_s, FIELD_DEFAULTS[key.to_s])
     key.to_s == 'report_delivery' ? value : ActiveModel::Type::Boolean.new.cast(value)
