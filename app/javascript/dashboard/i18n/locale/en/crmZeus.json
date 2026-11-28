@@ -190,13 +190,15 @@
         "UNITS": "Units",
         "TAXES": "Taxes",
         "QUOTE_SERIES": "Folio series",
-        "QUOTE_SETTINGS": "Settings"
+        "QUOTE_SETTINGS": "Settings",
+        "WAREHOUSES": "Warehouses"
       },
       "COLUMNS": {
         "NAME": "Name",
         "DETAIL": "Detail",
         "DEFAULT": "Default",
-        "ACTIVE": "Active"
+        "ACTIVE": "Active",
+        "MAIN": "Main"
       },
       "IS_DEFAULT": "Default (proposed for new records)",
       "ACTIVE": "Active",
@@ -240,7 +242,8 @@
         "UNITS": "unit",
         "TAXES": "tax",
         "QUOTE_SERIES": "folio series",
-        "QUOTE_SETTINGS": "setting"
+        "QUOTE_SETTINGS": "setting",
+        "WAREHOUSES": "warehouse"
       },
       "ISO_PLACEHOLDER": "USD",
       "COUNTRY": "Country",
@@ -264,7 +267,10 @@
       "SAT_UNIT_PLACEHOLDER": "H87",
       "SAT_UNIT_HINT": "SAT unit key (H87 piece, E48 service, KGM kilogram).",
       "TAX_TYPE": "Type",
-      "TAX_PERCENT": "Percent"
+      "TAX_PERCENT": "Percent",
+      "SHORT_NAME": "Short name",
+      "IS_MAIN": "Main (proposed in quotes)",
+      "MAIN_HINT": "There is always one main warehouse: to change it, mark another one as main. The main warehouse cannot be deactivated or deleted."
     },
     "ARTICLES": {
       "TITLE": "Articles",

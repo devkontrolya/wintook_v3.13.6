@@ -71,6 +71,25 @@ RSpec.describe 'CrmZeus Catalogs API' do
     expect(response.parsed_body['item']).to include('iso_code' => 'USD', 'fixed_exchange_rate' => 20.0)
   end
 
+  it 'almacenes (K0.1): el principal no se elimina; al marcar otro, el anterior deja de serlo' do
+    get "#{base}/catalogs", headers: admin.create_new_auth_token, as: :json
+    general = response.parsed_body['warehouses'].sole
+    expect(general).to include('name' => 'Almacén general', 'is_default' => true)
+
+    post "#{base}/warehouses", params: { warehouse: { name: 'Norte', short_name: 'NTE', is_default: true } },
+                               headers: admin.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:created)
+    expect(account.crm_warehouses.find(general['id'])).not_to be_is_default
+
+    north = response.parsed_body['item']
+    delete "#{base}/warehouses/#{north['id']}", headers: admin.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response.parsed_body['message']).to include('principal')
+
+    delete "#{base}/warehouses/#{general['id']}", headers: admin.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:ok)
+  end
+
   it 'busca ciudades por las primeras letras y las da de alta al vuelo' do
     get "#{base}/catalogs", headers: agent.create_new_auth_token, as: :json
     coahuila = response.parsed_body['countries'].first['states'].find { |s| s['abbreviation'] == 'COA' }

@@ -10,6 +10,10 @@ module Crm::CatalogJson
     item.slice(:id, :name, :notes, :user_id, :is_default, :active).merge(user_name: item.user&.name)
   end
 
+  def warehouse(item)
+    item.slice(:id, :name, :short_name, :is_default, :active, :erp_id)
+  end
+
   def payment_term(item)
     item.slice(:id, :name, :early_payment_days, :is_default, :active).merge(
       early_payment_discount_percent: item.early_payment_discount_percent.to_f, credit_days: item.credit_days,

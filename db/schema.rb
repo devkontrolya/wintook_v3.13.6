@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_11_29_100000) do
+ActiveRecord::Schema[7.0].define(version: 2026_11_30_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -2100,6 +2100,22 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_29_100000) do
     t.index ["account_id"], name: "index_crm_units_on_account_id"
   end
 
+  create_table "crm_warehouses", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", limit: 50, null: false
+    t.string "short_name", limit: 30, null: false
+    t.boolean "is_default", default: false, null: false
+    t.boolean "active", default: true, null: false
+    t.string "erp_id"
+    t.datetime "erp_synced_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, lower((name)::text)", name: "index_crm_warehouses_unique_name", unique: true
+    t.index "account_id, lower((short_name)::text)", name: "index_crm_warehouses_unique_short_name", unique: true
+    t.index ["account_id", "erp_id"], name: "index_crm_warehouses_on_erp_id", unique: true, where: "(erp_id IS NOT NULL)"
+    t.index ["account_id"], name: "index_crm_warehouses_one_main", unique: true, where: "is_default"
+  end
+
   create_table "csat_survey_responses", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "conversation_id", null: false
@@ -3860,6 +3876,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_29_100000) do
   add_foreign_key "crm_states", "crm_countries", column: "country_id", on_delete: :cascade
   add_foreign_key "crm_taxes", "accounts"
   add_foreign_key "crm_units", "accounts"
+  add_foreign_key "crm_warehouses", "accounts"
   add_foreign_key "customer_assets", "accounts"
   add_foreign_key "customer_assets", "contacts", on_delete: :cascade
   add_foreign_key "customer_assets", "organizations", on_delete: :nullify

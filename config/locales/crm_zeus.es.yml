@@ -102,6 +102,10 @@ es:
       crm_unit:
         name: Nombre
         sat_key: Clave SAT
+      # CrmZeus K0.1
+      crm_warehouse:
+        name: Nombre
+        short_name: Nombre abreviado
       crm_tax:
         name: Nombre
         tax_type: Tipo

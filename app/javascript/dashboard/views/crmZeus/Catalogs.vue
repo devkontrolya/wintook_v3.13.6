@@ -3,7 +3,8 @@
   solo los consultan): tipo de cliente, calificación, giro, origen, zona, cobrador,
   vendedores (con su agente de Wintook), condiciones de pago (con plazos), monedas,
   países y estados (por país); y los de artículos: listas de precios, grupos de líneas,
-  líneas, unidades (con clave SAT) e impuestos. Lo que ya se usa no se borra: se
+  líneas, unidades (con clave SAT), impuestos y almacenes (K0.1: el principal es
+  siempre uno y es el que propone la cotización). Lo que ya se usa no se borra: se
   desactiva; un país o estado cuyas ciudades usa una dirección no se puede borrar.
 -->
 <script>
@@ -56,6 +57,12 @@ const CATALOGS = [
   { id: 'units', resource: 'units', key: 'unit', group: 'articles' },
   { id: 'taxes', resource: 'taxes', key: 'tax', group: 'articles' },
   {
+    id: 'warehouses',
+    resource: 'warehouses',
+    key: 'warehouse',
+    group: 'articles',
+  },
+  {
     id: 'countries',
     resource: 'countries',
     key: 'country',
@@ -82,6 +89,7 @@ const NAME_MAX = {
   article_lines: 50,
   units: 20,
   taxes: 30,
+  warehouses: 50,
 };
 
 // Rails borra un plazo existente con `_destroy` (accepts_nested_attributes_for).
@@ -136,6 +144,12 @@ const BLANKS = {
     is_default: false,
     active: true,
   }),
+  warehouses: () => ({
+    name: '',
+    short_name: '',
+    is_default: false,
+    active: true,
+  }),
 };
 
 export default {
@@ -171,6 +185,18 @@ export default {
     },
     hasDefault() {
       return this.current.hasDefault !== false;
+    },
+    // En almacenes, «predeterminado» es el principal de master2: siempre hay uno y no se desmarca.
+    isWarehouses() {
+      return this.resource === 'warehouses';
+    },
+    lockedMain() {
+      return (
+        this.isWarehouses && !!this.form && !!this.form.id && this.form.wasMain
+      );
+    },
+    defaultColumn() {
+      return this.isWarehouses ? 'MAIN' : 'DEFAULT';
     },
     isGeo() {
       return ['countries', 'states'].includes(this.resource);
@@ -287,6 +313,7 @@ export default {
         return [item.key, item.group_name].filter(Boolean).join(' · ');
       }
       if (this.resource === 'units') return item.sat_key || '';
+      if (this.isWarehouses) return item.short_name || '';
       if (this.resource === 'taxes') {
         return `${this.$t(
           `CRM_ZEUS.TAX_TYPE.${item.tax_type.toUpperCase()}`
@@ -316,6 +343,7 @@ export default {
         installments: (item.installments || []).map(i => ({ ...i })),
       };
       if (this.resource === 'sellers') this.form.user_id = item.user_id || '';
+      if (this.isWarehouses) this.form.wasMain = item.is_default;
       if (this.resource === 'currencies') {
         this.form.fixed_exchange_rate = item.fixed_exchange_rate || '';
       }
@@ -337,6 +365,8 @@ export default {
         states: ___,
         country_name: ____,
         group_name: ______,
+        erp_id: _______,
+        wasMain: ________,
         country_id: _____,
         ...rest
       } = this.form;
@@ -485,7 +515,7 @@ export default {
                 {{ $t('CRM_ZEUS.CATALOGS.COLUMNS.DETAIL') }}
               </th>
               <th v-if="hasDefault" class="px-3 py-2 font-medium">
-                {{ $t('CRM_ZEUS.CATALOGS.COLUMNS.DEFAULT') }}
+                {{ $t(`CRM_ZEUS.CATALOGS.COLUMNS.${defaultColumn}`) }}
               </th>
               <th v-if="hasActive" class="px-3 py-2 font-medium">
                 {{ $t('CRM_ZEUS.CATALOGS.COLUMNS.ACTIVE') }}
@@ -583,6 +613,16 @@ export default {
               </select>
             </label>
           </div>
+
+          <label v-if="isWarehouses">
+            {{ $t('CRM_ZEUS.CATALOGS.SHORT_NAME') }}
+            <input
+              v-model="form.short_name"
+              type="text"
+              maxlength="30"
+              required
+            />
+          </label>
 
           <label v-if="resource === 'units'">
             {{ $t('CRM_ZEUS.CATALOGS.SAT_UNIT_KEY') }}
@@ -807,11 +847,33 @@ export default {
           </template>
 
           <label v-if="hasDefault" class="flex items-center gap-2 mt-3">
-            <input v-model="form.is_default" type="checkbox" class="!m-0" />
-            {{ $t('CRM_ZEUS.CATALOGS.IS_DEFAULT') }}
+            <input
+              v-model="form.is_default"
+              type="checkbox"
+              class="!m-0"
+              :disabled="lockedMain"
+            />
+            {{
+              $t(
+                isWarehouses
+                  ? 'CRM_ZEUS.CATALOGS.IS_MAIN'
+                  : 'CRM_ZEUS.CATALOGS.IS_DEFAULT'
+              )
+            }}
           </label>
+          <p
+            v-if="isWarehouses"
+            class="mt-0 text-xs text-slate-500 dark:text-slate-400"
+          >
+            {{ $t('CRM_ZEUS.CATALOGS.MAIN_HINT') }}
+          </p>
           <label v-if="hasActive" class="flex items-center gap-2">
-            <input v-model="form.active" type="checkbox" class="!m-0" />
+            <input
+              v-model="form.active"
+              type="checkbox"
+              class="!m-0"
+              :disabled="isWarehouses && form.is_default"
+            />
             {{ $t('CRM_ZEUS.CATALOGS.ACTIVE') }}
           </label>
 
@@ -819,7 +881,7 @@ export default {
             class="sticky bottom-0 z-10 flex justify-between gap-2 px-8 py-3 mt-4 -mx-8 bg-white border-t dark:bg-slate-800 border-slate-50 dark:border-slate-700"
           >
             <woot-button
-              v-if="form.id"
+              v-if="form.id && !lockedMain"
               type="button"
               variant="clear"
               color-scheme="alert"

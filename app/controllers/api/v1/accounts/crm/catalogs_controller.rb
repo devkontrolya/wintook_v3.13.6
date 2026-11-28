@@ -11,6 +11,7 @@ class Api::V1::Accounts::Crm::CatalogsController < Api::V1::Accounts::Crm::BaseC
       # Artículos (A1)
       article_lines: article_lines, units: units, taxes: taxes, tax_types: CrmTax.tax_types.keys,
       article_statuses: CrmArticle.statuses.keys,
+      warehouses: warehouses, # K0.1
       # Parámetros de la cuenta (Q3.1)
       settings: CrmSetting.for_account(account).as_crm_json
     }
@@ -53,6 +54,10 @@ class Api::V1::Accounts::Crm::CatalogsController < Api::V1::Accounts::Crm::BaseC
 
   def taxes
     scoped(account.crm_taxes).ordered.map { |item| Crm::CatalogJson.tax(item) }
+  end
+
+  def warehouses
+    scoped(account.crm_warehouses).ordered.map { |item| Crm::CatalogJson.warehouse(item) }
   end
 
   def account

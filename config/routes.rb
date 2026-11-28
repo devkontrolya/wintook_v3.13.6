@@ -200,6 +200,7 @@ Rails.application.routes.draw do
             resources :article_lines, only: [:index, :create, :update, :destroy]
             resources :units, only: [:index, :create, :update, :destroy]
             resources :taxes, only: [:index, :create, :update, :destroy]
+            resources :warehouses, only: [:index, :create, :update, :destroy] # CrmZeus K0.1
             resources :cities, only: [:index, :create]
             # CrmZeus Q1 — cotizaciones y series de folio por agente
             resources :quotes, only: [:index, :new, :show, :create, :update] do

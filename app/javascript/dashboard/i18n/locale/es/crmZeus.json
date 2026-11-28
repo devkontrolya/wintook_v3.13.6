@@ -190,13 +190,15 @@
         "UNITS": "Unidades",
         "TAXES": "Impuestos",
         "QUOTE_SERIES": "Series de folio",
-        "QUOTE_SETTINGS": "Parámetros"
+        "QUOTE_SETTINGS": "Parámetros",
+        "WAREHOUSES": "Almacenes"
       },
       "COLUMNS": {
         "NAME": "Nombre",
         "DETAIL": "Detalle",
         "DEFAULT": "Predeterminado",
-        "ACTIVE": "Activo"
+        "ACTIVE": "Activo",
+        "MAIN": "Principal"
       },
       "IS_DEFAULT": "Predeterminado (se propone en las altas)",
       "ACTIVE": "Activo",
@@ -240,7 +242,8 @@
         "UNITS": "unidad",
         "TAXES": "impuesto",
         "QUOTE_SERIES": "serie de folio",
-        "QUOTE_SETTINGS": "parámetro"
+        "QUOTE_SETTINGS": "parámetro",
+        "WAREHOUSES": "almacén"
       },
       "ISO_PLACEHOLDER": "USD",
       "COUNTRY": "País",
@@ -264,7 +267,10 @@
       "SAT_UNIT_PLACEHOLDER": "H87",
       "SAT_UNIT_HINT": "Clave de unidad del SAT (H87 pieza, E48 servicio, KGM kilogramo).",
       "TAX_TYPE": "Tipo",
-      "TAX_PERCENT": "Porcentaje"
+      "TAX_PERCENT": "Porcentaje",
+      "SHORT_NAME": "Nombre abreviado",
+      "IS_MAIN": "Principal (se propone en las cotizaciones)",
+      "MAIN_HINT": "Siempre hay un almacén principal: para cambiarlo, marca otro como principal. El principal no se desactiva ni se elimina."
     },
     "ARTICLES": {
       "TITLE": "Artículos",
