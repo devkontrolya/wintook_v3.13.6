@@ -57,6 +57,11 @@ const props = defineProps({
     type: Object,
     default: null,
   },
+  // Cotizaciones › Formatos — el teléfono de trabajo (sale con el vendedor en la cotización).
+  phone: {
+    type: String,
+    default: '',
+  },
 });
 
 const emit = defineEmits(['close']);
@@ -86,6 +91,7 @@ const selectedRoleId = ref(initialRoleId());
 const agentCredentials = ref({ email: props.email });
 const skills = ref((props.fieldProfile.skills || []).join(', '));
 const zone = ref(props.fieldProfile.zone || '');
+const phone = ref(props.phone || '');
 
 const rules = {
   agentName: { required, minLength: minLength(1) },
@@ -187,6 +193,7 @@ const editAgent = async () => {
       name: agentName.value,
       availability: agentAvailability.value,
       agent_contact_id: agentContactId.value, // proyecto@user_contact
+      phone: phone.value.trim(), // Cotizaciones › Formatos
       // Plan-Trabajo-Campo R3
       field_profile: {
         skills: skills.value
@@ -252,6 +259,22 @@ const resetPassword = async () => {
           </select>
           <span v-if="v$.selectedRoleId.$error" class="message">
             {{ $t('AGENT_MGMT.EDIT.FORM.AGENT_TYPE.ERROR') }}
+          </span>
+        </label>
+      </div>
+
+      <!-- Cotizaciones › Formatos — sale con el vendedor en la cotización -->
+      <div class="w-full">
+        <label>
+          {{ $t('AGENT_MGMT.EDIT.FORM.PHONE.LABEL') }}
+          <input
+            v-model="phone"
+            type="tel"
+            maxlength="30"
+            :placeholder="$t('AGENT_MGMT.EDIT.FORM.PHONE.PLACEHOLDER')"
+          />
+          <span class="text-xs text-slate-500 dark:text-slate-400">
+            {{ $t('AGENT_MGMT.EDIT.FORM.PHONE.HINT') }}
           </span>
         </label>
       </div>
@@ -325,7 +348,7 @@ const resetPassword = async () => {
           <input
             v-model="contactSearch"
             type="text"
-            placeholder="Buscar contacto por nombre o teléfono..."
+            :placeholder="$t('AGENT_MGMT.EDIT.FORM.CONTACT_SEARCH.PLACEHOLDER')"
             @input="onContactSearch"
           />
           <div

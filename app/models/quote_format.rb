@@ -22,9 +22,10 @@
 # Cotizaciones › Formatos — cómo se ve la cotización (la liga del cliente, su impresión y el PDF). La empresa
 # diseña varios con bloques y escoge uno por cotización; uno es el de por omisión (Dali y los agentes lo usan).
 #
-#   brand    color, tipografía, hoja (carta/A4), logo (posición y tamaño)
-#   blocks   [{ key, on }] en orden: header, client, intro, items, totals, terms, bank, signatures, footer
-#   header   qué datos de la empresa se ven; company: los que cambian en este formato (otra razón social…)
+#   brand    color, tipografía, hoja (carta/A4), logo (posición y tamaño: por alto o por ancho, hasta una banda)
+#   blocks   [{ key, on, align? }] en orden: header, client, intro, items, totals, terms, bank, signatures, footer
+#   header   qué datos de la empresa se ven (show_name: la razón social); company: los que cambian en este formato;
+#            seller_fields: qué datos del vendedor salen junto al folio (nombre, teléfono, correo)
 #   client   qué datos del cliente · intro/terms/bank/footer: textos (intro con variables {{cliente}}…)
 #   items    columnas (clave, foto, unidad, descuento, impuesto) y precios con IVA
 #   totals   IVA desglosado, retenciones una por una, total con letra
@@ -36,12 +37,19 @@ class QuoteFormat < ApplicationRecord
   FONTS = %w[Inter Roboto Lato Montserrat Merriweather].freeze
   COMPANY_FIELDS = %w[legal_name tax_id address phone email website].freeze
   CLIENT_FIELDS = %w[name organization tax_id email phone].freeze
+  SELLER_FIELDS = %w[name phone email].freeze # el teléfono: account_users.phone (Ajustes › Agentes)
   ITEM_COLUMNS = %w[sku image unit discount tax].freeze
+  # Tamaño del logo: chico/mediano/grande por alto (40/64/96 px); los demás por ancho de la hoja (Quotes::Document).
+  LOGO_SIZES = %w[small medium large third half two_thirds full].freeze
+  ALIGNS = %w[left center right justify].freeze
+  # Los bloques de texto que se pueden alinear, con su alineación de fábrica (en blocks: { key, on, align }).
+  ALIGNABLE = { 'client' => 'left', 'intro' => 'left', 'terms' => 'left', 'bank' => 'left', 'footer' => 'center' }.freeze
 
   DEFAULTS = {
     'brand' => { 'color' => '#4f46e5', 'font' => 'Inter', 'paper' => 'letter', 'logo_position' => 'left', 'logo_size' => 'medium' },
     'blocks' => BLOCKS.map { |key| { 'key' => key, 'on' => %w[intro bank].exclude?(key) } },
-    'header' => { 'fields' => %w[legal_name tax_id address phone email], 'company' => {} },
+    'header' => { 'fields' => %w[legal_name tax_id address phone email], 'show_name' => true, 'company' => {},
+                  'seller_fields' => %w[name] },
     'client' => { 'fields' => %w[name organization email phone] },
     'intro' => { 'text' => '' },
     'items' => { 'columns' => %w[unit discount tax], 'prices_with_tax' => false },
@@ -91,6 +99,9 @@ class QuoteFormat < ApplicationRecord
   end
 
   def block_on?(key) = config['blocks'].any? { |b| b['key'] == key && b['on'] }
+
+  # left · center · right · justify (la guardada o la de fábrica del bloque).
+  def block_align(key) = config['blocks'].find { |b| b['key'] == key }&.dig('align') || ALIGNABLE.fetch(key, 'left')
 
   private
 

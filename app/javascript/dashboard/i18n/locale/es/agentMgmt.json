@@ -63,6 +63,14 @@
     "EDIT": {
       "TITLE": "Editar usuario",
       "FORM": {
+        "CONTACT_SEARCH": {
+          "PLACEHOLDER": "Buscar contacto por nombre o teléfono..."
+        },
+        "PHONE": {
+          "LABEL": "Teléfono de trabajo",
+          "PLACEHOLDER": "+52 55 1234 5678",
+          "HINT": "Sale con su nombre en las cotizaciones que tenga asignadas (si el formato lo pide)."
+        },
         "NAME": {
           "LABEL": "Nombre del usuario",
           "PLACEHOLDER": "Por favor ingrese el nombre del usuario"

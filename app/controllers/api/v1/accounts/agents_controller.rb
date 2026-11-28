@@ -79,7 +79,7 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
     # ================================================================================
     # proyecto@user_contact
     # ================================================================================
-    [:role, :availability, :auto_offline, :agent_contact_id]
+    [:role, :availability, :auto_offline, :agent_contact_id, :phone]
     # ================================================================================
   end
 
@@ -90,7 +90,7 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
     # ================================================================================
     # proyecto@user_contact
     # ================================================================================
-    [:name, :email, :name, :role, :availability, :auto_offline, :agent_contact_id, custom_attributes: {}]
+    [:name, :email, :name, :role, :availability, :auto_offline, :agent_contact_id, :phone, { custom_attributes: {} }]
     # ================================================================================
   end
 

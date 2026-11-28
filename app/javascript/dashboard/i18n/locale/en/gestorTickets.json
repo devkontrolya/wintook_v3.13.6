@@ -3143,6 +3143,13 @@
     "UPDATING": "Updating…",
     "NO_PDF": "This server cannot generate PDFs yet: the customer will use Print. wkhtmltopdf must be installed.",
     "VARIABLES": "You can use: {list}",
+    "ALIGN": {
+      "TITLE": "Alignment",
+      "left": "Left",
+      "center": "Center",
+      "right": "Right",
+      "justify": "Justify"
+    },
     "BRAND": {
       "TITLE": "Brand",
       "COLOR": "Main color",
@@ -3160,10 +3167,19 @@
       "SIZES": {
         "small": "Small",
         "medium": "Medium",
-        "large": "Large"
+        "large": "Large",
+        "third": "One third of the width",
+        "half": "Half the width",
+        "two_thirds": "Two thirds of the width",
+        "full": "Full width (banner)"
       },
       "FORMAT_LOGO": "Logo for this format (optional)",
-      "FORMAT_LOGO_HINT": "If none, the company logo is used. PNG, JPG or WEBP up to 2 MB."
+      "FORMAT_LOGO_HINT": "If none, the company logo is used. PNG, JPG or WEBP up to 2 MB.",
+      "BY_HEIGHT": "By height",
+      "BY_WIDTH": "By page width",
+      "LOGO_SIZES_HINT": "By width, the logo grows proportionally (never distorted) up to a maximum height. For full width upload a horizontal banner at least 2000 px wide (e.g. 2400 × 400).",
+      "LOGO_SMALL": "Your image is {width} × {height} px: at this size it will look blurry when printed. At least {min} px wide is recommended.",
+      "LOGO_NOT_WIDE": "Your image is {width} × {height} px: it is not wide enough to fill the full width (it stops at the maximum height). For a banner use an image around 2400 × 400 px."
     },
     "BLOCKS": {
       "TITLE": "Blocks",
@@ -3171,7 +3187,10 @@
       "header": {
         "TITLE": "Header",
         "HINT": "Logo, company data, folio, date, validity and seller. Choose which company data shows.",
-        "OVERRIDE": "Change data only in this format (empty = company data)"
+        "OVERRIDE": "Change data only in this format (empty = company data)",
+        "SHOW_NAME": "Show the company name (turn off if your logo or banner already includes it)",
+        "SELLER": "Salesperson (next to the number)",
+        "SELLER_HINT": "The phone is the one set for the user in Settings › Agents."
       },
       "client": {
         "TITLE": "Customer",
@@ -3227,6 +3246,11 @@
       "website": "Website",
       "LOGO": "Company logo",
       "SAVE": "Save company data"
+    },
+    "SELLER": {
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email"
     },
     "CLIENT": {
       "name": "Name",

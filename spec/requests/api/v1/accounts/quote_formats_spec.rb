@@ -55,6 +55,91 @@ RSpec.describe 'Quote Formats API' do
     expect(html).to include('Kontrolya SA de CV', 'KON010101AB1', 'Hola Dora Elizabeth', 'MIL CIENTO SESENTA PESOS 00/100 M.N.')
   end
 
+  it 'alinea los bloques de texto (izquierda, centro, derecha o justificado) y descarta lo demás' do
+    post url, params: { quote_format: { name: 'Alineado',
+                                        settings: { intro: { text: 'Hola {{cliente}}' }, footer: { text: 'Gracias' },
+                                                    blocks: [{ key: 'intro', on: true, align: 'justify' },
+                                                             { key: 'items', on: true, align: 'right' },
+                                                             { key: 'terms', on: true, align: 'diagonal' },
+                                                             { key: 'footer', on: true }] } } },
+              headers: headers, as: :json
+    format = account.quote_formats.find_by(name: 'Alineado')
+    expect(format.config['blocks'].first(4)).to eq([{ 'key' => 'intro', 'on' => true, 'align' => 'justify' },
+                                                    { 'key' => 'items', 'on' => true }, { 'key' => 'terms', 'on' => true },
+                                                    { 'key' => 'footer', 'on' => true }])
+    expect(%w[intro terms footer client].map { |key| format.block_align(key) }).to eq(%w[justify left center left])
+    expect(response.parsed_body['alignable']).to include('footer' => 'center')
+
+    html = Quotes::Document.new(quote_with_items(quote_format_id: format.id)).then do |doc|
+      ApplicationController.render(partial: 'quotes/document', locals: { doc: doc })
+    end
+    expect(html).to include('text-align: justify;"><p class="q-pre">Hola Dora Elizabeth', 'text-align: center;"><p class="q-pre">Gracias')
+  end
+
+  it 'junto al folio salen los datos del vendedor que pide el formato (el teléfono, el de su cuenta)' do
+    admin.account_users.find_by(account: account).update!(phone: '+52 55 1234 5678')
+    format = account.quote_formats.create!(name: 'Vendedor', settings: { header: { seller_fields: %w[name phone email bogus] },
+                                                                         intro: { text: 'Llámeme al {{vendedor_telefono}}' },
+                                                                         blocks: [{ key: 'header', on: true }, { key: 'intro', on: true }] })
+    expect(format.config.dig('header', 'seller_fields')).to eq(%w[name phone email])
+    html = I18n.with_locale(:es) do
+      ApplicationController.render(partial: 'quotes/document', locals: { doc: Quotes::Document.new(quote_with_items(quote_format_id: format.id)) })
+    end
+    expect(html).to include(admin.name, 'Tel.: +52 55 1234 5678', "Correo: #{admin.email}", 'Llámeme al +52 55 1234 5678')
+
+    # De fábrica solo el nombre, como antes.
+    html = ApplicationController.render(partial: 'quotes/document',
+                                        locals: { doc: Quotes::Document.new(quote_with_items, format: account.quote_formats.new(settings: {})) })
+    expect(html).to include(admin.name)
+    expect(html).not_to include('+52 55 1234 5678')
+  end
+
+  describe 'el logo por ancho' do
+    # Con sus medidas ya tomadas (como las deja ActiveStorage al analizarla).
+    def logo_blob(width, height)
+      ActiveStorage::Blob.create_and_upload!(io: Rails.root.join('spec/assets/avatar.png').open, filename: 'logo.png',
+                                             content_type: 'image/png',
+                                             metadata: { 'identified' => true, 'analyzed' => true, 'width' => width, 'height' => height })
+    end
+
+    def header_html(size, position, blob, show_name: true)
+      format = account.quote_formats.create!(name: size, settings: { brand: { logo_size: size, logo_position: position },
+                                                                     header: { show_name: show_name },
+                                                                     blocks: [{ key: 'header', on: true }] })
+      format.logo.attach(blob)
+      [format, ApplicationController.render(partial: 'quotes/document',
+                                            locals: { doc: Quotes::Document.new(quote_with_items(quote_format_id: format.id), format: format) })]
+    end
+
+    it 'crece en proporción hasta el tope de alto: la banda llena el ancho y un logo cuadrado no' do
+      format, html = header_html('full', 'left', logo_blob(2400, 400), show_name: false)
+      expect(format.config['brand']['logo_size']).to eq('full')
+      expect(html).to include('style="width: 100.0%; height: auto;"')
+      expect(html).not_to include('<p class="q-company">') # la banda ya trae el nombre
+
+      _, html = header_html('full', 'left', logo_blob(600, 600))
+      expect(html).to include('style="width: 30.6%; height: auto;"', '<p class="q-company">') # 220 px de alto en 720 px de hoja
+    end
+
+    it 'a dos tercios va en su celda y los datos de la empresa bajan; un tamaño desconocido no se guarda' do
+      patch "#{url}/company", params: { company: { legal_name: 'Kontrolya SA de CV' } }, headers: headers, as: :json
+      _, html = header_html('two_thirds', 'right', logo_blob(1600, 400))
+      expect(html).to include('<td style="width: 67%; padding-left: 14px; text-align: right;">', 'style="width: 100.0%; height: auto;"')
+      expect(html.index('COT-')).to be < html.index('Kontrolya SA de CV')
+
+      format = account.quote_formats.create!(name: 'Raro', settings: { brand: { logo_size: 'enorme' } })
+      expect(format.config['brand']['logo_size']).to eq('medium')
+    end
+
+    it 'el diseñador recibe los px del logo para avisar si es chico' do
+      get url, headers: headers, as: :json
+      format = account.quote_formats.first
+      post "#{url}/#{format.id}/logo", params: { logo: fixture_file_upload(Rails.root.join('spec/assets/avatar.png'), 'image/png') },
+                                       headers: headers
+      expect(response.parsed_body['formats'].first['logo_px']).to all(be_positive)
+    end
+  end
+
   it 'la liga del cliente se ve con el formato de la cotización y su PDF sale con wkhtmltopdf' do
     format = account.quote_formats.create!(name: 'Simple', settings: { blocks: [{ key: 'items', on: true }],
                                                                        footer: { text: 'Gracias por su preferencia' } })
