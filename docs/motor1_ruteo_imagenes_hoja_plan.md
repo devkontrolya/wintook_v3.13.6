@@ -149,3 +149,20 @@ este motor. Ninguno de regresión cambió de rama.
 job: 1 falla que también falla sin estos cambios (prueba de calendario que depende de la fecha:
 `contact_tracking_response_analyzer_job_spec.rb:816`, un doble sin `working_day?`).
 
+
+## Segunda vuelta de imágenes (28/11/2026)
+
+En pruebas por Telegram el modelo seguía adivinando el auto de la foto: la regla iba solo en las
+instrucciones generales y el prompt del agente («si no está, ofrece 3 opciones») le ganaba; además usó
+un auto que él mismo había ofrecido un mensaje antes («si te refieres al Nissan Versa 2018…»).
+
+- `MediaNote::RULE` prohíbe también adivinar con lo ya hablado en la conversación y dice qué contestar:
+  si el cliente no escribió qué es, solo «no puedo ver imágenes» + la pregunta de qué viene en ella, sin
+  opciones. Si sí lo escribió («¿tienen este Jetta?» + foto), contesta sobre ese nombre.
+- `MediaNote::TURN_NOTE` repite eso junto a la pregunta del cliente (KBase y conversacional), solo en
+  turnos con imagen o video.
+
+En vivo (Probador local): foto + «¿este lo tienen?», foto + «¿y este?» después de que el agente listó
+autos Nissan → «No puedo ver imágenes. ¿Me dices qué auto es…?», sin opciones. «¿Tienen este Jetta?» +
+foto → los dos Jetta (2/2). En el agente de prueba se agregó además la ruta `auto_sin_identificar`
+(prompt, no motor) para «vi una publicación de uno de sus coches» y «no es ese».

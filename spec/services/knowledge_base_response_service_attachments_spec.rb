@@ -153,4 +153,25 @@ RSpec.describe KnowledgeBaseResponseService do
       expect(contestar_en(nil).attachments).to be_empty
     end
   end
+
+  # 28/11/2026: con la regla solo en el system prompt, el prompt del agente («ofrece 3
+  # opciones») le ganaba y el modelo adivinaba el auto de la foto.
+  it 'con una imagen en el mensaje, el recordatorio va junto a la pregunta del cliente' do
+    message.attachments.new(account_id: account.id, file_type: :image)
+    contestar
+
+    body = nil
+    expect(a_request(:post, chat_url).with { |r| body = JSON.parse(r.body) }).to have_been_made
+    pregunta = body['messages'].last['content']
+    expect(pregunta).to include('[el cliente envió una imagen]', ContactTrackings::MediaNote::TURN_NOTE)
+    expect(body['messages'].first['content']).to include('lo que ya se habló en la conversación')
+  end
+
+  it 'sin imagen no hay recordatorio' do
+    contestar
+
+    body = nil
+    expect(a_request(:post, chat_url).with { |r| body = JSON.parse(r.body) }).to have_been_made
+    expect(body['messages'].last['content']).not_to include('NO PUEDES VER')
+  end
 end

@@ -779,6 +779,7 @@ class ContactTrackingResponseAnalyzerJob < ApplicationJob
 
         #{conversational_form(clean_cp)}
         #{ContactTrackings::WelcomeMessage.model_note(@held_welcome.text) if @held_welcome&.pending?}
+        #{ContactTrackings::MediaNote.turn_note(message_text_for_ai(message))}
         #{CONVERSATIONAL_GUARD}
         #{clean_cp.present? ? ContactTrackings::MissingAnswer.rule(clean_cp) : ''}
         No uses prefijos como "Asesor:" o "Bot:". No incluyas comillas al inicio ni al final.
