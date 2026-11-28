@@ -8,6 +8,7 @@
   le enseñan y «Probar la matriz» los corre todos. Emite `saved` con el agente.
 -->
 <script>
+import ReplyWait from './ReplyWait.vue';
 import { mapGetters } from 'vuex';
 import { useAlert } from 'dashboard/composables';
 import ReadyAgentsAPI from 'dashboard/api/readyAgents';
@@ -137,6 +138,7 @@ const blank = () => ({
     // Lo que comparten los tres agentes (Motor2::Functions::Extras): seguimiento, plazo, recordatorio de cita, cotizar.
     follow_up: { nudges: 2, templates: [], template_days: 2 },
     attend_hours: 1,
+    reply_wait: 15, // segundos antes de contestar (Motor2.wait_for)
     appointment_notice: { on: true, template: '' },
     quote: { mode: 'off', follow_days: 3 },
     user_id: '',
@@ -154,6 +156,7 @@ const blank = () => ({
 export default {
   name: 'CustomersAgentModal',
   components: {
+    ReplyWait,
     ReadyAgentChat,
     AgentFiles,
     SourceOrder,
@@ -633,6 +636,7 @@ export default {
                 </option>
               </select>
             </label>
+            <ReplyWait v-model="form.settings.reply_wait" />
             <div class="grid grid-cols-2 gap-3">
               <label class="block">
                 <span class="field-label">{{ c('GOAL.LABEL') }}</span>

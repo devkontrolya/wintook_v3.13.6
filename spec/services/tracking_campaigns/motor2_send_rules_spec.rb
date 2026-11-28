@@ -49,6 +49,25 @@ RSpec.describe 'Motor2 campaign send rules' do # rubocop:disable RSpec/DescribeC
       expect(decision[:at]).to eq(Time.find_zone(zone).local(2026, 11, 27, 10, 0))
     end
 
+    it 'los que esperan por la regla de 24 h salen en pantalla y «Mandar ya» la salta una vez' do
+      now = Time.find_zone(zone).local(2026, 11, 26, 15, 0)
+      tracking(campaign(name: 'Otra'), status: 'completed', last_attempt_at: now - 5.hours)
+      camp = campaign
+      trk = tracking(camp)
+      TrackingCampaigns::SendGate.hold!(trk, gate(trk, now))
+      waits = TrackingCampaigns::SendWaits.new(camp, now: now)
+      expect(waits.summary.sole).to include(reason: 'frequency', count: 1)
+      expect(Time.zone.parse(waits.summary.sole[:until])).to eq(now + 19.hours)
+
+      expect(waits.send_now!).to eq(1)
+      expect(trk.reload.motor2_state).to include('skip_frequency' => true)
+      expect(trk.motor2_state).not_to have_key('send_wait')
+      expect(gate(trk, now)).to be_nil
+
+      ContactTrackingJob.new.send(:record_touch, trk, true)
+      expect(trk.reload.motor2_state.keys).not_to include('skip_frequency', 'send_wait', 'send_wait_until')
+    end
+
     it 'el tope del día cuenta todos los toques' do
       camp = campaign(daily_cap: 1)
       now = Time.find_zone(zone).local(2026, 11, 26, 11, 0)
@@ -208,8 +227,8 @@ RSpec.describe 'Motor2 campaign send rules' do # rubocop:disable RSpec/DescribeC
       wa.channel.update_columns(message_templates: [{ 'name' => 'promo', 'status' => 'APPROVED', 'components' => [] }]) # rubocop:disable Rails/SkipsModelValidations
       camp = wa_campaign({}, 'attempts' => 2, 'templates' => %w[promo promo])
       items = TrackingCampaigns::Motor2Check.new(camp).call.index_by { |i| i[:key] }
-      expect(items[:touch_1]).to include(level: 'ok', text: 'Apertura: plantilla «promo».')
-      expect(items[:touch_2]).to include(level: 'warning', text: 'Toque 1: usa la misma plantilla que «Apertura»; le llegaría lo mismo.')
+      expect(items[:touch_1]).to include(level: 'ok', text: 'Primer mensaje: plantilla «promo».')
+      expect(items[:touch_2]).to include(level: 'warning', text: 'Recordatorio 1: usa la misma plantilla que «Primer mensaje»; le llegaría lo mismo.')
     end
 
     it 'cada toque que escribe la IA es persuasivo según su número' do

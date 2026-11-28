@@ -1340,7 +1340,13 @@ export default {
           class="flex flex-col gap-3 pr-1 md:overflow-y-auto"
           :class="showSide ? 'md:col-span-3' : 'md:col-span-5 max-w-4xl'"
         >
-          <p class="m-0 text-xs text-slate-500">{{ stepHint }}</p>
+          <!-- En «Mensajes» no va la explicación: las pestañas ya dicen cada situación -->
+          <p
+            v-if="!(step === 'messages' && inbox)"
+            class="m-0 text-xs text-slate-500"
+          >
+            {{ stepHint }}
+          </p>
 
           <!-- Ofrecer · 1 · La oferta: productos, promoción, vigencia y lo que sabe la IA -->
           <OfferProducts
@@ -1836,7 +1842,7 @@ export default {
             <p v-if="isList && !isEmail" class="m-0 text-xs text-red-600">
               {{ t('LIST.ONLY_EMAIL') }}
             </p>
-            <!-- Sub-pestañas: apertura y toques · información completa · lo de cada tipo -->
+            <!-- Sub-pestañas: si no contesta · cuando le interesa · lo de cada tipo -->
             <div
               v-if="inbox"
               class="flex flex-wrap gap-1 border-b border-slate-100 dark:border-slate-700"

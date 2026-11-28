@@ -432,6 +432,7 @@ Rails.application.routes.draw do
               post :launch
               get :results
               get :contacts
+              post :send_now
               post :insights
               post :follow_up
               post :duplicate

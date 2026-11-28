@@ -14,6 +14,7 @@
 #   GET   motor2_campaigns/:id/check            la revisión antes de lanzar
 #   POST  motor2_campaigns/:id/launch           revisa y la pone en curso (TrackingCampaigns::Launch)
 #   GET   motor2_campaigns/:id/results          el tablero · GET :id/contacts?group=… los de un grupo
+#   POST  motor2_campaigns/:id/send_now         «Mandar ya» los que esperan por la regla de 24 h (solo administradores)
 #   POST  motor2_campaigns/:id/insights         «Qué dicen los contactos» (IA)
 #   POST  motor2_campaigns/:id/follow_up        otra campaña Guardada con los de un grupo { group }
 #   POST  motor2_campaigns/:id/duplicate        copia Guardada
@@ -108,6 +109,12 @@ class Api::V1::Accounts::Motor2CampaignsController < Api::V1::Accounts::BaseCont
   def contacts = render(json: { contacts: TrackingCampaigns::Motor2Results.new(@campaign).contacts(params[:group]) })
 
   def insights = render(json: TrackingCampaigns::Motor2Insights.new(@campaign).call)
+
+  def send_now
+    return render_access_denied unless access_grant.admin?
+
+    render json: { sent: TrackingCampaigns::SendWaits.new(@campaign).send_now! }
+  end
 
   def follow_up
     ids = TrackingCampaigns::Motor2Results.new(@campaign).contact_ids(params[:group])

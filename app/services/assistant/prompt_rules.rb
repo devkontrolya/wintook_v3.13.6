@@ -26,6 +26,15 @@ module Assistant::PromptRules
       no repitas las etapas ni digas que ya quedó (se crea al confirmar). Solo administradores; a los demás, que lo hace su administrador.
   RULES
 
+  # Cotizar: el cliente lo dice el usuario, el precio del Catálogo tal cual, y si varias opciones encajan se pregunta.
+  QUOTES = <<~RULES.chomp
+    - Cotizar: si no dijo para quién ni está viendo un cliente, pregúntalo (nunca escojas uno); con el nombre, search: varios →
+      que elija, ninguno → ofrece propose_create_contact. Cada producto con search_catalog (`price` ya es sin IVA; no lo
+      cambies salvo que diga otro); si trae `note`, pregunta cuál (no repartas ni escojas). Lo que no esté es partida libre
+      y sin precio lo preguntas. Con eso llama YA propose_create_quote (no preguntes si procede ni calcules totales: la
+      tarjeta los muestra y pide confirmar). Creada, «¿Se la mando?» → propose_send_quote. Ver: list_quotes.
+  RULES
+
   # «Contéstale» sin decir a quién, después de una lista con varias conversaciones: preguntar.
   # Pantallas como liga (Assistant::PageLinks) y perfil ≠ cuenta.
   PAGES = <<~RULES.chomp

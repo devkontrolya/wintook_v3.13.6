@@ -74,6 +74,11 @@ class Motor2CampaignsAPI extends ApiClient {
     return axios.get(`${this.url}/${id}/contacts`, fresh({ group }));
   }
 
+  // «Mandar ya» los que esperan por la regla de un mensaje de campañas cada 24 h.
+  sendNow(id) {
+    return axios.post(`${this.url}/${id}/send_now`);
+  }
+
   insights(id) {
     return axios.post(`${this.url}/${id}/insights`);
   }

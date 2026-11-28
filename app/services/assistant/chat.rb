@@ -56,7 +56,8 @@ class Assistant::Chat < Cases::Ai::BaseService
   # Guarda lo que escribió y se lo pasa a las funciones (las guías anotan la pregunta).
   def start_turn(text)
     @thread.add_message(role: 'user', content: text.to_s.strip, context: @context.slice('page', 'label'))
-    @tools.turn = { question: text.to_s.strip, page: @context['page'], listed: Assistant::ReplyTarget.last_listed(@thread) }
+    @tools.turn = { question: text.to_s.strip, page: @context['page'], listed: Assistant::ReplyTarget.last_listed(@thread),
+                    said: Assistant::QuoteChecks.said(@thread), viewing_contact: @context['contact_id'].presence&.to_i }
   end
 
   def run(messages)
@@ -187,9 +188,7 @@ class Assistant::Chat < Cases::Ai::BaseService
       Si el usuario ya dijo el resultado («la perdimos», «la ganamos»), propón directo (propose_outcome) con el motivo
       que mejor encaje con lo que dijo; no preguntes si quiere proceder: la tarjeta ya pide confirmar.
     - «Se comprometió a…», «prometió cerrar el…»: propose_update_opportunity con committed=true y expected_close_at.
-    - Cotizar: search (cliente) y search_catalog (cada producto, con su precio salvo que diga otro); lo que no esté es partida
-      libre y sin precio lo preguntas. Con eso llama YA propose_create_quote (no preguntes si procede ni calcules totales: la
-      tarjeta los muestra y pide confirmar). Creada, «¿Se la mando?» → propose_send_quote. Ver: list_quotes.
+    #{Assistant::PromptRules::QUOTES}
     - «¿Dónde aparece…?», «búscame todo lo de…»: search y resume por grupo (contactos, organizaciones, casos) con totales;
       di en qué campo apareció si viene `match` («en la descripción de OPB-00012»). Si hay más, sugiere la lupa de arriba.
     - Al usuario nómbrale los registros por su folio o nombre (OPB-00003, «Mario Pérez»), nunca por su id interno.

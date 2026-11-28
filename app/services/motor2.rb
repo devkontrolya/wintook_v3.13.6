@@ -9,7 +9,8 @@
 # ContactTrackingJob#generate_ai_message (intentos, con Motor2::AttemptHook sin editar el job).
 module Motor2
   ENGINE = '2'
-  # El cliente suele mandar varios mensajes seguidos: se espera y se contesta solo el último.
+  # El cliente suele mandar varios mensajes seguidos: se espera y se contesta solo el último. Cada agente lo puede
+  # cambiar («Esperar antes de contestar», answers['reply_wait'] en segundos: Functions::Extras::REPLY_WAITS).
   WAIT = 15.seconds
   # Los seguimientos que contestan. Pausado = lo atiende una persona.
   LIVE = %w[pending scheduled active].freeze
@@ -31,6 +32,15 @@ module Motor2
                           "contact_trackings.motor2_state ->> 'follow_up' = 'true')", live: LIVE + %w[paused])
                    .where(tracking_templates: { engine: ENGINE })
                    .order(created_at: :desc).first
+  end
+
+  # Cuánto esperar antes de contestar este mensaje: lo que eligió su agente (o 15 s).
+  def wait_for(message)
+    template = tracking_for(message)&.tracking_template || Motor2::InboxRouter.agent_for(message)
+    seconds = template&.motor2.to_h.dig('answers', 'reply_wait').to_i
+    Motor2::Functions::Extras::REPLY_WAITS.include?(seconds) ? seconds.seconds : WAIT
+  rescue StandardError
+    WAIT
   end
 
   # Para el desvío de Message: el mensaje es del cliente y lo atiende un agente 2.0, ya sea

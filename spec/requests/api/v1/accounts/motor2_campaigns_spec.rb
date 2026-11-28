@@ -163,6 +163,27 @@ RSpec.describe 'Motor2 campaigns API' do
     expect(copy.reload.status).to eq('running')
   end
 
+  it 'los en espera por la regla de 24 h salen en Resultados y solo un administrador los manda ya' do
+    campaign = create_campaign
+    campaign.update!(status: 'running', scheduled_for: 1.minute.ago)
+    tracking = TrackingCampaigns::Enroll.new(campaign, contacts.first, source: 'batch', agent: admin).call.contact_tracking
+    TrackingCampaigns::SendGate.hold!(tracking, { action: :wait, at: 3.hours.from_now, reason: 'frequency' })
+
+    get "#{api}/#{campaign.id}/results", headers: headers
+    expect(response.parsed_body['waiting'].sole).to include('reason' => 'frequency', 'count' => 1)
+    get "#{api}/#{campaign.id}/contacts", params: { group: 'held' }, headers: headers
+    expect(response.parsed_body['contacts'].sole).to include('contact_id' => contacts.first.id, 'wait' => 'frequency')
+
+    agent = create(:user, account: account, role: :agent)
+    post "#{api}/#{campaign.id}/send_now", headers: agent.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:unauthorized).or have_http_status(:forbidden)
+
+    post "#{api}/#{campaign.id}/send_now", headers: headers, as: :json
+    expect(response.parsed_body['sent']).to eq(1)
+    expect(tracking.reload.motor2_state).to include('skip_frequency' => true)
+    expect(tracking.scheduled_for).to be <= Time.current
+  end
+
   describe 'lista fría de correos' do
     let(:csv) do
       Rack::Test::UploadedFile.new(StringIO.new(<<~CSV), 'text/csv', original_filename: 'lista.csv')

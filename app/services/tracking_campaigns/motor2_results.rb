@@ -13,12 +13,13 @@
 #            sin pagar y lo que falta por cobrar de sus contratos
 #   money    cotizaciones y lo ganado de sus contactos desde que empezó
 #   reasons  los últimos motivos de «no le interesa»
+#   waiting  los que están en espera (horario, tope del día, otra campaña hace < 24 h): TrackingCampaigns::SendWaits
 #
 #   TrackingCampaigns::Motor2Results.new(campaign).call
 #   TrackingCampaigns::Motor2Results.new(campaign).contacts(group) → [{ contact_id, name, … }] (los de un grupo)
 class TrackingCampaigns::Motor2Results
   GROUPS = %w[replied auto_replied interested relayed appointment not_interested no_reply in_progress not_read clicked confirmed declined low_score
-              failed bounced achieved not_now future_yes unpaid].freeze
+              failed bounced achieved not_now future_yes unpaid held].freeze
   MAX_LIST = 500
   ATTRIBUTION = 30.days
   FINISHED = %w[completed cancelled].freeze
@@ -31,7 +32,7 @@ class TrackingCampaigns::Motor2Results
 
   def call
     { funnel: funnel, touches: touches, exits: exits, kind: kind_results, money: money, reasons: reasons, list: list_summary,
-      goal: goal_results,
+      goal: goal_results, waiting: TrackingCampaigns::SendWaits.new(@campaign).summary,
       channel: @campaign.inbox&.whatsapp? ? 'whatsapp' : 'email' }
   end
 
@@ -40,10 +41,7 @@ class TrackingCampaigns::Motor2Results
     scope = group_scope(group.to_s)
     return [] unless scope
 
-    scope.includes(:contact, :conversation).limit(MAX_LIST).map do |t|
-      { contact_id: t.contact_id, name: t.contact&.name, phone_number: t.contact&.phone_number, email: t.contact&.email,
-        conversation_id: t.conversation&.display_id, outcome: t.outcome, status: t.status }
-    end
+    scope.includes(:contact, :conversation).limit(MAX_LIST).map { |t| contact_row(t) }
   end
 
   # Todos los contactos de un grupo (para «Otra campaña con…»; sin el tope de MAX_LIST de la lista en pantalla).
@@ -53,6 +51,14 @@ class TrackingCampaigns::Motor2Results
   end
 
   private
+
+  # Con por qué espera y cuándo sale (grupo «held»).
+  def contact_row(tracking)
+    contact = tracking.contact
+    { contact_id: tracking.contact_id, name: contact&.name, phone_number: contact&.phone_number, email: contact&.email,
+      conversation_id: tracking.conversation&.display_id, outcome: tracking.outcome, status: tracking.status,
+      wait: tracking.motor2_state.to_h['send_wait'], scheduled_for: tracking.scheduled_for&.iso8601 }
+  end
 
   # La lista fría subida, si hay: cuántos válidos, descartados por motivo, cuántos ya contestaron.
   def list_summary
@@ -212,6 +218,8 @@ class TrackingCampaigns::Motor2Results
                 'failed' => -> { @trackings.where(status: 'failed') }, 'bounced' => -> { bounced } }
     special[group]&.call || send(group)
   end
+
+  def held = TrackingCampaigns::SendWaits.new(@campaign).scope
 
   def attendee_scope(status)
     return @trackings.none unless @campaign.event

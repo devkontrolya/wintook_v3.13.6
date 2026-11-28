@@ -1316,6 +1316,17 @@
       "SAVE_ERROR": "It couldn't be saved.",
       "IN_LIST": "{n} customers with balance · {contacted} contacted in 7 days",
       "OUTREACH_OFF": "auto-collect: off"
+    },
+    "REPLY_WAIT": {
+      "LABEL": "Wait before replying",
+      "HINT": "In case the customer sends several messages in a row: it answers them together. On WhatsApp 15 s works best (people type in bits); on the website chat 5 s is enough.",
+      "OPTIONS": {
+        "3": "3 seconds",
+        "5": "5 seconds",
+        "8": "8 seconds",
+        "15": "15 seconds (recommended for WhatsApp)",
+        "30": "30 seconds"
+      }
     }
   }
 }
