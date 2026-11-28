@@ -781,7 +781,7 @@ export default {
                     <textarea
                       :value="settings[block.key].text"
                       rows="4"
-                      maxlength="3000"
+                      maxlength="20000"
                       class="!mb-0 text-sm"
                       :placeholder="t(`BLOCKS.${block.key}.PLACEHOLDER`)"
                       @input="setOption(block.key, 'text', $event.target.value)"

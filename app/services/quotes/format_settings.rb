@@ -1,7 +1,7 @@
 # Cotizaciones › Formatos — limpia lo que llega del diseñador antes de guardarlo en quote_formats.settings: solo
 # las llaves conocidas, colores #rrggbb, listas dentro de sus opciones y textos con tope.
 module Quotes::FormatSettings
-  TEXT_MAX = 3000
+  TEXT_MAX = 20_000
   COLOR = /\A#\h{6}\z/
   BOOL = ActiveModel::Type::Boolean.new
 
