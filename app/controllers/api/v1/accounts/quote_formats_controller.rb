@@ -49,6 +49,7 @@ class Api::V1::Accounts::QuoteFormatsController < Api::V1::Accounts::BaseControl
     return render_error(I18n.t('quote_formats.errors.logo')) unless image?(params[:logo])
 
     @format.logo.attach(params[:logo])
+    measure(@format.logo)
     render json: payload
   end
 
@@ -66,7 +67,9 @@ class Api::V1::Accounts::QuoteFormatsController < Api::V1::Accounts::BaseControl
   def company_logo
     return render_error(I18n.t('quote_formats.errors.logo')) unless image?(params[:logo])
 
-    CaseSetting.for_account(Current.account).company_logo.attach(params[:logo])
+    logo = CaseSetting.for_account(Current.account).company_logo
+    logo.attach(params[:logo])
+    measure(logo)
     render json: payload
   end
 
@@ -101,19 +104,35 @@ class Api::V1::Accounts::QuoteFormatsController < Api::V1::Accounts::BaseControl
   def payload
     setting = CaseSetting.for_account(Current.account)
     { formats: Current.account.quote_formats.ordered.map { |f| format_json(f) },
-      company: Quotes::Company.clean(setting.company_profile.to_h).merge('logo_url' => logo_url(setting.company_logo)),
+      company: Quotes::Company.clean(setting.company_profile.to_h)
+                              .merge('logo_url' => logo_url(setting.company_logo), 'logo_px' => logo_px(setting.company_logo)),
       account_name: Current.account.name, can_edit: writable?, pdf: Quotes::Pdf.available?,
       variables: Quotes::Document::VARIABLES, fonts: QuoteFormat::FONTS, blocks: QuoteFormat::BLOCKS,
+      aligns: QuoteFormat::ALIGNS, alignable: QuoteFormat::ALIGNABLE,
       defaults: QuoteFormat::DEFAULTS }
   end
 
   def format_json(format)
     { id: format.id, name: format.name, is_default: format.is_default, settings: format.config,
-      logo_url: logo_url(format.logo), quotes: format.quotes.count }
+      logo_url: logo_url(format.logo), logo_px: logo_px(format.logo), quotes: format.quotes.count }
   end
 
   def logo_url(attachment)
     url_for(attachment) if attachment.attached?
+  end
+
+  # [ancho, alto] para que el diseñador avise si la imagen es chica para el tamaño escogido.
+  def logo_px(attachment)
+    return unless attachment.attached?
+
+    attachment.blob.metadata.values_at('width', 'height') if attachment.blob.metadata['width']
+  end
+
+  # Las medidas al momento (si no, las toma un job después y el aviso del diseñador no sale a la primera).
+  def measure(attachment)
+    attachment.blob.analyze unless attachment.blob.analyzed?
+  rescue StandardError => e
+    Rails.logger.warn("[QuoteFormats] medir logo: #{e.class}: #{e.message}")
   end
 
   def image?(file)

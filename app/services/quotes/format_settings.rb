@@ -24,21 +24,29 @@ module Quotes::FormatSettings
       'font' => (raw['font'] if QuoteFormat::FONTS.include?(raw['font'])),
       'paper' => (raw['paper'] if %w[letter a4].include?(raw['paper'])),
       'logo_position' => (raw['logo_position'] if %w[left center right].include?(raw['logo_position'])),
-      'logo_size' => (raw['logo_size'] if %w[small medium large].include?(raw['logo_size'])) }.compact
+      'logo_size' => (raw['logo_size'] if QuoteFormat::LOGO_SIZES.include?(raw['logo_size'])) }.compact
   end
 
   def blocks(raw)
     return nil unless raw.is_a?(Array)
 
-    raw.filter_map { |b| { 'key' => b['key'], 'on' => BOOL.cast(b['on']) || false } if b.is_a?(Hash) && QuoteFormat::BLOCKS.include?(b['key']) }
-       .uniq { |b| b['key'] }
+    raw.filter_map { |b| block(b) if b.is_a?(Hash) && QuoteFormat::BLOCKS.include?(b['key']) }.uniq { |b| b['key'] }
+  end
+
+  # La alineación solo en los bloques de texto (QuoteFormat::ALIGNABLE) y con un valor conocido.
+  def block(raw)
+    block = { 'key' => raw['key'], 'on' => BOOL.cast(raw['on']) || false }
+    block['align'] = raw['align'] if QuoteFormat::ALIGNABLE.key?(raw['key']) && QuoteFormat::ALIGNS.include?(raw['align'])
+    block
   end
 
   def header(raw)
     return nil unless raw.is_a?(Hash)
 
     company = raw['company'].is_a?(Hash) ? Quotes::Company.clean(raw['company']) : {}
-    { 'fields' => pick(raw['fields'], QuoteFormat::COMPANY_FIELDS), 'company' => company }.compact
+    show_name = BOOL.cast(raw['show_name']) unless raw['show_name'].nil?
+    { 'fields' => pick(raw['fields'], QuoteFormat::COMPANY_FIELDS), 'show_name' => show_name, 'company' => company,
+      'seller_fields' => pick(raw['seller_fields'], QuoteFormat::SELLER_FIELDS) }.compact
   end
 
   def items(raw)

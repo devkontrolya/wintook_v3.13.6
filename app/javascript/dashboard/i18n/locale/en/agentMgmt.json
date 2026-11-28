@@ -63,6 +63,14 @@
     "EDIT": {
       "TITLE": "Edit agent",
       "FORM": {
+        "CONTACT_SEARCH": {
+          "PLACEHOLDER": "Search contact by name or phone..."
+        },
+        "PHONE": {
+          "LABEL": "Work phone",
+          "PLACEHOLDER": "+1 555 123 4567",
+          "HINT": "Shown with their name on the quotes assigned to them (if the format asks for it)."
+        },
         "NAME": {
           "LABEL": "Agent Name",
           "PLACEHOLDER": "Please enter a name of the agent"

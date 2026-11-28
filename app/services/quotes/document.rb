@@ -4,10 +4,15 @@
 #
 #   doc = Quotes::Document.new(quote, format: nil, inline_images: false)
 #   doc.blocks → %w[header client items …] (los prendidos, en orden) · doc.rows · doc.totals · doc.company …
+# El logo va por alto (chico/mediano/grande) o por ancho de la hoja (un tercio, mitad, dos tercios, banda): crece
+# en proporción, sin deformarse, y sin pasar de un tope de alto (un logo cuadrado no llena todo el ancho).
 # inline_images: el logo y las fotos van dentro del HTML (data:) para el PDF; si no, con su URL.
 class Quotes::Document
-  VARIABLES = %w[cliente empresa_cliente folio vendedor vigencia empresa].freeze
+  VARIABLES = %w[cliente empresa_cliente folio vendedor vendedor_telefono vendedor_correo vigencia empresa].freeze
   LOGO_SIZES = { 'small' => 40, 'medium' => 64, 'large' => 96 }.freeze
+  LOGO_WIDTHS = { 'third' => 33, 'half' => 50, 'two_thirds' => 67, 'full' => 100 }.freeze # % de la hoja
+  LOGO_MAX_HEIGHT = { 'full' => 220 }.tap { |h| h.default = 180 }.freeze
+  PAGE_WIDTH = 720 # px de lo que cabe en una hoja carta con sus márgenes (para el tope de alto)
 
   attr_reader :quote, :format
 
@@ -27,9 +32,46 @@ class Quotes::Document
   def column?(key) = columns.include?(key)
   def prices_with_tax? = config.dig('items', 'prices_with_tax')
   def option?(block, key) = config.dig(block, key) ? true : false
+  def align(block) = @format.block_align(block)
 
   def logo_src
-    image_src(Quotes::Company.logo(@quote.account, @format))
+    return @logo_src if defined?(@logo_src)
+
+    @logo_src = image_src(logo_attachment)
+  end
+
+  # :height (chico/mediano/grande, como siempre) · :third · :wide (mitad, dos tercios) · :banner (todo el ancho)
+  def logo_mode
+    case brand['logo_size']
+    when 'full' then :banner
+    when 'half', 'two_thirds' then :wide
+    when 'third' then :third
+    else :height
+    end
+  end
+
+  # La banda y el logo al centro van en su propio renglón, arriba del encabezado.
+  def logo_above? = logo_mode == :banner || brand['logo_position'] == 'center'
+
+  # El ancho de la celda del logo cuando va a un lado.
+  def logo_cell_width = logo_mode == :height ? '1%' : "#{LOGO_WIDTHS.fetch(brand['logo_size'])}%"
+
+  # cell: la imagen dentro de su celda (el % es de la celda); si no, en su renglón (el % es de la hoja).
+  def logo_style(cell: false)
+    return "height: #{logo_height}px;" if logo_mode == :height
+
+    width = logo_page_width
+    width = width * 100 / LOGO_WIDTHS.fetch(brand['logo_size']) if cell
+    "width: #{width.round(1)}%; height: auto;"
+  end
+
+  # Lo que pide el formato o menos si la imagen, con su proporción, pasaría del tope de alto.
+  def logo_page_width
+    target = LOGO_WIDTHS.fetch(brand['logo_size'])
+    ratio = logo_ratio
+    return target.to_f unless ratio
+
+    [target.to_f, LOGO_MAX_HEIGHT[brand['logo_size']] * ratio * 100 / PAGE_WIDTH].min
   end
 
   def date = (@quote.created_at || Time.current).to_date
@@ -42,6 +84,12 @@ class Quotes::Document
     values = { 'name' => contact&.name, 'organization' => organization&.name, 'tax_id' => organization&.tax_id,
                'email' => contact&.email, 'phone' => contact&.phone_number }
     config.dig('client', 'fields').filter_map { |key| [key, values[key]] if values[key].present? }
+  end
+
+  # Los datos del vendedor que pide el formato y que tiene (el teléfono es el de la cuenta: Ajustes › Agentes).
+  def seller_rows
+    values = seller
+    config.dig('header', 'seller_fields').filter_map { |key| [key, values[key]] if values[key].present? }
   end
 
   def rows
@@ -103,8 +151,35 @@ class Quotes::Document
 
   def variables
     { 'cliente' => @quote.contact&.name, 'empresa_cliente' => (@quote.organization || @quote.contact&.organization)&.name,
-      'folio' => folio, 'vendedor' => @quote.assignee&.name, 'vigencia' => @quote.valid_until&.strftime('%d/%m/%Y'),
-      'empresa' => company['legal_name'] }
+      'folio' => folio, 'vendedor' => seller['name'], 'vendedor_telefono' => seller['phone'], 'vendedor_correo' => seller['email'],
+      'vigencia' => @quote.valid_until&.strftime('%d/%m/%Y'), 'empresa' => company['legal_name'] }
+  end
+
+  def seller
+    @seller ||= begin
+      user = @quote.assignee
+      phone = user && @quote.account.account_users.find_by(user_id: user.id)&.phone
+      { 'name' => user&.name, 'phone' => phone, 'email' => user&.email }
+    end
+  end
+
+  def logo_attachment
+    return @logo_attachment if defined?(@logo_attachment)
+
+    @logo_attachment = Quotes::Company.logo(@quote.account, @format)
+  end
+
+  # Ancho / alto de la imagen (de lo que ActiveStorage midió al subirla; si no la ha medido, se mide aquí).
+  def logo_ratio
+    blob = logo_attachment&.blob
+    return unless blob
+
+    blob.analyze unless blob.analyzed?
+    width, height = blob.metadata.values_at('width', 'height')
+    width.to_f / height if width.to_i.positive? && height.to_i.positive?
+  rescue StandardError => e
+    Rails.logger.warn("[Quotes::Document] logo: #{e.class}: #{e.message}")
+    nil
   end
 
   def image_src(attachment, thumb: false)
