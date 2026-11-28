@@ -22,8 +22,15 @@ class Api::V1::Accounts::Crm::WarehousesController < Api::V1::Accounts::Crm::Cat
     Crm::CatalogJson.warehouse(record)
   end
 
-  # Hasta K0.2 (almacén en la cotización) nada lo usa.
-  def usage_count(_record)
-    0
+  # K0.2 — lo usan las cotizaciones (encabezado o partida), como el `whereIs` de master2 (DCDOCTOS_PDV(_DET)).
+  def usage_count(record)
+    CrmQuote.where(account_id: record.account_id)
+            .where(warehouse_id: record.id)
+            .or(CrmQuote.where(account_id: record.account_id, id: CrmQuoteItem.where(warehouse_id: record.id).select(:quote_id)))
+            .count
+  end
+
+  def in_use_message(count)
+    "#{used_by(count, 'cotización', 'cotizaciones')}; desactívalo en lugar de borrarlo"
   end
 end

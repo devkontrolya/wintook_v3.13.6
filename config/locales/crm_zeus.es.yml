@@ -121,6 +121,7 @@ es:
         seller: Vendedor
         currency: Moneda
         payment_term: Condición de pago
+        warehouse: Almacén
         exchange_rate: Tipo de cambio
         quote_date: Fecha
         valid_until: Vigencia
@@ -142,6 +143,7 @@ es:
         description: Descripción
         unit: Unidad
         price_list: Lista de precios
+        warehouse: Almacén
         quantity: Cantidad
         unit_price: Precio unitario
         discount_percent: "% de descuento"

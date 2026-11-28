@@ -73,6 +73,40 @@ RSpec.describe 'CrmZeus Quotes API' do
                                                      'charge_taxes' => true, 'withholds_taxes' => false)
   end
 
+  describe 'almacén (K0.2)' do
+    def north_warehouse
+      account.crm_warehouses.create!(name: 'Norte', short_name: 'NTE')
+    end
+
+    it 'el borrador y la nueva van al principal; la partida y el kit llevan el suyo, el componente el de su kit' do
+      main = account.crm_warehouses.find_by!(is_default: true)
+      north = north_warehouse
+      get "#{url}/new", headers: agent.create_new_auth_token, as: :json
+      expect(response.parsed_body['quote']['warehouse_id']).to eq(main.id)
+
+      created = create_quote(agent, items: [{ article_id: screws.id, quantity: 1, unit_price: 100, warehouse_id: north.id },
+                                            { article_id: safety_kit.id, role: 'kit', quantity: 1, unit_price: 500,
+                                              warehouse_id: north.id }])
+      expect(created['warehouse_id']).to eq(main.id)
+      expect(created['items'].pluck('warehouse_id')).to eq([north.id, north.id])
+      expect(created['items'].last['components'].pluck('warehouse_id')).to eq([nil, nil])
+      kit = account.crm_quotes.find(created['id']).items.find(&:role_kit?)
+      expect(kit.components.map(&:effective_warehouse)).to eq([north, north])
+    end
+
+    it 'un almacén de otra cuenta no; uno que usa una cotización no se borra' do
+      north = north_warehouse
+      foreign = create(:account).crm_warehouses.create!(name: 'Ajeno', short_name: 'AJ')
+      post url, params: { quote: payload(warehouse_id: foreign.id) }, headers: agent.create_new_auth_token, as: :json
+      expect(response.parsed_body['message']).to include('Almacén no pertenece a la cuenta')
+
+      create_quote(agent, items: [{ article_id: screws.id, quantity: 1, unit_price: 100, warehouse_id: north.id }])
+      delete "/api/v1/accounts/#{account.id}/crm/warehouses/#{north.id}", headers: admin.create_new_auth_token, as: :json
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response.parsed_body['message']).to include('Lo usa 1 cotización')
+    end
+  end
+
   describe 'valores por omisión del alta (Q3.1)' do
     def contact(name)
       create(:contact, account: account, name: name).tap { |row| organization.contact_links.create!(contact: row) }

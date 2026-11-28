@@ -270,7 +270,8 @@
       "TAX_PERCENT": "Percent",
       "SHORT_NAME": "Short name",
       "IS_MAIN": "Main (proposed in quotes)",
-      "MAIN_HINT": "There is always one main warehouse: to change it, mark another one as main. The main warehouse cannot be deactivated or deleted."
+      "MAIN_HINT": "There is always one main warehouse: to change it, mark another one as main. The main warehouse cannot be deactivated or deleted.",
+      "CONFIRM_DELETE_WAREHOUSE": "«{name}» will be deleted from Warehouses. If a quote already uses it, deactivate it instead."
     },
     "ARTICLES": {
       "TITLE": "Articles",
@@ -517,7 +518,10 @@
         "PENDING": "Return quote {folio} to Pending? It can be edited again."
       },
       "SELLER_LOCKED": "The organization keeps its own sales rep: it can't be changed.",
-      "ORGANIZATION_FIRST": "Choose the organization first: line taxes depend on it."
+      "ORGANIZATION_FIRST": "Choose the organization first: line taxes depend on it.",
+      "WAREHOUSE": "Warehouse",
+      "HEADER_WAREHOUSE": "Same as header ({name})",
+      "ITEM_WAREHOUSE": "Warehouse: {name}"
     },
     "QUOTE_SERIES": {
       "DESCRIPTION": "Each agent quotes with their own series: the folio is the series plus the sequence, 9 characters long (LAU000125). An agent without a series can't quote.",

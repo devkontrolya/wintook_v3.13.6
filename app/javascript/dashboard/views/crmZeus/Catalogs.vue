@@ -214,6 +214,7 @@ export default {
       const keys = {
         countries: 'CONFIRM_DELETE_COUNTRY',
         states: 'CONFIRM_DELETE_STATE',
+        warehouses: 'CONFIRM_DELETE_WAREHOUSE',
       };
       return this.$t(
         `CRM_ZEUS.CATALOGS.${keys[this.resource] || 'CONFIRM_DELETE'}`,

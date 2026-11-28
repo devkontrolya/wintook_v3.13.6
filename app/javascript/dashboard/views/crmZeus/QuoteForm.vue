@@ -26,6 +26,7 @@ const HEADER = [
   'seller_id',
   'currency_id',
   'payment_term_id',
+  'warehouse_id',
   'quote_date',
   'valid_until',
   'delivery_date',
@@ -52,6 +53,7 @@ const ITEM_FIELDS = [
   'tax_ids',
   'notes',
   'extra_notes',
+  'warehouse_id',
 ];
 const AMOUNTS = [
   'subtotal',
@@ -113,6 +115,7 @@ export default {
         payment_terms: [],
         currencies: [],
         taxes: [],
+        warehouses: [],
         settings: {},
       },
       priceLists: [],
@@ -209,6 +212,12 @@ export default {
         quote.payment_term_id,
         quote.organization_id,
       ]);
+    },
+    // K0.2 — nombre abreviado por id, para marcar la partida que sale de otro almacén.
+    warehouseNames() {
+      return Object.fromEntries(
+        this.catalogs.warehouses.map(item => [item.id, item.short_name])
+      );
     },
     taxNames() {
       return Object.fromEntries(
@@ -408,6 +417,7 @@ export default {
         tax_ids: [],
         notes: '',
         extra_notes: '',
+        warehouse_id: null,
       };
     },
     editItem(item) {
@@ -734,6 +744,19 @@ export default {
                 </select>
               </label>
               <label>
+                {{ $t('CRM_ZEUS.QUOTE_FORM.WAREHOUSE') }} *
+                <select v-model="quote.warehouse_id">
+                  <option value="">—</option>
+                  <option
+                    v-for="warehouse in catalogs.warehouses"
+                    :key="warehouse.id"
+                    :value="warehouse.id"
+                  >
+                    {{ warehouse.name }}
+                  </option>
+                </select>
+              </label>
+              <label>
                 {{ $t('CRM_ZEUS.QUOTE_FORM.CURRENCY') }} *
                 <select
                   v-model="quote.currency_id"
@@ -899,6 +922,19 @@ export default {
                     >
                       {{ $t('CRM_ZEUS.ARTICLES.KIT') }}
                     </span>
+                    <p
+                      v-if="
+                        item.warehouse_id &&
+                        item.warehouse_id !== quote.warehouse_id
+                      "
+                      class="m-0 text-xs text-slate-500"
+                    >
+                      {{
+                        $t('CRM_ZEUS.QUOTE_FORM.ITEM_WAREHOUSE', {
+                          name: warehouseNames[item.warehouse_id] || '—',
+                        })
+                      }}
+                    </p>
                     <p v-if="item.notes" class="m-0 text-xs text-slate-500">
                       {{ item.notes }}
                     </p>
@@ -1124,6 +1160,8 @@ export default {
       :taxes="catalogs.taxes"
       :organization="organization"
       :price-lists="priceLists"
+      :warehouses="catalogs.warehouses"
+      :header-warehouse-id="quote.warehouse_id || null"
       :show-article-notes="showArticleNotes"
       @save="saveItem"
       @close="itemForm = null"

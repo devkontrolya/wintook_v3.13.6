@@ -62,7 +62,7 @@ module Crm::QuoteJson
   def header(quote)
     quote.slice(:organization_id, :contact_id, :shipping_address_id, :seller_id, :currency_id, :payment_term_id,
                 :quote_date, :valid_until, :delivery_date, :cfdi_use, :purchase_order, :purchase_order_date,
-                :header_notes, :footer_notes).symbolize_keys
+                :header_notes, :footer_notes, :warehouse_id).symbolize_keys
   end
 
   def item_tree(quote)
@@ -80,7 +80,8 @@ module Crm::QuoteJson
   end
 
   def item_json(item)
-    item.slice(:id, :role, :article_id, :key, :description, :unit, :price_list_id, :notes, :extra_notes).symbolize_keys
+    item.slice(:id, :role, :article_id, :key, :description, :unit, :price_list_id, :notes, :extra_notes, :warehouse_id)
+        .symbolize_keys
         .merge(ITEM_AMOUNTS.index_with { |name| item[name].to_f })
         .merge(tax_ids: item.tax_ids, taxes: item.live_taxes.map { |tax| tax_json(tax) })
   end

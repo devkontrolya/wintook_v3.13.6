@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_11_30_100000) do
+ActiveRecord::Schema[7.0].define(version: 2026_11_30_100100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1942,11 +1942,13 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_30_100000) do
     t.text "extra_notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "warehouse_id"
     t.index ["account_id"], name: "index_crm_quote_items_on_account_id"
     t.index ["article_id"], name: "index_crm_quote_items_on_article_id"
     t.index ["parent_item_id"], name: "index_crm_quote_items_on_parent_item_id"
     t.index ["price_list_id"], name: "index_crm_quote_items_on_price_list_id"
     t.index ["quote_id"], name: "index_crm_quote_items_on_quote_id"
+    t.index ["warehouse_id"], name: "index_crm_quote_items_on_warehouse_id"
   end
 
   create_table "crm_quote_series", force: :cascade do |t|
@@ -2023,6 +2025,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_30_100000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "public_token", null: false
+    t.bigint "warehouse_id", null: false
     t.index ["account_id", "folio"], name: "index_crm_quotes_on_account_id_and_folio", unique: true
     t.index ["account_id", "status", "quote_date"], name: "index_crm_quotes_on_account_id_and_status_and_quote_date"
     t.index ["account_id"], name: "index_crm_quotes_on_account_id"
@@ -2036,6 +2039,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_30_100000) do
     t.index ["shipping_address_id"], name: "index_crm_quotes_on_shipping_address_id"
     t.index ["status_changed_by_id"], name: "index_crm_quotes_on_status_changed_by_id"
     t.index ["updated_by_id"], name: "index_crm_quotes_on_updated_by_id"
+    t.index ["warehouse_id"], name: "index_crm_quotes_on_warehouse_id"
   end
 
   create_table "crm_sellers", force: :cascade do |t|
@@ -3854,6 +3858,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_30_100000) do
   add_foreign_key "crm_quote_items", "crm_lookups", column: "price_list_id", on_delete: :nullify
   add_foreign_key "crm_quote_items", "crm_quote_items", column: "parent_item_id", on_delete: :cascade
   add_foreign_key "crm_quote_items", "crm_quotes", column: "quote_id", on_delete: :cascade
+  add_foreign_key "crm_quote_items", "crm_warehouses", column: "warehouse_id"
   add_foreign_key "crm_quote_series", "accounts"
   add_foreign_key "crm_quote_series", "users", on_delete: :cascade
   add_foreign_key "crm_quote_taxes", "accounts"
@@ -3869,6 +3874,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_30_100000) do
   add_foreign_key "crm_quotes", "users", column: "created_by_id", on_delete: :nullify
   add_foreign_key "crm_quotes", "users", column: "status_changed_by_id", on_delete: :nullify
   add_foreign_key "crm_quotes", "users", column: "updated_by_id", on_delete: :nullify
+  add_foreign_key "crm_quotes", "crm_warehouses", column: "warehouse_id"
   add_foreign_key "crm_sellers", "accounts"
   add_foreign_key "crm_sellers", "users", on_delete: :nullify
   add_foreign_key "crm_settings", "accounts"
