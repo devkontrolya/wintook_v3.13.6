@@ -1,5 +1,6 @@
 # Plan-Servicio-Taller-Equipos (T1–T8): tipos de equipo, recepción, lecturas del medidor, refacciones pedidas,
-# autorizar por partes y mantenimientos por uso.
+# autorizar por partes y mantenimientos por uso. Y Ajustes › Portales › Portal del cliente: qué ve el cliente en su
+# portal (case_settings.client_portal).
 class CreateWorkshop < ActiveRecord::Migration[7.0]
   def change
     create_equipment_types
@@ -12,6 +13,7 @@ class CreateWorkshop < ActiveRecord::Migration[7.0]
       t.integer :every_usage
       t.decimal :next_due_usage, precision: 12, scale: 1
     end
+    add_column :case_settings, :client_portal, :jsonb, null: false, default: {}
   end
 
   private
