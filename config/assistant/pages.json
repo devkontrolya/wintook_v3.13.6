@@ -31,7 +31,7 @@
     "collections": { "path": "collections", "label": "Ventas › Cobranza" },
 
     "service_cases": { "path": "tickets/support/list", "label": "Servicio › Casos" },
-    "dispatch": { "path": "tickets/dispatch", "label": "Servicio › Agenda de técnicos" },
+    "dispatch": { "path": "tickets/dispatch", "label": "Servicio › Agendar rutas" },
     "equipment": { "path": "tickets/equipment", "label": "Servicio › Equipos" },
     "maintenance": { "path": "tickets/maintenance", "label": "Servicio › Mantenimientos" },
     "workshop_reception": { "path": "tickets/workshop/receive", "label": "Servicio › Recibir equipo" },

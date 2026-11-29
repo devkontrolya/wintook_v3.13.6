@@ -11,7 +11,7 @@ class FieldVisitsAPI extends ApiClient {
     super('field_visits', { accountScoped: true });
   }
 
-  // userId: la ruta de otro técnico (solo quien reparte, desde la Agenda de técnicos).
+  // userId: la ruta de otro técnico (solo quien reparte, desde Agendar rutas).
   route(day, userId) {
     return axios.get(this.url, {
       params: { day, tz: browserZone(), user_id: userId || undefined },

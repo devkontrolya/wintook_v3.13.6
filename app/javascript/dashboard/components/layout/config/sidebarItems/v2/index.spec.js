@@ -227,7 +227,7 @@ describe('Menú v2', () => {
     );
   });
 
-  it('Servicio: casos, recibir equipo (con taller), equipos, agenda de técnicos y mantenimientos', () => {
+  it('Servicio: casos, recibir equipo (con taller), equipos, agendar rutas y mantenimientos', () => {
     const servicio = menuFor(
       route('gestorTickets_class_list', { caseClass: 'support' })
     );

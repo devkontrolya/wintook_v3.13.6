@@ -519,7 +519,7 @@ const servicio = (accountId, route) => {
       const current = caseClassOf(route_, accountId);
       return !!current && current !== COMMERCIAL;
     },
-    // Por uso diario: casos, recibir equipo (solo con taller), equipos, agenda de técnicos,
+    // Por uso diario: casos, recibir equipo (solo con taller), equipos, agendar rutas,
     // mantenimientos (2026-11-28).
     menuItems: [
       casesItem(accountId, klass, 'SERVICE_CASES', 'list'),
@@ -540,7 +540,7 @@ const servicio = (accountId, route) => {
         toState: frontendURL(`accounts/${accountId}/tickets/equipment`),
         toStateName: 'workshop_equipment',
       },
-      // Plan-Trabajo-Campo R3 — el día de los técnicos («Agenda de técnicos», antes «Despacho»).
+      // Plan-Trabajo-Campo R3 — el día de los técnicos («Agendar rutas», antes «Despacho»).
       {
         icon: 'calendar-clock',
         label: 'DISPATCH',
