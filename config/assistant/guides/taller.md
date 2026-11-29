@@ -5,7 +5,7 @@ areas: [service]
 keywords: [taller, tipos de taller, recibir equipo, recepcion, hoja de recepcion, tipos de equipo, tipo de equipo, placas, numero economico, serie, identificador, vehiculo, montacargas, maquinaria, computadora, kilometros, km, horas, horometro, lectura, medidor, fecha promesa, esperando autorizacion, esperando refaccion, refaccion, refacciones pedidas, proveedor, llego la refaccion, mano de obra, autorizar por partes, margen, garantia, retrabajo, activar taller, servicio en taller, mecanico, ya esta mi carro, mantenimiento por uso, cada 250 horas, cada 10000 km]
 pages: [equipment_types, workshop_reception, case, service_cases, maintenance, quotes]
 sources: [app/javascript/dashboard/views/gestorTickets/workshop/*.vue, app/services/workshop/*.rb, app/controllers/api/v1/accounts/equipment_types_controller.rb, app/controllers/api/v1/accounts/workshop_receptions_controller.rb, app/controllers/api/v1/accounts/part_orders_controller.rb, app/views/public/service_portals/_workshop.html.erb]
-reviewed: 2026-11-28
+reviewed: 2026-11-29
 ---
 ## Para qué sirve
 Para un taller que recibe el equipo del cliente y se lo regresa reparado: autos, montacargas, maquinaria, computadoras… El flujo es el mismo para todos: **Recibido → En diagnóstico → Esperando autorización → Esperando refacción → En reparación → Control de calidad → Listo para entregar → Entregado**. Lo que cambia es el equipo: cómo se identifica (placas, número económico, serie), si tiene medidor (km u horas), sus datos y qué se revisa al recibirlo.
@@ -48,5 +48,5 @@ En Servicio › Mantenimientos, con un equipo que tiene medidor, «Y/o cada» N 
 
 ## Con la IA
 - Dali: «¿qué le hicimos al ABC-123?», «¿qué equipos llevan más de 3 días esperando refacción?», «¿qué órdenes ya pasaron su fecha promesa?».
-- Atención a clientes contesta «¿ya está mi carro?» con la etapa, la fecha promesa y la refacción que se espera.
+- Atención a clientes (Agentes IA › Agentes listos › Qué atiende › Taller; en la tarjeta «Taller» de esta pantalla está la liga): contesta «¿ya está mi carro?» con la etapa, la fecha promesa, la refacción que se espera y la liga de su orden; agenda su entrada al taller, anota su kilometraje y revisa la garantía si volvió a fallar. Solo ve los equipos de quien escribe y nunca aprueba una cotización por el chat. Ver [[agentes_atencion_clientes]].
 - Atención a prospectos pide los datos del equipo según su tipo.

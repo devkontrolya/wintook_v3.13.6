@@ -36,6 +36,7 @@ export default {
       calendarUsers: [],
       sources: [], // las fuentes de la cuenta y qué hay en cada una (paso «Qué sabe»)
       caseTypes: [], // «Atención a clientes»: los tipos de caso que puede levantar
+      workshopActive: false, // con el taller activo, «Atención a clientes» trae el paso «Taller»
       loading: true,
       modal: null,
       metricsFor: null, // «Atención a prospectos»: el agente cuyas métricas se ven
@@ -58,6 +59,7 @@ export default {
         this.calendarUsers = data.calendar_users || [];
         this.sources = data.sources || [];
         this.caseTypes = data.case_types || [];
+        this.workshopActive = !!data.workshop_active;
         this.openFromQuery();
       } catch (e) {
         useAlert(e.response?.data?.error || this.t('LOAD_ERROR'));
@@ -113,10 +115,16 @@ export default {
     openFromQuery() {
       if (this.queryHandled) return;
       this.queryHandled = true;
-      const id = Number(this.$route.query.edit);
-      const agent = id && this.agents.find(a => a.id === id);
-      const entry = agent && this.catalog.find(e => e.kind === agent.kind);
-      if (entry) this.open(entry, agent);
+      const { edit, kind } = this.$route.query;
+      const id = Number(edit);
+      // ?kind=customers&step=workshop (desde Catálogos › Tipos de taller): su primer agente o uno nuevo.
+      const agent = id
+        ? this.agents.find(a => a.id === id)
+        : kind && this.agentsOf(kind)[0];
+      const entry = this.catalog.find(
+        e => e.kind === (agent ? agent.kind : kind)
+      );
+      if (entry && (agent || kind)) this.open(entry, agent || null);
     },
     open(entry, agent = null) {
       this.modal = { entry, agent };
@@ -308,6 +316,8 @@ export default {
       :calendar-users="calendarUsers"
       :sources="sources"
       :case-types="caseTypes"
+      :workshop-active="workshopActive"
+      :initial-step="$route.query.step || ''"
       @close="modal = null"
       @saved="onSaved"
     />

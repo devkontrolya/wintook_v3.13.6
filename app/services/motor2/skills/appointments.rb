@@ -233,7 +233,8 @@ class Motor2::Skills::Appointments < Motor2::Skills::Base
 
   def meeting_attrs(slot, notes, contact)
     data = state.data.map { |k, v| "• #{k}: #{v}" }.join("\n")
-    { title: meeting_title(contact).first(255), description: [notes, data].compact_blank.join("\n"),
+    # La entrada al taller lleva el equipo y la falla (Motor2::Skills::Workshop#register).
+    { title: meeting_title(contact).first(255), description: [notes, state['workshop_entry'], data].compact_blank.join("\n"),
       starts_at: slot[:slot], ends_at: slot[:end_time], location: setting(:location).presence,
       is_visit: kind == 'visita', attendee_emails: [contact&.email].compact_blank }
   end

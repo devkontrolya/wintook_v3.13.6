@@ -4,6 +4,9 @@
     1 el agente y sus bandejas · 2 tu negocio · 3 qué atiende (áreas: Soporte, Comercial,
     Administrativo y «Otra», con ejemplos sí/no, qué hace y a quién se pasa) · 4 qué sabe ·
     5 cómo platica · 6 indicaciones · 7 pruébalo («Probar la matriz» + chat de prueba)
+  Con el taller activo, «Qué atiende» trae la pestaña «Taller» (antes de «Otra»): como las demás áreas (ejemplos,
+  a quién se pasa, reglas y horario) más cómo va su equipo, agendar su entrada, kilometraje, garantía y para
+  recoger (Motor2::Functions::CustomerWorkshop; se guarda en settings.workshop).
   Qué área toca en cada mensaje lo decide el clasificador del código (Motor2::Triage); los ejemplos
   le enseñan y «Probar la matriz» los corre todos. Emite `saved` con el agente.
 -->
@@ -37,6 +40,22 @@ const STEPS = [
   'files',
 ];
 const AREA_KEYS = ['support', 'sales', 'admin', 'other'];
+// Área «Taller» (Motor2::Functions::CustomerWorkshop): lo que viene prendido.
+const WORKSHOP_DEFAULTS = {
+  on: true,
+  status: true,
+  booking: false,
+  booking_user_ids: [],
+  booking_minutes: 30,
+  readings: true,
+  warranty: true,
+  overdue_handoff: true,
+  user_id: '',
+  team_id: '',
+  pickup: '',
+  rules: '',
+};
+const WORKSHOP_FLAGS = ['status', 'booking', 'readings', 'warranty'];
 const MAX_EXAMPLES = 20;
 // Los ejemplos de la matriz del plan (los mismos que trae el servidor si no se mandan).
 const EXAMPLES = {
@@ -78,7 +97,27 @@ const EXAMPLES = {
     ],
   },
   other: { yes: [], no: [] },
+  // Los mismos de Motor2::Functions::CustomerWorkshop::AREA.
+  workshop: {
+    yes: [
+      '¿Ya está mi carro?',
+      '¿Cómo va mi camioneta?',
+      '¿A qué hora paso por él?',
+      'Quiero llevar mi carro a servicio',
+      'Mi camioneta hace un ruido, la quiero llevar',
+      'Ya tiene 45,000 km',
+      'Volvió a fallar lo que le arreglaron',
+    ],
+    no: ['Mi factura tiene mal el RFC', '¿Cuánto cuesta una afinación?'],
+  },
 };
+const blankWorkshop = () => ({
+  ...WORKSHOP_DEFAULTS,
+  booking_user_ids: [],
+  hours: { from: '', to: '', days: 'weekdays' },
+  examples_yes: EXAMPLES.workshop.yes.map(text => ({ text })),
+  examples_no: EXAMPLES.workshop.no.map(text => ({ text })),
+});
 const AREA_DEFAULTS = {
   support: {
     on: true,
@@ -150,6 +189,7 @@ const blank = () => ({
     business_why: '',
     business_practical: '',
     areas: Object.fromEntries(AREA_KEYS.map(k => [k, blankArea(k)])),
+    workshop: blankWorkshop(),
   },
 });
 
@@ -177,6 +217,10 @@ export default {
     calendarUsers: { type: Array, default: () => [] },
     sources: { type: Array, default: () => [] },
     caseTypes: { type: Array, default: () => [] },
+    // Con el taller activo, «Qué atiende» trae la pestaña «Taller».
+    workshopActive: { type: Boolean, default: false },
+    // Abrir en un paso (p. ej. ?step=workshop desde Catálogos › Tipos de taller).
+    initialStep: { type: String, default: '' },
   },
   emits: ['close', 'saved'],
   data() {
@@ -202,8 +246,13 @@ export default {
     steps() {
       return STEPS;
     },
+    workshopFlags() {
+      return WORKSHOP_FLAGS;
+    },
+    // «Taller» va antes de «Otra», solo con el taller activo.
     areaKeys() {
-      return AREA_KEYS;
+      if (!this.workshopActive) return AREA_KEYS;
+      return [...AREA_KEYS.slice(0, -1), 'workshop', 'other'];
     },
     talkOptions() {
       return {
@@ -216,13 +265,13 @@ export default {
       return ['cercano', 'formal', 'directo', 'empresa'];
     },
     stepLabels() {
-      return Object.fromEntries(STEPS.map(s => [s, this.c(`STEPS.${s}`)]));
+      return Object.fromEntries(this.steps.map(s => [s, this.c(`STEPS.${s}`)]));
     },
     stepIndex() {
-      return STEPS.indexOf(this.step);
+      return this.steps.indexOf(this.step);
     },
     isLast() {
-      return this.stepIndex === STEPS.length - 1;
+      return this.stepIndex === this.steps.length - 1;
     },
     agentReady() {
       return !!(this.form.name.trim() && this.form.inbox_ids.length);
@@ -254,7 +303,7 @@ export default {
     },
     // Pestañas de «Qué atiende»: el nombre del área (y «apagada» si no la atiende).
     areaTabs() {
-      return AREA_KEYS.map(key => ({
+      return this.areaKeys.map(key => ({
         key,
         label: this.area(key).on
           ? this.areaTitle(key)
@@ -262,7 +311,7 @@ export default {
       }));
     },
     areasOn() {
-      return AREA_KEYS.filter(k => this.form.settings.areas[k].on);
+      return this.areaKeys.filter(k => this.area(k).on);
     },
     canSave() {
       return this.agentReady && this.areasOn.length > 0;
@@ -348,6 +397,7 @@ export default {
               ...(settings.appointment_notice || {}),
             },
             quote: { mode: 'off', follow_days: 3, ...(settings.quote || {}) },
+            workshop: this.workshopOf(settings.workshop || {}),
           },
         };
       } else {
@@ -356,7 +406,11 @@ export default {
         base.settings.quote.mode = hasCatalog ? 'draft' : 'off';
         this.form = base;
       }
-      this.step = 'agent';
+      // ?step=workshop (desde Catálogos › Tipos de taller): «Qué atiende» › Taller.
+      const toWorkshop =
+        this.agent && this.workshopActive && this.initialStep === 'workshop';
+      this.step = toWorkshop ? 'areas' : 'agent';
+      this.openArea = toWorkshop ? 'workshop' : 'support';
       this.pendingFiles = [];
       this.matrix = null;
       this.$store.dispatch('agents/get');
@@ -388,15 +442,31 @@ export default {
         })
       );
     },
+    // Lo guardado del área «Taller» sobre sus valores (los ejemplos guardados mandan, aunque estén vacíos).
+    workshopOf(saved) {
+      const base = blankWorkshop();
+      const w = { ...base, ...saved };
+      ['examples_yes', 'examples_no'].forEach(field => {
+        w[field] = Array.isArray(saved[field])
+          ? saved[field].map(text => ({ text }))
+          : base[field];
+      });
+      w.booking_user_ids = [...(saved.booking_user_ids || [])];
+      w.user_id = w.user_id || '';
+      w.team_id = w.team_id || '';
+      w.rules = w.rules || '';
+      w.hours = { ...base.hours, ...(saved.hours || {}) };
+      return w;
+    },
     go(step) {
       if (!this.agent && step !== 'agent' && !this.agentReady) return;
       this.step = step;
     },
     next() {
-      if (!this.isLast) this.go(STEPS[this.stepIndex + 1]);
+      if (!this.isLast) this.go(this.steps[this.stepIndex + 1]);
     },
     back() {
-      if (this.stepIndex > 0) this.step = STEPS[this.stepIndex - 1];
+      if (this.stepIndex > 0) this.step = this.steps[this.stepIndex - 1];
     },
     toggleInbox(id) {
       const ids = this.form.inbox_ids;
@@ -418,6 +488,7 @@ export default {
       return area.hours;
     },
     area(key) {
+      if (key === 'workshop') return this.form.settings.workshop;
       return this.form.settings.areas[key];
     },
     areaTitle(key) {
@@ -482,6 +553,19 @@ export default {
         ? ids.filter(i => i !== user)
         : [...ids, user];
     },
+    toggleWorkshopUser(id) {
+      const w = this.form.settings.workshop;
+      const ids = (w.booking_user_ids || []).map(String);
+      const user = String(id);
+      w.booking_user_ids = ids.includes(user)
+        ? ids.filter(i => i !== user)
+        : [...ids, user];
+    },
+    workshopUserOn(id) {
+      return (this.form.settings.workshop.booking_user_ids || [])
+        .map(String)
+        .includes(String(id));
+    },
     calendarUserOn(id, key = 'sales') {
       return (this.area(key).appointment_user_ids || [])
         .map(String)
@@ -506,10 +590,16 @@ export default {
           ];
         })
       );
+      const texts = list => list.map(e => e.text.trim()).filter(Boolean);
+      const workshop = {
+        ...settings.workshop,
+        examples_yes: texts(settings.workshop.examples_yes),
+        examples_no: texts(settings.workshop.examples_no),
+      };
       return {
         ...this.form,
         name: this.form.name.trim() || 'Agente',
-        settings: { ...settings, areas },
+        settings: { ...settings, areas, workshop },
       };
     },
     // Agente nuevo: los archivos que eligió en «Imágenes y archivos» se suben ya que existe.
@@ -586,7 +676,7 @@ export default {
             ? t('EDIT_TITLE', { name: agent.name })
             : t('NEW_TITLE', { title })
         "
-        :header-content="c('SUBTITLE')"
+        :header-content="c(workshopActive ? 'SUBTITLE_WORKSHOP' : 'SUBTITLE')"
       />
       <WizardTabs
         class="px-4 md:px-8"
@@ -736,7 +826,7 @@ export default {
                 </label>
                 <!-- Cualquier giro: los ejemplos de sí y no con el vocabulario de su negocio («Tu empresa»). -->
                 <woot-button
-                  v-if="area(key).on"
+                  v-if="area(key).on && key !== 'workshop'"
                   size="small"
                   variant="smooth"
                   icon="wand"
@@ -1012,6 +1102,92 @@ export default {
                     </label>
                     <p class="m-0 text-xs text-slate-500">
                       {{ c('ADMIN.NO_SOURCES') }}
+                    </p>
+                  </template>
+
+                  <!-- Taller: lo propio (Motor2::Skills::Workshop) -->
+                  <template v-if="key === 'workshop'">
+                    <label
+                      v-for="flag in workshopFlags"
+                      :key="flag"
+                      class="flex items-start gap-2 text-sm"
+                    >
+                      <input
+                        v-model="form.settings.workshop[flag]"
+                        type="checkbox"
+                        class="!m-0 mt-0.5"
+                      />
+                      <span>
+                        <span class="font-medium">{{
+                          c(`WORKSHOP.${flag}`)
+                        }}</span>
+                        <span class="block text-xs text-slate-500">
+                          {{ c(`WORKSHOP.${flag}_HINT`) }}
+                        </span>
+                      </span>
+                    </label>
+                    <div
+                      v-if="form.settings.workshop.booking"
+                      class="p-2 ml-6 rounded-md bg-slate-25 dark:bg-slate-800"
+                    >
+                      <span class="field-label">{{
+                        c('WORKSHOP.BOOKING_USERS')
+                      }}</span>
+                      <p
+                        v-if="!calendarUsers.length"
+                        class="m-0 text-xs text-amber-700"
+                      >
+                        {{ t('FIELDS.NO_CALENDARS') }}
+                      </p>
+                      <label
+                        v-for="u in calendarUsers"
+                        :key="u.id"
+                        class="flex items-center gap-2 text-sm"
+                      >
+                        <input
+                          type="checkbox"
+                          class="!m-0"
+                          :checked="workshopUserOn(u.id)"
+                          @change="toggleWorkshopUser(u.id)"
+                        />
+                        {{ u.name }}
+                      </label>
+                      <label class="block mt-2">
+                        <span class="field-label">{{
+                          c('WORKSHOP.BOOKING_MINUTES')
+                        }}</span>
+                        <input
+                          v-model.number="
+                            form.settings.workshop.booking_minutes
+                          "
+                          type="number"
+                          min="15"
+                          max="480"
+                          step="15"
+                          class="!w-28"
+                        />
+                      </label>
+                    </div>
+                    <label class="block">
+                      <span class="field-label">{{
+                        c('WORKSHOP.PICKUP')
+                      }}</span>
+                      <textarea
+                        v-model="form.settings.workshop.pickup"
+                        rows="2"
+                        :placeholder="c('WORKSHOP.PICKUP_PLACEHOLDER')"
+                      />
+                    </label>
+                    <label class="flex items-start gap-2 text-sm">
+                      <input
+                        v-model="form.settings.workshop.overdue_handoff"
+                        type="checkbox"
+                        class="!m-0 mt-0.5"
+                      />
+                      <span>{{ c('WORKSHOP.OVERDUE_HANDOFF') }}</span>
+                    </label>
+                    <p class="m-0 text-xs text-slate-500">
+                      {{ c('WORKSHOP.ALWAYS') }}
                     </p>
                   </template>
 

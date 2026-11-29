@@ -24,7 +24,7 @@ class Api::V1::Accounts::ReadyAgentsController < Api::V1::Accounts::BaseControll
                 business_mode attend_hours payment_info send_hour remind_before_days every_days max_per_day min_balance
                 outreach_on weekdays_only goal goal_mode appointment_services reply_wait].freeze
   LISTS = { question_list: [], appointment_user_ids: [], required_contact: [], qualify: %i[key on text],
-            objections: %i[objection answer], areas: {}, survey_questions: [],
+            objections: %i[objection answer], areas: {}, survey_questions: [], workshop: {},
             # Los de Motor2::Functions::Extras (cada función los limpia al guardar).
             quote: {}, follow_up: {}, voice: {}, appointment_notice: {}, templates: {} }.freeze
   CHANNEL = [:inbox_id, :retry_value, :retry_unit, :attempts, :email_signature, { whatsapp_templates: [] }].freeze
@@ -38,7 +38,7 @@ class Api::V1::Accounts::ReadyAgentsController < Api::V1::Accounts::BaseControll
     render json: { catalog: catalog, agents: function_agents.order(:id).map { |t| Motor2::Functions::AgentJson.call(t) },
                    inboxes: inboxes, calendar_users: calendar_users, sources: Motor2::SourceMap.new(Current.account).available,
                    case_types: Current.account.case_types.active.order(:name).map { |c| { id: c.id, name: c.name, case_class: c.case_class } },
-                   events: upcoming_events }
+                   events: upcoming_events, workshop_active: Motor2::Functions::CustomerWorkshop.active?(Current.account) }
   end
 
   def create
@@ -116,8 +116,13 @@ class Api::V1::Accounts::ReadyAgentsController < Api::V1::Accounts::BaseControll
     @agent = function_agents.find(params[:id])
   end
 
+  # Con el taller activo, la tarjeta de «Atención a clientes» dice que también atiende lo del taller.
   def catalog
-    Motor2::Functions.all.map { |e| e.except(:key).merge(kind: e[:key]) }
+    workshop = Motor2::Functions::CustomerWorkshop.active?(Current.account)
+    Motor2::Functions.all.map do |e|
+      summary = (Motor2::Functions.entry(e[:key])['summary_workshop'] if workshop).presence || e[:summary]
+      e.except(:key).merge(kind: e[:key], summary: summary)
+    end
   end
 
   # Sin `settings` en el pedido (p. ej. el interruptor de prender/apagar de la lista) no se tocan.

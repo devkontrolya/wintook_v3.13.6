@@ -31,6 +31,7 @@ module Motor2::Skills::AreaActions
     when 'sales' then sales_note
     when 'admin' then admin_note
     when 'other' then "Es para el equipo de #{area_title}: dile que con gusto lo pasas y llama canalizar."
+    when 'workshop' then Motor2::Skills::Workshop::AREA_NOTE
     else 'Si solo saluda o platica, contesta breve y pregúntale en qué le puedes ayudar.'
     end
   end

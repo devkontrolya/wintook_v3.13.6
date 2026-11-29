@@ -903,7 +903,8 @@
       }
     },
     "CUSTOMERS": {
-      "SUBTITLE": "Serves your customers: tells support, sales and admin apart, answers from your sources and opens a case or hands it to the right team.",
+      "SUBTITLE": "Serves your customers: gives technical support, quotes, books appointments and handles admin matters. Answers from your sources and, when needed, opens a case or hands it to your team.",
+      "SUBTITLE_WORKSHOP": "Serves your customers: gives technical support, quotes, books appointments, handles admin matters and tells them how their equipment is going in the workshop. Answers from your sources and, when needed, opens a case or hands it to your team.",
       "NAME_PLACEHOLDER": "e.g. WhatsApp customers",
       "PAIR_HINT": "An inbox can have this agent and a «Prospect care» one: existing customers come here, everyone else goes to prospects.",
       "STEPS": {
@@ -930,6 +931,22 @@
         "follow": "If they stop answering, how soon your team must write and appointment reminders.",
         "quote": "When the customer asks Sales for a quote and the products and quantities are known, it builds it with Catalog prices."
       },
+      "WORKSHOP": {
+        "status": "Tells how their equipment is going",
+        "status_HINT": "Stage, promised date, parts on order, the link to their order and to the quote to approve (they approve it on the link). Only that customer's equipment.",
+        "booking": "Books their drop-off at the workshop",
+        "booking_HINT": "Asks for plate or serial, the fault and the mileage, registers the equipment if new and books the appointment with that noted.",
+        "readings": "Records the mileage or hours they mention",
+        "readings_HINT": "Saved as an equipment reading; it drives usage-based maintenance.",
+        "warranty": "Checks warranty if it failed again",
+        "warranty_HINT": "If the last job is still under warranty, leaves a note on that order and hands it to the workshop person.",
+        "BOOKING_USERS": "Who the drop-off is booked with",
+        "BOOKING_MINUTES": "Appointment length (minutes)",
+        "PICKUP": "To pick up their equipment (hours and address)",
+        "PICKUP_PLACEHOLDER": "e.g. Mon-Fri 9-18, Sat 9-13, 10 Juarez Ave. Empty uses «Your company».",
+        "OVERDUE_HANDOFF": "If the promised date has passed, hand off to a workshop person (no new date promised)",
+        "ALWAYS": "Always: it only sees the equipment of whoever writes (another customer's plate gives nothing) and never approves a quote in chat."
+      },
       "AREAS": {
         "support": {
           "TITLE": "Support",
@@ -946,6 +963,10 @@
         "other": {
           "TITLE": "Other area",
           "ABOUT": "Something else your company handles (name it)."
+        },
+        "workshop": {
+          "TITLE": "Workshop",
+          "ABOUT": "Their equipment in the workshop: how it's going, if it's ready, bringing it in, mileage or a repeat failure."
         }
       },
       "AREAS_NONE": "Turn on at least one area.",
@@ -1055,7 +1076,8 @@
           "support": "E.g. Before giving steps, confirm they have the latest version.",
           "sales": "E.g. Never offer discounts; prices already include VAT.",
           "admin": "E.g. Invoices can only be corrected within the same month.",
-          "other": "E.g. Ask for their order number before handing over."
+          "other": "E.g. Ask for their order number before handing over.",
+          "workshop": "E.g. Don't diagnose over chat: the mechanic must check it."
         },
         "HOURS": "Area hours (optional): from",
         "TO": "to",

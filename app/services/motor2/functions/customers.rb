@@ -14,6 +14,8 @@
 #   goal             none (solo atender) | appointment (que agende) | quote (que cotice) · goal_mode soft | active
 #                    (Motor2::Skills::Goal)
 #   user_id/team_id  a quién se pasa lo que no tiene área (o si el área no dice)
+#   workshop         paso «Taller» (solo con el taller activo): Motor2::Functions::CustomerWorkshop y
+#                    Motor2::Skills::Workshop; suma el área «Taller» al clasificador y la entrada al taller a las citas
 #
 # Qué área toca en cada mensaje lo decide el código (Motor2::Triage, en Motor2::Skills::Areas), no el
 # modelo que contesta.
@@ -33,7 +35,12 @@ class Motor2::Functions::Customers
     out = TEXTS.index_with { |k| raw[k].to_s.strip.first(1000) }
     OPTIONS.each { |k, values| out[k] = raw[k].to_s.presence_in(values) || values.first }
     %w[user_id team_id].each { |k| out[k] = raw[k].to_s.presence&.to_i }
-    out.merge('areas' => Motor2::Functions::CustomerAreas.sanitize(raw['areas'])).merge(Motor2::Functions::Extras.sanitize(raw)).compact
+    out.merge(steps(raw)).merge(Motor2::Functions::Extras.sanitize(raw)).compact
+  end
+
+  def self.steps(raw)
+    { 'areas' => Motor2::Functions::CustomerAreas.sanitize(raw['areas']),
+      'workshop' => Motor2::Functions::CustomerWorkshop.sanitize(raw['workshop']) }
   end
 
   attr_reader :config
@@ -57,8 +64,20 @@ class Motor2::Functions::Customers
   # Quien no es cliente no lo atiende: se pasa a una persona (Motor2::InboxRouter.start).
   def clients_only? = option(:not_client) == 'handoff'
 
-  # Las áreas prendidas, con su configuración.
-  def areas = Motor2::Functions::CustomerAreas.active(answer(:areas))
+  # Las áreas prendidas, con su configuración (y «Taller» si la cuenta tiene el taller y algo prendido en su paso).
+  def areas
+    @areas ||= Motor2::Functions::CustomerAreas.active(answer(:areas)) +
+               (workshop_on? ? [Motor2::Functions::CustomerWorkshop.area(workshop)] : [])
+  end
+
+  # Lo que eligió en el paso «Taller» (con sus valores por omisión).
+  def workshop = @workshop ||= Motor2::Functions::CustomerWorkshop.sanitize(answer(:workshop))
+
+  def workshop_on?
+    return @workshop_on if defined?(@workshop_on)
+
+    @workshop_on = Motor2::Functions::CustomerWorkshop.any?(workshop) && Motor2::Functions::CustomerWorkshop.active?(config.account)
+  end
 
   def area(key) = areas.find { |a| a['key'] == key.to_s }
 
@@ -75,7 +94,7 @@ class Motor2::Functions::Customers
       'quote' => { 'on' => quote_mode != 'off' && area('sales').present? },
       'handoff' => { 'on' => true, 'when' => 'pide una persona (como dice REGLAS DE ATENCIÓN), se molesta, o lo pide su área' }
         .merge(handoff_target.transform_keys(&:to_s)),
-      'appointments' => appointments, 'goal' => goal_skill }
+      'appointments' => appointments, 'goal' => goal_skill, 'workshop' => workshop.merge('on' => workshop_on?) }
   end
 
   # «¿Qué quieres que logre?» (Motor2::Skills::Goal): solo atender, agendar la cita o cotizar.
@@ -84,6 +103,24 @@ class Motor2::Functions::Customers
   # Demo o visita de Comercial con «agendar», o la visita técnica de Soporte: la cita con las personas elegidas.
   # Citas de servicio (estética, consultorio…): en el lugar, con la duración de los servicios del Catálogo.
   def appointments
+    base = area_appointments
+    workshop_on? && Motor2::Functions::CustomerWorkshop.booking?(workshop) ? with_workshop_entry(base) : base
+  end
+
+  # La entrada al taller: con las personas del paso «Taller» (o sumadas a las citas que ya agenda).
+  def with_workshop_entry(base)
+    users = workshop['booking_user_ids']
+    if base['on']
+      return base.merge('user_ids' => (Array(base['user_ids']).map(&:to_i) + users).uniq,
+                        'when' => "#{base['when']}, o quiere traer su equipo al taller")
+    end
+
+    { 'on' => true, 'kind' => 'oficina', 'when' => 'quiere traer su equipo al taller',
+      'location' => workshop['pickup'].presence || business_info(:business_coverage).to_s.first(200).presence,
+      'user_ids' => users, 'minutes' => workshop['booking_minutes'] }
+  end
+
+  def area_appointments
     return technical_visit if support_visit?
 
     sales = area('sales').to_h

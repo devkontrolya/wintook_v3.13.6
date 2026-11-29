@@ -4000,7 +4000,9 @@
       "ADDED": "Added",
       "BUTTON": "Turn shop on",
       "DONE": "Shop on: {type}",
-      "RECEIVE": "Receive equipment"
+      "RECEIVE": "Receive equipment",
+      "AI_AGENT": "So your customers can ask on WhatsApp how their equipment is going, book a drop-off or report a warranty issue, set it up in the Customer care agent.",
+      "AI_AGENT_LINK": "Ready agents › Customer care"
     },
     "RECEPTION": {
       "TITLE": "Receive equipment",

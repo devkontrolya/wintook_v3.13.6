@@ -4011,7 +4011,9 @@
       "ADDED": "Agregada",
       "BUTTON": "Activar taller",
       "DONE": "Taller activo: {type}",
-      "RECEIVE": "Recibir equipo"
+      "RECEIVE": "Recibir equipo",
+      "AI_AGENT": "Para que tus clientes pregunten por WhatsApp cómo va su equipo, agenden su entrada o reporten una garantía, configúralo en el agente de Atención a clientes.",
+      "AI_AGENT_LINK": "Agentes listos › Atención a clientes"
     },
     "RECEPTION": {
       "TITLE": "Recibir equipo",

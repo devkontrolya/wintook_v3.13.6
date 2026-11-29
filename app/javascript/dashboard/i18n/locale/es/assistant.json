@@ -903,7 +903,8 @@
       }
     },
     "CUSTOMERS": {
-      "SUBTITLE": "Atiende a tus clientes: entiende si es soporte, algo comercial o administrativo, contesta con tus fuentes y levanta su caso o lo pasa al equipo correcto.",
+      "SUBTITLE": "Atiende a tus clientes: da soporte técnico, cotiza, agenda citas y resuelve temas administrativos. Contesta con tus fuentes y, si hace falta, levanta su caso o lo pasa a tu equipo.",
+      "SUBTITLE_WORKSHOP": "Atiende a tus clientes: da soporte técnico, cotiza, agenda citas, resuelve temas administrativos y les dice cómo va su equipo en el taller. Contesta con tus fuentes y, si hace falta, levanta su caso o lo pasa a tu equipo.",
       "NAME_PLACEHOLDER": "p. ej. Clientes WhatsApp",
       "PAIR_HINT": "Una bandeja puede tener este agente y uno de «Atención a prospectos»: quien ya es cliente viene aquí y los demás van con el de prospectos.",
       "STEPS": {
@@ -930,6 +931,22 @@
         "follow": "Si deja de contestar, el plazo para que tu equipo le escriba y el recordatorio de las citas.",
         "quote": "Cuando el cliente pide una cotización en Comercial y ya se sabe qué productos y cuántos, la arma con los precios del Catálogo."
       },
+      "WORKSHOP": {
+        "status": "Contesta cómo va su equipo",
+        "status_HINT": "Etapa, fecha promesa, refacciones que se esperan, la liga de su orden y la de la cotización por autorizar (la autoriza él en la liga). Solo de los equipos de ese cliente.",
+        "booking": "Agenda su entrada al taller",
+        "booking_HINT": "Pide placa o serie, la falla y el kilometraje, da de alta el equipo si es nuevo y agenda la cita con eso anotado.",
+        "readings": "Anota el kilometraje u horas que le diga",
+        "readings_HINT": "Queda como una lectura del equipo y mueve los mantenimientos por uso.",
+        "warranty": "Revisa la garantía si dice que volvió a fallar",
+        "warranty_HINT": "Si el último trabajo sigue en garantía, deja una nota en esa orden y lo pasa a la persona del taller.",
+        "BOOKING_USERS": "Con quién se agenda la entrada",
+        "BOOKING_MINUTES": "Cuánto dura la cita (minutos)",
+        "PICKUP": "Para recoger su equipo (horario y dirección)",
+        "PICKUP_PLACEHOLDER": "p. ej. L-V de 9 a 18 h y sábados de 9 a 13 h, Av. Juárez 10. Si lo dejas vacío usa lo de «Tu empresa».",
+        "OVERDUE_HANDOFF": "Si la fecha promesa ya pasó, lo pasa a una persona del taller (no promete otra fecha)",
+        "ALWAYS": "Siempre: solo ve los equipos de quien escribe (una placa de otro cliente no da ningún dato) y nunca aprueba una cotización por el chat."
+      },
       "AREAS": {
         "support": {
           "TITLE": "Soporte",
@@ -946,6 +963,10 @@
         "other": {
           "TITLE": "Otra área",
           "ABOUT": "Algo más que atiende tu empresa (ponle nombre)."
+        },
+        "workshop": {
+          "TITLE": "Taller",
+          "ABOUT": "Su equipo en el taller: cómo va, si ya está, traerlo a servicio, su kilometraje o que volvió a fallar."
         }
       },
       "AREAS_NONE": "Prende al menos un área.",
@@ -1055,7 +1076,8 @@
           "support": "Ej. Antes de dar pasos, confirma que tiene la versión más reciente.",
           "sales": "Ej. Nunca ofrezcas descuentos; los precios ya incluyen IVA.",
           "admin": "Ej. Las facturas solo se corrigen dentro del mismo mes.",
-          "other": "Ej. Pide su número de pedido antes de pasarlo."
+          "other": "Ej. Pide su número de pedido antes de pasarlo.",
+          "workshop": "Ej. No des diagnósticos por chat: que lo revise el mecánico."
         },
         "HOURS": "Horario del área (opcional): de",
         "TO": "a",
