@@ -11,6 +11,8 @@
 class Api::V1::Accounts::FieldDispatchController < Api::V1::Accounts::BaseController
   DEFAULT_MINUTES = 60
 
+  include RequiresCapability
+  requires_capability :field
   before_action :check_dispatcher
 
   def show

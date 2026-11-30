@@ -107,6 +107,27 @@ export const routes = [
     component: () =>
       import('../../../views/gestorTickets/workshop/EquipmentTypes.vue'),
   },
+  // Plan-Organizador-Sectores F2 — Servicio › Obligaciones y Catálogos › Obligaciones.
+  {
+    path: frontendURL('accounts/:accountId/tickets/obligations'),
+    name: 'obligations_board',
+    meta: AGENT,
+    component: () => import('../../../views/obligations/ObligationsBoard.vue'),
+  },
+  // Plan-Organizador-Sectores F2 — Servicio › Pagos de clientes (C-PAGO-CLI).
+  {
+    path: frontendURL('accounts/:accountId/tickets/client-payments'),
+    name: 'client_payments',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/clientPayments/ClientPaymentsList.vue'),
+  },
+  {
+    path: frontendURL('accounts/:accountId/tickets/obligation-types'),
+    name: 'obligation_types',
+    meta: AGENT,
+    component: () => import('../../../views/obligations/ObligationTypes.vue'),
+  },
   // Presupuesto de ventas — Inicio › Presupuesto: avance y captura.
   {
     path: frontendURL('accounts/:accountId/tickets/budget'),

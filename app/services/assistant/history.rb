@@ -5,6 +5,8 @@
 # - Lo que se propuso y en qué quedó va entre corchetes («[Propuse task: … — confirmed]»).
 # - Las guías que se usaron en una respuesta también («[Guías: dali_telefono]»): así un «sí» o
 #   «ábrela» en el siguiente turno sabe cuál leer (antes pedía read_guide con el título y fallaba).
+# - Las personas del equipo que se encontraron («[Equipo: José Luis Pérez = user_id 12]»): «¿y la de hoy?» usa
+#   ese id sin volver a buscarlo (2026-11-30; antes lo buscaba otra vez y a veces no lo hallaba).
 # - Una pregunta que se quedó sin respuesta (falló o se cerró la ventana) se salta: si no, el
 #   modelo la contesta días después junto con la nueva.
 #
@@ -30,13 +32,14 @@ module Assistant::History
       "[Propuse #{p['type']}: #{p['labels'].to_h.values.compact.join(', ')} — #{p['status']}]"
     end
     guides = Array(message['guides'])
-    guides.any? ? [*proposals, "[Guías: #{guides.join(', ')}]"] : proposals
+    team = Array(message['team']).map { |p| "#{p['name']} = user_id #{p['id']}" }
+    [*proposals, (guides.any? ? "[Guías: #{guides.join(', ')}]" : nil), (team.any? ? "[Equipo: #{team.join('; ')}]" : nil)].compact
   end
 
   # Si el modelo copia al final los «Datos de esta plática» del prompt, o las notas de arriba
   # («[Guías: …]», «[Propuse …]»), se quitan (pasa con modelos chicos): el usuario no debe verlas.
   ECHO = /\n+[*_ ]*Datos de (?:la|esta) (?:conversaci[oó]n|pl[aá]tica)[*_ ]*:?.*\z/mi
-  NOTE = /^[ \t]*\[(?:Guías|Propuse)\b[^\]\n]*\][ \t]*$\n?/
+  NOTE = /^[ \t]*\[(?:Guías|Propuse|Equipo)\b[^\]\n]*\][ \t]*$\n?/
   # La firma corta de la última línea: «John, 2026-11-14, viendo: my_summary.» o
   # «John, sábado 14 de noviembre de 2026, 20:30. Estás viendo: mi resumen.»
   SIGNATURE = /\n+[^\n]{0,80}\b(?:viendo|pantalla)\s*:\s*[\p{L}_ ]{1,40}\.?[ \t]*\z/i

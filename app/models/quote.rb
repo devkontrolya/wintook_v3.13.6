@@ -87,6 +87,8 @@ class Quote < ApplicationRecord
   belongs_to :outcome_reason, class_name: 'CaseOutcomeReason', optional: true
   belongs_to :quote_format, optional: true # Cotizaciones › Formatos (sin él, el de por omisión)
   has_many :items, -> { order(:position, :id) }, class_name: 'QuoteItem', dependent: :destroy, inverse_of: :quote
+  # Plan-Organizador-Sectores F1.6 — cobro por hitos (anticipo, avances, finiquito).
+  has_many :milestones, -> { order(:position, :id) }, class_name: 'QuoteMilestone', dependent: :destroy, inverse_of: :quote
 
   has_secure_token :public_token
 

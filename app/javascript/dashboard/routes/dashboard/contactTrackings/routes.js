@@ -31,6 +31,16 @@ export const routes = [
     component: () => import('../../../views/readyAgents/CompanyVoice.vue'),
   },
   {
+    // Catálogos › Plantillas de seguimiento (las recetas del Seguimiento IA).
+    path: frontendURL(
+      'accounts/:accountId/tracking-dashboard/follow-up-templates'
+    ),
+    name: 'follow_up_presets',
+    meta: { permissions: ['administrator'] },
+    component: () =>
+      import('../../../views/readyAgents/FollowUpPresetsPage.vue'),
+  },
+  {
     // proyecto@contact_tracking — Agentes IA dentro del dashboard (reutiliza la vista de Settings)
     path: frontendURL('accounts/:accountId/tracking-dashboard/agents'),
     name: 'contact_trackings_agents',
@@ -111,6 +121,43 @@ export const routes = [
     name: 'collections',
     meta: { permissions: ['administrator'] },
     component: () => import('../../../views/collections/Index.vue'),
+  },
+  // Ventas › Horas por cobrar (Plan-Organizador-Sectores F1.3; el servidor pide Ventas o Administrador)
+  {
+    path: frontendURL('accounts/:accountId/billable-hours'),
+    name: 'billable_hours',
+    meta: { permissions: ['administrator', 'agent'] },
+    component: () => import('../../../views/billableHours/BillableHours.vue'),
+  },
+  // Informes › Calificaciones (Plan-Organizador-Sectores F1.5; el servidor pide Informes, Servicio o Administrador)
+  {
+    path: frontendURL('accounts/:accountId/case-ratings'),
+    name: 'case_ratings',
+    meta: { permissions: ['administrator', 'agent'] },
+    component: () => import('../../../views/caseRatings/CaseRatings.vue'),
+  },
+  // «Esta parte está apagada» (Plan-Organizador-Sectores §8): liga a una capacidad apagada (helper/routeCapabilities).
+  {
+    path: frontendURL('accounts/:accountId/apagado'),
+    name: 'capability_off',
+    meta: { permissions: ['administrator', 'agent'] },
+    component: () => import('../../../views/capabilityOff/CapabilityOff.vue'),
+  },
+  // Informes › Análisis de conversaciones (el servidor pide lo mismo que Mi negocio: administrador, Supervisor,
+  // Consulta o autorizados)
+  {
+    path: frontendURL('accounts/:accountId/conversation-analysis'),
+    name: 'conversation_analysis',
+    meta: { permissions: ['administrator', 'agent'] },
+    component: () =>
+      import('../../../views/conversationAnalysis/ConversationAnalysis.vue'),
+  },
+  // Informes › Rentabilidad (Plan-Organizador-Sectores F2 · C-RENTAB; el servidor pide Informes o Administrador)
+  {
+    path: frontendURL('accounts/:accountId/profitability'),
+    name: 'profitability',
+    meta: { permissions: ['administrator', 'agent'] },
+    component: () => import('../../../views/profitability/Profitability.vue'),
   },
   // Campaña con Vendedor IA (Motor 2.0): pantalla nueva (la 1.0 de arriba no cambia)
   {

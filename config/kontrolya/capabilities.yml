@@ -1,0 +1,177 @@
+# Catálogo de capacidades de Kontrolya (Plan-Organizador-Sectores, Fase 0). Cada una tiene su ficha en
+# docs/vault-tickets/implementacion/Capacidades-y-Giros.md (clave «code»). Lo que en qué sector es base u opcional
+# está en config/kontrolya/sectors.yml. El código pregunta Account#capability?(:clave), nunca qué sector es.
+#
+#   code     clave del registro (C-…); una capacidad puede juntar varias (el taller)
+#   status   ready (existe) · planned (se está haciendo: no se puede prender)
+#   depends  otras capacidades que necesita (al prenderla se prenden; si están apagadas, está apagada)
+#   flag     bandera de config/features.yml que la habilita (la prende Kontrolya en el súper administrador)
+#   general  true: es para todos (cotización, agenda, cobranza, clientes, informes, campañas…), va prendida en
+#            cualquier sector y no se apaga. Sin general es del sector: la prende o la recomienda sectors.yml
+#            (servicio y lo que dentro de cada área solo sirve a ciertos giros).
+#   sectors  dónde más sirve (solo informativo; lo que manda es sectors.yml)
+#
+# Las del núcleo (conversaciones, contactos, casos, tareas, Dali, agentes, campañas…) no están aquí: siempre van.
+catalog:
+  code: C-CAT
+  name: Catálogo de productos y servicios
+  about: Lo que vendes con precio, impuestos, retenciones y unidades.
+  status: ready
+  general: true
+quotes:
+  code: C-COT
+  name: Cotizaciones
+  about: Cotizaciones con formatos, PDF y liga para que el cliente autorice.
+  status: ready
+  general: true
+  depends: [catalog]
+quote_chat:
+  code: C-COT-CHAT
+  name: Cotizar en el chat
+  about: El agente de IA arma la cuenta del cliente en la conversación.
+  status: ready
+  general: true
+  depends: [quotes]
+appointments:
+  code: C-CITA
+  name: Citas de servicio
+  about: Los agentes agendan citas con la duración de cada servicio del catálogo.
+  status: ready
+  general: true
+field:
+  code: C-CAMPO
+  name: Trabajo en campo
+  about: Órdenes con visita, Agendar rutas, Mi ruta del técnico y reporte con firma.
+  status: ready
+maintenance:
+  code: C-MANT
+  name: Mantenimientos programados
+  about: Mantenimientos que se repiten por fecha o por uso del equipo.
+  status: ready
+contracts:
+  code: C-CONTR
+  name: Contratos y pólizas
+  about: Servicios recurrentes del cliente con fin, renovación automática y su producto del catálogo.
+  status: ready
+  general: true
+collections:
+  code: C-COBR
+  name: Cobranza
+  about: La cartera por cobrar (Excel o tu sistema administrativo) y su agente.
+  status: ready
+  general: true
+client_tasks:
+  code: C-TCLI
+  name: Tareas con el cliente y su portal
+  about: Pendientes que el cliente ve y contesta en su portal, con avisos y recordatorios.
+  status: ready
+  general: true
+portals:
+  code: C-PORT
+  name: Portal de servicio
+  about: La liga donde el cliente sigue su orden, ve el reporte y califica.
+  status: ready
+time:
+  code: C-TIEMPO
+  name: Tiempo dedicado
+  about: Cuánto tiempo se le dedica a cada tarea y caso.
+  status: ready
+  general: true
+projects:
+  code: C-PROY
+  name: Proyectos
+  about: Trabajo por fases con fecha objetivo, presupuesto y avance.
+  status: ready
+  flag: case_project
+events:
+  code: C-EVENT
+  name: Eventos
+  about: Quién confirmó y quién asistió, para hacerles campañas; captar en expos.
+  status: ready
+  general: true
+equipment:
+  code: C-EQUIPOS
+  name: Equipos del cliente
+  about: Los equipos de cada cliente con su tipo y sus campos (placa, serie, modelo).
+  status: ready
+workshop:
+  code: [C-RECEP, C-MEDIDOR, C-GARANT, C-PROMESA, C-REFAC, C-AG-TALLER]
+  name: Taller
+  about: Recibir equipos con hoja y fotos, kilometraje u horas, garantía, fecha promesa, refacciones y el agente del taller.
+  status: ready
+  depends: [equipment]
+# ── S1 Servicio técnico (Fase 1) ────────────────────────────────────────────────────────────
+renewals:
+  code: C-VENCE
+  name: Renovaciones
+  about: Avisos antes de que termine un contrato, oportunidad de renovación con su cotización y tarea al responsable.
+  status: ready
+  general: true
+  depends: [contracts, quotes]
+  sectors: [S2, S5, S6]
+included:
+  code: C-BOLSA
+  name: Lo incluido en la póliza
+  about: Horas, incidentes o visitas por periodo que se descuentan solas, con saldo y avisos.
+  status: ready
+  depends: [contracts]
+  sectors: [S2, S6]
+billable_hours:
+  code: C-HORAS-COBR
+  name: Horas cobrables
+  about: Tiempo que se cobra con tarifa por cliente, horas estimadas contra reales y reporte para cotizar.
+  status: ready
+  depends: [time, quotes]
+  sectors: [S2, S7]
+purchases:
+  code: C-COMPRAS
+  name: Pedido al proveedor
+  about: Lo que se pide al proveedor para una venta, con fecha estimada, aviso al cliente y margen.
+  status: ready
+  general: true
+  depends: [quotes]
+  sectors: [S3]
+case_survey:
+  code: C-ENCUESTA-CASO
+  name: Calificar al cerrar
+  about: Al cerrar un caso se le pide al cliente que califique el servicio; reporte por técnico, tipo y cliente.
+  status: ready
+  general: true
+  sectors: [S6]
+milestones:
+  code: C-HITOS
+  name: Cobro por hitos
+  about: Anticipo, avances y finiquito de una cotización ganada, con aviso de cobro al cliente.
+  status: ready
+  general: true
+  depends: [quotes]
+  sectors: [S7, S4]
+# ── S2 Servicios profesionales (Fase 2) ─────────────────────────────────────────────────────
+obligations:
+  code: C-OBLIG
+  name: Calendario de obligaciones
+  about: Las obligaciones de cada cliente (mensuales, anuales) con su tablero cliente × obligación.
+  status: ready
+client_documents:
+  code: C-DOCS-MES
+  name: Documentos del cliente
+  about: Lo que el cliente debe mandar cada mes o por trámite, con recordatorios y entrega en su portal.
+  status: ready
+  depends: [client_tasks]
+  sectors: [S4, S5]
+client_payments:
+  code: C-PAGO-CLI
+  name: Pagos del cliente
+  about: Pagos con fecha límite que el cliente marca como hechos subiendo su comprobante.
+  status: ready
+  general: true
+  depends: [client_tasks]
+  sectors: [S4, S5]
+profitability:
+  code: C-RENTAB
+  name: Rentabilidad por cliente
+  about: Lo que paga cada cliente contra las horas que se le dedican.
+  status: ready
+  general: true
+  depends: [time, contracts]
+  sectors: [S1]

@@ -2,7 +2,7 @@
 key: contratos
 title: Contratos (servicios recurrentes)
 areas: [clients, sales]
-keywords: [recordar vencimiento, recordatorio de pago, avisar que vence, contrato, estado del contrato, al corriente, terminado, suspendido, fin del plazo, equipo ligado, datos propios, monto, ver montos, contratos, nuevo contrato, servicio recurrente, iguala, monitoreo, licencia, poliza, membresia, renovar, renovacion automatica, se renueva solo, plazo, proximo cobro, registrar pago, pago vencido, por renovar, suspender, cancelar contrato, reactivar, precio especial, tipo de contrato, importar contratos, csv]
+keywords: [renovaciones, aviso de renovacion, dias de aviso, oportunidad de renovacion, cotizacion de renovacion, vence este mes, que vence este mes, lo incluido, horas incluidas, bolsa de horas, saldo de la poliza, cuantas horas le quedan, visitas incluidas, casos incluidos, poliza agotada, aviso al 80, recordar vencimiento, recordatorio de pago, avisar que vence, contrato, estado del contrato, al corriente, terminado, suspendido, fin del plazo, equipo ligado, datos propios, monto, ver montos, contratos, nuevo contrato, servicio recurrente, iguala, monitoreo, licencia, poliza, membresia, renovar, renovacion automatica, se renueva solo, plazo, proximo cobro, registrar pago, pago vencido, por renovar, suspender, cancelar contrato, reactivar, precio especial, tipo de contrato, importar contratos, csv]
 pages: [contracts, contact, organization, catalog, contract_types, commercial_settings]
 sources:
   - app/javascript/dashboard/views/contracts/*.vue
@@ -13,7 +13,10 @@ sources:
   - app/controllers/api/v1/accounts/contract_types_controller.rb
   - app/models/contract.rb
   - app/services/contracts/csv_import.rb
-reviewed: 2026-11-25
+  - app/services/contracts/renewals.rb
+  - app/services/contracts/included.rb
+  - app/models/contract_type.rb
+reviewed: 2026-11-29
 ---
 ## Para qué sirve
 Un contrato es lo que un cliente paga o renueva cada cierto tiempo: monitoreos, igualas, licencias, pólizas, membresías… Lleva cuánto se cobra, cada cuánto, el próximo cobro y el plazo.
@@ -52,11 +55,28 @@ Un contrato es lo que un cliente paga o renueva cada cierto tiempo: monitoreos, 
 3. Súbela con «Importar». El cliente se busca por correo o teléfono y el tipo por su nombre; si no existe, esa fila se reporta con su número y no se crea.
 4. Con la columna «id» se actualiza ese contrato en vez de crear otro.
 
+### Renovaciones automáticas
+Necesita la capacidad «Renovaciones» prendida en Ajustes › Tu empresa › Capacidades ([[tu_empresa]]).
+1. En Catálogos › Tipos de contrato abre el tipo. En «Renovaciones» pon los «Días de aviso antes del fin (separados por coma)» (por omisión 60, 30, 7).
+2. Elige qué pasa: «Crear una tarea al responsable en cada aviso», «Crear la oportunidad de renovación con su cotización» y «Mandarle la cotización al cliente por su conversación».
+3. Cada mañana, a los contratos activos con plazo que ya entran en un día de aviso: en el primer aviso se crea la oportunidad «Renovación: …» con su cotización (el producto del contrato con su precio de hoy y la cantidad; sin producto, el concepto y el precio del contrato) y se le manda al cliente por su conversación más reciente. En cada aviso le queda una tarea al «Responsable» (si no hay, al responsable del contacto o a un administrador).
+4. Cuando el cliente acepta la cotización (queda «Ganada»), el contrato se renueva solo: un plazo más. Si tenía precio especial y la cotización tiene un solo concepto, toma ese precio.
+5. En Clientes › Contratos, el botón «Vence este mes: N · $» filtra los que terminan su plazo este mes y dice cuánto suman. En cada contrato sale qué se hizo: «Renovación: ya se avisó al responsable», «cotización lista para mandar», «cotización enviada al cliente» o «Renovado con su cotización».
+6. No se repite: cada día de aviso se usa una vez por plazo; al renovarse empieza de cero.
+
+### Lo incluido en la póliza (horas, casos o visitas)
+Necesita la capacidad «Lo incluido en la póliza» prendida en Ajustes › Tu empresa.
+1. En el tipo de contrato, en «Lo incluido en la póliza»: «Qué incluye» (horas, casos o visitas), «Cuánto» y «Por» (mes o año). Cada contrato de ese tipo lo trae; en el contrato puedes ponerle otro o dejar «Lo de su tipo».
+2. Se descuenta solo con lo que se le trabaja al cliente (sus casos y los de su organización): las horas del tiempo dedicado (menos lo marcado como cobrable o interno), los casos de servicio que abre en el periodo, o las visitas hechas de sus órdenes. El periodo anual corre desde el aniversario del contrato.
+3. El saldo se ve en la lista de contratos («Le quedan 6 de 10 h de su póliza») y arriba del detalle de cada caso del cliente (ámbar al 80 %, rojo si ya se pasó).
+4. Al 80 % y al 100 % le queda una tarea al responsable («Póliza al 80 %…», «Póliza agotada…»), una vez por periodo. Lo que se pase se cobra aparte.
+5. El agente de Atención a clientes contesta «¿cuántas horas me quedan?» con el saldo de sus contratos. Ver [[agentes_atencion_clientes]].
+
 ### Recordarle al cliente que le vence
 Con una campaña con IA de tipo «Recordar o renovar» (Campañas › Agregar campaña): eliges de qué tipo de contrato (o todos) y cuántos días antes de que venza se le escribe (por omisión 7, 1 y el día). Toma la fecha del «Próximo cobro» de cada contrato; la campaña queda prendida y cada mañana entran los que ya les toca. La IA sabe qué le vence, cuándo y cuánto. Si dice que ya pagó, le queda una tarea al «Responsable» del contrato para verificarlo; el pago se registra aquí. Ver [[campanas_eventos]].
 
 ## Dudas frecuentes
-- ¿Qué significan los estados? «Al corriente»; «Por renovar» (el plazo termina en 30 días o menos); «Pago vencido» (ya pasó el próximo cobro); «Terminado» (se acabó el plazo y no se renueva solo); «Suspendido»; «Cancelado».
+- ¿Qué significan los estados? «Al corriente»; «Por renovar» (el plazo termina dentro del mayor día de aviso de su tipo; 60 días si no se configuró); «Pago vencido» (ya pasó el próximo cobro); «Terminado» (se acabó el plazo y no se renueva solo); «Suspendido»; «Cancelado».
 - ¿Cómo funciona «Se renueva solo»? El plazo se alarga cuando, al registrar un pago, el próximo cobro queda después del fin del plazo. No se renueva solo por la fecha: mientras tanto sale «Por renovar»; puedes usar «Renovar».
 - ¿Cuánto es el monto? Cantidad por precio por periodo.
 - ¿El contrato hace cliente a la organización? Sí, si está encendida la regla «Al dar de alta un contrato» (viene encendida).

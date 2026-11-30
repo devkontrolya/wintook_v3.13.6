@@ -394,12 +394,18 @@
     "ACCESS_ROLES": "Roles",
     "CONTRACTS": "Contratos",
     "CONTRACT_TYPES": "Tipos de contrato",
+    "OBLIGATION_TYPES": "Tipos de obligación",
+    "FOLLOW_UP_PRESETS": "Plantillas de seguimiento",
+    "OBLIGATIONS": "Obligaciones",
+    "CLIENT_PAYMENTS": "Pagos de clientes",
+    "PROFITABILITY": "Rentabilidad",
+    "CONVERSATION_ANALYSIS": "Análisis de conversaciones",
     "ORGANIZATIONS": "Organizaciones",
     "EVENTS": "Eventos",
     "CLIENTS_DASHBOARD": "Dashboard de clientes",
     "CATALOG": "Catálogo",
     "FIELD_ROUTE": "Mi ruta en campo",
-    "DISPATCH": "Agenda de técnicos",
+    "DISPATCH": "Agendar rutas",
     "QUOTES": "Cotizaciones",
     "AGENT_BOTS": "Bots",
     "AUDIT_LOGS": "Registros de Auditoría",
@@ -498,11 +504,14 @@
     "SUPPORT_PORTAL": "Portales",
     "INTERNAL_CHAT": "Chat interno",
     "COLLECTIONS": "Cobranza",
+    "BILLABLE_HOURS": "Horas por cobrar",
     "SHOW_MENU": "Mostrar el menú",
     "HIDE_MENU": "Ocultar el menú",
     "DEMO_KITS": "Demostraciones",
     "EQUIPMENT_TYPES": "Tipos de taller",
-    "WORKSHOP_RECEPTION": "Recibir equipo"
+    "WORKSHOP_RECEPTION": "Recibir equipo",
+    "BUSINESS_PROFILE": "Tu empresa",
+    "CASE_RATINGS": "Calificaciones"
   },
   "BILLING_SETTINGS": {
     "TITLE": "Facturación",
@@ -633,6 +642,60 @@
       "SAFE_HINT": "No lleva conversaciones, contactos, contraseñas, tokens de Google ni respuestas predefinidas; las personas van como lugares que se eligen al importar.",
       "BUTTON": "Descargar .json",
       "ERROR": "No se pudo exportar."
+    }
+  },
+  "BUSINESS_PROFILE": {
+    "HEADER": "Tu empresa",
+    "INTRO": "A qué se dedica tu empresa, qué partes de Kontrolya usas y cómo habla con tus clientes. Lo que apagues solo se oculta: no se borra nada.",
+    "LOADING": "Cargando…",
+    "SAVED": "Guardado.",
+    "SAVE_ERROR": "No se pudo guardar.",
+    "LOAD_ERROR": "No se pudo cargar.",
+    "CANCEL": "Cancelar",
+    "TABS": {
+      "sector": "A qué se dedica",
+      "capacidades": "Capacidades",
+      "voz": "Cómo habla tu empresa"
+    },
+    "SECTOR": {
+      "TITLE": "¿A qué se dedica tu empresa?",
+      "HINT": "Según lo que elijas, Kontrolya prende lo que más te sirve. Después puedes prender o apagar cada parte en «Capacidades».",
+      "CURRENT": "Tu sector",
+      "GIROS": "Por ejemplo: {list}",
+      "SAVED": "Sector guardado: el menú ya se acomodó.",
+      "REQUEST": "¿No encuentras tu tipo de negocio? Cuéntanos a qué se dedica tu empresa",
+      "REQUEST_PLACEHOLDER": "p. ej. Rentamos maquinaria para construcción",
+      "REQUEST_SEND": "Enviar a Kontrolya",
+      "REQUEST_SAVED": "Gracias: lo revisamos para armar tu sector.",
+      "BRINGS": "Con «{name}» tienes:",
+      "BRINGS_ALL": "Con «General» tienes todo lo de Kontrolya prendido.",
+      "BRINGS_NONE": "«{name}» usa lo que ya viene para todos; por ahora no suma nada más.",
+      "NEW": "Se suma",
+      "BASE": "Siempre prendida en este sector",
+      "KEEPS": "Lo que ya tienes prendido se queda. Si algo no lo usas, apágalo en «Capacidades».",
+      "PENDING": "Por confirmar",
+      "CHOOSE": "Elegir este sector",
+      "NOT_SAVED": "No se cambió el sector: falta dar clic en «Elegir este sector»."
+    },
+    "OFF": {
+      "TITLE": "Esta parte está apagada",
+      "NAMED": "«{name}» está apagada para tu empresa. Se prende en Ajustes › Tu empresa › Capacidades; no se borró nada.",
+      "GENERIC": "Esta parte de Kontrolya está apagada para tu empresa. No se borró nada.",
+      "TURN_ON": "Prenderla en Tu empresa",
+      "ASK_ADMIN": "Pídele a un administrador que la prenda en Ajustes › Tu empresa › Capacidades."
+    },
+    "CAPS": {
+      "GENERAL": "Incluidas para todos",
+      "GENERAL_HINT": "Van prendidas en cualquier sector: cotización, agenda, cobranza, clientes, informes y campañas.",
+      "DEPENDS": "Necesita: {list}",
+      "BASE": "Siempre prendida en tu sector.",
+      "LOCKED": "Se activa con Kontrolya: escríbenos para prenderla.",
+      "COMPANY": "La cambiaste tú.",
+      "RESET": "Volver a lo de tu sector",
+      "HINT": "Tu sector: {sector}. Al prender una se prenden también las que necesita; apagar solo oculta, no borra nada.",
+      "CUSTOM": "Personaliza tu cuenta",
+      "CUSTOM_HINT": "Palomeadas las que tienes prendidas. Marca o desmarca las que quieras; las de tu sector vienen marcadas.",
+      "FROM_SECTOR": "De tu sector"
     }
   }
 }

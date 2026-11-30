@@ -53,6 +53,11 @@ import bulkTrackingAssign from './bulkTrackingAssign.json'; // proyecto@bulk_tra
 import trackingCampaigns from './trackingCampaigns.json'; // @campanas_vendedor
 import campaigns2 from './campaigns2.json'; // Campaña con Vendedor IA (Motor 2.0)
 import collections from './collections.json'; // Cobranza
+import billableHours from './billableHours.json'; // Horas por cobrar (F1.3)
+import purchasesMilestones from './purchasesMilestones.json'; // Pedidos al proveedor y cobro por hitos (F1.4, F1.6)
+import caseRatings from './caseRatings.json'; // Calificaciones (F1.5)
+import obligations from './obligations.json'; // Obligaciones y documentos del cliente (F2)
+import clientPayments from './clientPayments.json'; // Pagos del cliente y rentabilidad (F2)
 import trackingAssistant from './trackingAssistant.json'; // proyecto@asistente_agentes_ia
 import whatsappCalls from './whatsappCalls.json'; // diag/llamadas_whatsapp
 import whatsappHealth from './whatsappHealth.json'; // diag/waba
@@ -112,6 +117,11 @@ export default {
   ...trackingCampaigns, // @campanas_vendedor
   ...campaigns2, // Campaña con Vendedor IA (Motor 2.0)
   ...collections, // Cobranza
+  ...billableHours, // Horas por cobrar (F1.3)
+  ...purchasesMilestones, // Pedidos al proveedor y cobro por hitos (F1.4, F1.6)
+  ...caseRatings, // Calificaciones (F1.5)
+  ...obligations, // Obligaciones y documentos del cliente (F2)
+  ...clientPayments, // Pagos del cliente y rentabilidad (F2)
   ...trackingAssistant, // proyecto@asistente_agentes_ia
   ...whatsappCalls, // diag/llamadas_whatsapp
   ...whatsappHealth, // diag/waba

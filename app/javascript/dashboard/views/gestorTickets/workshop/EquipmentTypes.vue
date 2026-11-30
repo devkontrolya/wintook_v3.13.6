@@ -142,6 +142,19 @@ export default {
         >
           {{ `${t('SETUP.RECEIVE')} →` }}
         </router-link>
+        <!-- El agente de IA del taller vive en Atención a clientes (paso «Taller») -->
+        <p v-if="workshop" class="m-0 mt-3 text-xs text-slate-500">
+          {{ t('SETUP.AI_AGENT') }}
+          <router-link
+            class="text-woot-600"
+            :to="{
+              name: 'ready_agents',
+              query: { kind: 'customers', step: 'workshop' },
+            }"
+          >
+            {{ `${t('SETUP.AI_AGENT_LINK')} →` }}
+          </router-link>
+        </p>
       </section>
 
       <!-- Plantillas: el usuario agrega las que use -->

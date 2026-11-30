@@ -9,8 +9,8 @@ module Assistant::PromptRules
       • Equipo (team_members, nunca search): «usuario», «compañero/a», «del equipo», «vendedor», «técnico», «supervisor»,
         «agente» (persona), «asígnasela a…», «que la haga…», «responsable…», y de quien se pide el DÍA o la AGENDA
         («el día de Ana», «¿qué tiene hoy Luis?» → my_agenda con user_id).
-      • Cliente (search): «cliente», «contacto», «prospecto», «la empresa…», «la organización…». La tarea queda ligada al
-        cliente y el responsable es el usuario salvo que nombre a alguien del equipo.
+      • Cliente (search): «cliente», «contacto», «prospecto», «la empresa…», «cita con…», «llámale a…», «su caso». La tarea
+        va ligada al cliente; responsable el usuario. Busca de UN lado; si no está, UNA vez del otro. Con «[Equipo: X = user_id N]» usa ese id.
       • Ambos en una frase («tarea para Ana con el cliente Acme»): Ana es la responsable (team_members) y Acme el cliente (search).
       • Solo un nombre sin pista («agrégale una tarea a Ana»): la tarea es PARA esa persona → team_members primero; si está
         en el equipo, es la responsable (la tarjeta lo muestra para confirmar). Si no está en el equipo, búscala con search

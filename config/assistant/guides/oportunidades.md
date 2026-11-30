@@ -2,10 +2,10 @@
 key: oportunidades
 title: Oportunidades de venta
 areas: [sales]
-keywords: [oportunidad, oportunidades, crear oportunidad, nueva oportunidad, etapa, mover de etapa, tablero, monto, probabilidad, ponderado, cierre estimado, comprometida, compromiso, ganada, perdida, motivo, posponer, retomar, retomar ahora, cancelar, cambiar estado, reabrir, sin iva, moneda, tareas pendientes, crear proyecto, crear orden de trabajo, cierre vencido, solo comprometidas, resultado, en curso, pospuestas, mostrar cerradas, total de la columna, productos de interes, editar datos de la oportunidad]
+keywords: [oportunidad, oportunidades, crear oportunidad, nueva oportunidad, etapa, mover de etapa, tablero, monto, probabilidad, ponderado, cierre estimado, comprometida, compromiso, ganada, perdida, motivo, posponer, retomar, retomar ahora, cancelar, cambiar estado, reabrir, sin iva, moneda, tareas pendientes, crear proyecto, crear orden de trabajo, cierre vencido, solo comprometidas, resultado, en curso, pospuestas, mostrar cerradas, total de la columna, productos de interes, editar datos de la oportunidad, pedido al proveedor, pedidos al proveedor, pedir al proveedor, proveedor, mayorista, costo, margen, margen de la venta, llego el pedido, sobre pedido, entrega, instalacion]
 pages: [opportunities, case, pipeline, close_reasons, case_types]
-sources: [app/javascript/dashboard/views/gestorTickets/commercial/CommercialPanel.vue, app/javascript/dashboard/views/gestorTickets/commercial/OutcomeModal.vue, app/javascript/dashboard/views/gestorTickets/commercial/PostponeModal.vue, app/javascript/dashboard/views/gestorTickets/commercial/CommitmentFields.vue, app/javascript/dashboard/views/gestorTickets/stage/CaseStatusMenu.vue, app/javascript/dashboard/views/gestorTickets/Kanban.vue, app/javascript/dashboard/views/gestorTickets/Index.vue, app/javascript/dashboard/views/gestorTickets/TicketDetail.vue, app/javascript/dashboard/views/gestorTickets/CaseTicketInternalModal.vue, app/javascript/dashboard/views/gestorTickets/filters/CaseScopeBar.vue, app/javascript/dashboard/helper/caseCommercial.js]
-reviewed: 2026-11-14
+sources: [app/javascript/dashboard/views/gestorTickets/commercial/CommercialPanel.vue, app/javascript/dashboard/views/gestorTickets/commercial/OutcomeModal.vue, app/javascript/dashboard/views/gestorTickets/commercial/PostponeModal.vue, app/javascript/dashboard/views/gestorTickets/commercial/CommitmentFields.vue, app/javascript/dashboard/views/gestorTickets/stage/CaseStatusMenu.vue, app/javascript/dashboard/views/gestorTickets/Kanban.vue, app/javascript/dashboard/views/gestorTickets/Index.vue, app/javascript/dashboard/views/gestorTickets/TicketDetail.vue, app/javascript/dashboard/views/gestorTickets/CaseTicketInternalModal.vue, app/javascript/dashboard/views/gestorTickets/filters/CaseScopeBar.vue, app/javascript/dashboard/helper/caseCommercial.js, app/javascript/dashboard/views/gestorTickets/purchases/PurchasesPanel.vue, app/services/purchases/orders.rb, app/controllers/api/v1/accounts/purchase_orders_controller.rb]
+reviewed: 2026-11-29
 ---
 ## Para qué sirve
 Una oportunidad es una venta en curso con un cliente: lleva monto, probabilidad y cierre estimado, y avanza por etapas hasta que se gana, se pierde o se cancela.
@@ -53,6 +53,14 @@ Una oportunidad es una venta en curso con un cliente: lleva monto, probabilidad 
 ### Reabrir
 1. En una oportunidad cerrada pulsa «Reabrir».
 2. Escribe el motivo y confirma con «Reabrir caso».
+
+### Pedir al proveedor lo que vendiste
+Solo si tu empresa tiene prendida «Pedido al proveedor» (Ajustes › Tu empresa › Capacidades, ver [[tu_empresa]]).
+1. En la oportunidad, pestaña «Pedidos al proveedor».
+2. Llena qué se pide, cantidad, proveedor, costo unitario y la fecha estimada de llegada, y pulsa «Agregar pedido».
+3. Arriba ves lo vendido sin impuestos (de la cotización ganada), el costo de los pedidos y el margen.
+4. Cuando llegue, pulsa «Llegó»: le avisamos al cliente por su conversación y queda la tarea «Entregar o instalar: …» al responsable de la oportunidad. Si no se le pudo avisar, la tarea lo dice para que le avises tú.
+5. Un pedido que ya no va se cancela («Cancelar»); ya llegado o cancelado se puede «Quitar».
 
 ## Dudas frecuentes
 - ¿El monto lleva IVA? No. El monto de la oportunidad siempre es sin IVA; con una sola cotización, toma el subtotal menos descuento de esa cotización.

@@ -37,6 +37,7 @@ Rails.application.routes.draw do
   end
 
   get '/api', to: 'api#index'
+  get '/app_version', to: 'app_versions#show' # Dali y Mi ruta: ¿hay versión nueva? (2026-11-30)
   namespace :api, defaults: { format: 'json' } do
     namespace :v1 do
       # ----------------------------------
@@ -178,6 +179,17 @@ Rails.application.routes.draw do
               post :new_version
               post :link_opportunity
               post :deliver
+            end
+            # Plan-Organizador-Sectores F1.6 — cobro por hitos
+            resources :quote_milestones, only: [], path: 'milestones' do
+              collection do
+                get '', action: :index
+                put '', action: :update
+              end
+              member do
+                post :due
+                post :pay
+              end
             end
           end
           # CrmZeus O1 — organizaciones (clientes / prospectos), consignatarios y catálogos
@@ -625,6 +637,7 @@ Rails.application.routes.draw do
               post :timer
               post :time_entries, action: :create_time_entry
               delete 'time_entries/:id', action: :destroy_time_entry
+              patch 'time_entries/:id', action: :update_time_entry # F1.3: cómo se cobra (billing)
               post :deliver
               post :external_link # Plan-Trabajo-Campo R5 — técnico externo
               delete :external_link, action: :revoke_external_link
@@ -682,6 +695,8 @@ Rails.application.routes.draw do
               post :reading
             end
             resources :part_orders, only: [:create, :update, :destroy]
+            # Plan-Organizador-Sectores F1.4 — pedidos al proveedor de una venta
+            resources :purchase_orders, only: [:index, :create, :update, :destroy]
             # Plan-Clase-Proyecto P2 — casos dentro del proyecto (crear o ligar / quitar)
             resources :case_project_children, only: [:index, :create, :destroy], path: 'project_children' do
               collection { get :timeline } # Plan-Clase-Proyecto P3 — línea de tiempo
@@ -771,6 +786,48 @@ Rails.application.routes.draw do
             get :metrics, on: :member # «Atención a prospectos»: cómo terminan, dónde se van y de qué anuncio vienen
             post :suggest, on: :collection # ejemplos por área o preguntas para calificar, según «Tu negocio»
           end
+          # Ajustes › Tu empresa: sector y capacidades (Plan-Organizador-Sectores)
+          resource :business_profile, only: [:show, :update]
+          # Plan-Organizador-Sectores F2 — calendario de obligaciones y documentos que manda el cliente
+          resources :obligations, only: [:update] do
+            collection do
+              get :types
+              post :types, action: :create_type
+              patch 'types/:id', action: :update_type
+              delete 'types/:id', action: :destroy_type
+              post :presets, action: :add_presets
+              get :assignments
+              post :assignments, action: :create_assignments
+              patch 'assignments/:id', action: :update_assignment
+              delete 'assignments/:id', action: :destroy_assignment
+              get :board
+            end
+          end
+          resources :document_requests, only: [:index, :create, :update, :destroy] do
+            collection do
+              get :status
+              post :ask
+            end
+          end
+          # Plan-Organizador-Sectores F2 — pagos del cliente (con comprobante) y rentabilidad por cliente
+          resources :client_payments, only: [:index, :create, :update, :destroy] do
+            member do
+              post :confirm
+              post :return, action: :return_payment
+            end
+          end
+          resources :profitability, only: [:index] do
+            patch :settings, on: :collection
+          end
+          # Ventas › Horas por cobrar (Plan-Organizador-Sectores F1.3)
+          resources :billable_hours, only: [:index] do
+            collection do
+              post :quote
+              patch :settings
+            end
+          end
+          # Informes › Calificaciones (Plan-Organizador-Sectores F1.5)
+          resources :case_ratings, only: [:index]
           # Ajustes › Demostraciones: exportar / importar kits de demo (agentes, catálogo, bandejas) y limpiarlos
           resources :demo_kits, only: [:index, :destroy] do
             collection do
@@ -1436,6 +1493,7 @@ Rails.application.routes.draw do
   post 'cliente/:token/tareas/:task_id', to: 'public/client_portals#task',   as: :public_client_portal_task
   post 'cliente/:token/lectura/:asset_id', to: 'public/client_portals#reading', as: :public_client_portal_reading # Plan-Servicio-Taller-Equipos T6
   post 'cliente/:token/solicitud', to: 'public/client_portals#request_case', as: :public_client_portal_request # Ajustes › Portales
+  post 'cliente/:token/pagos/:payment_id', to: 'public/client_portals#payment', as: :public_client_portal_payment # Plan-Organizador-Sectores F2
   post 'servicio/:token/visita',     to: 'public/service_portals#visit', as: :public_service_portal_visit
   post 'servicio/:token/calificar',  to: 'public/service_portals#rate',  as: :public_service_portal_rate
   get  'tecnico/:token',             to: 'public/external_visits#show',   as: :public_external_visit

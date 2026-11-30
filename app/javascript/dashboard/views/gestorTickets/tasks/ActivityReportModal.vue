@@ -16,13 +16,14 @@ import TaskOutcomesAPI from 'dashboard/api/taskOutcomes';
 import TaskReportsAPI from 'dashboard/api/taskReports';
 import OrganizationContactFields from 'dashboard/views/organizations/OrganizationContactFields.vue';
 import TimeSpentField from './TimeSpentField.vue';
+import BillingChoice from './BillingChoice.vue';
 
 const MAX_FILES = 5;
 const T = 'ACTIVITY_REPORT';
 
 export default {
   name: 'ActivityReportModal',
-  components: { OrganizationContactFields, TimeSpentField },
+  components: { OrganizationContactFields, TimeSpentField, BillingChoice },
   props: {
     show: { type: Boolean, default: false },
     // «Reportar avance» desde una tarea: { id, title, sequence, case_ticket_id, case_folio }.
@@ -40,6 +41,7 @@ export default {
       files: [],
       minutes: null,
       minutesRequired: true,
+      billing: null, // F1.3 horas cobrables (null = por omisión, lo decide el servidor)
       contact: null,
       organization: null,
       caseId: '',
@@ -90,6 +92,7 @@ export default {
       this.outcomeId = '';
       this.files = [];
       this.minutes = null;
+      this.billing = null;
       this.contact = null;
       this.organization = null;
       this.taskId = '';
@@ -197,6 +200,7 @@ export default {
           outcomeId: this.outcomeId,
           files: this.files,
           minutes: this.minutes,
+          billing: this.billing,
           caseId: this.caseId,
           contactId: this.contact?.id,
           organizationId: this.organization?.id,
@@ -220,6 +224,7 @@ export default {
         outcomeId: this.outcomeId,
         files: this.files,
         minutes: this.minutes,
+        billing: this.billing,
       });
       useAlert(this.t('PROGRESS_SUCCESS'));
       this.$emitter.emit('taskReportsChanged', {
@@ -291,6 +296,7 @@ export default {
         </label>
       </div>
       <TimeSpentField v-model="minutes" :required="minutesRequired" />
+      <BillingChoice v-if="minutes" v-model="billing" />
       <template v-if="!task">
         <OrganizationContactFields
           v-model="contact"

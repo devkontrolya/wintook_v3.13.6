@@ -39,6 +39,9 @@ class PartOrder < ApplicationRecord
   belongs_to :case_ticket
   belongs_to :catalog_item, optional: true
   belongs_to :user, optional: true
+  # Plan-Organizador-Sectores F1.4 — pedido al proveedor de una venta: la cotización ganada y la tarea de entrega.
+  belongs_to :quote, optional: true
+  belongs_to :delivery_task, class_name: 'CaseTask', optional: true
 
   enum status: { ordered: 0, arrived: 1, cancelled: 2 }
 

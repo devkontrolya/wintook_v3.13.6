@@ -56,6 +56,36 @@
   </section>
 <% end %>
 
+<%# Plan-Organizador-Sectores F2 · C-PAGO-CLI — sus pagos: lo que le compartimos y «Ya pagué» con su comprobante %>
+<% if @snapshot.payments.any? %>
+  <section id="pagos" class="p-4 mt-6 bg-white shadow-sm rounded-xl">
+    <h2 class="m-0 text-base font-semibold"><%= t('client_payments.portal.title') %></h2>
+    <p class="m-0 mt-1 text-sm text-slate-600"><%= t('client_payments.portal.hint') %></p>
+    <% @snapshot.payments.each do |payment| %>
+      <% state = payment.state %>
+      <div class="py-3 mt-2 border-t border-slate-100">
+        <p class="m-0 text-sm font-medium"><%= payment.concept %>
+          <% if payment.amount %><span class="text-slate-600">· <%= number_to_currency(payment.amount, unit: '$', precision: 2) %> <%= payment.currency %></span><% end %>
+        </p>
+        <p class="m-0 mt-1 text-xs <%= state == 'overdue' ? 'text-red-700' : 'text-slate-500' %>">
+          <%= t("client_payments.portal.state.#{state}", date: l(payment.due_on, format: '%d/%m/%Y')) %>
+        </p>
+        <% if payment.note.present? %><p class="m-0 mt-1 text-sm whitespace-pre-line text-slate-700"><%= payment.note %></p><% end %>
+        <% if payment.attachment.attached? %>
+          <a href="<%= rails_blob_path(payment.attachment, disposition: 'attachment') %>" class="inline-block mt-1 text-sm text-indigo-700 underline"><%= t('client_payments.portal.download', name: payment.attachment.filename) %></a>
+        <% end %>
+        <% if payment.status == 'pending' %>
+          <form action="<%= public_client_portal_payment_path(params[:token], payment.id) %>" method="post" enctype="multipart/form-data" class="flex flex-wrap items-center gap-2 mt-2">
+            <input type="file" name="file" required class="text-sm" />
+            <input name="content" maxlength="500" placeholder="<%= t('client_payments.portal.comment') %>" class="flex-1 px-2 py-1 text-sm border rounded-md border-slate-300" />
+            <button class="px-3 py-1 text-sm font-semibold text-white bg-indigo-600 rounded-md"><%= t('client_payments.portal.paid') %></button>
+          </form>
+        <% end %>
+      </div>
+    <% end %>
+  </section>
+<% end %>
+
 <section class="mt-6">
   <h2 class="m-0 text-lg font-semibold"><%= t('client_portal.needs_title') %></h2>
   <% needs = @snapshot.needs %>

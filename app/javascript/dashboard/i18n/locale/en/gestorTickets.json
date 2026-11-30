@@ -167,6 +167,13 @@
     },
     "SERVICE_REPORT": "View service report",
     "ARRIVAL": "Arrived",
+    "BILLING": {
+      "LABEL": "How is this time charged?",
+      "INCLUDED": "Included in the plan",
+      "BILLABLE": "Billable",
+      "INTERNAL": "Internal",
+      "AUTO": "If you don't choose: included if the customer has hours in a contract; otherwise billable (no customer: internal)."
+    },
     "MINUTES": {
       "LABEL": "Time spent",
       "OPTIONAL": "(optional)",
@@ -2710,7 +2717,8 @@
         "CHILDREN": "Cases done",
         "MILESTONES": "Milestones done",
         "HOURS": "Actual hours / budget",
-        "MANUAL_HINT": "While the project has no cases or milestones, progress is entered by hand."
+        "MANUAL_HINT": "While the project has no cases or milestones, progress is entered by hand.",
+        "ESTIMATED_HOURS": "Estimated hours (its cases)"
       },
       "FIELDS": {
         "START": "Start",
@@ -2985,7 +2993,22 @@
         "lost_sales": "Missed sales (no opportunity)",
         "upset": "Upset customers",
         "DISCLAIMER": "Dali-generated from a sample; review the conversations before acting.",
-        "ERROR": "Could not analyze."
+        "ERROR": "Could not analyze.",
+        "PAGE_TITLE": "Conversation analysis",
+        "PERIOD_LABEL": "Period",
+        "PERIODS": {
+          "7d": "Last 7 days",
+          "30d": "Last 30 days",
+          "month": "This month",
+          "last_month": "Last month"
+        },
+        "RUN": "Analyze",
+        "RUN_AGAIN": "Analyze again",
+        "CHANGED": "You changed the period or sample: analyze again.",
+        "NOT_YET": "Choose the period and click «Analyze».",
+        "RUNNING": "Dali is reading the conversations… it may take up to a minute.",
+        "LINK": "See the conversation analysis with Dali",
+        "LINK_HINT": "What your customers talk about, repeated complaints, missed sales and upset customers (Reports)."
       }
     },
     "ACTIVITY": {
@@ -3129,7 +3152,7 @@
     },
     "BACK_TO": {
       "METRICS": "Back to metrics",
-      "DISPATCH": "Back to Technician schedule",
+      "DISPATCH": "Back to Route planning",
       "QUOTE": "Back to the quote",
       "CASE": "Back to the case",
       "CONVERSATION": "Back to the conversation",
@@ -3659,8 +3682,12 @@
       "REQUIRE_CONFORMITY": "Requires the receiver's conformity to complete",
       "DELIVERY": "Report to the customer",
       "DELIVERY_AUTO": "Send automatically when completed",
-      "DELIVERY_REVIEW": "Review before sending"
+      "DELIVERY_REVIEW": "Review before sending",
+      "ASK_RATING": "Ask the customer for a rating when closed",
+      "SURVEY_TITLE": "When closed",
+      "ASK_RATING_HINT": "When the case is resolved or closed the customer gets a link to rate it from 1 to 5 (Reports › Ratings)."
     },
+    "BILLING_NONE": "Not set (counts as included)",
     "ASSET": "Equipment",
     "NO_ASSET": "No equipment",
     "FROM_PLAN": "From maintenance “{title}”"
@@ -3676,9 +3703,9 @@
     "NEXT_DAY": "Next day",
     "EMPTY": "No visits this day.",
     "EMPTY_OTHER": "No visits this day.",
-    "WHO_ASSIGNS": "Your visits are assigned by your coordinator in Service › Technician schedule.",
+    "WHO_ASSIGNS": "Your visits are assigned by your coordinator in Service › Route planning.",
     "ROUTE_OF": "{name}'s field route: how they see their day on their phone.",
-    "BACK_TO_SCHEDULE": "Back to Technician schedule",
+    "BACK_TO_SCHEDULE": "Back to Route planning",
     "LOADING": "Loading…",
     "STATES": {
       "pending": "To visit",
@@ -3785,7 +3812,7 @@
     "AREA_ALL": "Everyone",
     "AREA_SERVICE": "Support",
     "AREA_SALES": "Sales",
-    "TITLE": "Technician schedule",
+    "TITLE": "Route planning",
     "HELP": "Each technician's day: who goes where and when. Drag an order to their column to schedule the visit.",
     "UNSCHEDULED": "To schedule",
     "UNASSIGNED": "Visits without technician",
@@ -3876,7 +3903,7 @@
       "UNIT": "Unit",
       "NEXT_DUE": "Next date",
       "ASSIGNEE": "Technician",
-      "NO_ASSIGNEE": "No technician (assign in Technician schedule)",
+      "NO_ASSIGNEE": "No technician (assign in Route planning)",
       "LEAD_DAYS": "Days ahead",
       "NOTIFY": "Notify the customer when the order is created",
       "ACTIVE": "Active",
@@ -4035,7 +4062,9 @@
       "ADDED": "Added",
       "BUTTON": "Turn shop on",
       "DONE": "Shop on: {type}",
-      "RECEIVE": "Receive equipment"
+      "RECEIVE": "Receive equipment",
+      "AI_AGENT": "So your customers can ask on WhatsApp how their equipment is going, book a drop-off or report a warranty issue, set it up in the Customer care agent.",
+      "AI_AGENT_LINK": "Ready agents › Customer care"
     },
     "RECEPTION": {
       "TITLE": "Receive equipment",

@@ -15,6 +15,7 @@ if resource.custom_attributes.present?
 end
 json.domain @account.domain
 json.features @account.enabled_features
+json.capabilities @account.capabilities.enabled # Plan-Organizador-Sectores
 json.internal_chat_enabled @account.internal_chat_enabled # feat/chat_interno
 json.brand do # feat/apariencia B1
   json.tint @account.brand_tint

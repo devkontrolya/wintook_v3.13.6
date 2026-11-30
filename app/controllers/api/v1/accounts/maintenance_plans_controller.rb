@@ -7,6 +7,9 @@ class Api::V1::Accounts::MaintenancePlansController < Api::V1::Accounts::BaseCon
   FIELDS = %i[contact_id organization_id customer_asset_id case_type_id assignee_id title every unit next_due_on lead_days
               notify_customer active notes every_usage].freeze
 
+  include RequiresCapability
+  # La lista se deja: la ficha del contacto la muestra junto a sus equipos.
+  requires_capability :maintenance, except: :index
   before_action :check_access
   before_action :check_writable, except: %i[index]
   before_action :set_plan, only: %i[update destroy generate]

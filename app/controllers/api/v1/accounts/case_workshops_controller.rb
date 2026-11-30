@@ -4,6 +4,8 @@
 #                                                     refacciones, margen, garantía y si viene en garantía
 #   POST  /case_tickets/:case_ticket_id/workshop/reading   { value } una lectura del medidor (manual)
 class Api::V1::Accounts::CaseWorkshopsController < Api::V1::Accounts::BaseController
+  include RequiresCapability
+  requires_capability :workshop
   before_action :set_order
 
   def show

@@ -49,7 +49,7 @@ class Motor2::Functions::CustomerOutcomes
 
   def handed_off(reason)
     area = @tracking.motor2_state.to_h['handoff_area']
-    title = @function.area(area)&.dig('title')
+    title = @function.area(area)&.dig('title') # «Taller» también es un área (Motor2::Functions::CustomerWorkshop)
     note(["Pasa a una persona#{" (#{title})" if title}: #{reason}", pending_text].compact_blank.join("\n"))
     assign(@function.handoff_target(area))
     Motor2::AttendClock.start(@tracking, @conversation, @function) # si nadie le escribe a tiempo, aviso y escala

@@ -3,7 +3,7 @@ key: informes
 title: Informes y dashboards
 areas: [reports]
 keywords: [informe, informes, reporte, reportes, dashboard, dashboards, metricas, estadisticas, resumen del negocio, mi negocio, dashboard de ventas, dashboard de servicio, dashboard de clientes, dashboard de campanas, en vivo, por usuario, por agente, por equipo, por bandeja, por etiqueta, csat, satisfaccion, encuesta, calificacion, bot, tiempo de respuesta, tiempo de primera respuesta, tiempo de resolucion, tiempo de espera del cliente, resoluciones, transferencias, notificaciones, descargar, descargar informe, csv, exportar informe, horas laborales, agrupar por, duracion, periodo, rango de fechas, trafico de conversaciones, mapa de calor, desatendidas, no asignadas, estado del usuario, explicame la semana, analisis de conversaciones, lo que necesita tu atencion, quien esta vendiendo, metricas de soporte, metricas de ordenes, metricas de proyectos, sla vencidos, cumplimiento sla]
-pages: [reports, reports_live, reports_conversations, reports_agents, reports_inboxes, reports_labels, reports_teams, reports_bot, reports_csat, business_summary_report, business_summary, business_summary_access, service_dashboard, pipeline, clients_dashboard, my_summary]
+pages: [conversation_analysis, reports, reports_live, reports_conversations, reports_agents, reports_inboxes, reports_labels, reports_teams, reports_bot, reports_csat, business_summary_report, business_summary, business_summary_access, service_dashboard, pipeline, clients_dashboard, my_summary]
 sources:
   - app/javascript/dashboard/routes/dashboard/settings/reports/*.vue
   - app/javascript/dashboard/routes/dashboard/settings/reports/reports.routes.js
@@ -19,7 +19,7 @@ sources:
   - app/builders/v2/reports/cases/business_summary_builder.rb
   - app/policies/report_policy.rb
   - app/models/case_setting.rb
-reviewed: 2026-11-25
+reviewed: 2026-11-30
 ---
 ## Para qué sirve
 Informes junta en un solo menú la foto del negocio, los dashboards de cada área y el detalle de cómo se atienden las conversaciones.
@@ -29,6 +29,7 @@ En el menú Informes, en este orden:
 - Resumen del negocio: la foto de toda la empresa. Es la misma pantalla que Inicio › Mi negocio.
 - Dashboard de ventas: cómo van las oportunidades (es el mismo «Dashboard» de Ventas › Oportunidades).
 - Dashboard de servicio: los casos de servicio (el mismo «Dashboard» de Servicio › Casos). Abre la última clase de servicio que usaste (Soporte, si no has usado otra).
+- Calificaciones (solo con la capacidad «Calificar al cerrar»): lo que calificaron los clientes al cerrar sus casos. Detalle en la guía [[calificaciones]].
 - Dashboard de clientes: prospectos y clientes.
 - Dashboard de campañas: los seguimientos de los Agentes IA (el mismo de Campañas › Dashboard).
 - Conversaciones (se despliega): En vivo, Conversaciones, Por usuario, Por equipo, Por bandeja, Por etiqueta, Satisfacción (CSAT) y Bot.
@@ -59,8 +60,15 @@ Al pulsar Informes en el menú principal se abre En vivo. Los dashboards de vent
 4. «Explícame la semana»: Dali te cuenta cómo va el negocio en tres partes, «Va bien», «Preocupa» y «Hoy haría», solo con las cifras de la pantalla. «Volver a explicar» lo rehace.
 5. Bloques por área, solo de las clases de caso que usa tu empresa: «Ventas · ¿cuánto vendimos y cuánto entra?» (Vendido, Tasa de cierre, Entra esta semana, Entra este mes, En juego), «Soporte · ¿estamos atendiendo bien?» (Casos abiertos, SLA vencido, Primera respuesta, Satisfacción), «Órdenes de trabajo · ¿cumplimos en campo?» (Órdenes abiertas, Visitas vencidas, Terminadas a tiempo, Esperando conformidad) y «Proyectos · ¿van a tiempo?» (Proyectos abiertos, Atrasados, En riesgo, Sobre presupuesto). «Ver los números →» abre el dashboard de esa área.
 6. «Conversaciones · ¿cómo estamos atendiendo por chat?» (si la cuenta tiene bandejas): Conversaciones nuevas, Sin atender ahora, Primera respuesta, Tiempo de resolución, Satisfacción, «Por canal» y «¿De qué hablan? (etiquetas más usadas)».
-7. «Análisis de conversaciones con Dali»: elige cuántas conversaciones lee («Conversaciones:», 100 por omisión, de 10 a 150) y pulsa «Calcular». Encuentra de qué hablan, quejas que se repiten, ventas que se escapan y clientes molestos. Cuesta tokens, por eso es a pedido; «Recalcular» lo rehace con el período nuevo.
+7. «Ver el análisis de conversaciones con Dali →»: lleva a Informes › Análisis de conversaciones (abajo).
 8. Al final: «¿Quién está vendiendo?» (los que más ganaron) y «¿Quién tiene más cosas vencidas?».
+
+### Análisis de conversaciones con Dali
+1. Entra a Informes › «Análisis de conversaciones» ([[conversation_analysis]]). Lo ven los administradores, Supervisor, Consulta y a quienes autoricen para Mi negocio.
+2. Elige el «Período» («Últimos 7 días», «Últimos 30 días», «Este mes» o «Mes pasado») y cuántas conversaciones lee («Conversaciones:», 100 por omisión, de 10 a 150).
+3. Pulsa «Analizar». Dali lee la muestra (puede tardar hasta un minuto) y te da cuatro recuadros: «¿De qué nos están hablando?», «Quejas que se repiten», «Ventas que se escapan (sin oportunidad)» y «Clientes molestos». Cada #número abre su conversación.
+4. Cuesta tokens, por eso es a pedido. Si cambias el período o la muestra te avisa; «Analizar de nuevo» lo rehace.
+5. También se lo puedes pedir a Dali: «dame un análisis de las conversaciones», «¿de qué se quejan los clientes este mes?»: te contesta con el informe.
 
 ### Usar el Dashboard de servicio
 1. Entra a Informes › Dashboard de servicio. Arriba eliges la clase (Soporte, Órdenes o Proyectos) y el tipo de caso («Todos los tipos»).

@@ -1,7 +1,7 @@
 <!--
   Plan-Trabajo-Campo R2 — «Mi ruta»: las visitas del día del técnico, en orden
   de hora, con su estado y acceso directo a cómo llegar, llamar o WhatsApp.
-  Las reparte quien coordina en Servicio › Agenda de técnicos; desde ahí, «Ver su ruta» abre esta pantalla con
+  Las reparte quien coordina en Servicio › Agendar rutas; desde ahí, «Ver su ruta» abre esta pantalla con
   ?user=<id>&day=YYYY-MM-DD para ver el día de ese técnico tal como lo ve él.
 -->
 <script>
@@ -29,7 +29,7 @@ export default {
     return { day, visits: [], loading: true, user: null };
   },
   computed: {
-    // La ruta de otro técnico (abierta desde la Agenda de técnicos).
+    // La ruta de otro técnico (abierta desde Agendar rutas).
     otherUser() {
       return this.user && !this.user.own ? this.user : null;
     },

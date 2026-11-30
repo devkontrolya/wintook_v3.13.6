@@ -32,7 +32,7 @@ class Api::V1::Accounts::TaskReportsController < Api::V1::Accounts::BaseControll
 
   def suggestion
     minutes = params[:item_type] == 'activity' ? nil : TaskReport.suggested_minutes(find_item)
-    render json: { minutes: minutes, required: TaskReport.minutes_required?(Current.account) }
+    render json: { minutes: minutes, required: TaskReport.minutes_required?(Current.account) }.merge(billing_suggestion)
   end
 
   def create
@@ -54,6 +54,22 @@ class Api::V1::Accounts::TaskReportsController < Api::V1::Accounts::BaseControll
   end
 
   private
+
+  # F1.3 horas cobrables: si la cuenta las usa y cómo se cobraría por omisión este tiempo.
+  def billing_suggestion
+    return { billable: false } unless BillableHours.on?(Current.account)
+
+    { billable: true, billing: BillableHours.default_for(Current.account, *suggestion_client) }
+  rescue ActiveRecord::RecordNotFound
+    { billable: true, billing: nil }
+  end
+
+  def suggestion_client
+    return [params[:contact_id], params[:organization_id]] if params[:item_type] == 'activity'
+
+    item = find_item
+    [item.client_contact&.id, item.client_organization&.id]
+  end
 
   def progress?
     params[:item_type] == 'task' && ActiveModel::Type::Boolean.new.cast(params[:progress])
@@ -167,12 +183,13 @@ class Api::V1::Accounts::TaskReportsController < Api::V1::Accounts::BaseControll
   def report_attrs
     outcome = Current.account.task_outcomes.find_by(id: params[:task_outcome_id])
     { user: current_user, content: params[:content].to_s.strip, task_outcome: outcome, outcome_label: outcome&.label,
-      minutes: minutes_param, evidence: Array(params[:evidence]).compact_blank }
+      minutes: minutes_param, evidence: Array(params[:evidence]).compact_blank,
+      billing: BillableHours.normalize(params[:billing]) } # F1.3 horas cobrables (nulo = por omisión)
   end
 
   def report_json(report)
     { id: report.id, title: report.title, content: report.content, outcome: report.outcome_label, created_at: report.created_at,
-      minutes: report.minutes, estimated_minutes: report.case_task&.estimated_minutes,
+      minutes: report.minutes, estimated_minutes: report.case_task&.estimated_minutes, billing: report.billing,
       kind: report_kind(report), user: report_user(report), contact: report.contact&.slice(:id, :name),
       organization: report.organization&.slice(:id, :name), case_ticket: report.case_ticket&.slice(:id, :folio, :title),
       evidence: report.evidence.map { |file| evidence_json(file) } }

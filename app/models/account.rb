@@ -203,6 +203,25 @@ class Account < ApplicationRecord # rubocop:disable Metrics/ClassLength -- devel
     custom_attributes['brand_tint'].presence || 'default'
   end
 
+  # Plan-Organizador-Sectores — ¿tiene prendida la capacidad? (Kontrolya::Capabilities; nunca preguntar el sector).
+  def capability?(key)
+    capabilities.on?(key)
+  end
+
+  def capabilities
+    @capabilities ||= Kontrolya::Capabilities.new(self)
+  end
+
+  # El súper administrador: sector y capacidades prendidas (Fields::KontrolyaProfileField).
+  def kontrolya_profile
+    capabilities.summary
+  end
+
+  def reload(*)
+    @capabilities = nil
+    super
+  end
+
   def brand_logo_url
     return unless brand_logo.attached?
 

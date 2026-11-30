@@ -27,7 +27,7 @@ Mi ruta en campo es la pantalla para el celular de quien sale a visitar clientes
 3. «Cómo llegar» abre la dirección en Google Maps (solo si la visita tiene dirección); «Llamar» y «WhatsApp» contactan al cliente (solo si tiene teléfono).
 4. Toca la tarjeta para abrir la visita.
 
-- ¿Quién te asigna las visitas? Tu coordinador, en Servicio › Agenda de técnicos: lo que reparte ahí es lo que ves aquí. Si un día no tienes visitas, pregúntale a él.
+- ¿Quién te asigna las visitas? Tu coordinador, en Servicio › Agendar rutas: lo que reparte ahí es lo que ves aquí. Si un día no tienes visitas, pregúntale a él.
 
 ### Atender una visita de orden de trabajo
 1. Elige en «Llego en» los minutos (10, 20, 30, 45 o 60 min) y pulsa «Voy en camino»: el cliente recibe un mensaje con tu hora aproximada y el enlace para seguir su servicio.

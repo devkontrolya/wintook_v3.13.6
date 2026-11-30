@@ -26,6 +26,18 @@ RSpec.describe Assistant::History do
     end
   end
 
+  context 'with a team member found in the reply' do
+    let(:messages) do
+      [msg('user', 'pásame la agenda de jose luis'),
+       msg('assistant', 'Aquí está…', 'team' => [{ 'id' => 12, 'name' => 'José Luis Pérez' }])]
+    end
+
+    it 'deja su user_id para no volver a buscarlo («¿y la de hoy?»)' do
+      expect(described_class.messages(thread, 12).last[:content]).to eq("Aquí está…\n[Equipo: José Luis Pérez = user_id 12]")
+      expect(described_class.clean("Listo.\n[Equipo: José Luis Pérez = user_id 12]")).to eq('Listo.')
+    end
+  end
+
   context 'with guides and proposals in the reply' do
     let(:messages) do
       [msg('user', '¿cómo la instalo?'),

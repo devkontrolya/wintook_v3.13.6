@@ -45,6 +45,19 @@ class Public::ClientPortalsController < PublicController
     redirect_to "#{public_client_portal_path(params[:token])}#equipos"
   end
 
+  # Plan-Organizador-Sectores F2 · C-PAGO-CLI — «Ya pagué»: sube su comprobante y le avisa al responsable.
+  def payment
+    payment = ClientPortal::Snapshot.new(@link).payments.find { |p| p.id == params[:payment_id].to_i }
+    return redirect_payment unless payment
+    return redirect_payment(I18n.t('client_portal.errors.who')) if needs_person?
+
+    payment.report!(file: params[:file], contact: current_person, note: params[:content])
+    flash[:client_portal_notice] = I18n.t('client_payments.portal.sent')
+    redirect_payment
+  rescue ArgumentError => e
+    redirect_payment(e.message)
+  end
+
   def task
     task = CaseTask.client_facing.where(case_ticket_id: @link.cases.select(:id)).find(params[:task_id])
     return redirect_back_to(task, I18n.t('client_portal.errors.who')) if needs_person?
@@ -88,6 +101,11 @@ class Public::ClientPortalsController < PublicController
     return unless reading.lower_than_previous?
 
     flash[:client_portal_error] = I18n.t('workshop.errors.lower_reading', value: value, previous: reading.previous.value.to_s)
+  end
+
+  def redirect_payment(error = nil)
+    flash[:client_portal_error] = error if error
+    redirect_to "#{public_client_portal_path(params[:token])}#pagos"
   end
 
   def redirect_back_to(task, error = nil)

@@ -34,6 +34,7 @@ import knowledgeSources from './knowledgeSources/knowledgeSources.routes'; // @k
 import whatsappTemplates from './whatsappTemplates/whatsappTemplates.routes'; // @waba_templates
 import googleCalendar from './googleCalendar/googleCalendar.routes'; // proyecto@google_calendar
 import demoKits from './demoKits/demoKits.routes'; // Ajustes › Demostraciones
+import businessProfile from './businessProfile/businessProfile.routes'; // Ajustes › Tu empresa
 
 export default {
   routes: [
@@ -48,7 +49,8 @@ export default {
           store.getters.getCurrentRole === 'administrator' &&
           store.getters.getCurrentCustomRoleId === null
         ) {
-          return frontendURL('accounts/:accountId/settings/general');
+          // Ajustes abre en «Tu empresa» (2026-11-30).
+          return frontendURL('accounts/:accountId/settings/business');
         }
         return frontendURL('accounts/:accountId/settings/canned-response');
       },
@@ -79,6 +81,7 @@ export default {
     ...trackingTemplates.routes, // proyecto@tracking_templates
     ...knowledgeSources.routes, // @knowledge_sources
     ...whatsappTemplates.routes, // @waba_templates
+    ...businessProfile.routes,
     ...demoKits.routes, // Ajustes › Demostraciones
     ...googleCalendar.routes, // proyecto@google_calendar
   ],

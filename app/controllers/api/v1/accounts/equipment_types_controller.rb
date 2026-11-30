@@ -11,6 +11,9 @@ class Api::V1::Accounts::EquipmentTypesController < Api::V1::Accounts::BaseContr
             { fields: [:key, :label, :type, :required, { options: [] }] },
             { intake_items: [:key, :label, :kind, :required, { options: [] }] }].freeze
 
+  include RequiresCapability
+  # La lista se deja: el formulario de equipos (mantenimientos, ficha del contacto) la usa.
+  requires_capability :equipment, except: :index
   before_action :check_read_access
   before_action :check_write_access, except: :index
   before_action :set_type, only: %i[update destroy]

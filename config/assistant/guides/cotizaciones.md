@@ -2,7 +2,7 @@
 key: cotizaciones
 title: Cotizaciones
 areas: [sales]
-keywords: [cotizacion, cotizaciones, retomar cotizacion, cotizar, nueva cotizacion, partida, partidas, producto, descuento, iva, impuesto, vigencia, vigente hasta, retencion, retenciones, retencion de iva, retencion de isr, persona moral, formato, formatos, diseño de cotizacion, logo, plantilla de cotizacion, pdf de la cotizacion, datos de la empresa, razon social, total con letra, datos bancarios, enviar cotizacion, enlace, copiar enlace, ver como cliente, pdf, firma, aceptar, rechazar, nueva version, borrar borrador, reabrir cotizacion, enviada, vencida, ganada, perdida, pospuesta, cancelada, reemplazada, trabajo adicional, condiciones, notas internas, monto en juego, cotizar con dali, pedirle a dali una cotizacion]
+keywords: [cotizacion, cotizaciones, retomar cotizacion, cotizar, nueva cotizacion, partida, partidas, producto, descuento, iva, impuesto, vigencia, vigente hasta, retencion, retenciones, retencion de iva, retencion de isr, persona moral, formato, formatos, diseño de cotizacion, logo, plantilla de cotizacion, pdf de la cotizacion, datos de la empresa, razon social, total con letra, datos bancarios, enviar cotizacion, enlace, copiar enlace, ver como cliente, pdf, firma, aceptar, rechazar, nueva version, borrar borrador, reabrir cotizacion, enviada, vencida, ganada, perdida, pospuesta, cancelada, reemplazada, trabajo adicional, condiciones, notas internas, monto en juego, cotizar con dali, pedirle a dali una cotizacion, cobro por hitos, hitos, anticipo, finiquito, avance, pago por partes, esquema de cobro, esquema de pago, 50 50, cobrar ahora, pago del anticipo]
 pages: [quotes, quote_formats, opportunities, case, contact, catalog, commercial_settings]
 sources:
   - app/javascript/dashboard/views/gestorTickets/quotes/*.vue
@@ -15,7 +15,11 @@ sources:
   - app/models/quote_format.rb
   - app/views/quotes/_document.html.erb
   - app/controllers/api/v1/accounts/quote_formats_controller.rb
-reviewed: 2026-11-27
+  - app/services/quotes/milestones.rb
+  - app/services/quotes/milestone_receivable.rb
+  - app/controllers/api/v1/accounts/quote_milestones_controller.rb
+  - app/views/public/quotes/_milestones.html.erb
+reviewed: 2026-11-29
 ---
 ## Para qué sirve
 Una cotización es la propuesta con precios que le mandas al cliente. Puede ir sola o ligada a una oportunidad; el cliente la ve por un enlace, la acepta o la rechaza, y su resultado se refleja en la oportunidad.
@@ -77,6 +81,14 @@ También puedes preguntarle «¿qué cotizaciones tiene abiertas Mario?». Lo de
 2. Para otra propuesta: «Más» › «Nueva versión». Se crea la v2 con las mismas partidas y 15 días de vigencia; si la anterior seguía abierta (borrador, enviada o pospuesta), queda cancelada como «Reemplazada por la versión 2».
 3. La oportunidad se cambia en el mismo campo Oportunidad y se aplica al momento. Ya ganada, perdida o cancelada, la cotización ya no cambia de oportunidad.
 4. Un borrador que no sirve se quita con «Más» › «Borrar borrador» (pide confirmar).
+
+### Cobrar por hitos (anticipo, avances y finiquito)
+Solo si tu empresa tiene prendida «Cobro por hitos» (Ajustes › Tu empresa › Capacidades, ver [[tu_empresa]]).
+1. Abre la cotización ya guardada: abajo está «Esquema de cobro».
+2. Usa una plantilla («50 / 50» o «Anticipo 30 / avance 40 / finiquito 30») o «Agregar pago»: nombre del pago, % (sale del total) o monto, y cuándo vence: «Al aceptar», «En una fecha» o «Según avance». Pulsa «Guardar esquema». Si no suma el total, te dice cuánto falta.
+3. Cuando el cliente acepta, los de «Al aceptar» pasan a «Por cobrar»; los de fecha, ese día por la mañana; los de «Según avance», cuando pulses «Cobrar ahora».
+4. Al pasar a «Por cobrar» le mandamos al cliente un mensaje con el pago y la liga de su cotización (ahí ve el «Esquema de pago» y cuál toca) y el pago entra a Cobranza ([[cobranza]]). Si no se le pudo avisar (sin conversación o con la ventana de WhatsApp cerrada), te deja una tarea para avisarle tú.
+5. Cuando pague, pulsa «Pagado» (o si se marca pagado en Cobranza, aquí se ve solo). Los pagos ya por cobrar o pagados no se cambian.
 
 ## Dudas frecuentes
 - ¿Lleva IVA? La cotización sí suma impuestos para el cliente, pero lo vendido se cuenta sin IVA: subtotal menos descuento.

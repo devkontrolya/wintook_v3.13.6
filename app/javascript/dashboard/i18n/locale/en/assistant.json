@@ -235,6 +235,7 @@
     },
     "AI_FOLLOW_UP": {
       "TITLE": "Delegate to AI follow-up",
+      "READY_AGENT": "This conversation is handled by «{name}» (ready agent). When you delegate the follow-up, «{name}» steps aside and takes it back when the follow-up ends: they never both write.",
       "INTRO": "The agent writes to the customer in this conversation, answers questions with the company sources and lets you know when it's done.",
       "OBJECTIVE": "What do you want to achieve?",
       "OBJECTIVE_PLACEHOLDER": "E.g.: get the customer to confirm quote 1520, or learn why not",
@@ -473,6 +474,13 @@
     }
   },
   "READY_AGENTS": {
+    "FOLLOW_UP_AGENT": {
+      "TITLE": "Follow-up",
+      "SUMMARY": "Follows up with a customer until a goal is reached: reactivate, close a quote, ask for documents… It insists as many times as you say and uses a WhatsApp template after 24 hours.",
+      "EMPTY": "You have no follow-up types yet: create the first one in «Follow-up templates» or use an example.",
+      "HOW": "Delegate it from the conversation or the case with «Delegate follow-up» (you choose the type) or ask Dali. If another ready agent handles the conversation, it steps aside while the follow-up lasts.",
+      "PRESETS": "Follow-up templates"
+    },
     "TITLE": "Ready agents",
     "SUBTITLE": "Each function has its own wizard: answer a few questions, name it and you're done. You can have several of the same kind; they all go to the agents list and work in campaigns, automations and Delegate.",
     "LOADING": "Loading…",
@@ -903,7 +911,8 @@
       }
     },
     "CUSTOMERS": {
-      "SUBTITLE": "Serves your customers: tells support, sales and admin apart, answers from your sources and opens a case or hands it to the right team.",
+      "SUBTITLE": "Serves your customers: gives technical support, quotes, books appointments and handles admin matters. Answers from your sources and, when needed, opens a case or hands it to your team.",
+      "SUBTITLE_WORKSHOP": "Serves your customers: gives technical support, quotes, books appointments, handles admin matters and tells them how their equipment is going in the workshop. Answers from your sources and, when needed, opens a case or hands it to your team.",
       "NAME_PLACEHOLDER": "e.g. WhatsApp customers",
       "PAIR_HINT": "An inbox can have this agent and a «Prospect care» one: existing customers come here, everyone else goes to prospects.",
       "STEPS": {
@@ -930,6 +939,22 @@
         "follow": "If they stop answering, how soon your team must write and appointment reminders.",
         "quote": "When the customer asks Sales for a quote and the products and quantities are known, it builds it with Catalog prices."
       },
+      "WORKSHOP": {
+        "status": "Tells how their equipment is going",
+        "status_HINT": "Stage, promised date, parts on order, the link to their order and to the quote to approve (they approve it on the link). Only that customer's equipment.",
+        "booking": "Books their drop-off at the workshop",
+        "booking_HINT": "Asks for plate or serial, the fault and the mileage, registers the equipment if new and books the appointment with that noted.",
+        "readings": "Records the mileage or hours they mention",
+        "readings_HINT": "Saved as an equipment reading; it drives usage-based maintenance.",
+        "warranty": "Checks warranty if it failed again",
+        "warranty_HINT": "If the last job is still under warranty, leaves a note on that order and hands it to the workshop person.",
+        "BOOKING_USERS": "Who the drop-off is booked with",
+        "BOOKING_MINUTES": "Appointment length (minutes)",
+        "PICKUP": "To pick up their equipment (hours and address)",
+        "PICKUP_PLACEHOLDER": "e.g. Mon-Fri 9-18, Sat 9-13, 10 Juarez Ave. Empty uses «Your company».",
+        "OVERDUE_HANDOFF": "If the promised date has passed, hand off to a workshop person (no new date promised)",
+        "ALWAYS": "Always: it only sees the equipment of whoever writes (another customer's plate gives nothing) and never approves a quote in chat."
+      },
       "AREAS": {
         "support": {
           "TITLE": "Support",
@@ -946,6 +971,10 @@
         "other": {
           "TITLE": "Other area",
           "ABOUT": "Something else your company handles (name it)."
+        },
+        "workshop": {
+          "TITLE": "Workshop",
+          "ABOUT": "Their equipment in the workshop: how it's going, if it's ready, bringing it in, mileage or a repeat failure."
         }
       },
       "AREAS_NONE": "Turn on at least one area.",
@@ -1055,7 +1084,8 @@
           "support": "E.g. Before giving steps, confirm they have the latest version.",
           "sales": "E.g. Never offer discounts; prices already include VAT.",
           "admin": "E.g. Invoices can only be corrected within the same month.",
-          "other": "E.g. Ask for their order number before handing over."
+          "other": "E.g. Ask for their order number before handing over.",
+          "workshop": "E.g. Don't diagnose over chat: the mechanic must check it."
         },
         "HOURS": "Area hours (optional): from",
         "TO": "to",
@@ -1328,5 +1358,10 @@
         "30": "30 seconds"
       }
     }
+  },
+  "APP_UPDATE": {
+    "AVAILABLE": "A new version is available",
+    "RELOAD": "Update",
+    "MENU": "Update"
   }
 }

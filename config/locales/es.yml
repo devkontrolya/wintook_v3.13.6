@@ -17,6 +17,9 @@
 #To learn more, please read the Rails Internationalization guide
 #available at https://guides.rubyonrails.org/i18n.html.
 es:
+  # Plan-Organizador-Sectores §8 — capacidad apagada (RequiresCapability)
+  capabilities:
+    turned_off: "«%{name}» está apagada en Ajustes › Tu empresa › Capacidades."
   hello: "Hola mundo"
   messages:
     reset_password_success: '¡Genial! La solicitud de restablecimiento de contraseña ha sido exitosa. Revisa tu correo para ver las instrucciones.'
@@ -532,6 +535,12 @@ es:
   assistant:
     unavailable: "No pude responder: revisa que la integración de OpenAI esté activa e intenta de nuevo."
     review_proposal: "Revisa la propuesta y confírmala."
+    roles:
+      administrator: 'Administrador'
+      supervisor: 'Supervisor'
+      seller: 'Vendedor'
+      technician: 'Técnico'
+      viewer: 'Consulta'
     capabilities:
       consult: 'Consultar: buscar clientes, organizaciones y casos; qué ha pasado con un cliente; qué tienes hoy o esta semana (p. ej. «¿qué tengo hoy?», «¿qué pasó con Acme?»).'
       record: 'Registrar (siempre con una tarjeta que confirmas): notas, tareas, citas en la agenda, mensajes programados y borradores (p. ej. «agéndame una llamada mañana a las 10»).'
@@ -547,17 +556,29 @@ es:
       nfc: 'Captar en la expo: el enlace NFC del evento para grabarlo en una etiqueta («acercar el celular») y cuántos se captaron (p. ej. «quiero grabar la etiqueta NFC de la expo para Ana»).'
       client_tasks: 'Tareas con el cliente: qué le falta a un cliente, quién tiene tareas vencidas y asignarle una tarea que trabaja en su portal (p. ej. «asígnale a Acme probar la facturación para el viernes»).'
       team_day: 'Tu equipo: el día de una persona del equipo (sus tareas, citas y atrasadas) y asignarle tareas (p. ej. «¿qué tiene hoy Ana?», «agrégale una tarea a mi compañero Luis»).'
+      business: 'Cómo va el negocio: lo que necesita tu atención hoy, ventas, cómo estamos atendiendo (sin atender, primera respuesta, SLA, satisfacción), órdenes y proyectos (p. ej. «¿cómo va el negocio?», «¿qué necesita mi atención hoy?»).'
+      analysis: 'Análisis de las conversaciones: de qué hablan tus clientes, quejas que se repiten, ventas que se escapan y clientes molestos, del período que digas (p. ej. «dame un análisis de las conversaciones», «¿de qué se quejan los clientes este mes?»).'
+      team: 'Tu equipo completo: quién trae más pendientes vencidos, casos abiertos por persona y quién no ha reportado actividad hoy (p. ej. «¿cómo va el equipo?», «¿quién no ha reportado hoy?»).'
+      collections: 'Cobranza: cuánto nos deben y de cuándo, los clientes más vencidos y las promesas de pago de hoy (p. ej. «¿cuánto nos deben?», «¿qué promesas vencen hoy?»).'
+      contracts: 'Contratos: cuáles vencen pronto y qué pólizas se están quedando sin horas, casos o visitas (p. ej. «¿qué contratos vencen este mes?»).'
       limits: 'Lo que no hace: no le escribe al cliente sin tu confirmación (te deja una tarjeta, un borrador o un mensaje programado) ni hace acciones masivas.'
     quotes:
       new_opportunity: 'Se crea una oportunidad nueva'
     starters:
       today: '¿Qué tengo hoy?'
+      attention: '¿Qué necesita mi atención hoy?'
+      analysis: '¿De qué se quejan los clientes esta semana?'
       sales_month: '¿Cómo vamos este mes?'
       closing: '¿Qué oportunidades cierran esta semana?'
       how_to: '¿Cómo se usa la Agenda?'
       help: '¿En qué me puedes ayudar?'
     shortcuts:
       today: { label: 'Mi día', prompt: '¿Qué tengo hoy?' }
+      business: { label: 'Negocio', prompt: '¿Cómo va el negocio esta semana?' }
+      analysis: { label: 'Conversaciones', prompt: 'Dame un análisis de las conversaciones de esta semana' }
+      team: { label: 'Equipo', prompt: '¿Cómo va el equipo hoy?' }
+      collections: { label: 'Cobranza', prompt: '¿Cuánto nos deben y qué promesas de pago vencen hoy?' }
+      contracts: { label: 'Contratos', prompt: '¿Qué contratos vencen este mes?' }
       reply: { label: 'Sin responder', prompt: '¿Qué conversaciones tengo sin responder?' }
       quote: { label: 'Cotizar', prompt: 'Quiero hacer una cotización' }
       route: { label: 'Visitas de hoy', prompt: '¿Qué visitas tengo hoy?' }
