@@ -154,6 +154,34 @@ RSpec.describe 'Quote Formats API' do
     expect(html).to include('Categoría', 'Equipos › GPS', 'Importe', '$1,500.00 MXN', 'Total', '$1,350.00 MXN')
   end
 
+  it 'columnas calculadas: la fórmula sale por partida con su formato, la mal escrita no se guarda y la vista previa la marca' do
+    item = account.catalog_items.create!(name: 'Kit GPS', price: 500, cost: 300)
+    settings = { blocks: [{ key: 'items', on: true }],
+                 items: { custom_columns: [{ label: 'Margen', formula: '(precio - costo) * cantidad', format: 'money', decimals: 0 },
+                                           { label: 'Desc. %', formula: 'descuento', format: 'percent', decimals: 1 },
+                                           { label: 'Vacía', formula: '  ' }] } }
+    format = account.quote_formats.create!(name: 'Calculadas', settings: settings)
+    expect(format.config.dig('items', 'custom_columns').pluck('label')).to eq(['Margen', 'Desc. %']) # sin fórmula no va
+
+    quote = Quotes::Builder.new(account, admin).create!({ contact_id: contact.id, quote_format_id: format.id })
+    quote.items.create!(account: account, catalog_item: item, description: 'Kit GPS', quantity: 3, unit_price: 500,
+                        discount_percent: 10, tax_percent: 16)
+    html = ApplicationController.render(partial: 'quotes/document', locals: { doc: Quotes::Document.new(quote.reload) })
+    expect(html).to include('Margen', '$600 MXN', 'Desc. %', '10.0%')
+
+    bad = { items: { custom_columns: [{ label: 'Mala', formula: 'cantidad * precioo' }] } }
+    patch "#{url}/#{format.id}", headers: headers, as: :json, params: { quote_format: { settings: bad } }
+    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response.parsed_body['error'].first).to include('Mala', 'precioo')
+
+    post "#{url}/preview", headers: headers, as: :json,
+                           params: { settings: { blocks: [{ key: 'items', on: true }],
+                                                 items: { custom_columns: [{ label: 'Bien', formula: 'cantidad * precio' },
+                                                                           { label: 'Mala', formula: 'precio /' }] } } }
+    expect(response.parsed_body['formula_errors']).to eq([nil, 'La fórmula está incompleta.'])
+    expect(response.parsed_body['html']).to include('Bien', 'Mala')
+  end
+
   it 'la liga del cliente se ve con el formato de la cotización y su PDF sale con wkhtmltopdf' do
     format = account.quote_formats.create!(name: 'Simple', settings: { blocks: [{ key: 'items', on: true }],
                                                                        footer: { text: 'Gracias por su preferencia' } })

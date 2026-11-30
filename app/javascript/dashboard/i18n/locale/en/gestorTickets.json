@@ -3227,8 +3227,29 @@
       },
       "items": {
         "TITLE": "Items",
-        "HINT": "Description, quantity, price and amount always show. Choose the other columns.",
-        "PRICES_WITH_TAX": "Show prices including tax"
+        "HINT": "Description, quantity, price and total always show. Choose the other columns.",
+        "PRICES_WITH_TAX": "Show prices including tax",
+        "CUSTOM_TITLE": "Calculated columns",
+        "CUSTOM_HINT": "A column with your own formula per line, e.g. «cantidad * precio». Display only: it doesn't change the subtotal, tax or total.",
+        "CUSTOM_LABEL": "Header",
+        "CUSTOM_FORMULA": "Formula, e.g. cantidad * precio",
+        "CUSTOM_ADD": "Calculated column",
+        "CUSTOM_REMOVE": "Remove column",
+        "DECIMALS": "Decimals",
+        "DECIMALS_N": "{n} dec.",
+        "FORMATS": {
+          "money": "Currency",
+          "number": "Number",
+          "percent": "Percent"
+        },
+        "PRESETS_TITLE": "Examples:",
+        "PRESETS": {
+          "discounted_price": "Discounted price",
+          "saving": "Savings",
+          "price_with_tax": "Price incl. tax",
+          "line_tax": "Line tax"
+        },
+        "CUSTOM_VARIABLES": "Variables: {variables} (precio without tax; descuento and iva in %, 16 = 16 %; importe = quantity × price; subtotal = after discount; total = after discount and tax; costo comes from the catalog and the customer would see it). Operators: + - * / ( ) > < = <>. Functions: {functions}; si(condition, yes, no)."
       },
       "totals": {
         "TITLE": "Totals",

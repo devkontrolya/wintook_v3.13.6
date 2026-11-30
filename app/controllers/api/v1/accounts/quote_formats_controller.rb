@@ -7,7 +7,8 @@
 #   POST   /quote_formats/:id/logo            (logo) · DELETE /quote_formats/:id/logo   el logo propio del formato
 #   PATCH  /quote_formats/company             (company: legal_name, tax_id, address, phone, email, website)
 #   POST   /quote_formats/company_logo        (logo) · DELETE /quote_formats/company_logo
-#   POST   /quote_formats/preview             (settings, id?, quote_id?) → { html } con una cotización real o de ejemplo
+#   POST   /quote_formats/preview             (settings, id?, quote_id?) → { html, formula_errors } con una cotización real
+#                                             o de ejemplo; formula_errors: el error de cada columna calculada (nil = bien)
 #
 # Los usa quien ve cotizaciones (para escoger el formato); los cambia quien edita el catálogo (Ventas en «Todo»).
 class Api::V1::Accounts::QuoteFormatsController < Api::V1::Accounts::BaseController
@@ -83,11 +84,17 @@ class Api::V1::Accounts::QuoteFormatsController < Api::V1::Accounts::BaseControl
   def preview
     format = Current.account.quote_formats.find_by(id: params[:id]) || Current.account.quote_formats.new(name: 'preview')
     format.settings = Quotes::FormatSettings.clean(params.fetch(:settings, {}).to_unsafe_h) if params.key?(:settings)
-    doc = Quotes::Document.new(Quotes::SampleQuote.for(Current.account, current_user, access_grant, params[:quote_id]), format: format)
-    render json: { html: render_to_string(template: 'quotes/standalone', layout: false, locals: { doc: doc, pdf: false }, formats: [:html]) }
+    doc = Quotes::Document.new(sample_quote, format: format)
+    render json: { html: preview_html(doc), formula_errors: doc.custom_columns.pluck('error') }
   end
 
   private
+
+  def sample_quote = Quotes::SampleQuote.for(Current.account, current_user, access_grant, params[:quote_id])
+
+  def preview_html(doc)
+    render_to_string(template: 'quotes/standalone', layout: false, locals: { doc: doc, pdf: false }, formats: [:html])
+  end
 
   def set_format
     @format = Current.account.quote_formats.find(params[:id])
@@ -109,6 +116,8 @@ class Api::V1::Accounts::QuoteFormatsController < Api::V1::Accounts::BaseControl
       account_name: Current.account.name, can_edit: writable?, pdf: Quotes::Pdf.available?,
       variables: Quotes::Document::VARIABLES, fonts: QuoteFormat::FONTS, blocks: QuoteFormat::BLOCKS,
       aligns: QuoteFormat::ALIGNS, alignable: QuoteFormat::ALIGNABLE,
+      formula: { variables: Quotes::Formula::VARIABLES, functions: Quotes::Formula::FUNCTIONS.keys,
+                 formats: QuoteFormat::CUSTOM_FORMATS, max: QuoteFormat::CUSTOM_COLUMNS_MAX },
       defaults: QuoteFormat::DEFAULTS }
   end
 

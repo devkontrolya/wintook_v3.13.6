@@ -104,6 +104,7 @@
               <% if doc.column?('amount') %><th class="q-right"><%= t('quote_formats.columns.amount') %></th><% end %>
               <% if doc.column?('discount') %><th class="q-right"><%= t('public_quotes.columns.discount') %></th><% end %>
               <% if doc.column?('tax') %><th class="q-right"><%= t('quote_formats.columns.tax') %></th><% end %>
+              <% doc.custom_columns.each do |column| %><th class="q-right"><%= column['label'] %></th><% end %>
               <th class="q-right"><%= t('public_quotes.columns.total') %></th>
             </tr>
           </thead>
@@ -125,6 +126,7 @@
                 <% if doc.column?('tax') %>
                   <td class="q-right"><%= "#{number_with_precision(item.tax_percent, precision: 2, strip_insignificant_zeros: true)}%" %></td>
                 <% end %>
+                <% row[:custom].each do |value| %><td class="q-right"><%= value %></td><% end %>
                 <td class="q-right"><%= doc.money(row[:amount]) %></td>
               </tr>
             <% end %>

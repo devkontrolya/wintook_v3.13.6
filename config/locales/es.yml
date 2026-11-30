@@ -420,6 +420,7 @@ es:
       last: 'Debe quedar al menos un formato.'
       logo: 'El logo debe ser PNG, JPG o WEBP de hasta 2 MB.'
       not_found: 'Formato no encontrado'
+      formula: 'La columna «%{label}» tiene un error en su fórmula: %{error}'
     default_name: 'Formato principal'
     client: 'Cliente'
     bank: 'Datos para pago'
