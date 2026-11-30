@@ -3,10 +3,10 @@ key: seguimiento_ia
 title: Delegar seguimiento (Seguimiento IA)
 areas: [conversations, sales, service, clients]
 keywords: [catalogo de plantillas, plantillas de seguimiento, editar plantilla de seguimiento, como habla tu empresa, indicaciones mandan, distribuidora, prospecto de la distribuidora, seguimiento, contacto sin conversacion, crear conversacion, bandeja, seguimiento ia, delegar, delegar seguimiento, insistir, intentos, pausar seguimiento, reanudar seguimiento, cancelar seguimiento, objetivo, que el agente le escriba, ventana 24 horas, plantilla whatsapp, nota ia, respuestas predefinidas, seleccionar agente entrenado, agente entrenado, pide una persona, sin respuesta, dale seguimiento]
-pages: [conversation, case, contact, trackings, canned_responses]
+pages: [follow_up_presets, conversation, case, contact, trackings, canned_responses]
 ---
 ## Para qué sirve
-Seguimiento IA es un agente que le escribe al cliente por ti hasta lograr un objetivo concreto, por ejemplo «que confirme la cotización 1520 o saber por qué no». Insiste las veces que le digas, contesta las dudas del cliente y te avisa cómo terminó.
+Seguimiento IA es un agente que le escribe al cliente por ti hasta lograr un objetivo concreto, por ejemplo «que confirme la cotización 1520 o saber por qué no». Insiste las veces que le digas, contesta las dudas del cliente y te avisa cómo terminó. Es uno de los agentes listos: sale como «Seguimiento» en Agentes IA › Agentes listos, y sus plantillas son los tipos de seguimiento que eliges al delegar.
 
 ## Dónde está
 El botón «Delegar seguimiento» está en tres lugares:
@@ -27,6 +27,12 @@ El botón se pone verde cuando hay un seguimiento trabajando. Para usarlo, la em
 8. Si es WhatsApp, elige la plantilla para reabrir la ventana de 24 horas o deja «Que el agente elija la más conveniente».
 9. Pulsa «Delegar».
 También puedes pedírselo a Dali, por ejemplo «dale seguimiento a Mario para que mande la orden de compra»; te muestra una tarjeta y lo crea cuando confirmas.
+
+### Si la conversación la atiende otro agente listo
+- Si la conversación la atiende Atención a prospectos, Atención a clientes o Vendedor de campaña, la ventana te lo dice: «Esta conversación la atiende "X"…».
+- Al pulsar «Delegar», ese agente se hace a un lado: deja de contestar y de mandar sus recordatorios mientras dura el seguimiento. Nunca le escriben los dos al cliente.
+- Cuando el seguimiento termina (lo logró, no contestó, lo cancelaste…), el agente listo vuelve a atender la conversación; si el cliente escribe, él contesta.
+- Si la atiende un agente a medida (los de antes), el seguimiento no arranca: primero pausa o cancela ese.
 
 ### Plantillas de seguimiento
 1. En la ventana, después de llenar los campos, pulsa «Guardar como plantilla», ponle un nombre (por ejemplo «Cobranza amable 3 intentos») y «Guardar». Se guarda lo que quieres lograr, las indicaciones, los intentos, cada cuánto, qué hacer al terminar y la plantilla de WhatsApp; no la conversación ni la fecha.
@@ -52,7 +58,7 @@ Estados posibles: trabajando, en pausa, cumplido, cerrado sin éxito, pide una p
 - ¿Cómo me entero del resultado? Al terminar te deja una nota privada en la conversación con tu mención y, si hay caso, una nota en su actividad. Si el cliente pide una persona, te asigna la conversación.
 - Si yo le escribo al cliente, el agente se pausa solo. Puedes reanudarlo después.
 - Una conversación solo puede tener un seguimiento vivo a la vez, sea de Seguimiento IA o de un agente de siempre. Pausa o cancela el otro primero.
-- ¿Dónde veo y edito las plantillas de seguimiento? En Agentes IA › Cómo habla tu empresa › pestaña «Plantillas de seguimiento» (Administrador): ahí las creas, editas o borras, y en «Ejemplos» pulsas «Agregar a mis plantillas» para copiar uno y ajustarlo. Lo que guardas con «Guardar como plantilla» en la ventana de delegar aparece ahí mismo.
+- ¿Dónde veo y edito las plantillas de seguimiento? En Catálogos › «Plantillas de seguimiento» ([[follow_up_presets]], Administrador): ahí las creas, editas o borras, y en «Ejemplos» pulsas «Agregar a mis plantillas» para copiar uno y ajustarlo. Lo que guardas con «Guardar como plantilla» en la ventana de delegar aparece ahí mismo.
 - ¿Seguimiento IA o un agente a medida? Por omisión «Delegar seguimiento» abre el Seguimiento IA (el rápido: le dices qué quieres lograr). Si tu empresa tiene Agentes a medida, abajo aparece «Seleccionar agente entrenado», que abre la ventana «Gestión de Seguimientos» para usar uno de tus agentes entrenados (necesita además el Bot de Seguimientos activo en la bandeja). Los dos se quedan: el agente a medida es para cuando quieres control total de su entrenamiento.
 - Si ya corre un seguimiento, el botón «Delegar seguimiento» abre ese: el de un agente a medida abre su ventana; el Seguimiento IA te lo muestra arriba del formulario (puedes cambiarlo por uno nuevo).
 - Agentes IA › Seguimientos lista los seguimientos de los agentes de siempre. Los de Seguimiento IA se ven en la conversación, el caso y la ficha del contacto.

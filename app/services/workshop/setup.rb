@@ -40,6 +40,11 @@ class Workshop::Setup
     account.case_types.where(case_class: :work_order, retired_at: nil).order(:position, :id).find(&:workshop?)
   end
 
+  # Taller en uso: la capacidad «Taller» prendida (Ajustes › Tu empresa) y su tipo de caso creado.
+  def self.active?(account)
+    account.capability?(:workshop) && case_type_for(account).present?
+  end
+
   private
 
   def case_type

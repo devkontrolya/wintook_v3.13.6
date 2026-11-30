@@ -21,6 +21,7 @@ import Spinner from 'shared/components/Spinner.vue';
 import CatalogPicker from '../catalog/CatalogPicker.vue';
 import QuoteStatusChip from './QuoteStatusChip.vue';
 import QuoteOutcomeModal from './QuoteOutcomeModal.vue';
+import QuoteMilestones from './QuoteMilestones.vue'; // Plan-Organizador-Sectores F1.6
 import { formatMoney } from 'dashboard/helper/caseCommercial';
 import { copyTextToClipboard } from 'shared/helpers/clipboard';
 import { backKind, backPath, backQuery } from '../backLink';
@@ -36,6 +37,7 @@ export default {
     QuoteStatusChip,
     QuoteOutcomeModal,
     OrganizationContactFields,
+    QuoteMilestones,
   },
   props: {
     quoteId: { type: Number, default: null },
@@ -60,6 +62,17 @@ export default {
       agents: 'agents/getAgents',
       caseSettings: 'caseTickets/getCaseSettings',
     }),
+    // Plan-Organizador-Sectores F1.6 — esquema de cobro (con la capacidad «Cobro por hitos»).
+    showMilestones() {
+      return (
+        !this.isNew &&
+        !!this.quote &&
+        this.$store.getters['accounts/hasCapability'](
+          this.$route.params.accountId,
+          'milestones'
+        )
+      );
+    },
     isNew() {
       return !this.quoteId;
     },
@@ -1139,6 +1152,12 @@ export default {
           />
         </label>
       </section>
+
+      <QuoteMilestones
+        v-if="showMilestones"
+        :key="`milestones-${quote.id}-${quote.status}-${quote.total}`"
+        :quote-id="quote.id"
+      />
 
       <div v-if="editable" class="flex justify-end">
         <woot-button :is-loading="saving" @click="save">

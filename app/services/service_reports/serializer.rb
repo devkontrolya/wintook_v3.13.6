@@ -80,7 +80,8 @@ class ServiceReports::Serializer
 
   def entry_json(entry)
     { id: entry.id, started_at: entry.started_at, ended_at: entry.ended_at, minutes: entry.minutes,
-      source: entry.source, note: entry.note, user: entry.user && { id: entry.user.id, name: entry.user.name },
+      source: entry.source, note: entry.note, billing: entry.billing,
+      user: entry.user && { id: entry.user.id, name: entry.user.name },
       mine: entry.user_id == @user&.id }
   end
 end

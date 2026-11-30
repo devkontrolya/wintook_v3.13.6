@@ -88,6 +88,8 @@ const CATALOG_CASE_SETTINGS = [
 // Plan-Catalogo-Cotizaciones — pantallas propias de Ventas.
 const SALES_ROUTES = [
   'collections', // Cobranza
+  'billable_hours', // Horas por cobrar (F1.3)
+  'client_payments', // Pagos de clientes (F2; es cobranza: va en Ventas)
   'gestorTickets_quotes',
   'gestorTickets_quote_new',
   'gestorTickets_quote',
@@ -177,6 +179,7 @@ const CATALOG_ORDER = [
   'labels_list',
   'attributes_list',
   'whatsapp_templates_index',
+  'follow_up_presets',
   'canned_list',
   'gestorTickets_close_reasons',
   'gestorTickets_task_outcomes',
@@ -185,6 +188,7 @@ const CATALOG_ORDER = [
   'contract_types',
   'gestorTickets_types',
   'workshop_equipment_types',
+  'obligation_types',
 ];
 const byCatalogOrder = (a, b) =>
   CATALOG_ORDER.indexOf(a.toStateName) - CATALOG_ORDER.indexOf(b.toStateName);
@@ -209,13 +213,31 @@ const catalogItems = accountId => {
     {
       icon: 'content-settings',
       label: 'EQUIPMENT_TYPES',
+      capability: 'equipment',
       featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
       toState: url('tickets/equipment-types'),
       toStateName: 'workshop_equipment_types',
     },
+    // Las recetas del Seguimiento IA (antes pestaña de «Cómo habla tu empresa»).
+    {
+      icon: 'clipboard',
+      label: 'FOLLOW_UP_PRESETS',
+      toState: url('tracking-dashboard/follow-up-templates'),
+      toStateName: 'follow_up_presets',
+      meta: { permissions: ['administrator'] },
+    },
+    // Plan-Organizador-Sectores F2 — las obligaciones que se atienden por los clientes (contadores).
+    {
+      icon: 'calendar-clock',
+      label: 'OBLIGATION_TYPES',
+      capability: 'obligations',
+      toState: url('tickets/obligation-types'),
+      toStateName: 'obligation_types',
+    },
     {
       icon: 'document',
       label: 'CONTRACT_TYPES',
+      capability: 'contracts',
       toState: url('contracts/types'),
       toStateName: 'contract_types',
     },
@@ -458,6 +480,8 @@ const conversationsV2 = accountId => {
         label: 'AI_AGENTS_CONVERSATIONS',
         toState: frontendURL(`accounts/${accountId}/dashboard?ai_agent=with`),
         toStateName: 'home',
+        // Misma pantalla que «Todas las conversaciones»: solo se marca con su filtro (y aquélla, sin él).
+        activeQuery: { ai_agent: 'with' },
       },
     ],
   };
@@ -494,8 +518,25 @@ const ventas = accountId => {
       {
         icon: 'building-bank',
         label: 'COLLECTIONS',
+        capability: 'collections',
         toState: frontendURL(`accounts/${accountId}/collections`),
         toStateName: 'collections',
+      },
+      // Plan-Organizador-Sectores F2 — pagos que deben hacer los clientes y sus comprobantes (cobranza).
+      {
+        icon: 'receipt',
+        label: 'CLIENT_PAYMENTS',
+        capability: 'client_payments',
+        toState: frontendURL(`accounts/${accountId}/tickets/client-payments`),
+        toStateName: 'client_payments',
+      },
+      // Plan-Organizador-Sectores F1.3 — lo cobrable del mes por cliente.
+      {
+        icon: 'clock',
+        label: 'BILLABLE_HOURS',
+        capability: 'billable_hours',
+        toState: frontendURL(`accounts/${accountId}/billable-hours`),
+        toStateName: 'billable_hours',
       },
     ],
   };
@@ -527,6 +568,7 @@ const servicio = (accountId, route) => {
       {
         icon: 'mail-inbox',
         label: 'WORKSHOP_RECEPTION',
+        capability: 'workshop',
         featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
         visibleGetter: 'caseTickets/getWorkshopActive',
         toState: frontendURL(`accounts/${accountId}/tickets/workshop/receive`),
@@ -536,6 +578,7 @@ const servicio = (accountId, route) => {
       {
         icon: 'content-settings',
         label: 'EQUIPMENT',
+        capability: 'equipment',
         featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
         toState: frontendURL(`accounts/${accountId}/tickets/equipment`),
         toStateName: 'workshop_equipment',
@@ -544,6 +587,7 @@ const servicio = (accountId, route) => {
       {
         icon: 'calendar-clock',
         label: 'DISPATCH',
+        capability: 'field',
         featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
         accessCheck: 'dispatch',
         toState: frontendURL(`accounts/${accountId}/tickets/dispatch`),
@@ -553,6 +597,7 @@ const servicio = (accountId, route) => {
       {
         icon: 'arrow-clockwise',
         label: 'MAINTENANCE',
+        capability: 'maintenance',
         featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
         toState: frontendURL(`accounts/${accountId}/tickets/maintenance`),
         toStateName: 'gestorTickets_maintenance',
@@ -597,7 +642,13 @@ const informes = (accountId, route) => {
   });
   return {
     ...base,
-    routes: [...base.routes, 'organizations_dashboard'],
+    routes: [
+      ...base.routes,
+      'organizations_dashboard',
+      'case_ratings',
+      'profitability',
+      'conversation_analysis',
+    ],
     menuItems: [
       byName('business_summary_reports'),
       dashboard(
@@ -610,6 +661,30 @@ const informes = (accountId, route) => {
         CLASS_VIEW_ROUTES.metrics,
         'SERVICE_DASHBOARD'
       ),
+      // Lo que Dali encuentra en las conversaciones (antes al final de Mi negocio): los mismos que ven Mi negocio.
+      {
+        icon: 'wand',
+        label: 'CONVERSATION_ANALYSIS',
+        visibleGetter: 'caseTickets/getCanViewBusinessSummary',
+        toState: frontendURL(`accounts/${accountId}/conversation-analysis`),
+        toStateName: 'conversation_analysis',
+      },
+      // Plan-Organizador-Sectores F1.5 — lo que calificaron los clientes al cerrar sus casos.
+      {
+        icon: 'star-emphasis',
+        label: 'CASE_RATINGS',
+        capability: 'case_survey',
+        toState: frontendURL(`accounts/${accountId}/case-ratings`),
+        toStateName: 'case_ratings',
+      },
+      // Plan-Organizador-Sectores F2 — lo que deja cada cliente (ingreso contra horas × costo).
+      {
+        icon: 'arrow-trending-lines',
+        label: 'PROFITABILITY',
+        capability: 'profitability',
+        toState: frontendURL(`accounts/${accountId}/profitability`),
+        toStateName: 'profitability',
+      },
       // Plan-Organizaciones O5 — prospectos y clientes.
       {
         ...dashboard(
@@ -664,6 +739,7 @@ const clientes = accountId => {
       'organizations_list',
       'organization_detail',
       'contracts_list',
+      'obligations_board',
     ],
     // Primero las organizaciones (prospectos y clientes), luego sus contactos.
     menuItems: [
@@ -688,6 +764,14 @@ const clientes = accountId => {
         toState: frontendURL(`accounts/${accountId}/contracts`),
         toStateName: 'contracts_list',
       },
+      // Plan-Organizador-Sectores F2 — obligaciones del mes por cliente y documentos que mandan.
+      {
+        icon: 'document-list-clock',
+        label: 'OBLIGATIONS',
+        capability: 'obligations',
+        toState: frontendURL(`accounts/${accountId}/tickets/obligations`),
+        toStateName: 'obligations_board',
+      },
     ],
   };
 };
@@ -701,6 +785,8 @@ const catalogos = accountId => ({
     'gestorTickets_catalog',
     'workshop_equipment_types',
     'contract_types',
+    'obligation_types',
+    'follow_up_presets',
   ],
   menuItems: catalogItems(accountId),
 });
@@ -750,6 +836,7 @@ const agenda = accountId => ({
     {
       icon: 'location',
       label: 'FIELD_ROUTE',
+      capability: 'field',
       featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
       toState: frontendURL(`accounts/${accountId}/campo`),
       toStateName: 'field_route',
@@ -853,6 +940,7 @@ const campanas = accountId => ({
     {
       icon: 'calendar',
       label: 'EVENTS',
+      capability: 'events',
       toState: frontendURL(`accounts/${accountId}/events`),
       toStateName: 'events_list',
       activeRoutes: ['event_detail'],
@@ -891,10 +979,19 @@ const ajustes = accountId => {
       ),
       QUOTE_FORMATS,
       'demo_kits',
+      'business_profile',
       'kanban_types_list',
       SUPPORT_PORTALS,
     ],
     menuItems: [
+      // Plan-Organizador-Sectores — a qué se dedica (sector), sus capacidades y cómo habla.
+      {
+        icon: 'building-bank',
+        label: 'BUSINESS_PROFILE',
+        toState: frontendURL(`accounts/${accountId}/settings/business`),
+        toStateName: 'business_profile',
+        meta: { permissions: ['administrator'] },
+      },
       ...afterInboxes(
         base.menuItems.filter(
           item => !MOVED_SETTINGS.includes(item.toStateName)

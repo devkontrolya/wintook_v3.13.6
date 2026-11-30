@@ -84,6 +84,7 @@ Arriba, «Aplica a:» filtra: «Todo», «Solo globales (todos los tipos)» o un
 - Borrar un servicio o categoría deja los casos sin ese valor; borrar una categoría borra también sus subcategorías.
 - Borrar una política SLA hace que esos casos usen el SLA por defecto.
 - El SLA solo se usa en casos de Soporte. El portal también es solo para Soporte.
+- «Pedir calificación al cliente al cerrar» (pestaña «Al cerrar» en Soporte; en las órdenes de trabajo va en «Trabajo en campo») solo sale con la capacidad «Calificar al cerrar» prendida (Ajustes › Tu empresa). Por omisión está palomeada. Ver la guía [[calificaciones]].
 
 ## Dudas frecuentes
 - ¿Puedo cambiar la clase de un tipo? Al editarlo no; usa «Cambiar de clase» en la lista.

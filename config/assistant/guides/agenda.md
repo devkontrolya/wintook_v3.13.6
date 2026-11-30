@@ -140,6 +140,7 @@ Los reportes (cierre, avance y actividad) salen en la actividad del caso como re
 - ¿Una tarea fija que se vuelva a crear cada semana o cada mes? Marca «Se repite» al crearla; se ven en Agenda › Tareas que se repiten (guía [[tareas_que_se_repiten]]).
 - ¿Por qué el vencimiento de una tarea no tiene hora? Una tarea sin agendar no entra al calendario: su vencimiento es solo el día y vence al final de ese día. Si necesitas una hora exacta (cita, llamada, visita), es una tarea agendada: usa «Agendar tarea» o «Pasar a la agenda».
 - ¿Es obligatorio el tiempo dedicado? Por omisión sí. El administrador lo cambia en Catálogos › Resultados de tareas («Exigir el tiempo dedicado en los reportes»); ahí también da de alta los resultados.
+- ¿Cómo marco si el tiempo se cobra? Con la capacidad «Horas cobrables» sale «¿Cómo se cobra este tiempo?» (póliza, cobrable o interno). Detalle en la guía [[horas_cobrables]].
 - Si concluyes varias tareas a la vez, el tiempo se reparte por igual entre ellas.
 - ¿Cómo se decide el orden de Mi día? Por los pesos de Ajustes › Puntaje de tareas (administrador).
 - Una visita entra a Mi ruta en campo del técnico y a Servicio › Agendar rutas.

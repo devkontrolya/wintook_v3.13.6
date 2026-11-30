@@ -130,10 +130,13 @@ class Api::V1::Accounts::AssistantController < Api::V1::Accounts::BaseController
     params.fetch(:context, {}).permit(*CONTEXT_KEYS).to_h
   end
 
+  def role_scope = { account: Current.account, user: current_user }
+
   def thread_json
     chat = Assistant::Chat.new(thread: @thread, grant: access_grant, zone: zone)
     { name: Assistant::Settings.name_for(Current.account), available: chat.available?, messages: @thread.messages,
-      starters: Assistant::Capabilities.starters(access_grant), shortcuts: Assistant::Capabilities.shortcuts(access_grant),
+      starters: Assistant::Capabilities.starters(access_grant, **role_scope),
+      shortcuts: Assistant::Capabilities.shortcuts(access_grant, **role_scope),
       models: (Assistant::Settings.models(Current.account) if access_grant.admin?) }.compact
   end
 end

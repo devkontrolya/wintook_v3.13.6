@@ -5,10 +5,13 @@
   tener varios del mismo tipo. Todos usan el motor 2.0 y quedan en la lista de agentes
   (Plan-Motor-Agentes §11.14). Los que todavía no están salen como «Próximamente».
   ?edit=<id> abre ese agente (la lista de agentes lo manda aquí).
+  «Seguimiento» (2026-11-30): el Seguimiento IA como agente listo; sus plantillas son los tipos de seguimiento que se
+  eligen al «Delegar seguimiento». Con otro agente listo en la conversación, ese se hace a un lado mientras dura.
 -->
 <script>
 import { useAlert } from 'dashboard/composables';
 import ReadyAgentsAPI from 'dashboard/api/readyAgents';
+import AiFollowUpPresetsAPI from 'dashboard/api/aiFollowUpPresets';
 import ReadyAgentModal from './ReadyAgentModal.vue';
 import CustomersAgentModal from './CustomersAgentModal.vue';
 import CampaignSellerModal from './CampaignSellerModal.vue';
@@ -32,6 +35,7 @@ export default {
     return {
       catalog: [],
       agents: [],
+      followUpPresets: [], // las plantillas del agente «Seguimiento»
       inboxes: [],
       calendarUsers: [],
       sources: [], // las fuentes de la cuenta y qué hay en cada una (paso «Qué sabe»)
@@ -45,6 +49,7 @@ export default {
   },
   mounted() {
     this.load();
+    this.loadFollowUp();
   },
   methods: {
     t(key, params) {
@@ -66,6 +71,20 @@ export default {
       } finally {
         this.loading = false;
       }
+    },
+    async loadFollowUp() {
+      try {
+        const { data } = await AiFollowUpPresetsAPI.list();
+        this.followUpPresets = data.payload || [];
+      } catch (e) {
+        this.followUpPresets = [];
+      }
+    },
+    openFollowUpPresets() {
+      this.$router.push({
+        name: 'follow_up_presets',
+        params: { accountId: this.$route.params.accountId },
+      });
     },
     agentsOf(kind) {
       return this.agents.filter(a => a.kind === kind);
@@ -285,6 +304,49 @@ export default {
             </woot-button>
           </div>
         </template>
+      </section>
+      <!-- Seguimiento: el Seguimiento IA como agente listo, con sus plantillas (los tipos de seguimiento) -->
+      <section
+        class="flex flex-col gap-3 p-4 bg-white border rounded-xl border-slate-100 dark:border-slate-700 dark:bg-slate-900"
+        data-test="ready-agent-follow-up"
+      >
+        <div>
+          <h2
+            class="m-0 text-base font-semibold text-slate-800 dark:text-slate-100"
+          >
+            {{ t('FOLLOW_UP_AGENT.TITLE') }}
+          </h2>
+          <p class="m-0 mt-1 text-sm text-slate-600 dark:text-slate-300">
+            {{ t('FOLLOW_UP_AGENT.SUMMARY') }}
+          </p>
+        </div>
+        <p
+          v-if="!followUpPresets.length"
+          class="m-0 text-xs text-slate-500 dark:text-slate-400"
+        >
+          {{ t('FOLLOW_UP_AGENT.EMPTY') }}
+        </p>
+        <div v-else class="flex flex-wrap gap-1.5">
+          <span
+            v-for="preset in followUpPresets"
+            :key="preset.id"
+            class="px-2 py-0.5 text-xs rounded-full bg-slate-50 text-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          >
+            {{ preset.name }}
+          </span>
+        </div>
+        <p class="m-0 text-xs text-slate-500 dark:text-slate-400">
+          {{ t('FOLLOW_UP_AGENT.HOW') }}
+        </p>
+        <div>
+          <woot-button
+            size="small"
+            icon="clipboard"
+            @click="openFollowUpPresets"
+          >
+            {{ t('FOLLOW_UP_AGENT.PRESETS') }}
+          </woot-button>
+        </div>
       </section>
     </div>
     <CampaignSellerModal

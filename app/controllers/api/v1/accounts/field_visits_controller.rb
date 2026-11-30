@@ -14,6 +14,8 @@
 #
 # Todo pasa por los casos que el rol deja ver (el técnico: los suyos).
 class Api::V1::Accounts::FieldVisitsController < Api::V1::Accounts::BaseController
+  include RequiresCapability
+  requires_capability :field
   before_action :set_order, except: %i[index history]
   before_action :check_writable, except: %i[index history show]
 

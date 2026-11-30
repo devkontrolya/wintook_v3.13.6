@@ -18,6 +18,8 @@ module Assistant::WorkshopTools
   WORKSHOP_HISTORY = 5
 
   def tool_find_equipment(args)
+    return capability_off_hint(:equipment) unless @account.capability?(:equipment)
+
     asset = CustomerAsset.find_by_identifier(@account, args['identifier'])
     return { found: false, hint: 'No hay un equipo con ese identificador; prueba con search (nombre del cliente).' } unless asset
 
@@ -28,11 +30,17 @@ module Assistant::WorkshopTools
   end
 
   def tool_workshop_orders(args)
+    return capability_off_hint(:workshop) unless @account.capability?(:workshop)
+
+    rows = workshop_rows(args).select { |r| r[:days_in_stage] >= args['min_days'].to_i }
+    { orders: rows.first(Assistant::Tools::LIST_LIMIT * 2), total: rows.size }
+  end
+
+  def workshop_rows(args)
     scope = workshop_filter(cases.where.not(status: %w[closed cancelled]).where(case_type_id: workshop_type_ids), args['filter'].to_s)
     orders = scope.includes(:case_type, :case_type_column, :assignee, customer_asset: :equipment_type).order(:due_at).limit(50).to_a
     cards = Workshop::Board.cards(orders)
-    rows = orders.map { |o| workshop_order_row(o, cards[o.id]) }.select { |r| r[:days_in_stage] >= args['min_days'].to_i }
-    { orders: rows.first(Assistant::Tools::LIST_LIMIT * 2), total: rows.size }
+    orders.map { |o| workshop_order_row(o, cards[o.id]) }
   end
 
   private

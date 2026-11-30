@@ -56,7 +56,7 @@ module Motor2::Functions::CustomerWorkshop
 
   def minutes(value) = value.to_i.positive? ? value.to_i.clamp(15, 480) : MINUTES
 
-  def active?(account) = Workshop::Setup.case_type_for(account).present?
+  def active?(account) = Workshop::Setup.active?(account)
 
   # El área «Taller» para el clasificador y para pasar a una persona (con sus ejemplos, reglas, horario y responsable).
   def area(saved)

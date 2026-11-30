@@ -394,6 +394,12 @@
     "ACCESS_ROLES": "Roles",
     "CONTRACTS": "Contracts",
     "CONTRACT_TYPES": "Contract types",
+    "OBLIGATION_TYPES": "Obligation types",
+    "FOLLOW_UP_PRESETS": "Follow-up templates",
+    "OBLIGATIONS": "Obligations",
+    "CLIENT_PAYMENTS": "Customer payments",
+    "PROFITABILITY": "Profitability",
+    "CONVERSATION_ANALYSIS": "Conversation analysis",
     "ORGANIZATIONS": "Organizations",
     "EVENTS": "Events",
     "CLIENTS_DASHBOARD": "Customers dashboard",
@@ -498,11 +504,14 @@
     "SUPPORT_PORTAL": "Portals",
     "INTERNAL_CHAT": "Internal chat",
     "COLLECTIONS": "Collections",
+    "BILLABLE_HOURS": "Billable hours",
     "SHOW_MENU": "Show the menu",
     "HIDE_MENU": "Hide the menu",
     "DEMO_KITS": "Demos",
     "EQUIPMENT_TYPES": "Shop types",
-    "WORKSHOP_RECEPTION": "Receive equipment"
+    "WORKSHOP_RECEPTION": "Receive equipment",
+    "BUSINESS_PROFILE": "Your company",
+    "CASE_RATINGS": "Ratings"
   },
   "BILLING_SETTINGS": {
     "TITLE": "Billing",
@@ -633,6 +642,60 @@
       "SAFE_HINT": "It carries no conversations, contacts, passwords, Google tokens or canned responses; people travel as places you fill when importing.",
       "BUTTON": "Download .json",
       "ERROR": "Could not export."
+    }
+  },
+  "BUSINESS_PROFILE": {
+    "HEADER": "Your company",
+    "INTRO": "What your company does, which parts of Kontrolya you use and how it talks to your customers. Turning something off only hides it: nothing is deleted.",
+    "LOADING": "Loading…",
+    "SAVED": "Saved.",
+    "SAVE_ERROR": "Could not save.",
+    "LOAD_ERROR": "Could not load.",
+    "CANCEL": "Cancel",
+    "TABS": {
+      "sector": "What it does",
+      "capacidades": "Capabilities",
+      "voz": "How your company talks"
+    },
+    "SECTOR": {
+      "TITLE": "What does your company do?",
+      "HINT": "Kontrolya turns on what fits you best. You can turn each part on or off later in «Capabilities».",
+      "CURRENT": "Your sector",
+      "GIROS": "For example: {list}",
+      "SAVED": "Sector saved: the menu has been updated.",
+      "REQUEST": "Can't find your kind of business? Tell us what your company does",
+      "REQUEST_PLACEHOLDER": "e.g. We rent construction machinery",
+      "REQUEST_SEND": "Send to Kontrolya",
+      "REQUEST_SAVED": "Thanks: we will review it.",
+      "BRINGS": "With «{name}» you get:",
+      "BRINGS_ALL": "With «General» everything in Kontrolya is on.",
+      "BRINGS_NONE": "«{name}» uses what everyone already has; it adds nothing else for now.",
+      "NEW": "Added",
+      "BASE": "Always on in this sector",
+      "KEEPS": "What you already have on stays on. If you don't use something, turn it off in «Capabilities».",
+      "PENDING": "To confirm",
+      "CHOOSE": "Choose this sector",
+      "NOT_SAVED": "The sector was not changed: click «Choose this sector» to save it."
+    },
+    "OFF": {
+      "TITLE": "This part is turned off",
+      "NAMED": "«{name}» is turned off for your company. Turn it on in Settings › Your company › Capabilities; nothing was deleted.",
+      "GENERIC": "This part of Kontrolya is turned off for your company. Nothing was deleted.",
+      "TURN_ON": "Turn it on in Your company",
+      "ASK_ADMIN": "Ask an administrator to turn it on in Settings › Your company › Capabilities."
+    },
+    "CAPS": {
+      "GENERAL": "Included for everyone",
+      "GENERAL_HINT": "Always on in every sector: quotes, schedule, collections, clients, reports and campaigns.",
+      "DEPENDS": "Needs: {list}",
+      "BASE": "Always on in your sector.",
+      "LOCKED": "Enabled by Kontrolya: contact us to turn it on.",
+      "COMPANY": "You changed it.",
+      "RESET": "Back to your sector's default",
+      "HINT": "Your sector: {sector}. Turning one on also turns on what it needs; turning off only hides, nothing is deleted.",
+      "CUSTOM": "Customize your account",
+      "CUSTOM_HINT": "Checked ones are on. Check or uncheck what you want; your sector's come checked.",
+      "FROM_SECTOR": "From your sector"
     }
   }
 }

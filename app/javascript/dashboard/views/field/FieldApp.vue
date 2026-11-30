@@ -11,6 +11,8 @@ import FieldHistory from './FieldHistory.vue';
 import FieldRoute from './FieldRoute.vue';
 import FieldVisit from './FieldVisit.vue';
 import FieldAgendaVisit from './FieldAgendaVisit.vue';
+import AppVersionBanner from 'dashboard/components/app/AppVersionBanner.vue'; // «Hay una versión nueva»
+import { reloadApp } from 'dashboard/helper/appVersion';
 import { clearDaliReturn } from 'dashboard/helper/daliPortal';
 import {
   assistantState,
@@ -42,7 +44,13 @@ const saveOrigin = path => {
 
 export default {
   name: 'FieldApp',
-  components: { FieldHistory, FieldRoute, FieldVisit, FieldAgendaVisit },
+  components: {
+    FieldHistory,
+    FieldRoute,
+    FieldVisit,
+    FieldAgendaVisit,
+    AppVersionBanner,
+  },
   beforeRouteEnter(to, from, next) {
     if (!FIELD_ROUTES.includes(from.name)) {
       saveOrigin(from.name ? from.fullPath : null);
@@ -84,6 +92,7 @@ export default {
     },
   },
   methods: {
+    reloadApp,
     back() {
       if (this.inVisit) {
         this.$router.push({
@@ -128,10 +137,24 @@ export default {
           <fluent-icon icon="chevron-left" size="16" />
           {{ backLabel }}
         </button>
-        <span class="text-sm font-semibold text-slate-700">{{
-          currentUser && currentUser.name
-        }}</span>
+        <span class="flex items-center gap-2">
+          <span class="text-sm font-semibold text-slate-700">{{
+            currentUser && currentUser.name
+          }}</span>
+          <!-- Actualizar (2026-11-30): trae la versión nueva sin cerrar la app -->
+          <button
+            type="button"
+            class="p-1 text-slate-500 hover:text-woot-600"
+            :title="$t('APP_UPDATE.MENU')"
+            :aria-label="$t('APP_UPDATE.MENU')"
+            data-test="field-reload"
+            @click="reloadApp"
+          >
+            <fluent-icon icon="arrow-clockwise" size="18" />
+          </button>
+        </span>
       </div>
+      <AppVersionBanner />
     </header>
     <main class="max-w-xl px-3 py-4 mx-auto">
       <FieldVisit v-if="ticketId" :key="ticketId" :ticket-id="ticketId" />

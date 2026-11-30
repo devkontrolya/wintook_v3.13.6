@@ -199,6 +199,16 @@ export default {
           ) {
             return false;
           }
+          // Plan-Organizador-Sectores — la capacidad apagada en Ajustes › Tu empresa no sale.
+          if (
+            item.capability &&
+            !this.$store.getters['accounts/hasCapability'](
+              this.accountId,
+              item.capability
+            )
+          ) {
+            return false;
+          }
           // @tickets_cases — permiso que decide el backend (p. ej. «Resumen del negocio»).
           if (item.visibleGetter) {
             return this.$store.getters[item.visibleGetter];

@@ -2,7 +2,7 @@
 key: organizaciones
 title: Organizaciones, prospectos y clientes
 areas: [clients]
-keywords: [organizacion, portal del cliente, eliminar organizacion, responsable de la organizacion, al enviar una cotizacion, al aceptarse una cotizacion, organizaciones, empresa, prospecto, prospectos, cliente, marcar como cliente, regresar a prospecto, publico en general, rfc, razon social, convertir en prospecto, ligar contacto, quitar de la organizacion, cambiar de organizacion, sustituto, agrupar contactos, importar organizaciones, csv, prospectos y clientes automaticos, bitacora, etapa]
+keywords: [organizacion, portal del cliente, eliminar organizacion, responsable de la organizacion, al enviar una cotizacion, al aceptarse una cotizacion, organizaciones, empresa, prospecto, prospectos, cliente, marcar como cliente, regresar a prospecto, publico en general, rfc, razon social, convertir en prospecto, ligar contacto, quitar de la organizacion, cambiar de organizacion, sustituto, agrupar contactos, importar organizaciones, csv, prospectos y clientes automaticos, bitacora, etapa, tarifa por hora, tarifa del cliente]
 pages: [organizations, organization, contact, commercial_settings, clients_dashboard]
 sources:
   - app/javascript/dashboard/views/organizations/*.vue
@@ -67,7 +67,12 @@ Una organización es la empresa (o el público en general) detrás de tus contac
 2. Columnas: id, nombre, tipo (empresa o publico_en_general), etapa (prospecto o cliente), rfc, giro, sitio_web, dominio_correo, telefono, direccion, responsable (su correo), notas y contactos (correos o teléfonos separados por «;»).
 3. Si ya existe (por id, RFC o nombre) se actualiza. Al terminar te dice cuántas nuevas y cuántas actualizadas, y la primera fila con error.
 
+### Obligaciones y documentos del cliente
+- Con las capacidades «Calendario de obligaciones» o «Documentos del cliente» prendidas, la ficha muestra «Obligaciones y documentos»: qué obligaciones se le atienden (con su responsable) y qué documentos nos manda cada mes o una vez. Detalle en la guía [[obligaciones]].
+- Con «Pagos del cliente» prendida, la ficha muestra «Pagos del cliente»: lo que tiene que pagar (con su fecha límite y su línea de captura o archivo), que el cliente paga en su portal subiendo su comprobante. Detalle en la guía [[pagos_clientes]].
+
 ## Dudas frecuentes
+- ¿Dónde pongo la tarifa por hora de un cliente? Editar la organización › «Tarifa por hora» (con la capacidad «Horas cobrables»; vacía usa la de la cuenta). Ver [[horas_cobrables]].
 - ¿Pasan solas a prospecto o a cliente? Sí, con las reglas de Ajustes › Casos y etapas › Parámetros de ventas › «Prospectos y clientes automáticos». A prospecto: «Al crear una oportunidad (incluye «Convertido» en el Embudo de contactos)» y «Al enviar una cotización»; si el contacto no tiene organización, se le crea. A cliente: «Al ganar una oportunidad», «Al dar de alta un contrato» y «Al aceptarse una cotización». Vienen encendidas la de oportunidad, la de ganar y la de contrato; las de cotización vienen apagadas. Nunca la regresan a prospecto y queda en la Bitácora con el motivo.
 - ¿Si elimino la organización? Sus contactos se quedan, solo sin organización. El ícono de eliminar (junto a «Editar») solo aparece a quien puede editar en Clientes y además tiene el permiso «Borrar» (por omisión, el Administrador).
 - ¿Dos con el mismo RFC? No se puede.

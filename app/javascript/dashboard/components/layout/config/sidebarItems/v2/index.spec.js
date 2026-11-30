@@ -74,6 +74,9 @@ describe('Menú v2', () => {
       'OPPORTUNITIES',
       'CONTACT_FUNNEL',
       'QUOTES',
+      'COLLECTIONS',
+      'CLIENT_PAYMENTS',
+      'BILLABLE_HOURS',
     ]);
     // Oportunidades abre el tablero la primera vez y se marca en las tres vistas.
     const opportunities = ventas.menuItems[0];
@@ -127,16 +130,28 @@ describe('Menú v2', () => {
       'BUSINESS_SUMMARY',
       'SALES_DASHBOARD',
       'SERVICE_DASHBOARD',
+      'CONVERSATION_ANALYSIS',
+      'CASE_RATINGS',
+      'PROFITABILITY',
       'CLIENTS_DASHBOARD',
       'CAMPAIGNS_DASHBOARD_REPORT',
       'REPORTS_GROUP_CONVERSATIONS',
     ]);
     expect(menuFor(route('organizations_dashboard')).parentNav).toBe('reports');
+    // Plan-Organizador-Sectores F1.5 — Calificaciones solo con la capacidad «Calificar al cerrar».
+    expect(informes.menuItems[4].capability).toBe('case_survey');
+    // Análisis de conversaciones: los mismos que ven Mi negocio.
+    expect(informes.menuItems[3]).toMatchObject({
+      toStateName: 'conversation_analysis',
+      visibleGetter: 'caseTickets/getCanViewBusinessSummary',
+    });
+    expect(menuFor(route('conversation_analysis')).parentNav).toBe('reports');
+    expect(menuFor(route('case_ratings')).parentNav).toBe('reports');
     expect(informes.menuItems[1].toState).toContain(
       'tickets/commercial/metrics'
     );
     expect(informes.menuItems[2].toState).toContain('tickets/support/metrics');
-    const grupo = informes.menuItems[5];
+    const grupo = informes.menuItems[8];
     expect(grupo.collapsible).toBe(true);
     expect(grupo.children.map(c => c.label)).toEqual([
       'REPORTS_LIVE',
@@ -165,6 +180,7 @@ describe('Menú v2', () => {
       'LABELS',
       'CUSTOM_ATTRIBUTES',
       'WHATSAPP_TEMPLATES',
+      'FOLLOW_UP_PRESETS',
       'CANNED_RESPONSES',
       'TICKET_CLOSE_REASONS',
       'TICKET_TASK_OUTCOMES',
@@ -173,12 +189,14 @@ describe('Menú v2', () => {
       'CONTRACT_TYPES',
       'TICKET_TYPES',
       'EQUIPMENT_TYPES',
+      'OBLIGATION_TYPES',
     ]);
     [
       'labels_list',
       'attributes_list',
       'canned_list',
       'whatsapp_templates_index',
+      'follow_up_presets',
       'whatsapp_templates_wrapper',
       'whatsapp_templates_new',
       'whatsapp_templates_edit',
@@ -247,6 +265,8 @@ describe('Menú v2', () => {
       'workshop_equipment',
       'gestorTickets_maintenance',
     ].forEach(name => expect(menuFor(route(name)).parentNav).toBe('servicio'));
+    // Pagos de clientes es cobranza: en Ventas.
+    expect(menuFor(route('client_payments')).parentNav).toBe('ventas');
     // El portal de soporte es configuración: en Ajustes, junto a Casos y etapas.
     expect(menuFor(route('gestorTickets_portals')).parentNav).toBe('settings');
     const ajustes = menuFor(route('agent_list')).menuItems.map(i => i.label);
@@ -307,16 +327,22 @@ describe('Menú v2', () => {
     );
   });
 
-  it('Clientes: contactos, organizaciones y contratos', () => {
+  it('Clientes: contactos, organizaciones, contratos y obligaciones', () => {
     const clientes = menuFor(route('contracts_list'));
     expect(clientes.parentNav).toBe('contacts');
     expect(clientes.menuItems.map(i => i.label)).toEqual([
       'ORGANIZATIONS',
       'CONTACTS',
       'CONTRACTS',
+      'OBLIGATIONS',
     ]);
-    ['organizations_list', 'organization_detail'].forEach(name =>
-      expect(menuFor(route(name)).parentNav).toBe('contacts')
+    // Plan-Organizador-Sectores F2 — solo con la capacidad (Secondary filtra); con su ícono.
+    expect(clientes.menuItems[3]).toMatchObject({
+      capability: 'obligations',
+      icon: 'document-list-clock',
+    });
+    ['organizations_list', 'organization_detail', 'obligations_board'].forEach(
+      name => expect(menuFor(route(name)).parentNav).toBe('contacts')
     );
   });
 

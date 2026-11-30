@@ -354,7 +354,7 @@ RSpec.describe 'Task Reports API' do
     it 'propone lo estimado de la tarea y lo planeado de la tarea agendada' do
       task.update!(estimated_minutes: 40)
       get "#{api}/task_reports/suggestion", params: { item_type: 'task', item_id: task.id }, headers: headers
-      expect(response.parsed_body).to eq('minutes' => 40, 'required' => true)
+      expect(response.parsed_body).to include('minutes' => 40, 'required' => true)
 
       get "#{api}/task_reports/suggestion", params: { item_type: 'meeting', item_id: meeting.id }, headers: headers
       expect(response.parsed_body['minutes']).to eq(60)

@@ -13,6 +13,8 @@ import OrganizationForm from './OrganizationForm.vue';
 import OrganizationActivity from './OrganizationActivity.vue';
 import ContactTasksTab from 'dashboard/routes/dashboard/contacts/components/ContactTasksTab.vue';
 import ClientPortalLinkCard from 'dashboard/components/clientPortal/ClientPortalLinkCard.vue'; // portal del cliente
+import ClientObligationsCard from 'dashboard/views/obligations/ClientObligationsCard.vue'; // Plan-Organizador-Sectores F2
+import ClientPaymentsCard from 'dashboard/views/clientPayments/ClientPaymentsCard.vue'; // F2 · Pagos del cliente
 import {
   formatDate,
   organizationAccess,
@@ -28,6 +30,8 @@ export default {
     OrganizationActivity,
     ContactTasksTab,
     ClientPortalLinkCard,
+    ClientObligationsCard,
+    ClientPaymentsCard,
   },
   data() {
     return {
@@ -357,6 +361,20 @@ export default {
               <ContactPicker v-model="picked" />
             </div>
           </section>
+
+          <!-- Plan-Organizador-Sectores F2 — obligaciones y documentos que manda -->
+          <ClientObligationsCard
+            :organization-id="organizationId"
+            :contacts="organization.contacts"
+            :can-edit="access.canEdit"
+          />
+
+          <!-- Plan-Organizador-Sectores F2 — pagos que tiene que hacer (con su comprobante en el portal) -->
+          <ClientPaymentsCard
+            :organization-id="organizationId"
+            :contacts="organization.contacts"
+            :can-edit="access.canEdit"
+          />
 
           <!-- Plan-Organizaciones O2 — lo de todos sus contactos -->
           <OrganizationActivity :organization-id="organizationId" />

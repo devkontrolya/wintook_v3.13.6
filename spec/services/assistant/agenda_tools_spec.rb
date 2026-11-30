@@ -20,6 +20,17 @@ RSpec.describe Assistant::AgendaTools do
     expect(found.first).to include(id: ana.id, email: ana.email)
   end
 
+  it 'team_members encuentra sin importar acentos, mayúsculas ni orden de las palabras' do
+    jose = create(:user, account: account, role: :agent, name: 'José Luis Pérez')
+    luis = create(:user, account: account, role: :agent, name: 'Luis Gómez')
+    ['jose luis', 'José Luis', 'JOSE LUIS', 'luis jose', 'perez'].each do |query|
+      expect(call('team_members', { 'query' => query })[:team_members].pluck(:id)).to eq([jose.id]), query
+    end
+    expect(tools.team_now).to include({ 'id' => jose.id, 'name' => 'José Luis Pérez' })
+    # Sin nadie con todas las palabras: los que tienen alguna, para que Dali pregunte cuál.
+    expect(call('team_members', { 'query' => 'luis ramirez' })[:team_members].pluck(:id)).to contain_exactly(jose.id, luis.id)
+  end
+
   it 'team_members sin resultado sugiere buscarlo como cliente' do
     result = call('team_members', { 'query' => 'jane' })
     expect(result[:team_members]).to eq([])

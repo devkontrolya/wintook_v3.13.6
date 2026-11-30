@@ -137,6 +137,7 @@ class CaseTicket < ApplicationRecord
   include ServiceReportable # Plan-Trabajo-Campo R1 — reporte de servicio de la orden
   include FieldPortal # Plan-Trabajo-Campo R5 — portal del cliente y técnico externo
   include WorkshopOrder # Plan-Servicio-Taller-Equipos — recepción, refacciones, lecturas y garantía
+  include CaseSurveyRequest # Plan-Organizador-Sectores F1.5 — pedir la calificación al cerrar
   # @tickets_cases 2A: state machine ITIL ampliado a 13 estados.
   # 'open' se etiqueta "Nuevo" en la UI; los valores enteros 0–8 no cambian, 9–12 son nuevos.
   VALID_TRANSITIONS = {

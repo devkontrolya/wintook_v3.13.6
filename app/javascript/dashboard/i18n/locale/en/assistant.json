@@ -235,6 +235,7 @@
     },
     "AI_FOLLOW_UP": {
       "TITLE": "Delegate to AI follow-up",
+      "READY_AGENT": "This conversation is handled by «{name}» (ready agent). When you delegate the follow-up, «{name}» steps aside and takes it back when the follow-up ends: they never both write.",
       "INTRO": "The agent writes to the customer in this conversation, answers questions with the company sources and lets you know when it's done.",
       "OBJECTIVE": "What do you want to achieve?",
       "OBJECTIVE_PLACEHOLDER": "E.g.: get the customer to confirm quote 1520, or learn why not",
@@ -473,6 +474,13 @@
     }
   },
   "READY_AGENTS": {
+    "FOLLOW_UP_AGENT": {
+      "TITLE": "Follow-up",
+      "SUMMARY": "Follows up with a customer until a goal is reached: reactivate, close a quote, ask for documents… It insists as many times as you say and uses a WhatsApp template after 24 hours.",
+      "EMPTY": "You have no follow-up types yet: create the first one in «Follow-up templates» or use an example.",
+      "HOW": "Delegate it from the conversation or the case with «Delegate follow-up» (you choose the type) or ask Dali. If another ready agent handles the conversation, it steps aside while the follow-up lasts.",
+      "PRESETS": "Follow-up templates"
+    },
     "TITLE": "Ready agents",
     "SUBTITLE": "Each function has its own wizard: answer a few questions, name it and you're done. You can have several of the same kind; they all go to the agents list and work in campaigns, automations and Delegate.",
     "LOADING": "Loading…",
@@ -1350,5 +1358,10 @@
         "30": "30 seconds"
       }
     }
+  },
+  "APP_UPDATE": {
+    "AVAILABLE": "A new version is available",
+    "RELOAD": "Update",
+    "MENU": "Update"
   }
 }

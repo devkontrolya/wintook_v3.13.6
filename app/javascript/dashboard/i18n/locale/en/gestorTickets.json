@@ -167,6 +167,13 @@
     },
     "SERVICE_REPORT": "View service report",
     "ARRIVAL": "Arrived",
+    "BILLING": {
+      "LABEL": "How is this time charged?",
+      "INCLUDED": "Included in the plan",
+      "BILLABLE": "Billable",
+      "INTERNAL": "Internal",
+      "AUTO": "If you don't choose: included if the customer has hours in a contract; otherwise billable (no customer: internal)."
+    },
     "MINUTES": {
       "LABEL": "Time spent",
       "OPTIONAL": "(optional)",
@@ -2710,7 +2717,8 @@
         "CHILDREN": "Cases done",
         "MILESTONES": "Milestones done",
         "HOURS": "Actual hours / budget",
-        "MANUAL_HINT": "While the project has no cases or milestones, progress is entered by hand."
+        "MANUAL_HINT": "While the project has no cases or milestones, progress is entered by hand.",
+        "ESTIMATED_HOURS": "Estimated hours (its cases)"
       },
       "FIELDS": {
         "START": "Start",
@@ -2985,7 +2993,22 @@
         "lost_sales": "Missed sales (no opportunity)",
         "upset": "Upset customers",
         "DISCLAIMER": "Dali-generated from a sample; review the conversations before acting.",
-        "ERROR": "Could not analyze."
+        "ERROR": "Could not analyze.",
+        "PAGE_TITLE": "Conversation analysis",
+        "PERIOD_LABEL": "Period",
+        "PERIODS": {
+          "7d": "Last 7 days",
+          "30d": "Last 30 days",
+          "month": "This month",
+          "last_month": "Last month"
+        },
+        "RUN": "Analyze",
+        "RUN_AGAIN": "Analyze again",
+        "CHANGED": "You changed the period or sample: analyze again.",
+        "NOT_YET": "Choose the period and click «Analyze».",
+        "RUNNING": "Dali is reading the conversations… it may take up to a minute.",
+        "LINK": "See the conversation analysis with Dali",
+        "LINK_HINT": "What your customers talk about, repeated complaints, missed sales and upset customers (Reports)."
       }
     },
     "ACTIVITY": {
@@ -3624,8 +3647,12 @@
       "REQUIRE_CONFORMITY": "Requires the receiver's conformity to complete",
       "DELIVERY": "Report to the customer",
       "DELIVERY_AUTO": "Send automatically when completed",
-      "DELIVERY_REVIEW": "Review before sending"
+      "DELIVERY_REVIEW": "Review before sending",
+      "ASK_RATING": "Ask the customer for a rating when closed",
+      "SURVEY_TITLE": "When closed",
+      "ASK_RATING_HINT": "When the case is resolved or closed the customer gets a link to rate it from 1 to 5 (Reports › Ratings)."
     },
+    "BILLING_NONE": "Not set (counts as included)",
     "ASSET": "Equipment",
     "NO_ASSET": "No equipment",
     "FROM_PLAN": "From maintenance “{title}”"

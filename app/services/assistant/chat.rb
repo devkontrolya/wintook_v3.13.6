@@ -25,7 +25,7 @@ class Assistant::Chat < Cases::Ai::BaseService
     @zone = zone
     @context = context.to_h.stringify_keys
     @tools = Assistant::Tools.new(account: @account, user: @user, grant: grant, zone: zone)
-    @capabilities = Assistant::Capabilities.for(grant)
+    @capabilities = Assistant::Capabilities.for(grant, account: @account, user: @user)
   end
 
   def reply(text)
@@ -43,11 +43,15 @@ class Assistant::Chat < Cases::Ai::BaseService
     end
     @thread.add_message(role: 'assistant', content: final_text(content, proposals),
                         proposals: proposals, navigate: navigate, cards: cards.first(MAX_CARDS),
-                        suggestions: suggestions.uniq.first(MAX_SUGGESTIONS), listed: @tools.listed_now.presence,
-                        guides: @tools.guides_now.presence)
+                        suggestions: suggestions.uniq.first(MAX_SUGGESTIONS), **turn_notes)
   end
 
   private
+
+  # Lo que se recuerda del turno para el siguiente (Assistant::History).
+  def turn_notes
+    { listed: @tools.listed_now.presence, guides: @tools.guides_now.presence, team: @tools.team_now.presence }
+  end
 
   def final_text(content, proposals)
     Assistant::PageLinks.new(@tools).call(Assistant::History.clean(content)).presence || fallback(proposals)
@@ -146,8 +150,8 @@ class Assistant::Chat < Cases::Ai::BaseService
     <<~PROMPT
       #{Assistant::PromptRules.follow_up_presets(@account)}
 
-      Tu alcance con ESTE usuario (según sus permisos). Si pregunta qué puedes hacer, en qué le ayudas, quién eres o cómo
-      se usa, contesta con estas categorías en viñetas cortas y un ejemplo de cada una; no ofrezcas nada fuera de esta lista:
+      Tu alcance con ESTE usuario (su rol: #{@capabilities[:role]}). Si pregunta qué puedes hacer o en qué le ayudas, empieza «Como
+      #{@capabilities[:role]}, te puedo ayudar con:» y estas categorías en viñetas con un ejemplo; nada fuera de esta lista:
       #{@capabilities[:lines].map { |line| "  • #{line}" }.join("\n")}
 
       Datos de esta plática (solo para entender; nunca los escribas como firma ni al final de tu respuesta):

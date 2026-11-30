@@ -61,7 +61,7 @@ class Api::V1::Accounts::CaseSettingsController < Api::V1::Accounts::BaseControl
       business_summary_user_ids: @setting.business_summary_user_ids,
       can_view_business_summary: @setting.business_summary_visible_to?(current_user),
       # Plan-Servicio-Taller-Equipos — con el taller activo el menú muestra «Recibir equipo».
-      workshop_active: Workshop::Setup.case_type_for(Current.account).present?,
+      workshop_active: Workshop::Setup.active?(Current.account),
       # Ajustes › Portales › Portal del cliente
       client_portal: @setting.client_portal_effective
     }

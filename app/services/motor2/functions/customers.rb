@@ -94,7 +94,9 @@ class Motor2::Functions::Customers
       'quote' => { 'on' => quote_mode != 'off' && area('sales').present? },
       'handoff' => { 'on' => true, 'when' => 'pide una persona (como dice REGLAS DE ATENCIÓN), se molesta, o lo pide su área' }
         .merge(handoff_target.transform_keys(&:to_s)),
-      'appointments' => appointments, 'goal' => goal_skill, 'workshop' => workshop.merge('on' => workshop_on?) }
+      'appointments' => appointments, 'goal' => goal_skill, 'workshop' => workshop.merge('on' => workshop_on?),
+      # Plan-Organizador-Sectores F1.2: «¿cuántas horas me quedan?», con la capacidad «Lo incluido en la póliza».
+      'policy_balance' => { 'on' => config.account&.capability?(:included) == true } }
   end
 
   # «¿Qué quieres que logre?» (Motor2::Skills::Goal): solo atender, agendar la cita o cotizar.

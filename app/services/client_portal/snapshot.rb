@@ -46,6 +46,16 @@ class ClientPortal::Snapshot
                                    .includes(:equipment_type).order(:name).limit(CASE_LIMIT).to_a
   end
 
+  # Plan-Organizador-Sectores F2 · C-PAGO-CLI — sus pagos por hacer, los que reportó y los confirmados del último mes.
+  def payments
+    return [] unless @link.account.capability?(:client_payments)
+
+    @payments ||= ClientPayment.for_client(@link.account, organization_id: @link.organization_id, contact_id: @link.contact_id)
+                               .where('status IN (:open) OR (status = :confirmed AND confirmed_at > :since)',
+                                      open: %w[pending reported], confirmed: 'confirmed', since: 1.month.ago)
+                               .includes(attachment_attachment: :blob).ordered.limit(CASE_LIMIT).to_a
+  end
+
   def cases
     @cases ||= @link.cases.where.not(status: :cancelled)
                     .where('case_tickets.status NOT IN (:closed) OR case_tickets.updated_at > :since',

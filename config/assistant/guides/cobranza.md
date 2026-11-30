@@ -3,9 +3,9 @@ key: cobranza
 title: Cobranza (cartera y agente de cobranza)
 areas: [sales, ai_agents]
 category: Ventas
-keywords: [cobranza, cobrar, cartera, cuentas por cobrar, saldo, saldos, vencido, vencidas, facturas vencidas, antiguedad de saldos, subir cartera, excel de cobranza, plantilla de cartera, corte, promesa de pago, promesas, ya pague, comprobante de pago, validar comprobante, aclaracion, factura mal, agente de cobranza, cobrar solo, recordatorio de pago, datos para pagar, clabe, por ligar, ligar cliente, estado de cuenta, resumen de saldo, cobrador, microsip, aspel, contpaqi, sistema administrativo]
+keywords: [cobranza, cobrar, cartera, cuentas por cobrar, saldo, saldos, vencido, vencidas, facturas vencidas, antiguedad de saldos, subir cartera, excel de cobranza, plantilla de cartera, corte, promesa de pago, promesas, ya pague, comprobante de pago, validar comprobante, aclaracion, factura mal, agente de cobranza, cobrar solo, recordatorio de pago, datos para pagar, clabe, por ligar, ligar cliente, estado de cuenta, resumen de saldo, cobrador, microsip, aspel, contpaqi, sistema administrativo, hitos, anticipo, pagos de cotizacion, cobro por hitos]
 pages: [collections, ready_agents, organizations, contacts]
-sources: [app/javascript/dashboard/views/collections/*.vue, app/controllers/api/v1/accounts/collections_controller.rb, app/services/receivables/*.rb, app/services/motor2/functions/collections.rb, app/services/motor2/skills/collections.rb, app/javascript/dashboard/views/readyAgents/CollectionsAgentModal.vue]
+sources: [app/javascript/dashboard/views/collections/*.vue, app/controllers/api/v1/accounts/collections_controller.rb, app/services/receivables/*.rb, app/services/motor2/functions/collections.rb, app/services/motor2/skills/collections.rb, app/javascript/dashboard/views/readyAgents/CollectionsAgentModal.vue, app/services/quotes/milestone_receivable.rb]
 reviewed: 2026-11-23
 ---
 ## Para qué sirve
@@ -52,6 +52,11 @@ En Ventas › Cobranza › Comprobantes ves el comprobante que mandó el cliente
 
 ### Promesas de pago
 En la pestaña Promesas de pago ves las vigentes, cumplidas e incumplidas. Con cada corte (y cada día), una promesa se marca cumplida si ya no debe lo vencido a esa fecha, o incumplida si pasó la fecha y sigue debiendo; entonces el agente lo vuelve a buscar.
+
+### Pagos de cotizaciones por hitos
+- Con «Cobro por hitos», cada pago de una cotización (anticipo, avance, finiquito) que pasa a «Por cobrar» entra aquí solo, con folio «COT-0001-1», «COT-0001-2»… Detalle en [[cotizaciones]].
+- No se borran al subir tu cartera: la importación solo cierra las cuentas de su misma fuente.
+- Si lo marcas pagado aquí, en la cotización se ve pagado al día siguiente (o al abrir su esquema de cobro).
 
 ## Dudas frecuentes
 - ¿El agente manda el estado de cuenta? Manda el «Resumen de saldo pendiente» (las facturas abiertas y el total). El estado de cuenta formal (con pagos y abonos) lo pasa al cobrador.

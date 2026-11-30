@@ -3,9 +3,9 @@ key: agentes_atencion_clientes
 title: Agente «Atención a clientes»
 areas: [ai_agents]
 category: Agentes IA
-keywords: [atencion a clientes, taller, ya esta mi carro, como va mi equipo, agendar entrada al taller, kilometraje, garantia, recoger mi equipo, objetivo, que quieres que logre, meta, invitar a agendar, objetivo logrado, objetivo pendiente, citas de servicio, estetica, salon de belleza, consultorio, duracion del servicio, con quien, agendar cita, clientes, soporte, comercial, administrativo, areas, que atiende, ejemplos si y no, probar la matriz, levantar caso, folio, severidad, visita tecnica, factura, rfc, canalizar, no es cliente, varias cosas a la vez, resuelto, escalar, fuentes relacionadas, servicio por omision, etiquetas, reglas por area, horario por area]
+keywords: [saldo de la poliza, cuantas horas me quedan, horas incluidas, atencion a clientes, taller, ya esta mi carro, como va mi equipo, agendar entrada al taller, kilometraje, garantia, recoger mi equipo, objetivo, que quieres que logre, meta, invitar a agendar, objetivo logrado, objetivo pendiente, citas de servicio, estetica, salon de belleza, consultorio, duracion del servicio, con quien, agendar cita, clientes, soporte, comercial, administrativo, areas, que atiende, ejemplos si y no, probar la matriz, levantar caso, folio, severidad, visita tecnica, factura, rfc, canalizar, no es cliente, varias cosas a la vez, resuelto, escalar, fuentes relacionadas, servicio por omision, etiquetas, reglas por area, horario por area]
 pages: [ready_agents, ai_agents]
-sources: [app/javascript/dashboard/views/readyAgents/CustomersAgentModal.vue, app/services/motor2/functions/customers.rb, app/services/motor2/functions/customer_workshop.rb, app/services/motor2/skills/workshop.rb]
+sources: [app/javascript/dashboard/views/readyAgents/CustomersAgentModal.vue, app/services/motor2/functions/customers.rb, app/services/motor2/functions/customer_workshop.rb, app/services/motor2/skills/workshop.rb, app/services/motor2/skills/policy_balance.rb]
 reviewed: 2026-11-29
 ---
 ## Para qué sirve
@@ -54,3 +54,6 @@ Agentes IA › Agentes listos: «Editar» en el agente (o crea uno nuevo). Lo co
 - Si quien escribe no es cliente: lo atiende igual (recomendado) o lo pasa a una persona. Una bandeja puede tener un agente de «Atención a prospectos» y uno de «Atención a clientes»: quien ya es cliente (su organización está en etapa Cliente, o tiene una oportunidad ganada o un caso de servicio) va con el de clientes y los demás con el de prospectos.
 - Nunca dice «ya levanté tu caso», «ya lo registré» o «ya te agendé» si no lo hizo de verdad: el sistema lo revisa antes de mandar.
 - Pruébalo: «Probar la matriz» corre todos tus ejemplos de sí y no y te dice cuáles cayeron en su área (✅) y cuáles no (❌); si uno falla, agrega más ejemplos parecidos. En el chat de prueba ves qué área detectó en cada mensaje y qué hizo; en la prueba no se crean casos reales (sale el folio PRUEBA-1).
+
+### Saldo de la póliza
+- Si la cuenta tiene prendida la capacidad «Lo incluido en la póliza» (Ajustes › Tu empresa), el agente contesta «¿cuántas horas me quedan?» o «¿cuántas visitas tengo?» con lo que le queda de sus contratos en el periodo. Solo da el saldo de los contratos del cliente (o de su empresa); si no tiene póliza con algo incluido, no inventa: lo pasa a una persona. Ver [[contratos]].

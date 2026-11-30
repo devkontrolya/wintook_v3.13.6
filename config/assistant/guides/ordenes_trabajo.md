@@ -2,7 +2,7 @@
 key: ordenes_trabajo
 title: Órdenes de trabajo y reporte de servicio
 areas: [service]
-keywords: [orden de trabajo, ordenes, crear orden, tecnico, visita, programar visita, visita vencida, visitas vencidas, por programar, programadas, en ejecucion, checklist, lista de verificacion, bitacora, fotos antes despues, horas reales, horas estimadas, cronometro, materiales, refacciones, firma, conformidad, quien recibio, reporte de servicio, enviar reporte, trabajo adicional, cotizar en sitio, tecnico externo, facturable, enviar al tecnico, equipo de la orden, metricas de ordenes, retrabajos, a la primera]
+keywords: [orden de trabajo, ordenes, crear orden, tecnico, visita, programar visita, visita vencida, visitas vencidas, por programar, programadas, en ejecucion, checklist, lista de verificacion, bitacora, fotos antes despues, horas reales, horas estimadas, cronometro, materiales, refacciones, firma, conformidad, quien recibio, reporte de servicio, enviar reporte, trabajo adicional, cotizar en sitio, tecnico externo, facturable, enviar al tecnico, equipo de la orden, metricas de ordenes, retrabajos, a la primera, tiempo cobrable, horas cobrables]
 pages: [case, cases, service_cases, quotes, dispatch, field_route, maintenance, workshop_reception]
 sources: [app/javascript/dashboard/views/gestorTickets/workOrder/*.vue, app/javascript/dashboard/views/gestorTickets/CaseTicketInternalModal.vue, app/javascript/dashboard/views/gestorTickets/Index.vue, app/javascript/dashboard/helper/caseFilters.js, app/javascript/dashboard/views/gestorTickets/typeDetail/FieldWorkTab.vue]
 reviewed: 2026-11-23
@@ -63,6 +63,7 @@ El reporte muestra técnico, dirección, equipo, horas, lo que se revisó, qué 
 En la computadora: «Más ▾› Cotizaciones» › «Cotizar trabajo adicional».
 
 ## Dudas frecuentes
+- ¿Cómo marco si un tiempo se cobra? En el reporte de servicio, cada tiempo tiene su lista: póliza, cobrable o interno (capacidad «Horas cobrables»). Ver [[horas_cobrables]].
 - ¿Por qué no me deja terminar? Sale «Para terminar la orden falta:» con lo pendiente: terminar las tareas obligatorias y, si el tipo lo pide, una foto de antes, una de después o la conformidad de quien recibió.
 - ¿Cómo salen las horas reales? Se suman solas: cronómetro, tiempo a mano, visitas y reportes de tareas.
 - ¿Se manda solo el reporte? Depende del tipo: «Enviar solo al terminar» o «Revisar antes de enviar». Se configura en Catálogos › Tipos de caso › pestaña Trabajo en campo, junto con «Se ejecuta en campo» y pedir fotos o conformidad.

@@ -235,6 +235,7 @@
     },
     "AI_FOLLOW_UP": {
       "TITLE": "Delegar a Seguimiento IA",
+      "READY_AGENT": "Esta conversación la atiende «{name}» (agente listo). Al delegar el seguimiento, «{name}» se hace a un lado y la retoma cuando el seguimiento termine: nunca le escriben los dos.",
       "INTRO": "El agente le escribe al cliente por esta conversación, contesta sus dudas con las fuentes de la empresa y te avisa al terminar.",
       "OBJECTIVE": "¿Qué quieres lograr?",
       "OBJECTIVE_PLACEHOLDER": "Ej.: que confirme la cotización 1520 o saber por qué no",
@@ -473,6 +474,13 @@
     }
   },
   "READY_AGENTS": {
+    "FOLLOW_UP_AGENT": {
+      "TITLE": "Seguimiento",
+      "SUMMARY": "Le da seguimiento a un cliente hasta lograr un objetivo: reactivar, cerrar una cotización, pedir documentos… Insiste las veces que digas y usa plantilla de WhatsApp cuando pasan 24 horas.",
+      "EMPTY": "Aún no tienes tipos de seguimiento: crea el primero en «Plantillas de seguimiento» o usa un ejemplo.",
+      "HOW": "Se delega desde la conversación o el caso con «Delegar seguimiento» (eliges el tipo) o pidiéndoselo a Dali. Si la conversación la atiende otro agente listo, ese se hace a un lado mientras dura el seguimiento.",
+      "PRESETS": "Plantillas de seguimiento"
+    },
     "TITLE": "Agentes listos",
     "SUBTITLE": "Cada función trae su asistente: contesta unas preguntas, ponle nombre y listo. Puedes tener varios del mismo tipo; todos quedan en la lista de agentes y se usan en campañas, automatizaciones y Delegar.",
     "LOADING": "Cargando…",
@@ -1350,5 +1358,10 @@
         "30": "30 segundos"
       }
     }
+  },
+  "APP_UPDATE": {
+    "AVAILABLE": "Hay una versión nueva",
+    "RELOAD": "Actualizar",
+    "MENU": "Actualizar"
   }
 }

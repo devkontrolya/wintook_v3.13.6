@@ -23,6 +23,7 @@
 <article class="p-6 bg-white shadow-sm rounded-xl">
   <%= render 'quotes/document', doc: Quotes::Document.new(@quote) %>
 </article>
+<%= render 'public/quotes/milestones', quote: @quote %>
 
 <% if @quote.open? && @quote.expired? %>
   <div class="p-4 mt-4 text-sm text-yellow-900 bg-yellow-100 rounded-lg no-print">

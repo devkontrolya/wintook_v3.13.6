@@ -5,6 +5,8 @@
 #                               answers{}, reported_fault, promised_at, assignee_id, signature, signed_by, photos[]
 #   → { case_ticket_id, folio, warnings: [] }
 class Api::V1::Accounts::WorkshopReceptionsController < Api::V1::Accounts::BaseController
+  include RequiresCapability
+  requires_capability :workshop
   before_action :check_access
 
   def create
