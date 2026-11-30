@@ -3242,14 +3242,15 @@
       },
       "items": {
         "TITLE": "Partidas",
-        "HINT": "Prende las columnas que quieres ver y ordénalas con las flechas (de arriba abajo = de izquierda a derecha en la tabla).",
+        "HINT": "Prende las columnas que quieres ver, cámbiales el nombre si quieres (vacío = el de siempre) y ordénalas con las flechas (de arriba abajo = de izquierda a derecha). Si le pones nombre a Precio, se usa aunque cambies «precios con IVA».",
         "PRICES_WITH_TAX": "Mostrar precios con IVA incluido",
         "CUSTOM_TITLE": "Columnas calculadas",
         "CUSTOM_HINT": "Una columna con tu propia fórmula por partida, por ejemplo «cantidad * precio». Solo se muestra: no cambia el subtotal, el IVA ni el total.",
         "CUSTOM_LABEL": "Encabezado",
         "CUSTOM_FORMULA": "Fórmula, p. ej. cantidad * precio",
         "CUSTOM_ADD": "Columna calculada",
-        "CUSTOM_UNNAMED": "(sin nombre)",
+        "SHOW_COLUMN": "Mostrar esta columna",
+        "IMAGE_NO_TITLE": "Foto (sin título)",
         "CUSTOM_REMOVE": "Quitar columna",
         "DECIMALS": "Decimales",
         "DECIMALS_N": "{n} dec.",
@@ -3268,6 +3269,8 @@
         "CUSTOM_VARIABLES": "Variables: {variables} (precio sin IVA; descuento e iva en %, 16 = 16 %; importe = cantidad × precio; subtotal = con descuento; total = con descuento e IVA; costo es el del catálogo y lo vería el cliente). Operaciones: + - * / ( ) > < = <>. Funciones: {functions}; si(condición, sí, no)."
       },
       "totals": {
+        "LABELS_TITLE": "Nombres de los renglones",
+        "LABELS_HINT": "Escribe otro nombre o déjalo vacío para usar el de siempre (en gris). Con el IVA o las retenciones desglosados, esos renglones llevan su tasa («IVA 16 %»).",
         "TITLE": "Totales",
         "HINT": "Subtotal, descuento, impuestos, retenciones y total.",
         "tax_breakdown": "IVA desglosado por tasa",

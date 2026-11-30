@@ -28,8 +28,9 @@
 #            seller_fields: qué datos del vendedor salen junto al folio (nombre, teléfono, correo)
 #   client   qué datos del cliente · intro/terms/bank/footer: textos (intro con variables {{cliente}}…)
 #   items    order: todas las columnas en orden (ITEM_COLUMNS y las calculadas custom_N) · columns: las que se ven ·
-#            precios con IVA · custom_columns: columnas calculadas [{ key, label, formula, format, decimals }]
-#   totals   IVA desglosado, retenciones una por una, total con letra
+#            precios con IVA · custom_columns: columnas calculadas [{ key, label, formula, format, decimals }] ·
+#            labels: { columna => nombre propio } (vacío = el de siempre)
+#   totals   IVA desglosado, retenciones una por una, total con letra · labels: { renglón => nombre propio }
 #   signatures  firma del vendedor y del cliente
 # Los datos de la empresa salen de case_settings.company_profile (Quotes::Company). Lo que no esté en settings
 # toma el valor de DEFAULTS (config).
@@ -43,6 +44,11 @@ class QuoteFormat < ApplicationRecord
   ITEM_COLUMNS = %w[image sku description category quantity unit price amount discount tax total].freeze
   # Las que antes siempre salían: un formato sin items.order (de antes de poder ordenar) las muestra.
   ALWAYS_SHOWN_BEFORE = %w[description quantity price total].freeze
+  # Los renglones del recuadro de totales que se pueden renombrar (totals.labels) y de dónde sale su nombre de fábrica.
+  TOTAL_LABELS = { 'subtotal' => 'public_quotes.subtotal', 'discount' => 'public_quotes.discount', 'tax' => 'public_quotes.tax',
+                   'withholdings' => 'quote_formats.withholdings', 'total' => 'public_quotes.total',
+                   'amount_in_words' => 'quote_formats.amount_in_words' }.freeze
+  LABEL_MAX = 40
   # Columnas calculadas de las partidas (Quotes::Formula): cuántas y cómo se muestra el resultado.
   CUSTOM_COLUMNS_MAX = 5
   CUSTOM_FORMATS = %w[money number percent].freeze

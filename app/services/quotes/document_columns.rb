@@ -9,13 +9,22 @@ module Quotes::DocumentColumns
   def custom_columns = @custom_columns ||= @format.custom_columns
   def column_right?(key) = RIGHT_COLUMNS.include?(key) || key.start_with?('custom_')
 
+  # El nombre propio del formato (items.labels) o el de siempre.
   def column_label(key)
     return custom_label(key) if key.start_with?('custom_')
+
+    config.dig('items', 'labels', key).presence || default_column_label(key)
+  end
+
+  def default_column_label(key, with_tax: prices_with_tax?)
     return '' if key == 'image'
-    return I18n.t(prices_with_tax? ? 'quote_formats.columns.price_with_tax' : 'public_quotes.columns.price') if key == 'price'
+    return I18n.t(with_tax ? 'quote_formats.columns.price_with_tax' : 'public_quotes.columns.price') if key == 'price'
 
     I18n.t(PUBLIC_LABELS.include?(key) ? "public_quotes.columns.#{key}" : "quote_formats.columns.#{key}")
   end
+
+  # Un renglón del recuadro de totales (QuoteFormat::TOTAL_LABELS): el nombre propio (totals.labels) o el de siempre.
+  def total_label(key) = config.dig('totals', 'labels', key).presence || I18n.t(QuoteFormat::TOTAL_LABELS.fetch(key))
 
   def custom_label(key) = custom_columns.find { |column| column['key'] == key }&.dig('label').to_s
 

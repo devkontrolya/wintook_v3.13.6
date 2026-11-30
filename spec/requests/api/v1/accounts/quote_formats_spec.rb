@@ -216,6 +216,27 @@ RSpec.describe 'Quote Formats API' do
     expect(legacy.config.dig('items', 'columns')).to eq(%w[sku description quantity price tax total])
   end
 
+  it 'nombres propios de columnas y de los renglones de totales; vacío o desconocido = el de siempre' do
+    format = account.quote_formats.create!(name: 'Nombres', settings: {
+                                             blocks: [{ key: 'items', on: true }, { key: 'totals', on: true }],
+                                             items: { labels: { description: 'Descripción', price: 'P. unitario', unit: ' ', nada: 'x' } },
+                                             totals: { labels: { subtotal: 'Suma', total: 'Total a pagar', otro: 'x' } }
+                                           })
+    expect(format.settings.dig('items', 'labels')).to eq('description' => 'Descripción', 'price' => 'P. unitario')
+    expect(format.settings.dig('totals', 'labels')).to eq('subtotal' => 'Suma', 'total' => 'Total a pagar')
+
+    html = I18n.with_locale(:es) do
+      ApplicationController.render(partial: 'quotes/document',
+                                   locals: { doc: Quotes::Document.new(quote_with_items(quote_format_id: format.id)) })
+    end
+    expect(html).to include('Descripción', 'P. unitario', 'Cantidad', 'Suma', 'Total a pagar', 'Impuestos')
+    expect(html).not_to include('Concepto', 'Subtotal')
+
+    get url, headers: headers
+    expect(response.parsed_body.dig('default_labels', 'totals', 'subtotal')).to be_present
+    expect(response.parsed_body.dig('default_labels', 'columns', 'description')).to be_present
+  end
+
   it 'la liga del cliente se ve con el formato de la cotización y su PDF sale con wkhtmltopdf' do
     format = account.quote_formats.create!(name: 'Simple', settings: { blocks: [{ key: 'items', on: true }],
                                                                        footer: { text: 'Gracias por su preferencia' } })

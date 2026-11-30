@@ -13,7 +13,7 @@ module Quotes::FormatSettings
     {
       'brand' => brand(raw['brand']), 'blocks' => blocks(raw['blocks']),
       'header' => header(raw['header']), 'client' => { 'fields' => pick(raw.dig('client', 'fields'), QuoteFormat::CLIENT_FIELDS) },
-      'items' => items(raw['items']), 'totals' => flags(raw['totals'], %w[tax_breakdown withholdings amount_in_words]),
+      'items' => items(raw['items']), 'totals' => totals(raw['totals']),
       'signatures' => flags(raw['signatures'], %w[seller client])
     }.merge(texts(raw)).transform_values { |value| value.is_a?(Hash) ? value.compact : value }.compact_blank
   end
@@ -56,7 +56,21 @@ module Quotes::FormatSettings
     customs = custom_columns(raw['custom_columns'])
     allowed = QuoteFormat::ITEM_COLUMNS + Array(customs).pluck('key')
     { 'columns' => pick(raw['columns'], allowed), 'order' => pick(raw['order'], allowed)&.uniq,
-      'prices_with_tax' => BOOL.cast(raw['prices_with_tax']) || false, 'custom_columns' => customs }.compact
+      'prices_with_tax' => BOOL.cast(raw['prices_with_tax']) || false, 'custom_columns' => customs,
+      'labels' => labels(raw['labels'], QuoteFormat::ITEM_COLUMNS) }.compact
+  end
+
+  def totals(raw)
+    return nil unless raw.is_a?(Hash)
+
+    flags(raw, %w[tax_breakdown withholdings amount_in_words]).merge('labels' => labels(raw['labels'], QuoteFormat::TOTAL_LABELS.keys))
+  end
+
+  # Nombres propios { llave => texto } solo de llaves conocidas y con texto (vacío = el nombre de siempre).
+  def labels(raw, keys)
+    return nil unless raw.is_a?(Hash)
+
+    raw.slice(*keys).transform_values { |text| text.to_s.squish.first(QuoteFormat::LABEL_MAX) }.compact_blank
   end
 
   # Cada columna calculada con su clave custom_N (la que trae si es válida y no se repite; si no, el siguiente número

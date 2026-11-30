@@ -133,15 +133,15 @@
           <tr>
             <td style="width: 55%; padding-right: 12px;">
               <% if doc.option?('totals', 'amount_in_words') %>
-                <p class="q-label"><%= t('quote_formats.amount_in_words') %></p>
+                <p class="q-label"><%= doc.total_label('amount_in_words') %></p>
                 <div class="q-small"><%= doc.amount_in_words %></div>
               <% end %>
             </td>
             <td>
               <table class="q-totals">
-                <tr><td class="q-muted"><%= t('public_quotes.subtotal') %></td><td class="q-right"><%= doc.money(totals[:subtotal]) %></td></tr>
+                <tr><td class="q-muted"><%= doc.total_label('subtotal') %></td><td class="q-right"><%= doc.money(totals[:subtotal]) %></td></tr>
                 <% if totals[:discount].positive? %>
-                  <tr><td class="q-muted"><%= t('public_quotes.discount') %></td><td class="q-right">−<%= doc.money(totals[:discount]) %></td></tr>
+                  <tr><td class="q-muted"><%= doc.total_label('discount') %></td><td class="q-right">−<%= doc.money(totals[:discount]) %></td></tr>
                 <% end %>
                 <% if totals[:tax].positive? %>
                   <% if doc.option?('totals', 'tax_breakdown') %>
@@ -149,7 +149,7 @@
                       <tr><td class="q-muted"><%= name %></td><td class="q-right"><%= doc.money(amount) %></td></tr>
                     <% end %>
                   <% else %>
-                    <tr><td class="q-muted"><%= t('public_quotes.tax') %></td><td class="q-right"><%= doc.money(totals[:tax]) %></td></tr>
+                    <tr><td class="q-muted"><%= doc.total_label('tax') %></td><td class="q-right"><%= doc.money(totals[:tax]) %></td></tr>
                   <% end %>
                 <% end %>
                 <% if totals[:withheld].positive? %>
@@ -158,10 +158,10 @@
                       <tr><td class="q-muted"><%= name %></td><td class="q-right">−<%= doc.money(amount) %></td></tr>
                     <% end %>
                   <% else %>
-                    <tr><td class="q-muted"><%= t('quote_formats.withholdings') %></td><td class="q-right">−<%= doc.money(totals[:withheld]) %></td></tr>
+                    <tr><td class="q-muted"><%= doc.total_label('withholdings') %></td><td class="q-right">−<%= doc.money(totals[:withheld]) %></td></tr>
                   <% end %>
                 <% end %>
-                <tr class="q-grand"><td><%= t('public_quotes.total') %></td><td class="q-right"><%= doc.money(totals[:total]) %></td></tr>
+                <tr class="q-grand"><td><%= doc.total_label('total') %></td><td class="q-right"><%= doc.money(totals[:total]) %></td></tr>
               </table>
             </td>
           </tr>

@@ -3231,14 +3231,15 @@
       },
       "items": {
         "TITLE": "Items",
-        "HINT": "Tick the columns you want and order them with the arrows (top to bottom = left to right in the table).",
+        "HINT": "Tick the columns you want, rename them if you like (empty = the usual name) and order them with the arrows (top to bottom = left to right). A custom name for Price is used even if you change «prices with tax».",
         "PRICES_WITH_TAX": "Show prices including tax",
         "CUSTOM_TITLE": "Calculated columns",
         "CUSTOM_HINT": "A column with your own formula per line, e.g. «cantidad * precio». Display only: it doesn't change the subtotal, tax or total.",
         "CUSTOM_LABEL": "Header",
         "CUSTOM_FORMULA": "Formula, e.g. cantidad * precio",
         "CUSTOM_ADD": "Calculated column",
-        "CUSTOM_UNNAMED": "(unnamed)",
+        "SHOW_COLUMN": "Show this column",
+        "IMAGE_NO_TITLE": "Photo (no title)",
         "CUSTOM_REMOVE": "Remove column",
         "DECIMALS": "Decimals",
         "DECIMALS_N": "{n} dec.",
@@ -3257,6 +3258,8 @@
         "CUSTOM_VARIABLES": "Variables: {variables} (precio without tax; descuento and iva in %, 16 = 16 %; importe = quantity × price; subtotal = after discount; total = after discount and tax; costo comes from the catalog and the customer would see it). Operators: + - * / ( ) > < = <>. Functions: {functions}; si(condition, yes, no)."
       },
       "totals": {
+        "LABELS_TITLE": "Row names",
+        "LABELS_HINT": "Type another name or leave it empty to use the usual one (in grey). With tax or withholdings broken down, those rows show their rate («IVA 16 %»).",
         "TITLE": "Totals",
         "HINT": "Subtotal, discount, taxes, withholdings and total.",
         "tax_breakdown": "Tax broken down by rate",

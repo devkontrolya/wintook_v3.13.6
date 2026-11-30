@@ -52,6 +52,14 @@ export default {
       // El error de cada columna calculada con fórmula, en orden (los manda la vista previa; null = bien).
       formulaErrors: [],
       formulaPresets: FORMULA_PRESETS,
+      totalLabelKeys: [
+        'subtotal',
+        'discount',
+        'tax',
+        'withholdings',
+        'total',
+        'amount_in_words',
+      ],
       previewLoading: false,
       timer: null,
       companyFields: COMPANY_FIELDS,
@@ -348,12 +356,37 @@ export default {
       this.touch();
     },
     // Las columnas de las partidas: el nombre, moverlas y, al agregar o quitar una calculada, su lugar.
-    columnLabel(key) {
-      if (!key.startsWith('custom_')) return this.t(`COLUMNS.${key}`);
-      const column = this.customColumns.find(c => c.key === key);
-      return `ƒ ${
-        (column && column.label) || this.t('BLOCKS.items.CUSTOM_UNNAMED')
-      }`;
+    // Nombres propios (items.labels / totals.labels; vacío = el de siempre, que se ve en gris).
+    defaultColumnLabel(key) {
+      if (key.startsWith('custom_')) return this.t('BLOCKS.items.CUSTOM_LABEL');
+      if (key === 'image') return this.t('BLOCKS.items.IMAGE_NO_TITLE');
+      const defaults = (this.data && this.data.default_labels) || {};
+      if (key === 'price' && this.settings.items.prices_with_tax) {
+        return defaults.price_with_tax;
+      }
+      return (defaults.columns || {})[key] || this.t(`COLUMNS.${key}`);
+    },
+    defaultTotalLabel(key) {
+      const defaults = (this.data && this.data.default_labels) || {};
+      return (defaults.totals || {})[key] || key;
+    },
+    labelOf(section, key) {
+      if (key.startsWith('custom_')) {
+        const column = this.customColumns.find(c => c.key === key);
+        return (column && column.label) || '';
+      }
+      return (this.settings[section].labels || {})[key] || '';
+    },
+    setLabel(section, key, value) {
+      if (key.startsWith('custom_')) {
+        const index = this.customColumns.findIndex(c => c.key === key);
+        if (index !== -1) this.updateColumn(index, 'label', value);
+        return;
+      }
+      const labels = { ...(this.settings[section].labels || {}) };
+      if (value.trim()) labels[key] = value;
+      else delete labels[key];
+      this.setOption(section, 'labels', labels);
     },
     moveColumn(index, step) {
       const list = [...this.itemOrder];
@@ -831,17 +864,33 @@ export default {
                         :key="column"
                         class="flex items-center gap-1 py-0.5"
                       >
-                        <label
-                          class="flex items-center flex-1 gap-1 mb-0 text-sm"
+                        <input
+                          type="checkbox"
+                          class="m-0"
+                          :title="t('BLOCKS.items.SHOW_COLUMN')"
+                          :checked="has(['items', 'columns'], column)"
+                          @change="toggleIn(['items', 'columns'], column)"
+                        />
+                        <span
+                          class="w-3 text-xs text-center text-slate-500"
+                          :title="
+                            column.startsWith('custom_')
+                              ? t('BLOCKS.items.CUSTOM_TITLE')
+                              : ''
+                          "
                         >
-                          <input
-                            type="checkbox"
-                            class="m-0"
-                            :checked="has(['items', 'columns'], column)"
-                            @change="toggleIn(['items', 'columns'], column)"
-                          />
-                          {{ columnLabel(column) }}
-                        </label>
+                          {{ column.startsWith('custom_') ? 'ƒ' : '' }}
+                        </span>
+                        <input
+                          :value="labelOf('items', column)"
+                          type="text"
+                          maxlength="40"
+                          class="!mb-0 flex-1 !py-1 text-sm"
+                          :placeholder="defaultColumnLabel(column)"
+                          @input="
+                            setLabel('items', column, $event.target.value)
+                          "
+                        />
                         <woot-button
                           v-tooltip="t('UP')"
                           size="tiny"
@@ -1028,6 +1077,26 @@ export default {
                       />
                       {{ t(`BLOCKS.totals.${key}`) }}
                     </label>
+                    <div
+                      class="flex flex-col gap-1 pt-2 border-t border-slate-75 dark:border-slate-700"
+                    >
+                      <span class="fmt-label">
+                        {{ t('BLOCKS.totals.LABELS_TITLE') }}
+                      </span>
+                      <p class="fmt-hint">
+                        {{ t('BLOCKS.totals.LABELS_HINT') }}
+                      </p>
+                      <input
+                        v-for="key in totalLabelKeys"
+                        :key="key"
+                        :value="labelOf('totals', key)"
+                        type="text"
+                        maxlength="40"
+                        class="!mb-0 !py-1 text-sm"
+                        :placeholder="defaultTotalLabel(key)"
+                        @input="setLabel('totals', key, $event.target.value)"
+                      />
+                    </div>
                   </template>
                   <template v-else-if="block.key === 'signatures'">
                     <label
