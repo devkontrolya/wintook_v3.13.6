@@ -443,7 +443,9 @@ es:
       phone: 'Tel.'
     columns:
       sku: 'Clave'
+      category: 'Categoría'
       unit: 'Unidad'
+      amount: 'Importe'
       tax: 'IVA'
       price_with_tax: 'Precio c/IVA'
   public_quotes:
@@ -480,7 +482,7 @@ es:
       quantity: 'Cantidad'
       price: 'Precio'
       discount: 'Desc.'
-      total: 'Importe'
+      total: 'Total'
     statuses:
       draft: 'Borrador'
       sent: 'Enviada'

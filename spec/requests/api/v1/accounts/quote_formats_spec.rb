@@ -140,6 +140,20 @@ RSpec.describe 'Quote Formats API' do
     end
   end
 
+  it 'columnas Categoría (del catálogo) e Importe (cantidad × precio, sin descuento ni IVA) junto al Total' do
+    item = account.catalog_items.create!(name: 'Kit GPS', price: 500, category: 'Equipos › GPS')
+    format = account.quote_formats.create!(name: 'Con importe', settings: { blocks: [{ key: 'items', on: true }],
+                                                                            items: { columns: %w[category amount discount] } })
+    quote = Quotes::Builder.new(account, admin).create!({ contact_id: contact.id, quote_format_id: format.id })
+    quote.items.create!(account: account, catalog_item: item, description: 'Kit GPS', quantity: 3, unit_price: 500,
+                        discount_percent: 10, tax_percent: 16)
+    quote.recalculate!
+    html = I18n.with_locale(:es) do
+      ApplicationController.render(partial: 'quotes/document', locals: { doc: Quotes::Document.new(quote.reload) })
+    end
+    expect(html).to include('Categoría', 'Equipos › GPS', 'Importe', '$1,500.00 MXN', 'Total', '$1,350.00 MXN')
+  end
+
   it 'la liga del cliente se ve con el formato de la cotización y su PDF sale con wkhtmltopdf' do
     format = account.quote_formats.create!(name: 'Simple', settings: { blocks: [{ key: 'items', on: true }],
                                                                        footer: { text: 'Gracias por su preferencia' } })

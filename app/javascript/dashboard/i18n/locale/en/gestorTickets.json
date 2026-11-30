@@ -3286,7 +3286,9 @@
     "COLUMNS": {
       "sku": "Code",
       "image": "Product photo",
+      "category": "Category",
       "unit": "Unit",
+      "amount": "Amount (quantity × price)",
       "discount": "Discount",
       "tax": "Tax"
     }

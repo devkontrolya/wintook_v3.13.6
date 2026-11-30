@@ -138,8 +138,10 @@ class Quotes::Document
     with_tax = prices_with_tax?
     factor = with_tax ? 1 + (item.tax_percent.to_d / 100) : 1
     catalog = item.catalog_item
-    { item: item, sku: catalog&.sku, image: (image_src(catalog&.image, thumb: true) if column?('image')),
-      unit_price: (item.unit_price.to_d * factor).round(2), amount: with_tax ? item.net_amount + item.tax_amount : item.net_amount }
+    unit_price = (item.unit_price.to_d * factor).round(2)
+    { item: item, sku: catalog&.sku, category: catalog&.category, image: (image_src(catalog&.image, thumb: true) if column?('image')),
+      unit_price: unit_price, gross: (item.quantity.to_d * unit_price).round(2),
+      amount: with_tax ? item.net_amount + item.tax_amount : item.net_amount }
   end
 
   def fill(text)

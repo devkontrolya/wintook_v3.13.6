@@ -97,9 +97,11 @@
               <% if doc.column?('image') %><th style="width: 46px;"></th><% end %>
               <% if doc.column?('sku') %><th><%= t('quote_formats.columns.sku') %></th><% end %>
               <th style="width: 40%;"><%= t('public_quotes.columns.description') %></th>
+              <% if doc.column?('category') %><th><%= t('quote_formats.columns.category') %></th><% end %>
               <th class="q-right"><%= t('public_quotes.columns.quantity') %></th>
               <% if doc.column?('unit') %><th><%= t('quote_formats.columns.unit') %></th><% end %>
               <th class="q-right"><%= doc.prices_with_tax? ? t('quote_formats.columns.price_with_tax') : t('public_quotes.columns.price') %></th>
+              <% if doc.column?('amount') %><th class="q-right"><%= t('quote_formats.columns.amount') %></th><% end %>
               <% if doc.column?('discount') %><th class="q-right"><%= t('public_quotes.columns.discount') %></th><% end %>
               <% if doc.column?('tax') %><th class="q-right"><%= t('quote_formats.columns.tax') %></th><% end %>
               <th class="q-right"><%= t('public_quotes.columns.total') %></th>
@@ -112,9 +114,11 @@
                 <% if doc.column?('image') %><td><% if row[:image] %><img class="q-thumb" src="<%= row[:image] %>" alt="" /><% end %></td><% end %>
                 <% if doc.column?('sku') %><td class="q-muted"><%= row[:sku] %></td><% end %>
                 <td><%= item.description %></td>
+                <% if doc.column?('category') %><td class="q-muted"><%= row[:category] %></td><% end %>
                 <td class="q-right"><%= number_with_precision(item.quantity, precision: 2, strip_insignificant_zeros: true) %></td>
                 <% if doc.column?('unit') %><td><%= item.unit %></td><% end %>
                 <td class="q-right"><%= doc.money(row[:unit_price]) %></td>
+                <% if doc.column?('amount') %><td class="q-right"><%= doc.money(row[:gross]) %></td><% end %>
                 <% if doc.column?('discount') %>
                   <td class="q-right"><%= item.discount_percent.positive? ? "#{number_with_precision(item.discount_percent, precision: 2, strip_insignificant_zeros: true)}%" : '—' %></td>
                 <% end %>

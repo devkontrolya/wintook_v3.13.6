@@ -20,7 +20,15 @@ const COMPANY_FIELDS = [
 ];
 const CLIENT_FIELDS = ['name', 'organization', 'tax_id', 'email', 'phone'];
 const SELLER_FIELDS = ['name', 'phone', 'email'];
-const ITEM_COLUMNS = ['sku', 'image', 'unit', 'discount', 'tax'];
+const ITEM_COLUMNS = [
+  'sku',
+  'image',
+  'category',
+  'unit',
+  'amount',
+  'discount',
+  'tax',
+];
 const TEXT_BLOCKS = ['intro', 'terms', 'bank', 'footer'];
 // Tamaño del logo: por alto (como siempre) o por ancho de la hoja. min: los px de ancho para que no se vea borroso.
 const LOGO_HEIGHTS = ['small', 'medium', 'large'];

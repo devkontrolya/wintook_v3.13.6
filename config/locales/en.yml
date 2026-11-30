@@ -458,7 +458,9 @@ en:
       phone: 'Phone'
     columns:
       sku: 'Code'
+      category: 'Category'
       unit: 'Unit'
+      amount: 'Amount'
       tax: 'Tax'
       price_with_tax: 'Price incl. tax'
   public_quotes:
@@ -495,7 +497,7 @@ en:
       quantity: 'Quantity'
       price: 'Price'
       discount: 'Disc.'
-      total: 'Amount'
+      total: 'Total'
     statuses:
       draft: 'Draft'
       sent: 'Sent'

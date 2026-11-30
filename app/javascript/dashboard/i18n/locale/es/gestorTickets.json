@@ -3297,7 +3297,9 @@
     "COLUMNS": {
       "sku": "Clave",
       "image": "Foto del producto",
+      "category": "Categoría",
       "unit": "Unidad",
+      "amount": "Importe (cantidad × precio)",
       "discount": "Descuento",
       "tax": "IVA"
     }

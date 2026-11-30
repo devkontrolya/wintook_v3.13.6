@@ -27,7 +27,7 @@
 #   header   qué datos de la empresa se ven (show_name: la razón social); company: los que cambian en este formato;
 #            seller_fields: qué datos del vendedor salen junto al folio (nombre, teléfono, correo)
 #   client   qué datos del cliente · intro/terms/bank/footer: textos (intro con variables {{cliente}}…)
-#   items    columnas (clave, foto, unidad, descuento, impuesto) y precios con IVA
+#   items    columnas (clave, foto, categoría, unidad, importe = cantidad × precio, descuento, impuesto) y precios con IVA
 #   totals   IVA desglosado, retenciones una por una, total con letra
 #   signatures  firma del vendedor y del cliente
 # Los datos de la empresa salen de case_settings.company_profile (Quotes::Company). Lo que no esté en settings
@@ -38,7 +38,7 @@ class QuoteFormat < ApplicationRecord
   COMPANY_FIELDS = %w[legal_name tax_id address phone email website].freeze
   CLIENT_FIELDS = %w[name organization tax_id email phone].freeze
   SELLER_FIELDS = %w[name phone email].freeze # el teléfono: account_users.phone (Ajustes › Agentes)
-  ITEM_COLUMNS = %w[sku image unit discount tax].freeze
+  ITEM_COLUMNS = %w[sku image category unit amount discount tax].freeze
   # Tamaño del logo: chico/mediano/grande por alto (40/64/96 px); los demás por ancho de la hoja (Quotes::Document).
   LOGO_SIZES = %w[small medium large third half two_thirds full].freeze
   ALIGNS = %w[left center right justify].freeze
