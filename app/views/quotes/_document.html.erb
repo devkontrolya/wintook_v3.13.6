@@ -90,49 +90,42 @@
       <% text = doc.text('intro') %>
       <% if text.present? %><div class="q-block" style="text-align: <%= doc.align('intro') %>;"><p class="q-pre"><%= text %></p></div><% end %>
     <% when 'items' %>
+      <% if doc.item_columns.any? %>
       <div class="q-block">
         <table class="q-items">
           <thead>
             <tr>
-              <% if doc.column?('image') %><th style="width: 46px;"></th><% end %>
-              <% if doc.column?('sku') %><th><%= t('quote_formats.columns.sku') %></th><% end %>
-              <th style="width: 40%;"><%= t('public_quotes.columns.description') %></th>
-              <% if doc.column?('category') %><th><%= t('quote_formats.columns.category') %></th><% end %>
-              <th class="q-right"><%= t('public_quotes.columns.quantity') %></th>
-              <% if doc.column?('unit') %><th><%= t('quote_formats.columns.unit') %></th><% end %>
-              <th class="q-right"><%= doc.prices_with_tax? ? t('quote_formats.columns.price_with_tax') : t('public_quotes.columns.price') %></th>
-              <% if doc.column?('amount') %><th class="q-right"><%= t('quote_formats.columns.amount') %></th><% end %>
-              <% if doc.column?('discount') %><th class="q-right"><%= t('public_quotes.columns.discount') %></th><% end %>
-              <% if doc.column?('tax') %><th class="q-right"><%= t('quote_formats.columns.tax') %></th><% end %>
-              <% doc.custom_columns.each do |column| %><th class="q-right"><%= column['label'] %></th><% end %>
-              <th class="q-right"><%= t('public_quotes.columns.total') %></th>
+              <% doc.item_columns.each do |key| %>
+                <th<% if key == 'image' %> style="width: 46px;"<% elsif key == 'description' %> style="width: 40%;"<% elsif doc.column_right?(key) %> class="q-right"<% end %>><%= doc.column_label(key) %></th>
+              <% end %>
             </tr>
           </thead>
           <tbody>
             <% doc.rows.each do |row| %>
               <% item = row[:item] %>
               <tr>
-                <% if doc.column?('image') %><td><% if row[:image] %><img class="q-thumb" src="<%= row[:image] %>" alt="" /><% end %></td><% end %>
-                <% if doc.column?('sku') %><td class="q-muted"><%= row[:sku] %></td><% end %>
-                <td><%= item.description %></td>
-                <% if doc.column?('category') %><td class="q-muted"><%= row[:category] %></td><% end %>
-                <td class="q-right"><%= number_with_precision(item.quantity, precision: 2, strip_insignificant_zeros: true) %></td>
-                <% if doc.column?('unit') %><td><%= item.unit %></td><% end %>
-                <td class="q-right"><%= doc.money(row[:unit_price]) %></td>
-                <% if doc.column?('amount') %><td class="q-right"><%= doc.money(row[:gross]) %></td><% end %>
-                <% if doc.column?('discount') %>
-                  <td class="q-right"><%= item.discount_percent.positive? ? "#{number_with_precision(item.discount_percent, precision: 2, strip_insignificant_zeros: true)}%" : '—' %></td>
+                <% doc.item_columns.each do |key| %>
+                  <% case key
+                     when 'image' %><td><% if row[:image] %><img class="q-thumb" src="<%= row[:image] %>" alt="" /><% end %></td>
+                  <% when 'sku' %><td class="q-muted"><%= row[:sku] %></td>
+                  <% when 'description' %><td><%= item.description %></td>
+                  <% when 'category' %><td class="q-muted"><%= row[:category] %></td>
+                  <% when 'quantity' %><td class="q-right"><%= number_with_precision(item.quantity, precision: 2, strip_insignificant_zeros: true) %></td>
+                  <% when 'unit' %><td><%= item.unit %></td>
+                  <% when 'price' %><td class="q-right"><%= doc.money(row[:unit_price]) %></td>
+                  <% when 'amount' %><td class="q-right"><%= doc.money(row[:gross]) %></td>
+                  <% when 'discount' %><td class="q-right"><%= item.discount_percent.positive? ? "#{number_with_precision(item.discount_percent, precision: 2, strip_insignificant_zeros: true)}%" : '—' %></td>
+                  <% when 'tax' %><td class="q-right"><%= "#{number_with_precision(item.tax_percent, precision: 2, strip_insignificant_zeros: true)}%" %></td>
+                  <% when 'total' %><td class="q-right"><%= doc.money(row[:amount]) %></td>
+                  <% else %><td class="q-right"><%= row[:custom][key] %></td>
+                  <% end %>
                 <% end %>
-                <% if doc.column?('tax') %>
-                  <td class="q-right"><%= "#{number_with_precision(item.tax_percent, precision: 2, strip_insignificant_zeros: true)}%" %></td>
-                <% end %>
-                <% row[:custom].each do |value| %><td class="q-right"><%= value %></td><% end %>
-                <td class="q-right"><%= doc.money(row[:amount]) %></td>
               </tr>
             <% end %>
           </tbody>
         </table>
       </div>
+      <% end %>
     <% when 'totals' %>
       <% totals = doc.totals %>
       <div class="q-block">

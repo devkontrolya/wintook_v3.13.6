@@ -27,8 +27,8 @@
 #   header   qué datos de la empresa se ven (show_name: la razón social); company: los que cambian en este formato;
 #            seller_fields: qué datos del vendedor salen junto al folio (nombre, teléfono, correo)
 #   client   qué datos del cliente · intro/terms/bank/footer: textos (intro con variables {{cliente}}…)
-#   items    columnas (clave, foto, categoría, unidad, importe = cantidad × precio, descuento, impuesto), precios con IVA
-#            y custom_columns: columnas calculadas [{ label, formula, format (money/number/percent), decimals }]
+#   items    order: todas las columnas en orden (ITEM_COLUMNS y las calculadas custom_N) · columns: las que se ven ·
+#            precios con IVA · custom_columns: columnas calculadas [{ key, label, formula, format, decimals }]
 #   totals   IVA desglosado, retenciones una por una, total con letra
 #   signatures  firma del vendedor y del cliente
 # Los datos de la empresa salen de case_settings.company_profile (Quotes::Company). Lo que no esté en settings
@@ -39,7 +39,10 @@ class QuoteFormat < ApplicationRecord
   COMPANY_FIELDS = %w[legal_name tax_id address phone email website].freeze
   CLIENT_FIELDS = %w[name organization tax_id email phone].freeze
   SELLER_FIELDS = %w[name phone email].freeze # el teléfono: account_users.phone (Ajustes › Agentes)
-  ITEM_COLUMNS = %w[sku image category unit amount discount tax].freeze
+  # Las columnas de las partidas en su orden de fábrica; todas se pueden mover y ocultar (items.order / items.columns).
+  ITEM_COLUMNS = %w[image sku description category quantity unit price amount discount tax total].freeze
+  # Las que antes siempre salían: un formato sin items.order (de antes de poder ordenar) las muestra.
+  ALWAYS_SHOWN_BEFORE = %w[description quantity price total].freeze
   # Columnas calculadas de las partidas (Quotes::Formula): cuántas y cómo se muestra el resultado.
   CUSTOM_COLUMNS_MAX = 5
   CUSTOM_FORMATS = %w[money number percent].freeze
@@ -99,6 +102,7 @@ class QuoteFormat < ApplicationRecord
     @config ||= begin
       merged = DEFAULTS.deep_merge(settings.to_h.except('blocks'))
       merged['blocks'] = ordered_blocks
+      merged['items'] = ordered_items(merged['items'])
       merged
     end
   end
@@ -114,6 +118,18 @@ class QuoteFormat < ApplicationRecord
   def block_align(key) = config['blocks'].find { |b| b['key'] == key }&.dig('align') || ALIGNABLE.fetch(key, 'left')
 
   private
+
+  # El orden con todas las columnas (las que falten, al final) y las visibles en ese orden. Sin orden guardado (los
+  # formatos de antes): el de fábrica, con las calculadas antes del Total y Concepto/Cantidad/Precio/Total a la vista.
+  def ordered_items(items)
+    items = items.merge('custom_columns' => Quotes::FormatSettings.with_keys(Array(items['custom_columns'])))
+    customs = items['custom_columns'].pluck('key')
+    keys = ITEM_COLUMNS + customs
+    saved = items['order']
+    order = saved ? (saved & keys) | keys : (ITEM_COLUMNS - ['total']) + customs + ['total']
+    visible = saved ? Array(items['columns']) : Array(items['columns']) + ALWAYS_SHOWN_BEFORE + customs
+    items.merge('order' => order, 'columns' => order & visible)
+  end
 
   def ordered_blocks
     return DEFAULTS['blocks'].map(&:dup) if settings.to_h['blocks'].blank?

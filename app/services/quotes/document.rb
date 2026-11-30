@@ -8,6 +8,8 @@
 # en proporción, sin deformarse, y sin pasar de un tope de alto (un logo cuadrado no llena todo el ancho).
 # inline_images: el logo y las fotos van dentro del HTML (data:) para el PDF; si no, con su URL.
 class Quotes::Document
+  include Quotes::DocumentColumns
+
   VARIABLES = %w[cliente empresa_cliente folio vendedor vendedor_telefono vendedor_correo vigencia empresa].freeze
   LOGO_SIZES = { 'small' => 40, 'medium' => 64, 'large' => 96 }.freeze
   LOGO_WIDTHS = { 'third' => 33, 'half' => 50, 'two_thirds' => 67, 'full' => 100 }.freeze # % de la hoja
@@ -31,7 +33,6 @@ class Quotes::Document
   def columns = config.dig('items', 'columns')
   def column?(key) = columns.include?(key)
   def prices_with_tax? = config.dig('items', 'prices_with_tax')
-  def custom_columns = @custom_columns ||= @format.custom_columns
   def option?(block, key) = config.dig(block, key) ? true : false
   def align(block) = @format.block_align(block)
 
@@ -143,36 +144,6 @@ class Quotes::Document
     { item: item, sku: catalog&.sku, category: catalog&.category, image: (image_src(catalog&.image, thumb: true) if column?('image')),
       unit_price: unit_price, gross: (item.quantity.to_d * unit_price).round(2),
       amount: with_tax ? item.net_amount + item.tax_amount : item.net_amount, custom: custom_values(item, catalog) }
-  end
-
-  # Lo que sale en cada columna calculada (ya con su formato); «—» si la fórmula está mal o divide entre cero.
-  def custom_values(item, catalog)
-    return [] if custom_columns.empty?
-
-    values = formula_values(item, catalog)
-    custom_columns.map do |column|
-      result = Quotes::Formula.parse(column['formula']).call(values) unless column['error']
-      result ? format_number(result, column) : '—'
-    end
-  end
-
-  # Las variables de Quotes::Formula::VARIABLES para una partida. precio es el capturado (sin IVA); los % como número.
-  def formula_values(item, catalog)
-    net = item.net_amount
-    tax = item.tax_amount
-    { 'cantidad' => item.quantity, 'precio' => item.unit_price, 'descuento' => item.discount_percent, 'iva' => item.tax_percent,
-      'precio_con_iva' => (item.unit_price.to_d * (1 + (item.tax_percent.to_d / 100))).round(2),
-      'importe' => (item.quantity.to_d * item.unit_price.to_d).round(2), 'subtotal' => net, 'monto_iva' => tax,
-      'total' => net + tax, 'costo' => catalog&.cost || 0 }
-  end
-
-  def format_number(value, column)
-    decimals = column['decimals']
-    case column['format']
-    when 'money' then "#{ActiveSupport::NumberHelper.number_to_currency(value, unit: '$', precision: decimals)} #{@quote.currency}"
-    when 'percent' then "#{ActiveSupport::NumberHelper.number_to_rounded(value, precision: decimals)}%"
-    else ActiveSupport::NumberHelper.number_to_delimited(ActiveSupport::NumberHelper.number_to_rounded(value, precision: decimals))
-    end
   end
 
   def fill(text)
