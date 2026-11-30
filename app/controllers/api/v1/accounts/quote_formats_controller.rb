@@ -123,7 +123,15 @@ class Api::V1::Accounts::QuoteFormatsController < Api::V1::Accounts::BaseControl
       aligns: QuoteFormat::ALIGNS, alignable: QuoteFormat::ALIGNABLE,
       formula: { variables: Quotes::Formula::VARIABLES, functions: Quotes::Formula::FUNCTIONS.keys,
                  formats: QuoteFormat::CUSTOM_FORMATS, max: QuoteFormat::CUSTOM_COLUMNS_MAX },
-      defaults: QuoteFormat::DEFAULTS }
+      defaults: QuoteFormat::DEFAULTS, default_labels: default_labels }
+  end
+
+  # Los nombres de siempre (en el idioma de quien ve), para mostrarlos en gris en los campos de nombre propio.
+  def default_labels
+    doc = Quotes::Document.new(Current.account.quotes.new, format: QuoteFormat.new(settings: {}))
+    { columns: QuoteFormat::ITEM_COLUMNS.index_with { |key| doc.default_column_label(key, with_tax: false) },
+      price_with_tax: doc.default_column_label('price', with_tax: true),
+      totals: QuoteFormat::TOTAL_LABELS.transform_values { |key| I18n.t(key) } }
   end
 
   def format_json(format)

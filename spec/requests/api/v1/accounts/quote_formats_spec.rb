@@ -194,6 +194,49 @@ RSpec.describe 'Quote Formats API' do
     expect(format.reload.config.dig('terms', 'text')).to eq('Condiciones GMT')
   end
 
+  it 'columnas en el orden guardado y ocultables (también Concepto, Precio y Total); los formatos de antes salen igual' do
+    item = account.catalog_items.create!(name: 'Kit GPS', price: 500, category: 'Equipos')
+    order = %w[category description custom_1 quantity price total]
+    format = account.quote_formats.create!(name: 'Ordenado', settings: {
+                                             blocks: [{ key: 'items', on: true }],
+                                             items: { order: order, columns: %w[category description custom_1 quantity],
+                                                      custom_columns: [{ key: 'custom_1', label: 'Doble', formula: 'cantidad * 2',
+                                                                         format: 'number', decimals: 0 }] }
+                                           })
+    quote = Quotes::Builder.new(account, admin).create!({ contact_id: contact.id, quote_format_id: format.id })
+    quote.items.create!(account: account, catalog_item: item, description: 'Kit GPS', quantity: 3, unit_price: 500, tax_percent: 16)
+    doc = Quotes::Document.new(quote.reload)
+    expect(doc.item_columns).to eq(%w[category description custom_1 quantity])
+    html = I18n.with_locale(:es) { ApplicationController.render(partial: 'quotes/document', locals: { doc: doc }) }
+    headers_in_html = html.scan(%r{<th[^>]*>([^<]*)</th>}).flatten.first(4)
+    expect(headers_in_html).to eq(%w[Categoría Concepto Doble Cantidad])
+    expect(html).not_to include('$500.00') # sin Precio ni Total
+
+    legacy = account.quote_formats.create!(name: 'De antes', settings: { items: { columns: %w[sku tax] } })
+    expect(legacy.config.dig('items', 'columns')).to eq(%w[sku description quantity price tax total])
+  end
+
+  it 'nombres propios de columnas y de los renglones de totales; vacío o desconocido = el de siempre' do
+    format = account.quote_formats.create!(name: 'Nombres', settings: {
+                                             blocks: [{ key: 'items', on: true }, { key: 'totals', on: true }],
+                                             items: { labels: { description: 'Descripción', price: 'P. unitario', unit: ' ', nada: 'x' } },
+                                             totals: { labels: { subtotal: 'Suma', total: 'Total a pagar', otro: 'x' } }
+                                           })
+    expect(format.settings.dig('items', 'labels')).to eq('description' => 'Descripción', 'price' => 'P. unitario')
+    expect(format.settings.dig('totals', 'labels')).to eq('subtotal' => 'Suma', 'total' => 'Total a pagar')
+
+    html = I18n.with_locale(:es) do
+      ApplicationController.render(partial: 'quotes/document',
+                                   locals: { doc: Quotes::Document.new(quote_with_items(quote_format_id: format.id)) })
+    end
+    expect(html).to include('Descripción', 'P. unitario', 'Cantidad', 'Suma', 'Total a pagar', 'Impuestos')
+    expect(html).not_to include('Concepto', 'Subtotal')
+
+    get url, headers: headers
+    expect(response.parsed_body.dig('default_labels', 'totals', 'subtotal')).to be_present
+    expect(response.parsed_body.dig('default_labels', 'columns', 'description')).to be_present
+  end
+
   it 'la liga del cliente se ve con el formato de la cotización y su PDF sale con wkhtmltopdf' do
     format = account.quote_formats.create!(name: 'Simple', settings: { blocks: [{ key: 'items', on: true }],
                                                                        footer: { text: 'Gracias por su preferencia' } })

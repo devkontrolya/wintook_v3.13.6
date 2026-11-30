@@ -20,15 +20,6 @@ const COMPANY_FIELDS = [
 ];
 const CLIENT_FIELDS = ['name', 'organization', 'tax_id', 'email', 'phone'];
 const SELLER_FIELDS = ['name', 'phone', 'email'];
-const ITEM_COLUMNS = [
-  'sku',
-  'image',
-  'category',
-  'unit',
-  'amount',
-  'discount',
-  'tax',
-];
 const TEXT_BLOCKS = ['intro', 'terms', 'bank', 'footer'];
 // Columnas calculadas: ejemplos listos para agregar (la etiqueta sale de BLOCKS.items.PRESETS).
 const FORMULA_PRESETS = {
@@ -61,12 +52,19 @@ export default {
       // El error de cada columna calculada con fórmula, en orden (los manda la vista previa; null = bien).
       formulaErrors: [],
       formulaPresets: FORMULA_PRESETS,
+      totalLabelKeys: [
+        'subtotal',
+        'discount',
+        'tax',
+        'withholdings',
+        'total',
+        'amount_in_words',
+      ],
       previewLoading: false,
       timer: null,
       companyFields: COMPANY_FIELDS,
       clientFields: CLIENT_FIELDS,
       sellerFields: SELLER_FIELDS,
-      itemColumns: ITEM_COLUMNS,
       textBlocks: TEXT_BLOCKS,
       logoHeights: LOGO_HEIGHTS,
       logoWidths: Object.keys(LOGO_WIDTHS),
@@ -105,6 +103,10 @@ export default {
     },
     customColumns() {
       return (this.settings && this.settings.items.custom_columns) || [];
+    },
+    // Todas las columnas de las partidas en su orden (el servidor manda el orden completo).
+    itemOrder() {
+      return (this.settings && this.settings.items.order) || [];
     },
     // Los bloques de texto que se alinean, con su alineación de fábrica.
     alignable() {
@@ -353,11 +355,67 @@ export default {
       this.$set(this.settings.items, 'custom_columns', list);
       this.touch();
     },
+    // Las columnas de las partidas: el nombre, moverlas y, al agregar o quitar una calculada, su lugar.
+    // Nombres propios (items.labels / totals.labels; vacío = el de siempre, que se ve en gris).
+    defaultColumnLabel(key) {
+      if (key.startsWith('custom_')) return this.t('BLOCKS.items.CUSTOM_LABEL');
+      if (key === 'image') return this.t('BLOCKS.items.IMAGE_NO_TITLE');
+      const defaults = (this.data && this.data.default_labels) || {};
+      if (key === 'price' && this.settings.items.prices_with_tax) {
+        return defaults.price_with_tax;
+      }
+      return (defaults.columns || {})[key] || this.t(`COLUMNS.${key}`);
+    },
+    defaultTotalLabel(key) {
+      const defaults = (this.data && this.data.default_labels) || {};
+      return (defaults.totals || {})[key] || key;
+    },
+    labelOf(section, key) {
+      if (key.startsWith('custom_')) {
+        const column = this.customColumns.find(c => c.key === key);
+        return (column && column.label) || '';
+      }
+      return (this.settings[section].labels || {})[key] || '';
+    },
+    setLabel(section, key, value) {
+      if (key.startsWith('custom_')) {
+        const index = this.customColumns.findIndex(c => c.key === key);
+        if (index !== -1) this.updateColumn(index, 'label', value);
+        return;
+      }
+      const labels = { ...(this.settings[section].labels || {}) };
+      if (value.trim()) labels[key] = value;
+      else delete labels[key];
+      this.setOption(section, 'labels', labels);
+    },
+    moveColumn(index, step) {
+      const list = [...this.itemOrder];
+      const to = index + step;
+      if (to < 0 || to >= list.length) return;
+      [list[index], list[to]] = [list[to], list[index]];
+      this.setOption('items', 'order', list);
+    },
+    nextCustomKey() {
+      const numbers = this.customColumns.map(
+        c => Number(String(c.key || '').replace('custom_', '')) || 0
+      );
+      return `custom_${Math.max(0, ...numbers) + 1}`;
+    },
     addColumn(preset = null) {
       if (this.customColumns.length >= this.formula.max) return;
+      const key = this.nextCustomKey();
+      const order = [...this.itemOrder];
+      const total = order.indexOf('total');
+      order.splice(total === -1 ? order.length : total, 0, key);
+      this.$set(this.settings.items, 'order', order);
+      this.$set(this.settings.items, 'columns', [
+        ...(this.settings.items.columns || []),
+        key,
+      ]);
       this.setCustomColumns([
         ...this.customColumns,
         {
+          key,
           label: preset ? this.t(`BLOCKS.items.PRESETS.${preset}`) : '',
           formula: preset ? FORMULA_PRESETS[preset] : '',
           format: 'money',
@@ -373,6 +431,17 @@ export default {
       );
     },
     removeColumn(index) {
+      const { key } = this.customColumns[index];
+      this.$set(
+        this.settings.items,
+        'order',
+        this.itemOrder.filter(k => k !== key)
+      );
+      this.$set(
+        this.settings.items,
+        'columns',
+        (this.settings.items.columns || []).filter(k => k !== key)
+      );
       this.setCustomColumns(this.customColumns.filter((_, i) => i !== index));
     },
     // La vista previa solo regresa errores de las que tienen fórmula: se cuentan esas hasta llegar a esta.
@@ -789,21 +858,59 @@ export default {
                     </label>
                   </div>
                   <template v-else-if="block.key === 'items'">
-                    <div class="flex flex-wrap gap-x-3 gap-y-1">
-                      <label
-                        v-for="column in itemColumns"
+                    <ol class="flex flex-col m-0 list-none">
+                      <li
+                        v-for="(column, position) in itemOrder"
                         :key="column"
-                        class="flex items-center gap-1 mb-0 text-sm"
+                        class="flex items-center gap-1 py-0.5"
                       >
                         <input
                           type="checkbox"
                           class="m-0"
+                          :title="t('BLOCKS.items.SHOW_COLUMN')"
                           :checked="has(['items', 'columns'], column)"
                           @change="toggleIn(['items', 'columns'], column)"
                         />
-                        {{ t(`COLUMNS.${column}`) }}
-                      </label>
-                    </div>
+                        <span
+                          class="w-3 text-xs text-center text-slate-500"
+                          :title="
+                            column.startsWith('custom_')
+                              ? t('BLOCKS.items.CUSTOM_TITLE')
+                              : ''
+                          "
+                        >
+                          {{ column.startsWith('custom_') ? 'ƒ' : '' }}
+                        </span>
+                        <input
+                          :value="labelOf('items', column)"
+                          type="text"
+                          maxlength="40"
+                          class="!mb-0 flex-1 !py-1 text-sm"
+                          :placeholder="defaultColumnLabel(column)"
+                          @input="
+                            setLabel('items', column, $event.target.value)
+                          "
+                        />
+                        <woot-button
+                          v-tooltip="t('UP')"
+                          size="tiny"
+                          variant="clear"
+                          color-scheme="secondary"
+                          icon="chevron-up"
+                          :disabled="position === 0"
+                          @click="moveColumn(position, -1)"
+                        />
+                        <woot-button
+                          v-tooltip="t('DOWN')"
+                          size="tiny"
+                          variant="clear"
+                          color-scheme="secondary"
+                          icon="chevron-down"
+                          :disabled="position === itemOrder.length - 1"
+                          @click="moveColumn(position, 1)"
+                        />
+                      </li>
+                    </ol>
                     <label class="flex items-center gap-1 mb-0 text-sm">
                       <input
                         type="checkbox"
@@ -970,6 +1077,26 @@ export default {
                       />
                       {{ t(`BLOCKS.totals.${key}`) }}
                     </label>
+                    <div
+                      class="flex flex-col gap-1 pt-2 border-t border-slate-75 dark:border-slate-700"
+                    >
+                      <span class="fmt-label">
+                        {{ t('BLOCKS.totals.LABELS_TITLE') }}
+                      </span>
+                      <p class="fmt-hint">
+                        {{ t('BLOCKS.totals.LABELS_HINT') }}
+                      </p>
+                      <input
+                        v-for="key in totalLabelKeys"
+                        :key="key"
+                        :value="labelOf('totals', key)"
+                        type="text"
+                        maxlength="40"
+                        class="!mb-0 !py-1 text-sm"
+                        :placeholder="defaultTotalLabel(key)"
+                        @input="setLabel('totals', key, $event.target.value)"
+                      />
+                    </div>
                   </template>
                   <template v-else-if="block.key === 'signatures'">
                     <label
