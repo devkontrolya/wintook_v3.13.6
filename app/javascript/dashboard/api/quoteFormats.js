@@ -22,8 +22,8 @@ class QuoteFormatsAPI extends ApiClient {
     return axios.delete(`${this.url}/${id}`);
   }
 
-  duplicate(id) {
-    return axios.post(`${this.url}/${id}/duplicate`);
+  duplicate(id, params = {}) {
+    return axios.post(`${this.url}/${id}/duplicate`, params);
   }
 
   uploadLogo(id, file) {

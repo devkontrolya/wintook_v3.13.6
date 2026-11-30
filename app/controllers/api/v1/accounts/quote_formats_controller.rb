@@ -3,7 +3,7 @@
 #   GET    /quote_formats                     formatos, datos de la empresa, si hay PDF y si puede editar
 #   POST   /quote_formats                     (quote_format: name, is_default, settings)
 #   PATCH  /quote_formats/:id                 DELETE /quote_formats/:id (sus cotizaciones usan el de por omisión)
-#   POST   /quote_formats/:id/duplicate       copia («… (copia)»)
+#   POST   /quote_formats/:id/duplicate       (name?, settings?) copia con su logo; sin nombre, «… (copia)»
 #   POST   /quote_formats/:id/logo            (logo) · DELETE /quote_formats/:id/logo   el logo propio del formato
 #   PATCH  /quote_formats/company             (company: legal_name, tax_id, address, phone, email, website)
 #   POST   /quote_formats/company_logo        (logo) · DELETE /quote_formats/company_logo
@@ -39,9 +39,12 @@ class Api::V1::Accounts::QuoteFormatsController < Api::V1::Accounts::BaseControl
     render json: payload
   end
 
+  # name: el de la copia (si no, «… (copia)») · settings: lo que está en pantalla, aunque no se haya guardado.
   def duplicate
-    copy = Current.account.quote_formats.create!(name: "#{@format.name} (#{I18n.t('quote_formats.copy')})".first(80),
-                                                 settings: @format.settings)
+    settings = params[:settings].present? ? params[:settings].to_unsafe_h : @format.settings
+    copy = Current.account.quote_formats.new(name: copy_name, settings: settings)
+    return render_errors(copy) unless copy.save
+
     copy.logo.attach(@format.logo.blob) if @format.logo.attached?
     render json: payload, status: :created
   end
@@ -89,6 +92,8 @@ class Api::V1::Accounts::QuoteFormatsController < Api::V1::Accounts::BaseControl
   end
 
   private
+
+  def copy_name = (params[:name].to_s.squish.presence || "#{@format.name} (#{I18n.t('quote_formats.copy')})").first(80)
 
   def sample_quote = Quotes::SampleQuote.for(Current.account, current_user, access_grant, params[:quote_id])
 

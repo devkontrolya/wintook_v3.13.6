@@ -182,6 +182,18 @@ RSpec.describe 'Quote Formats API' do
     expect(response.parsed_body['html']).to include('Bien', 'Mala')
   end
 
+  it 'duplicar: copia con el nombre escrito y lo que está en pantalla, o sin nada «… (copia)» con lo guardado' do
+    format = account.quote_formats.create!(name: 'GMT', settings: { terms: { text: 'Condiciones GMT' } })
+    post "#{url}/#{format.id}/duplicate", headers: headers, as: :json,
+                                          params: { name: 'GMT Renta', settings: { terms: { text: 'Condiciones de renta' } } }
+    expect(response).to have_http_status(:created)
+    expect(account.quote_formats.find_by(name: 'GMT Renta').config.dig('terms', 'text')).to eq('Condiciones de renta')
+
+    post "#{url}/#{format.id}/duplicate", headers: headers, as: :json
+    expect(account.quote_formats.find_by(name: "GMT (#{I18n.t('quote_formats.copy')})").config.dig('terms', 'text')).to eq('Condiciones GMT')
+    expect(format.reload.config.dig('terms', 'text')).to eq('Condiciones GMT')
+  end
+
   it 'la liga del cliente se ve con el formato de la cotización y su PDF sale con wkhtmltopdf' do
     format = account.quote_formats.create!(name: 'Simple', settings: { blocks: [{ key: 'items', on: true }],
                                                                        footer: { text: 'Gracias por su preferencia' } })

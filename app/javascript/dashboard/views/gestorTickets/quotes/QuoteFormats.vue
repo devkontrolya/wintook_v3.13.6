@@ -238,9 +238,21 @@ export default {
       const created = data.formats.reduce((a, b) => (a.id > b.id ? a : b));
       this.apply(data, created.id);
     },
+    // Copia lo que está en pantalla (con los cambios sin guardar) con el nombre que se escriba.
     async duplicate() {
-      const data = await this.request(() =>
-        QuoteFormatsAPI.duplicate(this.selectedId)
+      // eslint-disable-next-line no-alert
+      const name = window.prompt(
+        this.t('DUPLICATE_NAME'),
+        this.t('DUPLICATE_DEFAULT', { name: this.name })
+      );
+      if (name === null) return;
+      const data = await this.request(
+        () =>
+          QuoteFormatsAPI.duplicate(this.selectedId, {
+            name: name.trim(),
+            settings: this.settings,
+          }),
+        'DUPLICATED'
       );
       if (!data) return;
       const created = data.formats.reduce((a, b) => (a.id > b.id ? a : b));
@@ -424,6 +436,7 @@ export default {
             color-scheme="secondary"
             icon="copy"
             :disabled="saving"
+            :title="t('DUPLICATE_HINT')"
             @click="duplicate"
           >
             {{ t('DUPLICATE') }}
