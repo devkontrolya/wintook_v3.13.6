@@ -52,7 +52,26 @@ module Quotes::FormatSettings
   def items(raw)
     return nil unless raw.is_a?(Hash)
 
-    { 'columns' => pick(raw['columns'], QuoteFormat::ITEM_COLUMNS), 'prices_with_tax' => BOOL.cast(raw['prices_with_tax']) || false }
+    { 'columns' => pick(raw['columns'], QuoteFormat::ITEM_COLUMNS), 'prices_with_tax' => BOOL.cast(raw['prices_with_tax']) || false,
+      'custom_columns' => custom_columns(raw['custom_columns']) }.compact
+  end
+
+  # Columnas calculadas: [{ label, formula, format, decimals }], hasta CUSTOM_COLUMNS_MAX. La fórmula se guarda como
+  # viene (si está mal escrita, QuoteFormat no guarda y la vista previa la marca); sin fórmula, la columna no va.
+  def custom_columns(raw)
+    raw = raw.values if raw.is_a?(Hash) # así llegan los arreglos de objetos por form-data
+    return nil unless raw.is_a?(Array)
+
+    raw.filter_map { |column| custom_column(column) if column.is_a?(Hash) }.first(QuoteFormat::CUSTOM_COLUMNS_MAX)
+  end
+
+  def custom_column(raw)
+    formula = raw['formula'].to_s.strip.first(Quotes::Formula::MAX_LENGTH + 1)
+    return nil if formula.empty?
+
+    { 'label' => raw['label'].to_s.squish.first(40).presence || '—', 'formula' => formula,
+      'format' => QuoteFormat::CUSTOM_FORMATS.include?(raw['format']) ? raw['format'] : 'money',
+      'decimals' => raw['decimals'].to_s.match?(/\A\d\z/) ? raw['decimals'].to_i.clamp(0, 4) : 2 }
   end
 
   def flags(raw, keys)

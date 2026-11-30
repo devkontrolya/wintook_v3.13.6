@@ -435,6 +435,7 @@ en:
       last: 'At least one format must remain.'
       logo: 'The logo must be a PNG, JPG or WEBP up to 2 MB.'
       not_found: 'Format not found'
+      formula: 'Column «%{label}» has an error in its formula: %{error}'
     default_name: 'Main format'
     client: 'Customer'
     bank: 'Payment details'
@@ -458,7 +459,9 @@ en:
       phone: 'Phone'
     columns:
       sku: 'Code'
+      category: 'Category'
       unit: 'Unit'
+      amount: 'Amount'
       tax: 'Tax'
       price_with_tax: 'Price incl. tax'
   public_quotes:
@@ -495,7 +498,7 @@ en:
       quantity: 'Quantity'
       price: 'Price'
       discount: 'Disc.'
-      total: 'Amount'
+      total: 'Total'
     statuses:
       draft: 'Draft'
       sent: 'Sent'

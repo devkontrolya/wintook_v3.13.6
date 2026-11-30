@@ -27,7 +27,8 @@
 #   header   qué datos de la empresa se ven (show_name: la razón social); company: los que cambian en este formato;
 #            seller_fields: qué datos del vendedor salen junto al folio (nombre, teléfono, correo)
 #   client   qué datos del cliente · intro/terms/bank/footer: textos (intro con variables {{cliente}}…)
-#   items    columnas (clave, foto, unidad, descuento, impuesto) y precios con IVA
+#   items    columnas (clave, foto, categoría, unidad, importe = cantidad × precio, descuento, impuesto), precios con IVA
+#            y custom_columns: columnas calculadas [{ label, formula, format (money/number/percent), decimals }]
 #   totals   IVA desglosado, retenciones una por una, total con letra
 #   signatures  firma del vendedor y del cliente
 # Los datos de la empresa salen de case_settings.company_profile (Quotes::Company). Lo que no esté en settings
@@ -38,7 +39,10 @@ class QuoteFormat < ApplicationRecord
   COMPANY_FIELDS = %w[legal_name tax_id address phone email website].freeze
   CLIENT_FIELDS = %w[name organization tax_id email phone].freeze
   SELLER_FIELDS = %w[name phone email].freeze # el teléfono: account_users.phone (Ajustes › Agentes)
-  ITEM_COLUMNS = %w[sku image unit discount tax].freeze
+  ITEM_COLUMNS = %w[sku image category unit amount discount tax].freeze
+  # Columnas calculadas de las partidas (Quotes::Formula): cuántas y cómo se muestra el resultado.
+  CUSTOM_COLUMNS_MAX = 5
+  CUSTOM_FORMATS = %w[money number percent].freeze
   # Tamaño del logo: chico/mediano/grande por alto (40/64/96 px); los demás por ancho de la hoja (Quotes::Document).
   LOGO_SIZES = %w[small medium large third half two_thirds full].freeze
   ALIGNS = %w[left center right justify].freeze
@@ -67,6 +71,7 @@ class QuoteFormat < ApplicationRecord
   before_validation :clean_settings
   validates :name, presence: true, length: { maximum: 80 }
   validate :logo_ok, if: -> { logo.attached? }
+  validate :formulas_ok
   after_save :single_default, if: :is_default?
 
   scope :ordered, -> { order(is_default: :desc, name: :asc) }
@@ -100,6 +105,11 @@ class QuoteFormat < ApplicationRecord
 
   def block_on?(key) = config['blocks'].any? { |b| b['key'] == key && b['on'] }
 
+  # Las columnas calculadas, con el error de su fórmula si está mal escrita (nil si está bien).
+  def custom_columns
+    Array(config.dig('items', 'custom_columns')).map { |column| column.merge('error' => Quotes::Formula.error(column['formula'])) }
+  end
+
   # left · center · right · justify (la guardada o la de fábrica del bloque).
   def block_align(key) = config['blocks'].find { |b| b['key'] == key }&.dig('align') || ALIGNABLE.fetch(key, 'left')
 
@@ -120,6 +130,12 @@ class QuoteFormat < ApplicationRecord
 
   def single_default
     account.quote_formats.where.not(id: id).where(is_default: true).update_all(is_default: false) # rubocop:disable Rails/SkipsModelValidations
+  end
+
+  def formulas_ok
+    custom_columns.each do |column|
+      errors.add(:base, I18n.t('quote_formats.errors.formula', label: column['label'], error: column['error'])) if column['error']
+    end
   end
 
   def logo_ok

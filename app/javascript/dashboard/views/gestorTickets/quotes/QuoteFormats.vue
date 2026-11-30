@@ -20,8 +20,23 @@ const COMPANY_FIELDS = [
 ];
 const CLIENT_FIELDS = ['name', 'organization', 'tax_id', 'email', 'phone'];
 const SELLER_FIELDS = ['name', 'phone', 'email'];
-const ITEM_COLUMNS = ['sku', 'image', 'unit', 'discount', 'tax'];
+const ITEM_COLUMNS = [
+  'sku',
+  'image',
+  'category',
+  'unit',
+  'amount',
+  'discount',
+  'tax',
+];
 const TEXT_BLOCKS = ['intro', 'terms', 'bank', 'footer'];
+// Columnas calculadas: ejemplos listos para agregar (la etiqueta sale de BLOCKS.items.PRESETS).
+const FORMULA_PRESETS = {
+  discounted_price: 'precio * (1 - descuento / 100)',
+  saving: 'importe - subtotal',
+  price_with_tax: 'precio_con_iva',
+  line_tax: 'monto_iva',
+};
 // Tamaño del logo: por alto (como siempre) o por ancho de la hoja. min: los px de ancho para que no se vea borroso.
 const LOGO_HEIGHTS = ['small', 'medium', 'large'];
 const LOGO_WIDTHS = { third: 800, half: 1200, two_thirds: 1600, full: 2000 };
@@ -43,6 +58,9 @@ export default {
       dirty: false,
       openBlock: null,
       previewHtml: '',
+      // El error de cada columna calculada con fórmula, en orden (los manda la vista previa; null = bien).
+      formulaErrors: [],
+      formulaPresets: FORMULA_PRESETS,
       previewLoading: false,
       timer: null,
       companyFields: COMPANY_FIELDS,
@@ -74,6 +92,19 @@ export default {
     },
     blocks() {
       return (this.settings && this.settings.blocks) || [];
+    },
+    formula() {
+      return (
+        (this.data && this.data.formula) || {
+          variables: [],
+          functions: [],
+          formats: [],
+          max: 0,
+        }
+      );
+    },
+    customColumns() {
+      return (this.settings && this.settings.items.custom_columns) || [];
     },
     // Los bloques de texto que se alinean, con su alineación de fábrica.
     alignable() {
@@ -164,6 +195,7 @@ export default {
           this.selectedId
         );
         this.previewHtml = data.html;
+        this.formulaErrors = data.formula_errors || [];
       } catch {
         // la vista previa se queda como estaba
       } finally {
@@ -206,9 +238,21 @@ export default {
       const created = data.formats.reduce((a, b) => (a.id > b.id ? a : b));
       this.apply(data, created.id);
     },
+    // Copia lo que está en pantalla (con los cambios sin guardar) con el nombre que se escriba.
     async duplicate() {
-      const data = await this.request(() =>
-        QuoteFormatsAPI.duplicate(this.selectedId)
+      // eslint-disable-next-line no-alert
+      const name = window.prompt(
+        this.t('DUPLICATE_NAME'),
+        this.t('DUPLICATE_DEFAULT', { name: this.name })
+      );
+      if (name === null) return;
+      const data = await this.request(
+        () =>
+          QuoteFormatsAPI.duplicate(this.selectedId, {
+            name: name.trim(),
+            settings: this.settings,
+          }),
+        'DUPLICATED'
       );
       if (!data) return;
       const created = data.formats.reduce((a, b) => (a.id > b.id ? a : b));
@@ -304,6 +348,42 @@ export default {
       this.$set(this.settings[section], key, value);
       this.touch();
     },
+    // Columnas calculadas de las partidas (las sin fórmula no se guardan).
+    setCustomColumns(list) {
+      this.$set(this.settings.items, 'custom_columns', list);
+      this.touch();
+    },
+    addColumn(preset = null) {
+      if (this.customColumns.length >= this.formula.max) return;
+      this.setCustomColumns([
+        ...this.customColumns,
+        {
+          label: preset ? this.t(`BLOCKS.items.PRESETS.${preset}`) : '',
+          formula: preset ? FORMULA_PRESETS[preset] : '',
+          format: 'money',
+          decimals: 2,
+        },
+      ]);
+    },
+    updateColumn(index, key, value) {
+      this.setCustomColumns(
+        this.customColumns.map((column, i) =>
+          i === index ? { ...column, [key]: value } : column
+        )
+      );
+    },
+    removeColumn(index) {
+      this.setCustomColumns(this.customColumns.filter((_, i) => i !== index));
+    },
+    // La vista previa solo regresa errores de las que tienen fórmula: se cuentan esas hasta llegar a esta.
+    formulaError(index) {
+      const column = this.customColumns[index];
+      if (!column || !String(column.formula || '').trim()) return '';
+      const position = this.customColumns
+        .slice(0, index)
+        .filter(c => String(c.formula || '').trim()).length;
+      return this.formulaErrors[position] || '';
+    },
     setCompanyOverride(key, value) {
       const company = { ...(this.settings.header.company || {}) };
       if (value) company[key] = value;
@@ -356,6 +436,7 @@ export default {
             color-scheme="secondary"
             icon="copy"
             :disabled="saving"
+            :title="t('DUPLICATE_HINT')"
             @click="duplicate"
           >
             {{ t('DUPLICATE') }}
@@ -738,6 +819,136 @@ export default {
                       />
                       {{ t('BLOCKS.items.PRICES_WITH_TAX') }}
                     </label>
+                    <div
+                      class="flex flex-col gap-2 pt-2 border-t border-slate-75 dark:border-slate-700"
+                    >
+                      <span class="fmt-label">
+                        {{ t('BLOCKS.items.CUSTOM_TITLE') }}
+                      </span>
+                      <p class="fmt-hint">
+                        {{ t('BLOCKS.items.CUSTOM_HINT') }}
+                      </p>
+                      <div
+                        v-for="(column, columnIndex) in customColumns"
+                        :key="columnIndex"
+                        class="flex flex-col gap-1 p-2 rounded-md bg-slate-25 dark:bg-slate-800"
+                      >
+                        <div class="flex items-center gap-1">
+                          <input
+                            :value="column.label"
+                            type="text"
+                            maxlength="40"
+                            class="!mb-0 flex-1 text-sm"
+                            :placeholder="t('BLOCKS.items.CUSTOM_LABEL')"
+                            @input="
+                              updateColumn(
+                                columnIndex,
+                                'label',
+                                $event.target.value
+                              )
+                            "
+                          />
+                          <select
+                            :value="column.format"
+                            class="!mb-0 !w-auto text-sm"
+                            @change="
+                              updateColumn(
+                                columnIndex,
+                                'format',
+                                $event.target.value
+                              )
+                            "
+                          >
+                            <option
+                              v-for="format in formula.formats"
+                              :key="format"
+                              :value="format"
+                            >
+                              {{ t(`BLOCKS.items.FORMATS.${format}`) }}
+                            </option>
+                          </select>
+                          <select
+                            :value="column.decimals"
+                            class="!mb-0 !w-auto text-sm"
+                            :title="t('BLOCKS.items.DECIMALS')"
+                            @change="
+                              updateColumn(
+                                columnIndex,
+                                'decimals',
+                                Number($event.target.value)
+                              )
+                            "
+                          >
+                            <option v-for="n in 5" :key="n" :value="n - 1">
+                              {{ t('BLOCKS.items.DECIMALS_N', { n: n - 1 }) }}
+                            </option>
+                          </select>
+                          <woot-button
+                            size="tiny"
+                            variant="clear"
+                            color-scheme="alert"
+                            icon="dismiss"
+                            :title="t('BLOCKS.items.CUSTOM_REMOVE')"
+                            @click="removeColumn(columnIndex)"
+                          />
+                        </div>
+                        <input
+                          :value="column.formula"
+                          type="text"
+                          maxlength="200"
+                          class="!mb-0 font-mono text-sm"
+                          :placeholder="t('BLOCKS.items.CUSTOM_FORMULA')"
+                          @input="
+                            updateColumn(
+                              columnIndex,
+                              'formula',
+                              $event.target.value
+                            )
+                          "
+                        />
+                        <span
+                          v-if="formulaError(columnIndex)"
+                          class="text-xs text-red-600 dark:text-red-400"
+                        >
+                          {{ formulaError(columnIndex) }}
+                        </span>
+                      </div>
+                      <div
+                        v-if="customColumns.length < formula.max"
+                        class="flex flex-wrap items-center gap-1"
+                      >
+                        <woot-button
+                          size="tiny"
+                          variant="smooth"
+                          icon="add"
+                          @click="addColumn()"
+                        >
+                          {{ t('BLOCKS.items.CUSTOM_ADD') }}
+                        </woot-button>
+                        <span class="fmt-hint">
+                          {{ t('BLOCKS.items.PRESETS_TITLE') }}
+                        </span>
+                        <woot-button
+                          v-for="(_, preset) in formulaPresets"
+                          :key="preset"
+                          size="tiny"
+                          variant="link"
+                          @click="addColumn(preset)"
+                        >
+                          {{ t(`BLOCKS.items.PRESETS.${preset}`) }}
+                        </woot-button>
+                      </div>
+                      <p class="fmt-hint">
+                        {{
+                          t('BLOCKS.items.CUSTOM_VARIABLES', {
+                            variables: formula.variables.join(', '),
+                            functions: formula.functions
+                              .map(f => `${f}()`)
+                              .join(', '),
+                          })
+                        }}
+                      </p>
+                    </div>
                   </template>
                   <template v-else-if="block.key === 'totals'">
                     <label

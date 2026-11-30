@@ -3157,6 +3157,10 @@
     "NEW": "Nuevo",
     "NEW_NAME": "Formato {n}",
     "DUPLICATE": "Duplicar",
+    "DUPLICATE_NAME": "Nombre del formato nuevo (copia de este, con todo lo que ves en pantalla):",
+    "DUPLICATE_DEFAULT": "{name} (copia)",
+    "DUPLICATE_HINT": "Crea un formato nuevo a partir de este: diseño, textos, columnas y logo",
+    "DUPLICATED": "Formato duplicado",
     "NAME": "Nombre del formato",
     "IS_DEFAULT": "Es el formato por omisión (Dali y los agentes también lo usan)",
     "USED_BY": "Lo usan {count} cotizaciones.",
@@ -3238,8 +3242,29 @@
       },
       "items": {
         "TITLE": "Partidas",
-        "HINT": "Concepto, cantidad, precio e importe siempre van. Elige las demás columnas.",
-        "PRICES_WITH_TAX": "Mostrar precios con IVA incluido"
+        "HINT": "Concepto, cantidad, precio y total siempre van. Elige las demás columnas.",
+        "PRICES_WITH_TAX": "Mostrar precios con IVA incluido",
+        "CUSTOM_TITLE": "Columnas calculadas",
+        "CUSTOM_HINT": "Una columna con tu propia fórmula por partida, por ejemplo «cantidad * precio». Solo se muestra: no cambia el subtotal, el IVA ni el total.",
+        "CUSTOM_LABEL": "Encabezado",
+        "CUSTOM_FORMULA": "Fórmula, p. ej. cantidad * precio",
+        "CUSTOM_ADD": "Columna calculada",
+        "CUSTOM_REMOVE": "Quitar columna",
+        "DECIMALS": "Decimales",
+        "DECIMALS_N": "{n} dec.",
+        "FORMATS": {
+          "money": "Moneda",
+          "number": "Número",
+          "percent": "Porcentaje"
+        },
+        "PRESETS_TITLE": "Ejemplos:",
+        "PRESETS": {
+          "discounted_price": "Precio con descuento",
+          "saving": "Ahorro",
+          "price_with_tax": "Precio con IVA",
+          "line_tax": "IVA de la partida"
+        },
+        "CUSTOM_VARIABLES": "Variables: {variables} (precio sin IVA; descuento e iva en %, 16 = 16 %; importe = cantidad × precio; subtotal = con descuento; total = con descuento e IVA; costo es el del catálogo y lo vería el cliente). Operaciones: + - * / ( ) > < = <>. Funciones: {functions}; si(condición, sí, no)."
       },
       "totals": {
         "TITLE": "Totales",
@@ -3297,7 +3322,9 @@
     "COLUMNS": {
       "sku": "Clave",
       "image": "Foto del producto",
+      "category": "Categoría",
       "unit": "Unidad",
+      "amount": "Importe (cantidad × precio)",
       "discount": "Descuento",
       "tax": "IVA"
     }
