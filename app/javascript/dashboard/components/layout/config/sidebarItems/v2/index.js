@@ -176,8 +176,7 @@ const caseSettingsItems = (accountId, names, labels = {}) =>
 // permiso deja abrir (Secondary filtra por ruta).
 const CATALOG_ORDER = [
   'gestorTickets_catalog',
-  'payment_terms',
-  'general_conditions',
+  'sales_conditions',
   'labels_list',
   'attributes_list',
   'whatsapp_templates_index',
@@ -206,21 +205,13 @@ const catalogItems = accountId => {
       toState: url('tickets/catalog'),
       toStateName: 'gestorTickets_catalog',
     },
-    // Las condiciones de pago de las cotizaciones («Crédito 30 días»…).
+    // Condiciones de venta: Condiciones de pago | Condiciones generales (pestañas; las de las cotizaciones).
     {
       icon: 'receipt',
-      label: 'PAYMENT_TERMS',
+      label: 'SALES_CONDITIONS',
       featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
-      toState: url('tickets/payment-terms'),
-      toStateName: 'payment_terms',
-    },
-    // Los textos de condiciones que se eligen en la cotización.
-    {
-      icon: 'document',
-      label: 'GENERAL_CONDITIONS',
-      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
-      toState: url('tickets/general-conditions'),
-      toStateName: 'general_conditions',
+      toState: url('tickets/sales-conditions'),
+      toStateName: 'sales_conditions',
     },
     ...caseSettingsItems(accountId, [CLOSE_REASONS, TASK_OUTCOMES]),
     ...caseSettingsItems(accountId, SERVICE_CATALOGS, {
@@ -801,8 +792,7 @@ const catalogos = accountId => ({
     ...CATALOG_CASE_SETTINGS,
     'gestorTickets_type_detail',
     'gestorTickets_catalog',
-    'payment_terms',
-    'general_conditions',
+    'sales_conditions',
     'workshop_equipment_types',
     'contract_types',
     'obligation_types',

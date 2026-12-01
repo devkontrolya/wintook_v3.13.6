@@ -12,6 +12,10 @@ const blank = () => ({ id: null, name: '', active: true, is_default: false });
 
 export default {
   name: 'PaymentTerms',
+  props: {
+    // Dentro de Catálogos › Condiciones de venta (SalesConditions): sin su título ni el botón del menú.
+    embedded: { type: Boolean, default: false },
+  },
   data() {
     return {
       terms: [],
@@ -106,14 +110,23 @@ export default {
 </script>
 
 <template>
-  <div class="flex flex-col w-full h-full min-h-0 p-4 overflow-y-auto">
+  <div
+    class="flex flex-col w-full h-full min-h-0 overflow-y-auto"
+    :class="embedded ? 'px-6 pb-6' : 'p-4'"
+  >
     <div class="flex items-start gap-2 mb-4">
-      <woot-sidemenu-icon />
+      <woot-sidemenu-icon v-if="!embedded" />
       <div class="flex-1">
-        <h1 class="m-0 text-xl font-bold text-slate-800 dark:text-slate-100">
+        <h1
+          v-if="!embedded"
+          class="m-0 text-xl font-bold text-slate-800 dark:text-slate-100"
+        >
           {{ t('TITLE') }}
         </h1>
-        <p class="m-0 mt-1 text-sm text-slate-600 dark:text-slate-400">
+        <p
+          class="m-0 text-sm text-slate-600 dark:text-slate-400"
+          :class="{ 'mt-1': !embedded }"
+        >
           {{ t('SUBTITLE') }}
         </p>
       </div>

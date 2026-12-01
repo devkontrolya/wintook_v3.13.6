@@ -122,21 +122,13 @@ export const routes = [
     component: () =>
       import('../../../views/clientPayments/ClientPaymentsList.vue'),
   },
-  // Catálogos › Condiciones de pago (las de las cotizaciones y los clientes).
+  // Catálogos › Condiciones de venta: Condiciones de pago | Condiciones generales (?tab=general).
   {
-    path: frontendURL('accounts/:accountId/tickets/payment-terms'),
-    name: 'payment_terms',
+    path: frontendURL('accounts/:accountId/tickets/sales-conditions'),
+    name: 'sales_conditions',
     meta: AGENT,
     component: () =>
-      import('../../../views/gestorTickets/catalog/PaymentTerms.vue'),
-  },
-  // Catálogos › Condiciones generales (los textos de condiciones de las cotizaciones).
-  {
-    path: frontendURL('accounts/:accountId/tickets/general-conditions'),
-    name: 'general_conditions',
-    meta: AGENT,
-    component: () =>
-      import('../../../views/gestorTickets/catalog/GeneralConditions.vue'),
+      import('../../../views/gestorTickets/catalog/SalesConditions.vue'),
   },
   {
     path: frontendURL('accounts/:accountId/tickets/obligation-types'),

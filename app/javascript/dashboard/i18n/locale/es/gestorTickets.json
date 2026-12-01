@@ -3308,7 +3308,7 @@
         "SELLER": "Vendedor (junto al folio)",
         "SELLER_HINT": "El teléfono es el que tiene el usuario en Ajustes › Agentes.",
         "QUOTE": "Datos de la cotización (bajo el folio y la fecha)",
-        "QUOTE_HINT": "La condición de pago es la que se eligió en la cotización (Catálogos › Condiciones de pago); si no tiene, no sale."
+        "QUOTE_HINT": "La condición de pago es la que se eligió en la cotización (Catálogos › Condiciones de venta); si no tiene, no sale."
       },
       "client": {
         "TITLE": "Cliente",
@@ -3358,7 +3358,7 @@
       },
       "terms": {
         "TITLE": "Condiciones",
-        "HINT": "Si escribes condiciones aquí, mandan estas: en la cotización se bloquean la condición general y el texto libre. Vacío: cada cotización elige las suyas (Catálogos › Condiciones generales).",
+        "HINT": "Si escribes condiciones aquí, mandan estas: en la cotización se bloquean la condición general y el texto libre. Vacío: cada cotización elige las suyas (Catálogos › Condiciones de venta).",
         "PLACEHOLDER": "Forma de pago, tiempo de entrega, garantía…"
       },
       "bank": {
@@ -3544,6 +3544,14 @@
       "PLACEHOLDER": "Buscar en el catálogo…",
       "EMPTY": "Sin resultados",
       "FREE": "Usar «{text}» sin catálogo"
+    }
+  },
+  "SALES_CONDITIONS": {
+    "TITLE": "Condiciones de venta",
+    "DESCRIPTION": "Las condiciones que se eligen en las cotizaciones.",
+    "TABS": {
+      "PAYMENT": "Condiciones de pago",
+      "GENERAL": "Condiciones generales"
     }
   },
   "PAYMENT_TERMS": {

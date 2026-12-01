@@ -3297,7 +3297,7 @@
         "SELLER": "Salesperson (next to the number)",
         "SELLER_HINT": "The phone is the one set for the user in Settings › Agents.",
         "QUOTE": "Quote details (under the number and date)",
-        "QUOTE_HINT": "The payment term is the one chosen in the quote (Catalogs › Payment terms); if it has none, it is not shown."
+        "QUOTE_HINT": "The payment term is the one chosen in the quote (Catalogs › Sales conditions); if it has none, it is not shown."
       },
       "client": {
         "TITLE": "Customer",
@@ -3347,7 +3347,7 @@
       },
       "terms": {
         "TITLE": "Terms",
-        "HINT": "If you write terms here, these win: in the quote the general condition and the free text are locked. Empty: each quote chooses its own (Catalogs › General conditions).",
+        "HINT": "If you write terms here, these win: in the quote the general condition and the free text are locked. Empty: each quote chooses its own (Catalogs › Sales conditions).",
         "PLACEHOLDER": "Payment terms, delivery time, warranty…"
       },
       "bank": {
@@ -3533,6 +3533,14 @@
       "PLACEHOLDER": "Search the catalog…",
       "EMPTY": "No results",
       "FREE": "Use «{text}» without catalog"
+    }
+  },
+  "SALES_CONDITIONS": {
+    "TITLE": "Sales conditions",
+    "DESCRIPTION": "The conditions chosen in quotes.",
+    "TABS": {
+      "PAYMENT": "Payment terms",
+      "GENERAL": "General conditions"
     }
   },
   "PAYMENT_TERMS": {
