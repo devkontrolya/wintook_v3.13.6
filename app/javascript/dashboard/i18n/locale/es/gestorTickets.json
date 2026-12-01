@@ -3579,6 +3579,10 @@
     "SAVE": "Guardar"
   },
   "GENERAL_CONDITIONS": {
+    "FULLSCREEN": "Pantalla completa",
+    "EXIT_FULLSCREEN": "Salir de pantalla completa",
+    "DISCARD_CONFIRM": "Tienes cambios sin guardar. ¿Descartarlos?",
+    "LENGTH": "{n} de 20,000 caracteres",
     "TITLE": "Condiciones generales",
     "SUBTITLE": "Textos de condiciones (garantía, entrega, forma de pago…) que se eligen en la cotización. Se imprime el contenido; el título solo sirve para identificarla.",
     "NEW": "Nueva condición general",

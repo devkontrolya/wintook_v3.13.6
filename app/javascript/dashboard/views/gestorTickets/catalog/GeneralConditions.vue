@@ -21,6 +21,8 @@ export default {
       loading: true,
       saving: false,
       form: null,
+      original: '', // el formulario al abrirlo, para saber si hay cambios sin guardar
+      fullscreen: false,
     };
   },
   computed: {
@@ -70,6 +72,19 @@ export default {
     },
     edit(condition) {
       this.form = condition ? { ...condition } : blank();
+      this.original = JSON.stringify(this.form);
+    },
+    // La ✕, Cancelar y Esc: si hay cambios sin guardar, pregunta antes de perderlos (el clic fuera no cierra).
+    closeForm() {
+      if (!this.form) return;
+      if (
+        JSON.stringify(this.form) !== this.original &&
+        // eslint-disable-next-line no-alert
+        !window.confirm(this.t('DISCARD_CONFIRM'))
+      )
+        return;
+      this.form = null;
+      this.fullscreen = false;
     },
     async save() {
       const { id, title, body, active } = this.form;
@@ -79,7 +94,10 @@ export default {
           ? GeneralConditionsAPI.change(id, payload)
           : GeneralConditionsAPI.add(payload)
       );
-      if (ok) this.form = null;
+      if (ok) {
+        this.form = null;
+        this.fullscreen = false;
+      }
     },
     toggleActive(condition) {
       return this.run(() =>
@@ -189,11 +207,34 @@ export default {
       <p class="mt-3 text-xs text-slate-500">{{ t('HINT') }}</p>
     </template>
 
-    <woot-modal v-if="form" show :on-close="() => (form = null)">
-      <div class="flex flex-col gap-3 p-6">
-        <h3 class="m-0 text-lg font-semibold">
-          {{ form.id ? t('EDIT') : t('NEW') }}
-        </h3>
+    <!-- Grande por omisión y con botón de pantalla completa (textos largos). Siempre montada: así Esc no se
+         registra una vez por cada apertura. -->
+    <woot-modal
+      :show="!!form"
+      :on-close="closeForm"
+      :close-on-backdrop-click="false"
+      :full-width="fullscreen"
+      :size="fullscreen ? '' : 'large'"
+    >
+      <div
+        v-if="form"
+        class="flex flex-col gap-3 p-6"
+        :class="fullscreen ? 'w-full h-full' : ''"
+      >
+        <div class="flex items-center gap-2 pr-10">
+          <h3 class="flex-1 m-0 text-lg font-semibold">
+            {{ form.id ? t('EDIT') : t('NEW') }}
+          </h3>
+          <woot-button
+            size="small"
+            variant="clear"
+            color-scheme="secondary"
+            icon="arrow-expand"
+            @click="fullscreen = !fullscreen"
+          >
+            {{ fullscreen ? t('EXIT_FULLSCREEN') : t('FULLSCREEN') }}
+          </woot-button>
+        </div>
         <label class="text-sm">
           {{ t('NAME') }}
           <input
@@ -204,11 +245,17 @@ export default {
           />
           <span class="text-xs text-slate-500">{{ t('NAME_HINT') }}</span>
         </label>
-        <label class="text-sm">
+        <label class="flex flex-col flex-1 min-h-0 text-sm">
           {{ t('CONTENT') }}
-          <textarea v-model="form.body" rows="12" maxlength="20000" />
+          <textarea
+            v-model="form.body"
+            maxlength="20000"
+            class="!mb-1 resize-y"
+            :class="fullscreen ? 'flex-1 min-h-[12rem]' : 'h-[60vh]'"
+          />
           <span class="text-xs text-slate-500">
             {{ t('VARIABLES', { list: variablesText }) }}
+            · {{ t('LENGTH', { n: form.body.length.toLocaleString() }) }}
           </span>
         </label>
         <p v-if="form.id" class="m-0 text-xs text-slate-500">
@@ -219,7 +266,7 @@ export default {
           {{ t('ACTIVE') }}
         </label>
         <div class="flex justify-end gap-2">
-          <woot-button variant="clear" @click="form = null">
+          <woot-button variant="clear" @click="closeForm">
             {{ t('CANCEL') }}
           </woot-button>
           <woot-button

@@ -3568,6 +3568,10 @@
     "SAVE": "Save"
   },
   "GENERAL_CONDITIONS": {
+    "FULLSCREEN": "Full screen",
+    "EXIT_FULLSCREEN": "Exit full screen",
+    "DISCARD_CONFIRM": "You have unsaved changes. Discard them?",
+    "LENGTH": "{n} of 20,000 characters",
     "TITLE": "General conditions",
     "SUBTITLE": "Terms texts (warranty, delivery, payment…) chosen in the quote. The content is printed; the title only identifies it.",
     "NEW": "New general condition",
