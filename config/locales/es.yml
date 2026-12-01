@@ -17,6 +17,72 @@
 #To learn more, please read the Rails Internationalization guide
 #available at https://guides.rubyonrails.org/i18n.html.
 es:
+  # Venta en ruta y reparto
+  route_sales:
+    price_changed: "Precio de la visita distinto al del catálogo hoy: %{items}."
+    driver_link: "Hola %{name}, hoy tienes %{count} entregas. Tu reparto está en tu liga de siempre: %{url}"
+    errors:
+      no_internal_org: "Primero marca tu empresa en Ajustes › Tu empresa › Uso interno."
+      no_items: "Agrega al menos un producto al pedido."
+      not_cancellable: "Solo se cancela un pedido por surtir."
+      no_orders: "Elige pedidos por surtir."
+      no_driver: "El reparto no tiene chofer."
+      closed: "Ese reparto ya se liquidó."
+      bad_status: "Estado de entrega inválido."
+      driver_pending: "Hay %{n} entregas sin marcar y el chofer no ha reportado en la última media hora: pudo marcarlas sin señal y aún no llegan. Espera a que tenga señal o liquida de todos modos."
+    no_sale:
+      closed: "Cerrado"
+      has_stock: "Tiene producto"
+      not_there: "No estaba el encargado"
+      no_money: "Sin dinero"
+      other: "Otro"
+    driver:
+      app_name: "Mi reparto"
+      loading: "Cargando tu reparto…"
+      no_data: "Sin señal y aún no se guardó tu reparto en este celular. Ábrelo una vez con señal."
+      no_runs: "No tienes repartos abiertos por ahora."
+      online: "En línea"
+      offline: "Sin señal"
+      pending: "%{n} por enviar"
+      send_now: "Enviar ahora"
+      not_sent: "sin enviar"
+      run: "Reparto del %{date} · %{truck}"
+      saved_at: "Guardado en tu celular a las %{time}"
+      collected: "Cobrado $"
+      received_by: "¿Quién recibió?"
+      note: "Nota (qué faltó, por qué regresó)"
+      save: "Guardar entrega"
+      done: "Cobrado %{amount} (%{method})"
+      already: "Alguna entrega ya la había marcado la oficina; se quedó la de la oficina."
+      states:
+        pending: "Por entregar"
+        delivered: "Entregado"
+        partial: "Entrega parcial"
+        returned: "Devolución"
+      methods:
+        cash: "Efectivo"
+        transfer: "Transferencia"
+        credit: "A crédito"
+    public:
+      title: "Reparto"
+      settled: "Liquidado"
+      collected: "Cobrado $"
+      received_by: "¿Quién recibió?"
+      note: "Nota (qué faltó, por qué regresó)"
+      save: "Guardar entrega"
+      done: "Cobrado %{amount} (%{method})"
+      states:
+        pending: "Por entregar"
+        delivered: "Entregado"
+        partial: "Entrega parcial"
+        returned: "Devolución"
+      methods:
+        cash: "Efectivo"
+        transfer: "Transferencia"
+        credit: "A crédito"
+  # Control de viáticos
+  travel_expenses:
+    reject_reason: "Escribe por qué se rechaza."
   # Plan-Organizador-Sectores §8 — capacidad apagada (RequiresCapability)
   capabilities:
     turned_off: "«%{name}» está apagada en Ajustes › Tu empresa › Capacidades."
@@ -194,6 +260,7 @@ es:
       template: 'Aviso al cliente con plantilla («%{event}»): %{text}'
       pending: 'Aviso pendiente («%{event}»): la ventana de 24 h de WhatsApp está cerrada y el tipo de caso no tiene plantilla de avisos. Avísale a mano: %{text}'
       no_conversation: 'Aviso pendiente («%{event}»): el cliente no tiene conversación para escribirle. %{text}'
+      internal: 'Uso interno («%{event}»): es un equipo de tu empresa, no se le avisa a un cliente.'
     errors:
       no_type: 'Activa el taller en Catálogos › Tipos de taller.'
       no_contact: 'Elige el cliente o escribe su nombre.'
@@ -555,6 +622,7 @@ es:
       team_day: 'Tu equipo: el día de una persona del equipo (sus tareas, citas y atrasadas) y asignarle tareas (p. ej. «¿qué tiene hoy Ana?», «agrégale una tarea a mi compañero Luis»).'
       business: 'Cómo va el negocio: lo que necesita tu atención hoy, ventas, cómo estamos atendiendo (sin atender, primera respuesta, SLA, satisfacción), órdenes y proyectos (p. ej. «¿cómo va el negocio?», «¿qué necesita mi atención hoy?»).'
       analysis: 'Análisis de las conversaciones: de qué hablan tus clientes, quejas que se repiten, ventas que se escapan y clientes molestos, del período que digas (p. ej. «dame un análisis de las conversaciones», «¿de qué se quejan los clientes este mes?»).'
+      route_sales: 'Venta en ruta: tu ruta de hoy (qué clientes te faltan), levantar pedidos y registrar quién no compró (p. ej. «pedido para Abarrotes López: 10 cajas de agua», «López no compró, tenía producto»).'
       team: 'Tu equipo completo: quién trae más pendientes vencidos, casos abiertos por persona y quién no ha reportado actividad hoy (p. ej. «¿cómo va el equipo?», «¿quién no ha reportado hoy?»).'
       collections: 'Cobranza: cuánto nos deben y de cuándo, los clientes más vencidos y las promesas de pago de hoy (p. ej. «¿cuánto nos deben?», «¿qué promesas vencen hoy?»).'
       contracts: 'Contratos: cuáles vencen pronto y qué pólizas se están quedando sin horas, casos o visitas (p. ej. «¿qué contratos vencen este mes?»).'
@@ -571,6 +639,7 @@ es:
       help: '¿En qué me puedes ayudar?'
     shortcuts:
       today: { label: 'Mi día', prompt: '¿Qué tengo hoy?' }
+      route_sales: { label: 'Ruta de hoy', prompt: '¿Qué clientes me faltan en mi ruta de hoy?' }
       business: { label: 'Negocio', prompt: '¿Cómo va el negocio esta semana?' }
       analysis: { label: 'Conversaciones', prompt: 'Dame un análisis de las conversaciones de esta semana' }
       team: { label: 'Equipo', prompt: '¿Cómo va el equipo hoy?' }

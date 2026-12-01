@@ -5,7 +5,7 @@ areas: [settings]
 keywords: [tu empresa, a que se dedica, sector, giro, giro de mi empresa, tipo de negocio, capacidades, prender, apagar, activar, desactivar, ocultar del menu, servicio tecnico, servicios profesionales, comercializacion, servicios con cita, taller, contratos, renovaciones, no encuentro mi negocio]
 pages: [business_profile, company_voice]
 sources: [app/javascript/dashboard/routes/dashboard/settings/businessProfile/BusinessProfile.vue, config/kontrolya/sectors.yml, config/kontrolya/capabilities.yml, app/controllers/api/v1/accounts/business_profiles_controller.rb]
-reviewed: 2026-11-30
+reviewed: 2026-12-01
 ---
 ## Para qué sirve
 - Decirle a Kontrolya a qué se dedica tu empresa (su sector) para que prenda lo que más te sirve y oculte lo que no usas.
@@ -31,6 +31,13 @@ reviewed: 2026-11-30
 3. Abajo, en «Personaliza tu cuenta», están todas las demás: palomeadas las que tienes prendidas y con la etiqueta «De tu sector» las que trae tu sector. Marca o desmarca la que quieras.
 4. Al prender una se prenden también las que necesita (dice «Necesita: …»). Las «Siempre prendidas en tu sector» no se apagan.
 5. Si la cambiaste tú, puedes «Volver a lo de tu sector».
+
+### Uso interno (las organizaciones que son tu empresa)
+1. Ajustes › Tu empresa › «Uso interno». Busca la organización (tu empresa, una sucursal o un área; primero dala de alta en Clientes › Organizaciones) y elígela; con la ✕ la quitas.
+2. Desde ese momento, en Clientes se ve con la etiqueta «Uso interno» y:
+   - no cuenta en ventas, Mi negocio, cobranza, rentabilidad ni calificaciones;
+   - a sus contactos (tus empleados) no les llegan campañas, no entran al embudo y los agentes listos no los atienden como prospectos o clientes;
+   - con la capacidad «Taller de uso interno», sus equipos se atienden en el taller sin avisos al cliente, sin encuesta, y con lo gastado por equipo.
 
 ### Si tu negocio no aparece
 - En «A qué se dedica», escribe en «¿No encuentras tu tipo de negocio?» y pulsa «Enviar a Kontrolya».

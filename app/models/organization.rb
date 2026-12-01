@@ -58,6 +58,17 @@ class Organization < ApplicationRecord
   validate :owner_in_account
 
   scope :ordered, -> { order(:name) }
+  # «Uso interno»: la propia empresa (sucursales, áreas). Se marca en Ajustes › Tu empresa › Uso interno.
+  scope :internal_use, -> { where(internal_use: true) }
+  scope :external, -> { where(internal_use: false) }
+
+  # Ajustes › Tu empresa › Uso interno: deja marcadas exactamente esas (de la cuenta) y desmarca las demás.
+  def self.set_internal_use!(account, ids)
+    ids = account.organizations.where(id: Array(ids).map(&:to_i)).pluck(:id)
+    account.organizations.where(internal_use: true).where.not(id: ids).update_all(internal_use: false) # rubocop:disable Rails/SkipsModelValidations
+    account.organizations.where(id: ids).update_all(internal_use: true) # rubocop:disable Rails/SkipsModelValidations
+    account.reload
+  end
 
   def self.search(term)
     return all if term.blank?

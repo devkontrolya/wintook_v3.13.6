@@ -12,6 +12,13 @@ export const ROUTE_CAPABILITIES = {
   obligations_board: 'obligations',
   obligation_types: 'obligations',
   billable_hours: 'billable_hours',
+  travel_expenses: 'travel_expenses',
+  route_fleet: 'route_sales',
+  sales_routes: 'route_sales',
+  route_today: 'route_sales',
+  route_orders: 'route_sales',
+  delivery_runs: 'route_sales',
+  route_sales_report: 'route_sales',
 };
 
 // La ruta a la que hay que mandar si la capacidad de `to` está apagada (o null).

@@ -38,6 +38,13 @@
     "case_ratings": { "path": "case-ratings", "label": "Informes › Calificaciones" },
     "profitability": { "path": "profitability", "label": "Informes › Rentabilidad" },
     "conversation_analysis": { "path": "conversation-analysis", "label": "Informes › Análisis de conversaciones" },
+    "travel_expenses": { "path": "travel-expenses", "label": "Ventas › Control de viáticos" },
+    "route_today": { "path": "route-day", "label": "Ventas › Ruta de hoy" },
+    "route_orders": { "path": "route-orders", "label": "Ventas › Pedidos" },
+    "delivery_runs": { "path": "delivery-runs", "label": "Ventas › Repartos" },
+    "route_fleet": { "path": "route-sales/fleet", "label": "Catálogos › Flotilla" },
+    "sales_routes": { "path": "route-sales/routes", "label": "Catálogos › Rutas" },
+    "route_sales_report": { "path": "route-sales-report", "label": "Informes › Venta en ruta" },
 
     "service_cases": { "path": "tickets/support/list", "label": "Servicio › Casos" },
     "dispatch": { "path": "tickets/dispatch", "label": "Servicio › Agendar rutas" },

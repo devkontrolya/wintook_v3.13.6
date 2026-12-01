@@ -100,6 +100,24 @@ workshop:
   about: Recibir equipos con hoja y fotos, kilometraje u horas, garantía, fecha promesa, refacciones y el agente del taller.
   status: ready
   depends: [equipment]
+route_sales:
+  code: [C-PEDIDO-REC, C-REPARTO]
+  name: Venta en ruta y reparto
+  about: Rutas de visita, «Ruta de hoy» del vendedor, pedidos (también con Dali), repartos con la liga del chofer y liquidación; la flotilla de camiones y choferes.
+  status: ready
+  depends: [catalog, quotes]
+travel_expenses:
+  code: C-VIATICOS
+  name: Control de viáticos
+  about: Gastos de vendedores y choferes con su ticket, anticipos que se comprueban, aprobar y reembolsar (Ventas › Control de viáticos).
+  status: ready
+workshop_internal:
+  code: C-TALLER-INT
+  name: Taller de uso interno
+  about: El taller también para los equipos de tu empresa (Ajustes › Tu empresa › Uso interno), sin avisos al cliente ni cotización, con el costo por equipo.
+  status: ready
+  depends: [workshop]
+  sectors: [S3, S7]
 # ── S1 Servicio técnico (Fase 1) ────────────────────────────────────────────────────────────
 renewals:
   code: C-VENCE

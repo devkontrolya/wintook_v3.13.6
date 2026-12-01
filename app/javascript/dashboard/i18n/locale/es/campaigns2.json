@@ -391,6 +391,7 @@
         "already_enrolled": "Omitidos: ya estaban",
         "active_tracking": "Omitidos: ya en conversación con un agente",
         "not_contactable": "Omitidos: sin teléfono o correo",
+        "internal_use": "Omitidos: son de tu empresa (uso interno)",
         "outside_window": "Omitidos: fuera de la ventana",
         "daily_cap": "Omitidos: tope del día",
         "opted_out": "Omitidos: dados de baja",

@@ -115,6 +115,8 @@
       },
       "TEMPLATE": "Plantilla",
       "create_quote": "Nueva cotización",
+      "route_order": "Pedido (venta en ruta)",
+      "no_sale": "No compró",
       "send_quote": "Enviar cotización",
       "QUANTITY": "Cantidad",
       "UNIT_PRICE": "Precio sin IVA",

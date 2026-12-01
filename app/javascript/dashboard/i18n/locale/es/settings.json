@@ -399,6 +399,13 @@
     "OBLIGATIONS": "Obligaciones",
     "CLIENT_PAYMENTS": "Pagos de clientes",
     "PROFITABILITY": "Rentabilidad",
+    "TRAVEL_EXPENSES": "Control de viáticos",
+    "ROUTE_TODAY": "Ruta de hoy",
+    "ROUTE_ORDERS": "Pedidos",
+    "DELIVERY_RUNS": "Repartos",
+    "ROUTE_FLEET": "Flotilla",
+    "SALES_ROUTES": "Rutas",
+    "ROUTE_SALES_REPORT": "Venta en ruta",
     "CONVERSATION_ANALYSIS": "Análisis de conversaciones",
     "ORGANIZATIONS": "Organizaciones",
     "EVENTS": "Eventos",
@@ -655,7 +662,8 @@
     "TABS": {
       "sector": "A qué se dedica",
       "capacidades": "Capacidades",
-      "voz": "Cómo habla tu empresa"
+      "voz": "Cómo habla tu empresa",
+      "interno": "Uso interno"
     },
     "SECTOR": {
       "TITLE": "¿A qué se dedica tu empresa?",
@@ -683,6 +691,11 @@
       "GENERIC": "Esta parte de Kontrolya está apagada para tu empresa. No se borró nada.",
       "TURN_ON": "Prenderla en Tu empresa",
       "ASK_ADMIN": "Pídele a un administrador que la prenda en Ajustes › Tu empresa › Capacidades."
+    },
+    "INTERNAL": {
+      "TITLE": "¿Cuáles organizaciones son tu empresa?",
+      "HINT": "Tu empresa, sus sucursales o áreas. Quedan fuera de ventas, cobranza, campañas y embudo, los agentes de IA no tratan a sus contactos como clientes y, con «Taller de uso interno», sus equipos se atienden sin avisos al cliente ni cotización. En Clientes se ven con la etiqueta «Uso interno».",
+      "EMPTY": "Aún no marcas ninguna. Búscala arriba (primero dala de alta en Clientes › Organizaciones)."
     },
     "CAPS": {
       "GENERAL": "Incluidas para todos",

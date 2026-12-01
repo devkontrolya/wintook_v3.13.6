@@ -60,6 +60,11 @@ class Account < ApplicationRecord # rubocop:disable Metrics/ClassLength -- devel
   has_many :customer_assets, dependent: :destroy # Plan-Trabajo-Campo R4
   has_many :maintenance_plans, dependent: :destroy # Plan-Trabajo-Campo R4
   has_many :contracts, dependent: :destroy # Plan-Contratos R1
+  has_many :travel_expenses, dependent: :destroy_async # Control de viáticos
+  has_many :travel_advances, dependent: :destroy_async
+  has_many :sales_routes, dependent: :destroy_async # Venta en ruta y reparto
+  has_many :route_visits, dependent: :destroy_async
+  has_many :delivery_runs, dependent: :destroy_async
   has_many :organizations, dependent: :destroy # Plan-Organizaciones O1
   # Cobranza (agente listo «Cobranza»): la cartera por cortes (Receivables::Snapshot)
   has_many :receivable_imports, dependent: :destroy_async
@@ -203,6 +208,16 @@ class Account < ApplicationRecord # rubocop:disable Metrics/ClassLength -- devel
     custom_attributes['brand_tint'].presence || 'default'
   end
 
+  # «Uso interno» (2026-12-01): ids de las organizaciones que son la propia empresa (para sacarlas de ventas,
+  # cobranza, campañas, embudo y que los agentes no traten a sus empleados como clientes).
+  def internal_org_ids
+    @internal_org_ids ||= organizations.internal_use.pluck(:id)
+  end
+
+  def internal_contact?(contact)
+    contact&.organization_id.present? && internal_org_ids.include?(contact.organization_id)
+  end
+
   # Plan-Organizador-Sectores — ¿tiene prendida la capacidad? (Kontrolya::Capabilities; nunca preguntar el sector).
   def capability?(key)
     capabilities.on?(key)
@@ -219,6 +234,7 @@ class Account < ApplicationRecord # rubocop:disable Metrics/ClassLength -- devel
 
   def reload(*)
     @capabilities = nil
+    @internal_org_ids = nil
     super
   end
 

@@ -78,6 +78,11 @@ class Quote < ApplicationRecord
 
   belongs_to :account
   belongs_to :contact
+  # Venta en ruta: un pedido es una cotización con order_status (RouteSales::Orders).
+  ORDER_STATUSES = %w[to_fulfill in_delivery delivered partial cancelled].freeze
+  belongs_to :route_visit, optional: true
+  scope :orders, -> { where.not(order_status: nil) }
+  scope :not_orders, -> { where(order_status: nil) } # Cotizaciones (los pedidos de ruta van en Ventas › Pedidos)
   include OrganizationLinked # Plan-Organizaciones O2
   include QuoteActivity # Plan Actividad del caso
   belongs_to :assignee, class_name: 'User', optional: true

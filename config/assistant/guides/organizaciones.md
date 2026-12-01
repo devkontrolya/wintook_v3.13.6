@@ -13,7 +13,7 @@ sources:
   - app/controllers/api/v1/accounts/organizations_controller.rb
   - app/models/organization.rb
   - app/services/organizations/*.rb
-reviewed: 2026-11-14
+reviewed: 2026-12-01
 ---
 ## Para qué sirve
 Una organización es la empresa (o el público en general) detrás de tus contactos. Tiene etapa, Prospecto o Cliente, y tipo: «Empresa» (se le factura, con RFC) o «Público en general» (sin factura). Cada contacto pertenece a una sola organización; sin ella es solo un contacto.
@@ -66,6 +66,9 @@ Una organización es la empresa (o el público en general) detrás de tus contac
 1. Pulsa «Plantilla CSV» para bajar las columnas, llénala y súbela con «Importar».
 2. Columnas: id, nombre, tipo (empresa o publico_en_general), etapa (prospecto o cliente), rfc, giro, sitio_web, dominio_correo, telefono, direccion, responsable (su correo), notas y contactos (correos o teléfonos separados por «;»).
 3. Si ya existe (por id, RFC o nombre) se actualiza. Al terminar te dice cuántas nuevas y cuántas actualizadas, y la primera fila con error.
+
+### Uso interno
+- Las organizaciones que son tu empresa (sucursales, áreas) llevan la etiqueta «Uso interno» en la lista, en su ficha y en sus casos. Se marcan en Ajustes › Tu empresa › «Uso interno» (no aquí). Ver [[tu_empresa]].
 
 ### Obligaciones y documentos del cliente
 - Con las capacidades «Calendario de obligaciones» o «Documentos del cliente» prendidas, la ficha muestra «Obligaciones y documentos»: qué obligaciones se le atienden (con su responsable) y qué documentos nos manda cada mes o una vez. Detalle en la guía [[obligaciones]].

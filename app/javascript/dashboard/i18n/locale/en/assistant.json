@@ -115,6 +115,8 @@
       },
       "TEMPLATE": "Template",
       "create_quote": "New quote",
+      "route_order": "Order (route sales)",
+      "no_sale": "Did not buy",
       "send_quote": "Send quote",
       "QUANTITY": "Quantity",
       "UNIT_PRICE": "Price before tax",

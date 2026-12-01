@@ -48,6 +48,7 @@
 class CustomerAsset < ApplicationRecord
   belongs_to :account
   belongs_to :contact
+  belongs_to :default_driver, class_name: 'Contact', optional: true # Flotilla: chofer habitual del camión
   belongs_to :equipment_type, optional: true
   include OrganizationLinked # Plan-Organizaciones O2
   has_many :case_tickets, dependent: :nullify

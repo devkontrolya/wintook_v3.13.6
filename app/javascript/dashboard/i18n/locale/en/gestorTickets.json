@@ -3980,6 +3980,8 @@
       "SAVED": "Equipment type saved",
       "ERROR": "Couldn't save",
       "FORM": {
+        "DELIVERY_VEHICLE": "Delivery vehicle",
+        "DELIVERY_VEHICLE_HINT": "Shows in Catalogs › Fleet to build delivery runs (Route sales).",
         "NAME": "Name (singular)",
         "NAME_PLACEHOLDER": "Vehicle, Forklift, Computer…",
         "PLURAL": "Plural",
@@ -4109,6 +4111,13 @@
       }
     },
     "LIST": {
+      "OWNER": {
+        "ALL": "All equipment",
+        "CLIENTS": "Customers'",
+        "INTERNAL": "Internal use"
+      },
+      "COST": "Spent",
+      "COST_DETAIL": "Parts {parts} · {hours} h of work ({labor}) · {orders} orders",
       "TITLE": "Equipment",
       "SUBTITLE": "Your customers' equipment: search by plates, serial, model or customer.",
       "SEARCH": "Plates, serial, model or customer",

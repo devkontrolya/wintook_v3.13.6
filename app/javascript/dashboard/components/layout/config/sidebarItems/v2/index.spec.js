@@ -74,8 +74,12 @@ describe('Menú v2', () => {
       'OPPORTUNITIES',
       'CONTACT_FUNNEL',
       'QUOTES',
+      'ROUTE_TODAY',
+      'ROUTE_ORDERS',
+      'DELIVERY_RUNS',
       'COLLECTIONS',
       'CLIENT_PAYMENTS',
+      'TRAVEL_EXPENSES',
       'BILLABLE_HOURS',
     ]);
     // Oportunidades abre el tablero la primera vez y se marca en las tres vistas.
@@ -131,6 +135,7 @@ describe('Menú v2', () => {
       'SALES_DASHBOARD',
       'SERVICE_DASHBOARD',
       'CONVERSATION_ANALYSIS',
+      'ROUTE_SALES_REPORT',
       'CASE_RATINGS',
       'PROFITABILITY',
       'CLIENTS_DASHBOARD',
@@ -139,7 +144,7 @@ describe('Menú v2', () => {
     ]);
     expect(menuFor(route('organizations_dashboard')).parentNav).toBe('reports');
     // Plan-Organizador-Sectores F1.5 — Calificaciones solo con la capacidad «Calificar al cerrar».
-    expect(informes.menuItems[4].capability).toBe('case_survey');
+    expect(informes.menuItems[5].capability).toBe('case_survey');
     // Análisis de conversaciones: los mismos que ven Mi negocio.
     expect(informes.menuItems[3]).toMatchObject({
       toStateName: 'conversation_analysis',
@@ -151,7 +156,7 @@ describe('Menú v2', () => {
       'tickets/commercial/metrics'
     );
     expect(informes.menuItems[2].toState).toContain('tickets/support/metrics');
-    const grupo = informes.menuItems[8];
+    const grupo = informes.menuItems[9];
     expect(grupo.collapsible).toBe(true);
     expect(grupo.children.map(c => c.label)).toEqual([
       'REPORTS_LIVE',
@@ -190,6 +195,8 @@ describe('Menú v2', () => {
       'TICKET_TYPES',
       'EQUIPMENT_TYPES',
       'OBLIGATION_TYPES',
+      'ROUTE_FLEET',
+      'SALES_ROUTES',
     ]);
     [
       'labels_list',

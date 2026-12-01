@@ -1,5 +1,6 @@
 {
   "ORGANIZATIONS": {
+    "INTERNAL_USE": "Internal use",
     "TITLE": "Organizations",
     "DESCRIPTION": "Prospects and customers, companies or general public, with their contacts.",
     "NEW": "New organization",

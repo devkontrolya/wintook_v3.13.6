@@ -30,6 +30,72 @@
 # available at https://guides.rubyonrails.org/i18n.html.
 
 en:
+  # Route sales and delivery
+  route_sales:
+    price_changed: "Visit price differs from today's catalog price: %{items}."
+    driver_link: "Hi %{name}, today you have %{count} deliveries. Your run is in your usual link: %{url}"
+    errors:
+      no_internal_org: "First mark your company in Settings › Your company › Internal use."
+      no_items: "Add at least one product to the order."
+      not_cancellable: "Only orders to fulfill can be cancelled."
+      no_orders: "Choose orders to fulfill."
+      no_driver: "The delivery run has no driver."
+      closed: "That delivery run is already settled."
+      bad_status: "Invalid delivery status."
+      driver_pending: "There are %{n} unmarked deliveries and the driver has not reported in the last half hour: they may be marked without signal and not sent yet. Wait for signal or settle anyway."
+    no_sale:
+      closed: "Closed"
+      has_stock: "Has stock"
+      not_there: "Manager not there"
+      no_money: "No money"
+      other: "Other"
+    driver:
+      app_name: "My delivery run"
+      loading: "Loading your run…"
+      no_data: "No signal and your run is not saved on this phone yet. Open it once with signal."
+      no_runs: "You have no open runs right now."
+      online: "Online"
+      offline: "No signal"
+      pending: "%{n} to send"
+      send_now: "Send now"
+      not_sent: "not sent"
+      run: "Run of %{date} · %{truck}"
+      saved_at: "Saved on your phone at %{time}"
+      collected: "Collected $"
+      received_by: "Who received it?"
+      note: "Note (what was missing, why returned)"
+      save: "Save delivery"
+      done: "Collected %{amount} (%{method})"
+      already: "The office had already marked a delivery; the office one was kept."
+      states:
+        pending: "To deliver"
+        delivered: "Delivered"
+        partial: "Partial delivery"
+        returned: "Returned"
+      methods:
+        cash: "Cash"
+        transfer: "Transfer"
+        credit: "On credit"
+    public:
+      title: "Delivery run"
+      settled: "Settled"
+      collected: "Collected $"
+      received_by: "Who received it?"
+      note: "Note (what was missing, why returned)"
+      save: "Save delivery"
+      done: "Collected %{amount} (%{method})"
+      states:
+        pending: "To deliver"
+        delivered: "Delivered"
+        partial: "Partial delivery"
+        returned: "Returned"
+      methods:
+        cash: "Cash"
+        transfer: "Transfer"
+        credit: "On credit"
+  # Control de viáticos
+  travel_expenses:
+    reject_reason: "Write why it is rejected."
   # Plan-Organizador-Sectores §8 — capacidad apagada (RequiresCapability)
   capabilities:
     turned_off: "«%{name}» is turned off in Settings › Your company › Capabilities."
@@ -209,6 +275,7 @@ en:
       template: 'Customer notice by template («%{event}»): %{text}'
       pending: 'Notice pending («%{event}»): the WhatsApp 24 h window is closed and the case type has no notice template. Let them know manually: %{text}'
       no_conversation: 'Notice pending («%{event}»): the customer has no conversation. %{text}'
+      internal: 'Internal use («%{event}»): it is your company''s equipment, no customer is notified.'
     errors:
       no_type: 'Turn the shop on in Catalogs › Shop types.'
       no_contact: 'Pick the customer or type their name.'
@@ -570,6 +637,7 @@ en:
       team_day: 'Your team: a teammate''s day (their tasks, meetings and overdue items) and assigning them tasks (e.g. “what does Ana have today?”, “add a task for my teammate Luis”).'
       business: 'How the business is doing: what needs your attention today, sales, how we are serving (unattended, first response, SLA, satisfaction), work orders and projects.'
       analysis: 'Conversation analysis: what your customers talk about, repeated complaints, missed sales and upset customers, for the period you say.'
+      route_sales: 'Route sales: your route today (which customers are left), take orders and record who did not buy.'
       team: 'Your whole team: who has the most overdue tasks, open cases per person and who has not reported activity today.'
       collections: 'Collections: how much we are owed and how old, the most overdue customers and today''s payment promises.'
       contracts: 'Contracts: which ones end soon and which policies are running out of hours, cases or visits.'
@@ -586,6 +654,7 @@ en:
       help: 'What can you help me with?'
     shortcuts:
       today: { label: 'My day', prompt: 'What do I have today?' }
+      route_sales: { label: 'Route today', prompt: 'Which customers are left on my route today?' }
       business: { label: 'Business', prompt: 'How is the business doing this week?' }
       analysis: { label: 'Conversations', prompt: 'Give me an analysis of this week''s conversations' }
       team: { label: 'Team', prompt: 'How is the team doing today?' }

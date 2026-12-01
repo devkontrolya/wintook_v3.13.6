@@ -36,11 +36,21 @@ export default {
         meter_unit: t.meter_unit || '',
         technician_label: t.technician_label || '',
         active: t.active !== false,
+        delivery_vehicle: !!t.delivery_vehicle, // Venta en ruta: sale en la Flotilla
       },
       fields: rows(t.fields, 'type'),
       items: rows(t.intake_items, 'kind'),
       saving: false,
     };
+  },
+  computed: {
+    // Venta en ruta y reparto prendida: el tipo puede ser «Vehículo de reparto» (Catálogos › Flotilla).
+    routeSalesOn() {
+      return this.$store.getters['accounts/hasCapability'](
+        Number(this.$route.params.accountId),
+        'route_sales'
+      );
+    },
   },
   methods: {
     t(key, params) {
@@ -134,6 +144,14 @@ export default {
         <label class="flex items-center gap-2 mt-6">
           <input v-model="form.active" type="checkbox" class="!m-0" />
           {{ t('ACTIVE') }}
+        </label>
+        <label
+          v-if="routeSalesOn"
+          class="flex items-center gap-2 mt-6"
+          :title="t('DELIVERY_VEHICLE_HINT')"
+        >
+          <input v-model="form.delivery_vehicle" type="checkbox" class="!m-0" />
+          {{ t('DELIVERY_VEHICLE') }}
         </label>
       </div>
 

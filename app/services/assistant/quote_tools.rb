@@ -35,7 +35,7 @@ module Assistant::QuoteTools
   end
 
   def tool_list_quotes(args)
-    scope = @grant.quotes(@account.quotes).includes(:contact).order(created_at: :desc)
+    scope = @grant.quotes(@account.quotes.not_orders).includes(:contact).order(created_at: :desc)
     scope = scope.where(contact_id: contacts.find(args['contact_id']).id) if args['contact_id'].present?
     scope = scope.where(contact_id: contacts.where(organization_id: args['organization_id']).select(:id)) if args['organization_id'].present?
     scope = scope.where(status: Quote::OPEN_STATUSES) if args['status'] == 'open'

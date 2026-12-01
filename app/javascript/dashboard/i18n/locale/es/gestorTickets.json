@@ -3991,6 +3991,8 @@
       "SAVED": "Tipo de equipo guardado",
       "ERROR": "No se pudo guardar",
       "FORM": {
+        "DELIVERY_VEHICLE": "Vehículo de reparto",
+        "DELIVERY_VEHICLE_HINT": "Sale en Catálogos › Flotilla para armar repartos (Venta en ruta).",
         "NAME": "Nombre (singular)",
         "NAME_PLACEHOLDER": "Vehículo, Montacargas, Computadora…",
         "PLURAL": "Plural",
@@ -4120,6 +4122,13 @@
       }
     },
     "LIST": {
+      "OWNER": {
+        "ALL": "Todos los equipos",
+        "CLIENTS": "De clientes",
+        "INTERNAL": "Uso interno"
+      },
+      "COST": "Gastado",
+      "COST_DETAIL": "Refacciones {parts} · {hours} h de trabajo ({labor}) · {orders} órdenes",
       "TITLE": "Equipos",
       "SUBTITLE": "Los equipos de todos tus clientes: búscalos por placas, serie, modelo o cliente.",
       "SEARCH": "Placas, serie, modelo o cliente",

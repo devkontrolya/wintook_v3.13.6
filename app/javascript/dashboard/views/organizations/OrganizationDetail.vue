@@ -4,6 +4,7 @@
   cambia la etapa, lo demás queda igual) y la bitácora de quién lo cambió.
 -->
 <script>
+import InternalUseTag from './InternalUseTag.vue';
 import { mapGetters } from 'vuex';
 import { useAlert } from 'dashboard/composables';
 import OrganizationsAPI from 'dashboard/api/organizations';
@@ -24,6 +25,7 @@ import {
 export default {
   name: 'OrganizationDetail',
   components: {
+    InternalUseTag,
     Spinner,
     ContactPicker,
     OrganizationForm,
@@ -235,6 +237,7 @@ export default {
             >
               {{ $t(`ORGANIZATIONS.STAGES.${organization.stage}`) }}
             </span>
+            <InternalUseTag v-if="organization.internal_use" />
           </h1>
           <p class="m-0 text-sm text-slate-600 dark:text-slate-300">
             {{ $t(`ORGANIZATIONS.KINDS.${organization.kind}`) }}

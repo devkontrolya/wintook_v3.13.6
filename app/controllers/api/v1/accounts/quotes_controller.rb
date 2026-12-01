@@ -31,7 +31,7 @@ class Api::V1::Accounts::QuotesController < Api::V1::Accounts::BaseController
   end
 
   def summary
-    render json: Quotes::Summary.new(visible_quotes).build
+    render json: Quotes::Summary.new(visible_quotes.not_orders).build
   end
 
   def show
@@ -175,7 +175,7 @@ class Api::V1::Accounts::QuotesController < Api::V1::Accounts::BaseController
   LINK_FILTERS = %i[assignee_id contact_id opportunity_id origin_ticket_id organization_id].freeze
 
   def filtered
-    quotes = filter_status(visible_quotes)
+    quotes = filter_status(visible_quotes.not_orders)
     LINK_FILTERS.each { |key| quotes = quotes.where(key => params[key]) if params[key].present? }
     search(quotes)
   end
@@ -199,8 +199,9 @@ class Api::V1::Accounts::QuotesController < Api::V1::Accounts::BaseController
   end
 
   def status_counts
-    counts = visible_quotes.group(:status).count
-    Quote.statuses.keys.index_with { |status| counts[status] || 0 }.merge('expired' => visible_quotes.expired.count)
+    quotes = visible_quotes.not_orders
+    counts = quotes.group(:status).count
+    Quote.statuses.keys.index_with { |status| counts[status] || 0 }.merge('expired' => quotes.expired.count)
   end
 
   def quote_params

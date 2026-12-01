@@ -399,6 +399,13 @@
     "OBLIGATIONS": "Obligations",
     "CLIENT_PAYMENTS": "Customer payments",
     "PROFITABILITY": "Profitability",
+    "TRAVEL_EXPENSES": "Travel expenses",
+    "ROUTE_TODAY": "Route today",
+    "ROUTE_ORDERS": "Orders",
+    "DELIVERY_RUNS": "Delivery runs",
+    "ROUTE_FLEET": "Fleet",
+    "SALES_ROUTES": "Routes",
+    "ROUTE_SALES_REPORT": "Route sales",
     "CONVERSATION_ANALYSIS": "Conversation analysis",
     "ORGANIZATIONS": "Organizations",
     "EVENTS": "Events",
@@ -655,7 +662,8 @@
     "TABS": {
       "sector": "What it does",
       "capacidades": "Capabilities",
-      "voz": "How your company talks"
+      "voz": "How your company talks",
+      "interno": "Internal use"
     },
     "SECTOR": {
       "TITLE": "What does your company do?",
@@ -683,6 +691,11 @@
       "GENERIC": "This part of Kontrolya is turned off for your company. Nothing was deleted.",
       "TURN_ON": "Turn it on in Your company",
       "ASK_ADMIN": "Ask an administrator to turn it on in Settings › Your company › Capabilities."
+    },
+    "INTERNAL": {
+      "TITLE": "Which organizations are your company?",
+      "HINT": "Your company, its branches or areas. They are left out of sales, collections, campaigns and the funnel, AI agents don't treat their contacts as customers and, with «Internal-use workshop», their equipment is serviced without customer notices or quotes. In Clients they show the «Internal use» tag.",
+      "EMPTY": "None marked yet. Search it above (first add it in Clients › Organizations)."
     },
     "CAPS": {
       "GENERAL": "Included for everyone",

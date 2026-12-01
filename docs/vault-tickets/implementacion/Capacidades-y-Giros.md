@@ -129,9 +129,9 @@ columna solo lista las **del sector**.
 | Sector | Clave | Estado | Giros | Capacidades del sector (además del núcleo) |
 |---|---|---|---|---|
 | **S0 · General** | `general` | Activo | Genérico (las cuentas de antes) | Todo lo que existe, prendido |
-| **S1 · Servicio técnico** | `technical_service` | Activo (Fase 1) | Reparación en taller (autos, motos, celulares, cómputo, electrodomésticos, maquinaria); servicio en campo (clima, fumigación, solar, CCTV); **empresa de TI** | Base: C-EQUIPOS, C-PORT. Opcional: C-CAMPO, C-MANT, C-BOLSA, C-HORAS-COBR, taller (C-RECEP, C-MEDIDOR, C-GARANT, C-PROMESA, C-REFAC, C-AG-TALLER). Se puede prender: C-PROY |
+| **S1 · Servicio técnico** | `technical_service` | Activo (Fase 1) | Reparación en taller (autos, motos, celulares, cómputo, electrodomésticos, maquinaria); servicio en campo (clima, fumigación, solar, CCTV); **empresa de TI** | Base: C-EQUIPOS, C-PORT. Opcional: C-CAMPO, C-MANT, C-BOLSA, C-HORAS-COBR, taller (C-RECEP, C-MEDIDOR, C-GARANT, C-PROMESA, C-REFAC, C-AG-TALLER). Se puede prender: C-PROY, C-TALLER-INT |
 | **S2 · Servicios profesionales** | `professional_services` | Activo (Fase 2) | Contadores, despachos legales, gestorías, consultoría | Base: C-OBLIG, C-DOCS-MES. Opcional: C-BOLSA, C-HORAS-COBR. Se puede prender: C-PROY |
-| **S3 · Comercialización** | `trading` | Se da por hecho | Distribuidores y mayoristas B2B, fabricantes que venden a empresas | Ninguna propia por ahora (todo lo que usa es general). Faltan: C-LISTA-PRECIOS, C-PEDIDO-REC, C-TIPO-CAMBIO, C-COMISION |
+| **S3 · Comercialización** | `trading` | Se da por hecho | Distribuidores y mayoristas B2B, fabricantes que venden a empresas | Opcional: C-VIATICOS (viáticos de vendedores y choferes), C-PEDIDO-REC + C-REPARTO (venta en ruta y reparto). Faltan: C-LISTA-PRECIOS, C-TIPO-CAMBIO, C-COMISION |
 | S4 · Venta de unidades | `unit_sales` | Congelado | Inmobiliaria, desarrolladora, lotificadora, autos/seminuevos, maquinaria | C-UNIDADES, C-FICHA-PUB, C-APARTADO, C-VISITA-UNI, C-PERFIL, C-CORRIDA, C-COT, C-DOCS-MES, C-COMISION, C-PLAN-PAGOS; exclusivas C-PROYECTO-UNI y C-MEDIDOR |
 | S5 · Seguros y finanzas | `insurance` | Congelado | Brokers y agentes de seguros (después: financieras) | C-CONTR, C-VENCE, C-COBR, C-COT-COMP, C-DOCS-MES, C-PAGO-CLI, C-COMISION, C-EQUIPOS (bien asegurado), N-CASOS (siniestros) |
 | **S6 · Servicios con cita** | `appointment_services` | Se da por hecho | Estética, spa, barbería, uñas; consultorios, fisioterapia, psicología, nutrición; veterinarias; ópticas; gimnasios | Ninguna propia por ahora (C-CITA es general). Faltan: C-RECORDAR-VUELTA, C-PAQUETES; consultorios C-EXPEDIENTE |
@@ -148,7 +148,12 @@ field C-CAMPO · maintenance C-MANT · contracts C-CONTR · collections C-COBR �
 time C-TIEMPO · projects C-PROY (bandera case_project) · events C-EVENT · equipment C-EQUIPOS · workshop (C-RECEP,
 C-MEDIDOR, C-GARANT, C-PROMESA, C-REFAC, C-AG-TALLER) · renewals C-VENCE · included C-BOLSA · billable_hours
 C-HORAS-COBR · purchases C-COMPRAS · case_survey C-ENCUESTA-CASO · milestones C-HITOS · obligations C-OBLIG ·
-client_documents C-DOCS-MES · client_payments C-PAGO-CLI · profitability C-RENTAB.
+client_documents C-DOCS-MES · client_payments C-PAGO-CLI · profitability C-RENTAB · route_sales C-PEDIDO-REC + C-REPARTO (venta en ruta y reparto, 2026-12-01: Flotilla y Rutas en Catálogos; Ruta de hoy,
+Pedidos y Repartos en Ventas; Informes › Venta en ruta; pedido = cotización con order_status, fuera de Cotizaciones; liga fija del chofer /chofer/:token que abre y trabaja sin señal; Ruta de hoy guarda en el celular y envía después sin duplicar (client_ref); cruza con C-VIATICOS: gasto por camión, viáticos en liquidación e informe, pedidos como vendido)
+· travel_expenses C-VIATICOS (control de viáticos, 2026-12-01: Ventas › Control de viáticos;
+choferes = contactos de uso interno; permisos del rol capture_expenses / approve_expenses) · workshop_internal C-TALLER-INT
+(taller de uso interno, 2026-12-01: depende de workshop; usa organizations.internal_use, que se marca en Ajustes › Tu empresa ›
+Uso interno y saca a esas organizaciones de ventas, cobranza, campañas, embudo y agentes listos).
 Una capacidad nueva se agrega ahí (general o no), en su sector de `sectors.yml` si es del sector y aquí, en el
 mismo commit.
 

@@ -12,10 +12,11 @@
 import { useAlert } from 'dashboard/composables';
 import BusinessProfileAPI from 'dashboard/api/businessProfile';
 import CompanyVoice from 'dashboard/views/readyAgents/CompanyVoice.vue';
+import OrganizationPicker from 'dashboard/views/organizations/OrganizationPicker.vue';
 
 const T = 'BUSINESS_PROFILE';
 // «Cómo habla tu empresa» va primero (2026-11-30).
-const SECTIONS = ['voz', 'sector', 'capacidades'];
+const SECTIONS = ['voz', 'sector', 'capacidades', 'interno'];
 
 // Lo que trae un sector (sus base y opcionales; las generales van en todos), con lo que se suma marcado.
 export const sectorBrings = (capabilities, sector) => {
@@ -33,14 +34,20 @@ export const sectorBrings = (capabilities, sector) => {
 
 export default {
   name: 'BusinessProfile',
-  components: { CompanyVoice },
+  components: { CompanyVoice, OrganizationPicker },
   data() {
     const section = this.$route?.query?.section;
     return {
       section: SECTIONS.includes(section) ? section : SECTIONS[0],
       loading: true,
       saving: false,
-      profile: { sector: 'general', sectors: [], capabilities: [] },
+      profile: {
+        sector: 'general',
+        sectors: [],
+        capabilities: [],
+        internal_orgs: [],
+      },
+      internalPick: null, // «Uso interno»: la organización que se va a agregar
       pending: null, // sector por elegir (con lo que trae)
       picked: {}, // opcionales del sector por elegir: key => true | false
       request: '',
@@ -114,7 +121,8 @@ export default {
         const { data } = await BusinessProfileAPI.save(payload);
         this.apply(data);
         // El menú se acomoda con las capacidades nuevas.
-        this.$store.dispatch('accounts/get').catch(() => {});
+        // Sin parpadeo: recarga silenciosa (accounts/get esconde toda la app mientras carga).
+        this.$store.dispatch('accounts/refresh');
         useAlert(message || this.t('SAVED'));
         return true;
       } catch (e) {
@@ -169,6 +177,23 @@ export default {
     },
     reset(cap) {
       this.save({ capabilities: { [cap.key]: null } });
+    },
+    // «Uso interno»: las organizaciones que son tu empresa (se guarda en cada una: organizations.internal_use).
+    saveInternal(ids) {
+      this.save({ internal_org_ids: ids.length ? ids : [''] });
+    },
+    addInternal(org) {
+      this.internalPick = null;
+      if (!org) return;
+      const ids = (this.profile.internal_orgs || []).map(o => o.id);
+      if (!ids.includes(org.id)) this.saveInternal([...ids, org.id]);
+    },
+    removeInternal(org) {
+      this.saveInternal(
+        (this.profile.internal_orgs || [])
+          .filter(o => o.id !== org.id)
+          .map(o => o.id)
+      );
     },
     sendRequest() {
       this.save(
@@ -382,6 +407,50 @@ export default {
             </woot-button>
           </div>
         </div>
+      </section>
+
+      <!-- Uso interno: qué organizaciones son tu empresa -->
+      <section
+        v-else-if="section === 'interno'"
+        class="flex flex-col gap-4"
+        data-test="internal-use"
+      >
+        <div>
+          <h3
+            class="m-0 text-base font-semibold text-slate-800 dark:text-slate-100"
+          >
+            {{ t('INTERNAL.TITLE') }}
+          </h3>
+          <p class="m-0 mt-1 text-sm text-slate-500 dark:text-slate-400">
+            {{ t('INTERNAL.HINT') }}
+          </p>
+        </div>
+        <div class="max-w-md">
+          <OrganizationPicker :value="internalPick" @input="addInternal" />
+        </div>
+        <p
+          v-if="!(profile.internal_orgs || []).length"
+          class="m-0 text-sm text-slate-500"
+        >
+          {{ t('INTERNAL.EMPTY') }}
+        </p>
+        <ul v-else class="flex flex-col gap-1.5 p-0 m-0 list-none max-w-md">
+          <li
+            v-for="org in profile.internal_orgs"
+            :key="org.id"
+            class="flex items-center justify-between gap-2 px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-slate-800"
+          >
+            <span>{{ org.name }}</span>
+            <woot-button
+              size="tiny"
+              variant="clear"
+              color-scheme="alert"
+              icon="dismiss"
+              :disabled="saving"
+              @click="removeInternal(org)"
+            />
+          </li>
+        </ul>
       </section>
 
       <!-- Capacidades -->

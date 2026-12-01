@@ -90,6 +90,10 @@ const SALES_ROUTES = [
   'collections', // Cobranza
   'billable_hours', // Horas por cobrar (F1.3)
   'client_payments', // Pagos de clientes (F2; es cobranza: va en Ventas)
+  'travel_expenses', // Control de viáticos
+  'route_today', // Venta en ruta
+  'route_orders',
+  'delivery_runs',
   'gestorTickets_quotes',
   'gestorTickets_quote_new',
   'gestorTickets_quote',
@@ -189,6 +193,8 @@ const CATALOG_ORDER = [
   'gestorTickets_types',
   'workshop_equipment_types',
   'obligation_types',
+  'route_fleet',
+  'sales_routes',
 ];
 const byCatalogOrder = (a, b) =>
   CATALOG_ORDER.indexOf(a.toStateName) - CATALOG_ORDER.indexOf(b.toStateName);
@@ -217,6 +223,21 @@ const catalogItems = accountId => {
       featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
       toState: url('tickets/equipment-types'),
       toStateName: 'workshop_equipment_types',
+    },
+    // Venta en ruta y reparto: la flotilla (camiones y choferes de tu empresa) y las rutas de visita.
+    {
+      icon: 'briefcase',
+      label: 'ROUTE_FLEET',
+      capability: 'route_sales',
+      toState: url('route-sales/fleet'),
+      toStateName: 'route_fleet',
+    },
+    {
+      icon: 'location',
+      label: 'SALES_ROUTES',
+      capability: 'route_sales',
+      toState: url('route-sales/routes'),
+      toStateName: 'sales_routes',
     },
     // Las recetas del Seguimiento IA (antes pestaña de «Cómo habla tu empresa»).
     {
@@ -514,6 +535,28 @@ const ventas = accountId => {
         toStateName: 'gestorTickets_quotes',
         activeRoutes: ['gestorTickets_quote_new', 'gestorTickets_quote'],
       },
+      // Venta en ruta y reparto (2026-12-01): la ruta del vendedor, los pedidos y los repartos con liquidación.
+      {
+        icon: 'location',
+        label: 'ROUTE_TODAY',
+        capability: 'route_sales',
+        toState: frontendURL(`accounts/${accountId}/route-day`),
+        toStateName: 'route_today',
+      },
+      {
+        icon: 'receipt',
+        label: 'ROUTE_ORDERS',
+        capability: 'route_sales',
+        toState: frontendURL(`accounts/${accountId}/route-orders`),
+        toStateName: 'route_orders',
+      },
+      {
+        icon: 'send',
+        label: 'DELIVERY_RUNS',
+        capability: 'route_sales',
+        toState: frontendURL(`accounts/${accountId}/delivery-runs`),
+        toStateName: 'delivery_runs',
+      },
       // Cobranza: la cartera (Excel o sistema administrativo) y su agente
       {
         icon: 'building-bank',
@@ -529,6 +572,14 @@ const ventas = accountId => {
         capability: 'client_payments',
         toState: frontendURL(`accounts/${accountId}/tickets/client-payments`),
         toStateName: 'client_payments',
+      },
+      // Control de viáticos (2026-12-01): gastos de vendedores y choferes, anticipos, reembolsos y reportes.
+      {
+        icon: 'briefcase',
+        label: 'TRAVEL_EXPENSES',
+        capability: 'travel_expenses',
+        toState: frontendURL(`accounts/${accountId}/travel-expenses`),
+        toStateName: 'travel_expenses',
       },
       // Plan-Organizador-Sectores F1.3 — lo cobrable del mes por cliente.
       {
@@ -648,6 +699,7 @@ const informes = (accountId, route) => {
       'case_ratings',
       'profitability',
       'conversation_analysis',
+      'route_sales_report',
     ],
     menuItems: [
       byName('business_summary_reports'),
@@ -668,6 +720,14 @@ const informes = (accountId, route) => {
         visibleGetter: 'caseTickets/getCanViewBusinessSummary',
         toState: frontendURL(`accounts/${accountId}/conversation-analysis`),
         toStateName: 'conversation_analysis',
+      },
+      // Venta en ruta: efectividad por vendedor y repartos por chofer.
+      {
+        icon: 'location',
+        label: 'ROUTE_SALES_REPORT',
+        capability: 'route_sales',
+        toState: frontendURL(`accounts/${accountId}/route-sales-report`),
+        toStateName: 'route_sales_report',
       },
       // Plan-Organizador-Sectores F1.5 — lo que calificaron los clientes al cerrar sus casos.
       {
@@ -787,6 +847,8 @@ const catalogos = accountId => ({
     'contract_types',
     'obligation_types',
     'follow_up_presets',
+    'route_fleet',
+    'sales_routes',
   ],
   menuItems: catalogItems(accountId),
 });
