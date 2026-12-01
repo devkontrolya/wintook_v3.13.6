@@ -122,6 +122,9 @@ class Quote < ApplicationRecord
                on: %i[create update], if: -> { saved_change_to_status? && won? }
 
   validates :currency, format: { with: /\A[A-Z]{3}\z/ }
+  # Condiciones adicionales: el mismo tope que las del formato y las condiciones generales. Solo al cambiarlas, para
+  # no trabar al editar otra cosa una que ya tuviera más.
+  validates :terms, length: { maximum: GeneralCondition::BODY_MAX }, if: :terms_changed?
   validate :links_belong_to_account
 
   scope :live, -> { where(status: LIVE_STATUSES) }

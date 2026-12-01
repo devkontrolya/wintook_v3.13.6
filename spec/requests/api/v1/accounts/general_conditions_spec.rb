@@ -75,6 +75,14 @@ RSpec.describe 'General Conditions API' do
     expect(response).to have_http_status(:unprocessable_entity)
   end
 
+  it 'las condiciones adicionales aceptan hasta 20,000 caracteres' do
+    quote = create_quote(terms: 'a' * 20_000)
+    expect(quote.terms.length).to eq(20_000)
+    patch "#{quotes_url}/#{quote.id}", params: { quote: { terms: 'a' * 20_001 } }, headers: headers, as: :json
+    expect(response).to have_http_status(:unprocessable_entity)
+    expect(quote.reload.terms.length).to eq(20_000)
+  end
+
   describe 'el bloque Condiciones' do
     let(:condition) { account.general_conditions.create!(title: 'Garantía', body: 'Garantía para {{cliente}}.') }
     let(:quote) { create_quote(general_condition_id: condition.id, terms: 'Entrega en 5 días.') }

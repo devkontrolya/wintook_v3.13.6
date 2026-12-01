@@ -1267,6 +1267,7 @@ export default {
             <textarea
               v-model="form.terms"
               rows="4"
+              maxlength="20000"
               :placeholder="termsPlaceholder"
               :disabled="!editable || !!termsLock"
             />
