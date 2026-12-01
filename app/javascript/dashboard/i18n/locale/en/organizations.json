@@ -87,7 +87,9 @@
       "ADDRESS": "Address",
       "NOTES": "Notes",
       "CANCEL": "Cancel",
-      "SAVE": "Save"
+      "SAVE": "Save",
+      "HOURLY_RATE": "Hourly rate",
+      "HOURLY_RATE_HINT": "For «Billable hours». Empty: the account rate."
     },
     "CONTACT": {
       "TITLE": "Organization",

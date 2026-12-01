@@ -7,6 +7,7 @@
 #  auto_offline     :boolean          default(TRUE), not null
 #  availability     :integer          default("online"), not null
 #  field_profile    :jsonb            not null
+#  phone            :string
 #  role             :integer          default("agent")
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null
@@ -50,6 +51,10 @@ class AccountUser < ApplicationRecord
   enum availability: { online: 0, offline: 1, busy: 2 }
 
   accepts_nested_attributes_for :account
+
+  # Cotizaciones › Formatos — el teléfono de trabajo en esta cuenta (sale con el vendedor en la cotización).
+  before_validation -> { self.phone = phone.to_s.squish.presence }, if: :phone_changed?
+  validates :phone, length: { maximum: 30 }
 
   after_create_commit :notify_creation, :create_notification_setting
   # feat/chat_interno (plan v2): si la cuenta ya tiene «Interno», el agente nuevo entra a él.

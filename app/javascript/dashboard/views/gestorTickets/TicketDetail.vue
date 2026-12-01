@@ -40,6 +40,8 @@ import CaseTasksOnCloseModal from './tasks/CaseTasksOnCloseModal.vue';
 import PostponeModal from './commercial/PostponeModal.vue';
 import WorkOrderPanel from './workOrder/WorkOrderPanel.vue'; // Plan-Clase-Orden-de-Trabajo F2a
 import ServiceReportPanel from './workOrder/ServiceReportPanel.vue'; // Plan-Trabajo-Campo R1
+import WorkshopPanel from './workshop/WorkshopPanel.vue'; // Plan-Servicio-Taller-Equipos
+import PurchasesPanel from './purchases/PurchasesPanel.vue'; // Plan-Organizador-Sectores F1.4
 import QuotesPanel from './quotes/QuotesPanel.vue'; // Plan-Catalogo-Cotizaciones
 import { backKind, backPath } from './backLink';
 import QuotesAPI from 'dashboard/api/quotes';
@@ -47,16 +49,22 @@ import ProjectPanel from './project/ProjectPanel.vue'; // Plan-Clase-Proyecto P1
 import ProjectChildren from './project/ProjectChildren.vue'; // Plan-Clase-Proyecto P2
 import ProjectTimeline from './project/ProjectTimeline.vue'; // Plan-Clase-Proyecto P3
 import { FEATURE_FLAGS } from 'dashboard/featureFlags';
-import { creatableTypes, typesOfClass } from 'dashboard/helper/caseClasses';
+import {
+  classFlagOn,
+  creatableTypes,
+  typesOfClass,
+} from 'dashboard/helper/caseClasses';
 import { WORK_ORDER_CLASS } from 'dashboard/helper/caseWorkOrder';
 import CaseConversationActions from './conversation/CaseConversationActions.vue';
 import StageAdvanceBanner from './stage/StageAdvanceBanner.vue';
+import PolicyBalanceBanner from './contracts/PolicyBalanceBanner.vue'; // F1.2 lo incluido
 import CaseStatusMenu from './stage/CaseStatusMenu.vue'; // «Cambiar estado ▾» (cabecera y Avance)
 import ClientPortalLinkCard from 'dashboard/components/clientPortal/ClientPortalLinkCard.vue'; // tareas con el cliente
 
 // Plan Actividad del caso (P3) — pestañas siempre a la vista; las demás, en «Más».
 // En este orden en la barra: Actividad, Pendientes, Conversación y Avance (fija).
-const MAIN_TABS = ['activity', 'pending', 'detail', 'journey'];
+// 'workshop' solo existe en las órdenes de taller (Plan-Servicio-Taller-Equipos).
+const MAIN_TABS = ['activity', 'workshop', 'pending', 'detail', 'journey'];
 // Pestañas que ya no existen y a dónde llevan ahora.
 const TAB_ALIASES = {
   tasks: 'pending',
@@ -70,6 +78,7 @@ export default {
     ClientPortalLinkCard,
     CaseConversationActions,
     StageAdvanceBanner,
+    PolicyBalanceBanner,
     CaseStatusMenu,
     JourneyView,
     CaseActivity,
@@ -89,6 +98,8 @@ export default {
     PostponeModal,
     WorkOrderPanel,
     ServiceReportPanel,
+    WorkshopPanel,
+    PurchasesPanel,
     QuotesPanel,
     ProjectPanel,
     ProjectChildren,
@@ -279,7 +290,8 @@ export default {
     canCreateProject() {
       if (!this.ticket || !this.projectTypes.length) return false;
       if (
-        !this.isFeatureEnabledonAccount(
+        !classFlagOn(
+          this.$store.getters,
           this.accountId,
           FEATURE_FLAGS.CASE_PROJECT
         )
@@ -507,6 +519,14 @@ export default {
       }
       // Plan-Clase-Orden-de-Trabajo — «Conceptos» de la orden (dirección, horas,
       // facturable, materiales y conformidad), después de Tareas agendadas.
+      // Plan-Servicio-Taller-Equipos — «Taller»: equipo, recepción, lecturas y refacciones, a la vista.
+      if (this.ticket?.workshop) {
+        tabs.push({ key: 'workshop', label: this.$t('WORKSHOP.PANEL.TITLE') });
+      }
+      // Plan-Organizador-Sectores F1.4 — pedidos al proveedor de una venta (capacidad «Pedido al proveedor»).
+      if (this.showPurchases) {
+        tabs.push({ key: 'purchases', label: this.$t('PURCHASES.TITLE') });
+      }
       if (this.isWorkOrder) {
         tabs.push({
           key: 'concepts',
@@ -789,6 +809,15 @@ export default {
     },
     isCommercial() {
       return !!this.ticket?.is_commercial;
+    },
+    showPurchases() {
+      return (
+        this.isCommercial &&
+        this.$store.getters['accounts/hasCapability'](
+          this.accountId,
+          'purchases'
+        )
+      );
     },
     // Plan-Casos E1 — «Volver» lleva a donde se abrió (`?back=`); abierto directo
     // (enlace, aviso), a la última vista que se usó de su clase, como el menú.
@@ -2820,6 +2849,11 @@ export default {
         :advance="stageAdvance"
         @advance="moveToColumn"
       />
+      <!-- F1.2 — lo que le queda al cliente de su póliza -->
+      <PolicyBalanceBanner
+        v-if="ticket.policy_balances"
+        :balances="ticket.policy_balances"
+      />
       <!-- @tickets_cases — ligar conversación, programar mensaje y delegar a agente IA -->
       <CaseConversationActions
         v-show="currentTabKey === 'detail'"
@@ -3688,6 +3722,24 @@ export default {
           @changed="onProjectChildrenChanged"
           @open="openRelatedTicket"
         />
+      </div>
+
+      <!-- ════ Pestaña Taller (Plan-Servicio-Taller-Equipos): equipo, recepción, lecturas, refacciones y margen ════ -->
+      <div
+        v-if="ticket && ticket.workshop"
+        v-show="currentTabKey === 'workshop'"
+        class="flex flex-col flex-1 min-h-0 gap-4 p-4 overflow-y-auto"
+      >
+        <WorkshopPanel :ticket="ticket" @updated="refetch" />
+      </div>
+
+      <!-- ════ Pestaña Pedidos al proveedor (Plan-Organizador-Sectores F1.4) ════ -->
+      <div
+        v-if="showPurchases"
+        v-show="currentTabKey === 'purchases'"
+        class="flex flex-col flex-1 min-h-0 gap-4 p-4 overflow-y-auto"
+      >
+        <PurchasesPanel :key="`purchases-${ticket.id}`" :ticket="ticket" />
       </div>
 
       <!-- ════ Pestaña Conceptos (orden de trabajo) ════ -->

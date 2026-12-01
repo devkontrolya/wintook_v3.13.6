@@ -85,6 +85,49 @@ export const routes = [
     component: () =>
       import('../../../views/gestorTickets/maintenance/MaintenancePlans.vue'),
   },
+  // Plan-Servicio-Taller-Equipos — Servicio › Recibir equipo y Catálogos › Tipos de equipo.
+  {
+    path: frontendURL('accounts/:accountId/tickets/workshop/receive'),
+    name: 'workshop_reception',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/gestorTickets/workshop/Reception.vue'),
+  },
+  {
+    path: frontendURL('accounts/:accountId/tickets/equipment'),
+    name: 'workshop_equipment',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/gestorTickets/workshop/EquipmentList.vue'),
+  },
+  {
+    path: frontendURL('accounts/:accountId/tickets/equipment-types'),
+    name: 'workshop_equipment_types',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/gestorTickets/workshop/EquipmentTypes.vue'),
+  },
+  // Plan-Organizador-Sectores F2 — Servicio › Obligaciones y Catálogos › Obligaciones.
+  {
+    path: frontendURL('accounts/:accountId/tickets/obligations'),
+    name: 'obligations_board',
+    meta: AGENT,
+    component: () => import('../../../views/obligations/ObligationsBoard.vue'),
+  },
+  // Plan-Organizador-Sectores F2 — Servicio › Pagos de clientes (C-PAGO-CLI).
+  {
+    path: frontendURL('accounts/:accountId/tickets/client-payments'),
+    name: 'client_payments',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/clientPayments/ClientPaymentsList.vue'),
+  },
+  {
+    path: frontendURL('accounts/:accountId/tickets/obligation-types'),
+    name: 'obligation_types',
+    meta: AGENT,
+    component: () => import('../../../views/obligations/ObligationTypes.vue'),
+  },
   // Presupuesto de ventas — Inicio › Presupuesto: avance y captura.
   {
     path: frontendURL('accounts/:accountId/tickets/budget'),
@@ -100,6 +143,14 @@ export const routes = [
     meta: AGENT,
     component: () =>
       import('../../../views/gestorTickets/quotes/QuotesList.vue'),
+  },
+  // Cotizaciones › Formatos (antes de :id para que no lo tome como cotización).
+  {
+    path: frontendURL('accounts/:accountId/tickets/quotes/formats'),
+    name: 'gestorTickets_quote_formats',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/gestorTickets/quotes/QuoteFormats.vue'),
   },
   {
     path: frontendURL('accounts/:accountId/tickets/quotes/new'),
@@ -179,7 +230,8 @@ export const routes = [
     path: frontendURL('accounts/:accountId/tickets/portals'),
     name: 'gestorTickets_portals',
     meta: { permissions: ['administrator'] },
-    component: () => import('../../../views/gestorTickets/Portals.vue'),
+    // Ajustes › Portales: Portal de servicio | Portal del cliente
+    component: () => import('../../../views/gestorTickets/PortalsHub.vue'),
   },
   {
     path: frontendURL('accounts/:accountId/tickets/commercial-settings'),
@@ -204,6 +256,14 @@ export const routes = [
     component: () => import('../../../views/gestorTickets/TaskReports.vue'),
   },
   {
+    // Tareas que se repiten: tareas fijas que se vuelven a crear cada cierto tiempo.
+    path: frontendURL('accounts/:accountId/tickets/recurring-tasks'),
+    name: 'gestorTickets_recurring_tasks',
+    meta: { permissions: ['administrator', 'agent'] },
+    component: () =>
+      import('../../../views/gestorTickets/recurring/RecurringTasks.vue'),
+  },
+  {
     path: frontendURL('accounts/:accountId/tickets/task-outcomes'),
     name: 'gestorTickets_task_outcomes',
     meta: { permissions: ['administrator'] },
@@ -225,6 +285,13 @@ export const routes = [
     name: 'my_summary',
     meta: AGENT,
     component: () => import('../../../views/gestorTickets/home/MySummary.vue'),
+  },
+  // Academia Kontrolya — «Mi capacitación»: cada quien su avance (los módulos van por su rol).
+  {
+    path: frontendURL('accounts/:accountId/academy'),
+    name: 'academy',
+    meta: AGENT,
+    component: () => import('../../../views/academy/AcademyIndex.vue'),
   },
   // «Resumen del negocio»: la ruta es de agente; el backend decide quién lo ve
   // (administradores y autorizados) y el menú lo oculta a los demás.

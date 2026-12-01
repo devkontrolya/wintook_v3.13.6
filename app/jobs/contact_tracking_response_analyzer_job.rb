@@ -51,6 +51,7 @@ class ContactTrackingResponseAnalyzerJob < ApplicationJob
     return unless message&.incoming?
     return unless message_has_content?(message)
     return if already_replied_by_bot?(message)
+    return unless take_burst(message)
 
     Rails.logger.info "[Coordinator] 🔍 Mensaje ##{message_id}: \"#{message_text_for_ai(message).truncate(80)}\""
 
@@ -62,6 +63,21 @@ class ContactTrackingResponseAnalyzerJob < ApplicationJob
   end
 
   private
+
+  # Mensajes seguidos, si el agente lo pide (ContactTrackings::MessageBurst): si llegó otro
+  # después, ese contesta (false). Si este es el último, su texto pasa a ser el de todos los
+  # que siguen sin respuesta (solo en memoria: el mensaje no se guarda).
+  def take_burst(message)
+    return true if ContactTrackings::MessageBurst.seconds_for(message.conversation_id).zero?
+    return false if ContactTrackings::MessageBurst.newer_incoming?(message)
+
+    juntos = ContactTrackings::MessageBurst.text(message)
+    if juntos
+      Rails.logger.info "[Coordinator] 🧺 Mensajes seguidos → se contestan juntos: #{juntos.truncate(120).inspect}"
+      message.content = juntos
+    end
+    true
+  end
 
   def coordinate(message)
     active_trackings = find_active_trackings(message)
@@ -101,6 +117,15 @@ class ContactTrackingResponseAnalyzerJob < ApplicationJob
   # Retorna true si envió una respuesta, false si no (para que el Coordinator
   # decida si escala a BotSeller)
   def process_message_for_tracking(tracking, message)
+    @held_welcome = ContactTrackings::WelcomeMessage::Held.new
+    replied = run_tracking_turn(tracking, message)
+    # La bienvenida apartada que ninguna respuesta se llevó (palabra clave, agenda, ticket
+    # o sin respuesta) se manda sola: nunca se pierde.
+    send_auto_reply(tracking, message, @held_welcome.take) if @held_welcome.pending?
+    replied
+  end
+
+  def run_tracking_turn(tracking, message)
     Rails.logger.info "[TrackingBot] 🔍 Tracking ##{tracking.id} (#{tracking.status})"
     # proyecto@adaptar_prompts_publicados (F5): con <PENDIENTE:> en su Entrenamiento no contesta.
     if ContactTrackings::PendingSetup.blocked?(tracking)
@@ -136,10 +161,13 @@ class ContactTrackingResponseAnalyzerJob < ApplicationJob
     # [0] proyecto@contact_tracking — el primer mensaje del cliente se contesta con la
     # sección [MENSAJE DE BIENVENIDA] tal cual (ver WelcomeMessage). Si además trae una
     # pregunta, se sigue y se contesta también.
-    if send_welcome_message(tracking, message)
-      return answered(:bienvenida) if ContactTrackings::WelcomeMessage.only_greeting?(message.content)
-
-      Rails.logger.info '[TrackingBot] 👋 La bienvenida va con pregunta → se contesta también'
+    # Con pregunta, la bienvenida no sale sola: se aparta y va al inicio de la respuesta, en
+    # el mismo mensaje (ver WelcomeMessage, «Bienvenida COMBINADA»).
+    if ContactTrackings::WelcomeMessage.only_greeting?(message.content)
+      return answered(:bienvenida) if send_welcome_message(tracking, message)
+    elsif (welcome = ContactTrackings::WelcomeMessage.claim(tracking, message.conversation))
+      @held_welcome.text = welcome
+      Rails.logger.info '[TrackingBot] 👋 La bienvenida va con pregunta → se combina con la respuesta'
     end
 
     # [1] Keywords — prioridad máxima, sin IA (solo si hay texto)
@@ -283,7 +311,7 @@ class ContactTrackingResponseAnalyzerJob < ApplicationJob
     # la hoja nunca se come la recolección de datos ni la confirmación de agenda.
     if kbase_available?(message, tracking)
       Rails.logger.info '[TrackingBot] 📚 KBase disponible → intentando búsqueda semántica'
-      kbase_replied = KnowledgeBaseResponseService.new(message, tracking: tracking, branch: branch).perform
+      kbase_replied = KnowledgeBaseResponseService.new(message, tracking: tracking, branch: branch, welcome: @held_welcome).perform
       if kbase_replied
         Rails.logger.info '[TrackingBot] ✅ KBase respondió'
         return answered(:kbase)
@@ -421,7 +449,7 @@ class ContactTrackingResponseAnalyzerJob < ApplicationJob
     map = ContactTrackings::RouteMap.parse(tracking.complementary_prompt)
     @branch_cache[key] = if map.present?
                            ContactTrackings::BranchClassifierService.new(
-                             tracking, message, map, recent_context: get_recent_context(message, 4)
+                             tracking, message, map, recent_context: get_recent_context(message, 4, for_branch: true)
                            ).classify
                          end
   rescue StandardError => e
@@ -742,6 +770,7 @@ class ContactTrackingResponseAnalyzerJob < ApplicationJob
         #{next_contact_line}
         #{tracking.ai_context.present? ? "BASE DE CONOCIMIENTO:\n#{tracking.ai_context.truncate(800)}\n" : ''}
         #{ContactTrackings::ConversationVariables.rule_for(tracking, message.conversation)}
+        #{ContactTrackings::MediaNote.rule(message_text_for_ai(message))}
       SYSTEM
 
       user_prompt = <<~USER.strip
@@ -749,7 +778,10 @@ class ContactTrackingResponseAnalyzerJob < ApplicationJob
         "#{message_text_for_ai(message).truncate(300)}"
 
         #{conversational_form(clean_cp)}
+        #{ContactTrackings::WelcomeMessage.model_note(@held_welcome.text) if @held_welcome&.pending?}
+        #{ContactTrackings::MediaNote.turn_note(message_text_for_ai(message))}
         #{CONVERSATIONAL_GUARD}
+        #{clean_cp.present? ? ContactTrackings::MissingAnswer.rule(clean_cp) : ''}
         No uses prefijos como "Asesor:" o "Bot:". No incluyas comillas al inicio ni al final.
         #{clean_cp.present? ? 'Si las INSTRUCCIONES ADICIONALES de arriba definen etiquetas de cierre, esta respuesta debe terminar con la que corresponda, sola en la última línea — no es opcional.' : ''}
       USER
@@ -2263,6 +2295,7 @@ class ContactTrackingResponseAnalyzerJob < ApplicationJob
 
     # proyecto@contact_tracking: la línea «VARIABLES: …» se guarda y no llega al cliente
     reply_content = ContactTrackings::ConversationVariables.settle(tracking, message.conversation, reply_content)
+    reply_content = ContactTrackings::WelcomeMessage.combine(@held_welcome.take, reply_content) if @held_welcome&.pending?
 
     # proyecto@ai_agent_attachments: resuelve {{nombre}} → archivos del Agente IA
     clean_content, attachment_signed_ids = resolve_attachment_directives(tracking, reply_content)
@@ -2383,7 +2416,8 @@ class ContactTrackingResponseAnalyzerJob < ApplicationJob
     nil
   end
 
-  def get_recent_context(message, limit = 4)
+  # for_branch: para el clasificador de ramas, sin lo de hace horas (ContextLine.recent?).
+  def get_recent_context(message, limit = 4, for_branch: false)
     return '' unless message.conversation_id.present?
 
     messages = Message.where(conversation_id: message.conversation_id)
@@ -2392,12 +2426,13 @@ class ContactTrackingResponseAnalyzerJob < ApplicationJob
                       .reorder(created_at: :desc)
                       .limit(limit)
                       .reverse
+    messages = messages.select { |msg| ContactTrackings::ContextLine.recent?(msg, message) } if for_branch
 
     return '' if messages.empty?
 
     messages.map do |msg|
       sender = msg.incoming? ? 'Cliente' : 'Bot'
-      "#{sender}: #{message_text_for_ai(msg, with_file_text: false).truncate(120)}"
+      "#{sender}: #{ContactTrackings::ContextLine.brief(message_text_for_ai(msg, with_file_text: false))}"
     end.join("\n")
   rescue StandardError
     ''
@@ -2441,8 +2476,8 @@ class ContactTrackingResponseAnalyzerJob < ApplicationJob
     message.attachments.each do |att|
       case att.file_type.to_s
       when 'audio'  then parts << '[mensaje de voz]'
-      when 'image'  then parts << '[imagen adjunta]'
-      when 'video'  then parts << '[video adjunto]'
+      when 'image'  then parts << ContactTrackings::MediaNote::IMAGE
+      when 'video'  then parts << ContactTrackings::MediaNote::VIDEO
       when 'file'
         fname = att.file&.blob&.filename.to_s.presence || 'documento'
         # proyecto@solicitudes, pieza 7: el texto del PDF/Excel/Word, no solo su nombre.

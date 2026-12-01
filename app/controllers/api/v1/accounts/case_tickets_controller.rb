@@ -124,6 +124,7 @@ class Api::V1::Accounts::CaseTicketsController < Api::V1::Accounts::BaseControll
     @parent_projects = parent_projects_for(tickets) # una consulta para toda la página
     @next_steps = Cases::NextSteps.for(tickets) # tareas y agendadas: dos consultas para la página
     @agent_statuses = Cases::AgentStatus.for(tickets) # el robot: ¿un agente atiende su conversación?
+    @workshop_cards = Workshop::Board.cards(tickets.includes(:case_type, :assignee, customer_asset: :equipment_type).to_a) # taller
     render json: {
       case_tickets: tickets.map { |t| ticket_json(t) },
       meta: pagination_meta(tickets).merge(
@@ -141,7 +142,11 @@ class Api::V1::Accounts::CaseTicketsController < Api::V1::Accounts::BaseControll
     # Plan-Plantilla-Tareas-Etapa T3 — avance de la etapa (solo en el detalle).
     render json: { case_ticket: ticket_json(@ticket).merge(stage_advance: Cases::StageAdvance.new(@ticket).summary,
                                                            delegation: delegation_json(@ticket),
-                                                           postpone_note: @ticket.current_postpone_note) }
+                                                           postpone_note: @ticket.current_postpone_note,
+                                                           # F1.2 Lo incluido: «le quedan X de su póliza»
+                                                           policy_balances: Contracts::Included.for_customer(
+                                                             Current.account, @ticket.contact_id, @ticket.organization_id
+                                                           )) }
   end
 
   # POST /api/v1/accounts/:account_id/case_tickets
@@ -972,8 +977,17 @@ class Api::V1::Accounts::CaseTicketsController < Api::V1::Accounts::BaseControll
                work_order_items: json[:work_order_items].map { |item| item.merge(unit_cost: nil, total: nil) })
   end
 
+  # Con Horas cobrables (F1.3): reales = todo el tiempo del proyecto y sus casos; y las estimadas.
+  def project_summary(ticket)
+    summary = ticket.project_progress_summary
+    return summary unless BillableHours.on?(Current.account)
+
+    budget = BillableHours::ProjectBudget.new(ticket).summary
+    summary.merge(actual_hours: budget[:actual_hours], estimated_hours: budget[:estimated_hours], hours_detail: true)
+  end
+
   def project_json(ticket)
-    summary = ticket.project? ? ticket.project_progress_summary : nil
+    summary = ticket.project? ? project_summary(ticket) : nil
     {
       is_project:       ticket.project?,
       project_start_on: ticket.project_start_on,
@@ -1039,8 +1053,16 @@ class Api::V1::Accounts::CaseTicketsController < Api::V1::Accounts::BaseControll
       work_order_items: ticket.work_order? ? ticket.work_order_items.ordered.map { |i| work_order_item_json(i) } : [],
       work_order_total: ticket.work_order? ? ticket.work_order_total.to_f : nil,
       next_visit_at:    (ticket.next_visit_at if ticket.work_order?),
-      visit_overdue:    ticket.work_order? && ticket.visit_overdue?
+      visit_overdue:    ticket.work_order? && ticket.visit_overdue?,
+      workshop:         workshop_card(ticket) # Plan-Servicio-Taller-Equipos T8 — la tarjeta del taller
     }
+  end
+
+  def workshop_card(ticket)
+    return nil unless ticket.work_order?
+    return @workshop_cards[ticket.id] if @workshop_cards
+
+    Workshop::Board.cards([ticket])[ticket.id]
   end
 
   def work_order_item_json(item)

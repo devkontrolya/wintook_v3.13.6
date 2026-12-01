@@ -182,6 +182,18 @@ export default {
         this.menuItem.toStateName === 'settings_applications'
       );
     },
+    // Dos opciones en la misma pantalla que solo cambian un filtro de la liga (Conversaciones: «Todas» y
+    // «Agentes IA» con ?ai_agent=with): cada una se marca solo con el suyo (2026-11-30; antes se marcaban las dos).
+    isOtherFilter() {
+      const query = (this.$route && this.$route.query) || {};
+      const { activeQuery } = this.menuItem;
+      if (activeQuery) {
+        return Object.keys(activeQuery).some(
+          key => String(query[key] || '') !== String(activeQuery[key])
+        );
+      }
+      return this.menuItem.toStateName === 'home' && !!query.ai_agent;
+    },
     isCurrentRoute() {
       const name = this.$store.state.route.name || '';
       // Menú v2: una opción que abre varias vistas (Tablero | Lista | Embudo) se
@@ -199,6 +211,8 @@ export default {
     computedClass() {
       // If active inbox is present, do not highlight conversations
       if (this.activeInbox) return ' ';
+      if (this.isOtherFilter)
+        return 'hover:text-slate-700 dark:hover:text-slate-100';
       if (
         this.isAllConversations ||
         this.isMentions ||

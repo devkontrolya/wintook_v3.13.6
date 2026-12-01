@@ -87,7 +87,9 @@
       "ADDRESS": "Dirección",
       "NOTES": "Notas",
       "CANCEL": "Cancelar",
-      "SAVE": "Guardar"
+      "SAVE": "Guardar",
+      "HOURLY_RATE": "Tarifa por hora",
+      "HOURLY_RATE_HINT": "Para «Horas por cobrar». Vacío: la tarifa de la cuenta."
     },
     "CONTACT": {
       "TITLE": "Organización",

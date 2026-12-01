@@ -1,6 +1,7 @@
 # Plan-Trabajo-Campo R2 — portal del técnico (web para celular).
 #
 #   GET  /field_visits?day=YYYY-MM-DD   sus visitas del día (órdenes en campo, suyas, con visita)
+#                                        &user_id=  la de otro técnico, solo para quien reparte (Field::DispatchAccess)
 #   GET  /field_visits/history?from=&to=   «Mis trabajos»: sus órdenes terminadas en el periodo
 #   GET  /field_visits/:id              una orden para la pantalla de visita
 #   POST /field_visits/:id/on_my_way    { eta_minutes, tz }  «Voy en camino» al cliente por WhatsApp (hora en tz)
@@ -13,12 +14,16 @@
 #
 # Todo pasa por los casos que el rol deja ver (el técnico: los suyos).
 class Api::V1::Accounts::FieldVisitsController < Api::V1::Accounts::BaseController
+  include RequiresCapability
+  requires_capability :field
   before_action :set_order, except: %i[index history]
   before_action :check_writable, except: %i[index history show]
 
   def index
     day = parse_day
-    render json: { day: day, visits: Field::Route.new(account_case_tickets, current_user, day, user_zone).visits }
+    user = route_user
+    render json: { day: day, user: { id: user.id, name: user.name, own: user == current_user },
+                   visits: Field::Route.new(account_case_tickets, user, day, user_zone).visits }
   end
 
   def history
@@ -59,6 +64,14 @@ class Api::V1::Accounts::FieldVisitsController < Api::V1::Accounts::BaseControll
   end
 
   private
+
+  # «Ver su ruta» desde la Agenda de técnicos: la de otro, solo si quien pide reparte el trabajo.
+  def route_user
+    return current_user if params[:user_id].blank? || params[:user_id].to_i == current_user.id
+    return current_user unless Field::DispatchAccess.allowed?(access_grant)
+
+    Current.account.users.find_by(id: params[:user_id]) || current_user
+  end
 
   def set_order
     @order = account_case_tickets.find(params[:id])

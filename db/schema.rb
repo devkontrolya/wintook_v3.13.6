@@ -10,12 +10,27 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
+ActiveRecord::Schema[7.0].define(version: 2026_12_04_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
   enable_extension "pgcrypto"
   enable_extension "plpgsql"
+
+  create_table "academy_progresses", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "user_id", null: false
+    t.string "module_key", null: false
+    t.string "step_key", null: false
+    t.datetime "started_at"
+    t.datetime "completed_at"
+    t.integer "attempts", default: 0, null: false
+    t.string "evidence_type"
+    t.bigint "evidence_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "user_id", "module_key", "step_key"], name: "index_academy_progress_unique", unique: true
+  end
 
   create_table "access_roles", force: :cascade do |t|
     t.bigint "account_id", null: false
@@ -52,6 +67,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.bigint "agent_contact_id"
     t.bigint "access_role_id"
     t.jsonb "field_profile", default: {}, null: false
+    t.string "phone"
     t.index ["access_role_id"], name: "index_account_users_on_access_role_id"
     t.index ["account_id", "user_id"], name: "uniq_user_id_per_account_id", unique: true
     t.index ["account_id"], name: "index_account_users_on_account_id"
@@ -133,13 +149,93 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["account_id"], name: "index_agent_bots_on_account_id"
   end
 
-  create_table "ai_agent_attachments", force: :cascade do |t|
+  create_table "agent_test_batches", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "created_by_id"
+    t.bigint "tracking_template_id"
+    t.date "day"
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_agent_test_batches_on_account_id"
+    t.index ["created_by_id"], name: "index_agent_test_batches_on_created_by_id"
+    t.index ["tracking_template_id", "day"], name: "index_agent_test_batches_on_tracking_template_id_and_day"
+    t.index ["tracking_template_id"], name: "index_agent_test_batches_on_tracking_template_id"
+  end
+
+  create_table "agent_test_cases", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "agent_test_batch_id", null: false
+    t.string "name", null: false
+    t.jsonb "messages", default: [], null: false
+    t.text "expected"
+    t.string "origin", default: "correction", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.text "bad_reply"
+    t.jsonb "variables", default: {}, null: false
+    t.index ["account_id"], name: "index_agent_test_cases_on_account_id"
+    t.index ["agent_test_batch_id"], name: "index_agent_test_cases_on_agent_test_batch_id"
+  end
+
+  create_table "agent_test_logs", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "tracking_template_id"
+    t.bigint "user_id"
+    t.bigint "conversation_id"
+    t.bigint "message_id"
+    t.string "engine", null: false
+    t.string "kind", null: false
+    t.text "feedback"
+    t.text "reply"
+    t.jsonb "diagnosis", default: {}, null: false
+    t.bigint "motor2_report_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "status", default: "pending", null: false
+    t.bigint "agent_test_case_id"
+    t.jsonb "retest", default: {}, null: false
+    t.text "note"
+    t.text "dismissed_reason"
+    t.index ["account_id", "created_at"], name: "index_agent_test_logs_on_account_id_and_created_at"
+    t.index ["account_id"], name: "index_agent_test_logs_on_account_id"
+    t.index ["tracking_template_id"], name: "index_agent_test_logs_on_tracking_template_id"
+    t.index ["user_id"], name: "index_agent_test_logs_on_user_id"
+  end
+
+  create_table "agent_test_runs", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "agent_test_batch_id", null: false
     t.bigint "tracking_template_id", null: false
+    t.bigint "created_by_id"
+    t.string "status", default: "queued", null: false
+    t.integer "total", default: 0, null: false
+    t.integer "passed", default: 0, null: false
+    t.jsonb "results", default: [], null: false
+    t.jsonb "case_ids", default: [], null: false
+    t.string "label"
+    t.datetime "finished_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "error"
+    t.string "seleccion"
+    t.index ["account_id"], name: "index_agent_test_runs_on_account_id"
+    t.index ["agent_test_batch_id"], name: "index_agent_test_runs_on_agent_test_batch_id"
+    t.index ["created_by_id"], name: "index_agent_test_runs_on_created_by_id"
+    t.index ["tracking_template_id"], name: "index_agent_test_runs_on_tracking_template_id"
+  end
+
+  create_table "ai_agent_attachments", force: :cascade do |t|
+    t.bigint "tracking_template_id"
     t.bigint "account_id", null: false
     t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "tracking_campaign_id"
+    t.jsonb "rules", default: {}, null: false
     t.index ["account_id"], name: "index_ai_agent_attachments_on_account_id"
+    t.index ["tracking_campaign_id", "name"], name: "index_ai_agent_attachments_on_campaign_and_name", unique: true
+    t.index ["tracking_campaign_id"], name: "index_ai_agent_attachments_on_tracking_campaign_id"
     t.index ["tracking_template_id", "name"], name: "index_ai_agent_attachments_on_template_and_name", unique: true
     t.index ["tracking_template_id"], name: "index_ai_agent_attachments_on_tracking_template_id"
   end
@@ -365,14 +461,61 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["scheduled_at"], name: "index_campaigns_on_scheduled_at"
   end
 
-  create_table "canned_response_categories", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.string "name", null: false
-    t.string "description"
+  create_table "canned_response_audits", force: :cascade do |t|
+    t.integer "account_id", null: false
+    t.string "status", default: "running", null: false
+    t.jsonb "stats", default: {}, null: false
+    t.string "error"
+    t.datetime "finished_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index "account_id, lower((name)::text)", name: "index_canned_categories_on_account_and_lower_name", unique: true
-    t.index ["account_id"], name: "index_canned_response_categories_on_account_id"
+    t.index ["account_id"], name: "index_canned_response_audits_on_account_id"
+  end
+
+  create_table "canned_response_findings", force: :cascade do |t|
+    t.integer "account_id", null: false
+    t.integer "canned_response_id", null: false
+    t.integer "other_canned_response_id"
+    t.string "kind", null: false
+    t.string "severity", default: "medium", null: false
+    t.string "status", default: "open", null: false
+    t.float "similarity"
+    t.jsonb "details", default: {}, null: false
+    t.string "digest", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "status"], name: "index_canned_response_findings_on_account_id_and_status"
+    t.index ["account_id"], name: "index_canned_response_findings_on_account_id"
+    t.index ["canned_response_id"], name: "index_canned_response_findings_on_canned_response_id"
+    t.index ["other_canned_response_id"], name: "index_canned_response_findings_on_other_canned_response_id"
+  end
+
+  create_table "canned_response_fixes", force: :cascade do |t|
+    t.integer "account_id", null: false
+    t.integer "canned_response_id"
+    t.integer "user_id"
+    t.string "status", default: "running", null: false
+    t.string "source_digest"
+    t.jsonb "proposal", default: {}, null: false
+    t.jsonb "checks", default: {}, null: false
+    t.string "error"
+    t.jsonb "result", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "kind", default: "oversize", null: false
+    t.bigint "finding_id"
+    t.jsonb "source_ids", default: [], null: false
+    t.jsonb "source_digests", default: {}, null: false
+    t.jsonb "input", default: {}, null: false
+    t.jsonb "snapshot", default: [], null: false
+    t.string "batch"
+    t.datetime "undone_at"
+    t.index ["account_id", "status"], name: "index_canned_response_fixes_on_account_id_and_status"
+    t.index ["account_id"], name: "index_canned_response_fixes_on_account_id"
+    t.index ["batch"], name: "index_canned_response_fixes_on_batch"
+    t.index ["canned_response_id"], name: "index_canned_response_fixes_on_canned_response_id"
+    t.index ["finding_id"], name: "index_canned_response_fixes_on_finding_id"
+    t.index ["user_id"], name: "index_canned_response_fixes_on_user_id"
   end
 
   create_table "canned_responses", id: :serial, force: :cascade do |t|
@@ -391,8 +534,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.string "embedding_status"
     t.string "embedding_error"
     t.datetime "embedded_at"
-    t.bigint "category_id"
-    t.index ["category_id"], name: "index_canned_responses_on_category_id"
+    t.string "kind", default: "general", null: false
   end
 
   create_table "case_ai_configs", force: :cascade do |t|
@@ -452,6 +594,21 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id", "counter_key"], name: "index_case_folio_counters_on_account_id_and_counter_key", unique: true
+  end
+
+  create_table "case_meeting_participants", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "case_meeting_id", null: false
+    t.bigint "user_id", null: false
+    t.string "status", default: "invited", null: false
+    t.string "note"
+    t.datetime "responded_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_case_meeting_participants_on_account_id"
+    t.index ["case_meeting_id", "user_id"], name: "index_meeting_participants_on_meeting_and_user", unique: true
+    t.index ["case_meeting_id"], name: "index_case_meeting_participants_on_case_meeting_id"
+    t.index ["user_id"], name: "index_case_meeting_participants_on_user_id"
   end
 
   create_table "case_meeting_series", force: :cascade do |t|
@@ -521,6 +678,8 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.datetime "arrived_at"
     t.jsonb "arrival_location", default: {}, null: false
     t.string "cancel_reason"
+    t.datetime "participants_reminded_at"
+    t.bigint "task_recurrence_id"
     t.index ["account_id", "starts_at"], name: "index_case_meetings_on_account_id_and_starts_at"
     t.index ["account_id", "starts_at"], name: "index_case_meetings_on_visits", where: "is_visit"
     t.index ["case_meeting_series_id"], name: "index_case_meetings_on_series_id"
@@ -530,6 +689,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["contact_id"], name: "index_case_meetings_on_contact_id"
     t.index ["google_event_id"], name: "index_case_meetings_on_google_event_id"
     t.index ["organization_id"], name: "index_case_meetings_on_organization_id"
+    t.index ["task_recurrence_id"], name: "index_case_meetings_on_task_recurrence_id"
   end
 
   create_table "case_outcome_reasons", force: :cascade do |t|
@@ -602,6 +762,8 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.boolean "quotes_require_opportunity", default: false, null: false
     t.decimal "default_tax_percent", precision: 5, scale: 2, default: "0.0", null: false
     t.jsonb "organization_rules", default: {"customer_on_won"=>true, "customer_on_contract"=>true, "prospect_on_quote_sent"=>false, "prospect_on_opportunity"=>true, "customer_on_quote_accepted"=>false}, null: false
+    t.jsonb "company_profile", default: {}, null: false
+    t.jsonb "client_portal", default: {}, null: false
     t.index ["account_id"], name: "index_case_settings_on_account_id", unique: true
   end
 
@@ -671,6 +833,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.boolean "requires_file", default: false, null: false
     t.string "client_status"
     t.bigint "completed_by_contact_id"
+    t.bigint "task_recurrence_id"
     t.index ["account_id", "priority"], name: "index_case_tasks_on_account_id_and_priority"
     t.index ["account_id"], name: "index_case_tasks_on_account_id"
     t.index ["assignee_id", "planned_on"], name: "index_case_tasks_on_assignee_id_and_planned_on"
@@ -684,6 +847,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["contact_id"], name: "index_case_tasks_on_contact_id"
     t.index ["organization_id"], name: "index_case_tasks_on_organization_id"
     t.index ["requester_id"], name: "index_case_tasks_on_requester_id"
+    t.index ["task_recurrence_id"], name: "index_case_tasks_on_task_recurrence_id"
   end
 
   create_table "case_ticket_conversations", force: :cascade do |t|
@@ -795,6 +959,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.string "external_token"
     t.datetime "external_token_expires_at"
     t.bigint "organization_id"
+    t.datetime "survey_requested_at"
     t.index ["account_id", "case_type_id"], name: "index_case_tickets_on_account_id_and_case_type_id"
     t.index ["account_id", "committed_at"], name: "index_case_tickets_on_account_committed", where: "(committed_at IS NOT NULL)"
     t.index ["account_id", "contact_id"], name: "index_case_tickets_on_account_id_and_contact_id"
@@ -836,6 +1001,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.datetime "updated_at", null: false
     t.jsonb "location", default: {}, null: false
     t.bigint "task_report_id"
+    t.string "billing"
     t.index ["account_id"], name: "index_case_time_entries_on_account_id"
     t.index ["case_ticket_id"], name: "index_case_time_entries_on_case_ticket_id"
     t.index ["task_report_id"], name: "index_case_time_entries_on_task_report_id"
@@ -941,6 +1107,17 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["catalog_item_id"], name: "index_case_work_order_items_on_catalog_item_id"
   end
 
+  create_table "catalog_categories", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "parent_id"
+    t.string "name", null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_catalog_categories_on_account_id"
+    t.index ["parent_id"], name: "index_catalog_categories_on_parent_id"
+  end
+
   create_table "catalog_items", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.string "name", null: false
@@ -955,9 +1132,30 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "catalog_category_id"
+    t.bigint "catalog_unit_id"
+    t.bigint "tax_rate_id"
+    t.boolean "price_includes_tax", default: false, null: false
+    t.string "sat_code"
+    t.bigint "withholding_rate_ids", default: [], null: false, array: true
+    t.integer "duration_minutes"
     t.index ["account_id", "active", "kind"], name: "index_catalog_items_on_account_id_and_active_and_kind"
     t.index ["account_id", "sku"], name: "index_catalog_items_on_account_id_and_sku", unique: true, where: "(sku IS NOT NULL)"
     t.index ["account_id"], name: "index_catalog_items_on_account_id"
+    t.index ["catalog_category_id"], name: "index_catalog_items_on_catalog_category_id"
+    t.index ["catalog_unit_id"], name: "index_catalog_items_on_catalog_unit_id"
+    t.index ["tax_rate_id"], name: "index_catalog_items_on_tax_rate_id"
+  end
+
+  create_table "catalog_units", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.string "abbreviation", null: false
+    t.string "sat_code"
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_catalog_units_on_account_id"
   end
 
   create_table "categories", force: :cascade do |t|
@@ -1153,6 +1351,49 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["phone_number"], name: "index_channel_whatsapp_on_phone_number", unique: true
   end
 
+  create_table "client_obligations", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "obligation_assignment_id", null: false
+    t.bigint "obligation_type_id", null: false
+    t.string "period", null: false
+    t.date "due_on", null: false
+    t.string "status", default: "pending", null: false
+    t.datetime "done_at"
+    t.bigint "done_by_id"
+    t.string "note"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "reminder_task_id"
+    t.index ["account_id", "period"], name: "index_client_obligations_on_account_id_and_period"
+    t.index ["account_id"], name: "index_client_obligations_on_account_id"
+    t.index ["obligation_assignment_id", "period"], name: "index_client_obligations_on_obligation_assignment_id_and_period", unique: true
+    t.index ["obligation_assignment_id"], name: "index_client_obligations_on_obligation_assignment_id"
+    t.index ["obligation_type_id"], name: "index_client_obligations_on_obligation_type_id"
+  end
+
+  create_table "client_payments", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "organization_id"
+    t.bigint "contact_id"
+    t.bigint "user_id"
+    t.string "concept", null: false
+    t.decimal "amount", precision: 14, scale: 2
+    t.string "currency", default: "MXN", null: false
+    t.date "due_on", null: false
+    t.string "status", default: "pending", null: false
+    t.datetime "reported_at"
+    t.datetime "confirmed_at"
+    t.bigint "confirmed_by_id"
+    t.date "reminded_on"
+    t.string "note"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "status", "due_on"], name: "index_client_payments_on_account_id_and_status_and_due_on"
+    t.index ["account_id"], name: "index_client_payments_on_account_id"
+    t.index ["contact_id"], name: "index_client_payments_on_contact_id"
+    t.index ["organization_id"], name: "index_client_payments_on_organization_id"
+  end
+
   create_table "client_portal_links", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "organization_id"
@@ -1265,11 +1506,14 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.datetime "prospect_scored_at"
     t.jsonb "prospect_signals", default: [], null: false
     t.string "prospect_decision_maker"
+    t.jsonb "motor2_state", default: {}, null: false
+    t.bigint "contract_id"
     t.index "((last_sentiment_analysis ->> 'sentiment'::text))", name: "index_contact_trackings_on_sentiment"
     t.index ["account_id"], name: "index_contact_trackings_on_account_id"
     t.index ["appointment_at"], name: "index_contact_trackings_on_appointment_at"
     t.index ["contact_id", "inbox_id", "status"], name: "index_unique_active_tracking_per_contact_inbox", unique: true, where: "((status)::text = ANY ((ARRAY['pending'::character varying, 'scheduled'::character varying, 'active'::character varying, 'paused'::character varying])::text[]))"
     t.index ["contact_id"], name: "index_contact_trackings_on_contact_id"
+    t.index ["contract_id"], name: "index_contact_trackings_on_contract_id"
     t.index ["conversation_id", "inbox_id"], name: "index_contact_trackings_on_conversation_id_and_inbox_id"
     t.index ["conversation_id"], name: "index_contact_trackings_on_conversation_id"
     t.index ["dispatched_at"], name: "index_contact_trackings_dispatched", where: "((status)::text = 'active'::text)"
@@ -1308,6 +1552,8 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.datetime "email_bounced_at"
     t.string "email_bounce_reason"
     t.bigint "organization_id"
+    t.bigint "prospect_list_id"
+    t.boolean "list_quarantine", default: false, null: false
     t.index "lower((email)::text), account_id", name: "index_contacts_on_lower_email_account_id"
     t.index ["account_id", "email", "phone_number", "identifier"], name: "index_contacts_on_nonempty_fields", where: "(((email)::text <> ''::text) OR ((phone_number)::text <> ''::text) OR ((identifier)::text <> ''::text))"
     t.index ["account_id", "last_activity_at"], name: "index_contacts_on_account_id_and_last_activity_at", order: { last_activity_at: "DESC NULLS LAST" }
@@ -1320,6 +1566,8 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["organization_id"], name: "index_contacts_on_organization_id"
     t.index ["owner_id"], name: "index_contacts_on_owner_id"
     t.index ["phone_number", "account_id"], name: "index_contacts_on_phone_number_and_account_id"
+    t.index ["account_id", "list_quarantine"], name: "index_contacts_on_list_quarantine", where: "list_quarantine"
+    t.index ["prospect_list_id"], name: "index_contacts_on_prospect_list_id"
   end
 
   create_table "contract_types", force: :cascade do |t|
@@ -1335,6 +1583,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.integer "position", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "automation", default: {}, null: false
     t.index ["account_id", "name"], name: "index_contract_types_on_account_id_and_name", unique: true
     t.index ["account_id"], name: "index_contract_types_on_account_id"
   end
@@ -1367,6 +1616,8 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.datetime "updated_at", null: false
     t.boolean "price_from_catalog", default: false, null: false
     t.bigint "organization_id"
+    t.jsonb "renewal", default: {}, null: false
+    t.jsonb "included", default: {}, null: false
     t.index ["account_id", "ends_on"], name: "index_contracts_on_account_id_and_ends_on"
     t.index ["account_id", "status", "next_charge_on"], name: "index_contracts_on_account_id_and_status_and_next_charge_on"
     t.index ["account_id"], name: "index_contracts_on_account_id"
@@ -1443,6 +1694,463 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["waiting_since"], name: "index_conversations_on_waiting_since"
   end
 
+  create_table "crm_article_components", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "article_id", null: false
+    t.bigint "component_id", null: false
+    t.decimal "quantity", precision: 18, scale: 5, default: "1.0", null: false
+    t.boolean "replaceable", default: false, null: false
+    t.boolean "units_editable", default: false, null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_crm_article_components_on_account_id"
+    t.index ["article_id", "component_id"], name: "index_crm_article_components_on_article_id_and_component_id", unique: true
+    t.index ["article_id"], name: "index_crm_article_components_on_article_id"
+    t.index ["component_id"], name: "index_crm_article_components_on_component_id"
+  end
+
+  create_table "crm_article_lines", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", limit: 50, null: false
+    t.string "key", limit: 20
+    t.bigint "group_id"
+    t.boolean "is_default", default: false, null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, lower((name)::text)", name: "index_crm_article_lines_unique_name", unique: true
+    t.index ["account_id"], name: "index_crm_article_lines_on_account_id"
+    t.index ["group_id"], name: "index_crm_article_lines_on_group_id"
+  end
+
+  create_table "crm_article_prices", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "article_id", null: false
+    t.bigint "price_list_id", null: false
+    t.decimal "price", precision: 18, scale: 6, default: "0.0", null: false
+    t.bigint "currency_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_crm_article_prices_on_account_id"
+    t.index ["article_id", "price_list_id"], name: "index_crm_article_prices_on_article_id_and_price_list_id", unique: true
+    t.index ["article_id"], name: "index_crm_article_prices_on_article_id"
+    t.index ["currency_id"], name: "index_crm_article_prices_on_currency_id"
+    t.index ["price_list_id"], name: "index_crm_article_prices_on_price_list_id"
+  end
+
+  create_table "crm_article_taxes", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "article_id", null: false
+    t.bigint "tax_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_crm_article_taxes_on_account_id"
+    t.index ["article_id", "tax_id"], name: "index_crm_article_taxes_on_article_id_and_tax_id", unique: true
+    t.index ["article_id"], name: "index_crm_article_taxes_on_article_id"
+    t.index ["tax_id"], name: "index_crm_article_taxes_on_tax_id"
+  end
+
+  create_table "crm_articles", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.integer "catalog_status", default: 2, null: false
+    t.string "key", limit: 20
+    t.string "name", limit: 200, null: false
+    t.string "normalized_name", limit: 200, null: false
+    t.bigint "line_id"
+    t.bigint "unit_id"
+    t.string "status", limit: 1, default: "A", null: false
+    t.boolean "is_stockable", default: true, null: false
+    t.boolean "is_kit", default: false, null: false
+    t.date "suspended_on"
+    t.string "suspension_reason", limit: 250
+    t.string "purchase_unit", limit: 20
+    t.decimal "purchase_unit_content", precision: 18, scale: 5, default: "1.0", null: false
+    t.decimal "unit_weight", precision: 18, scale: 5, default: "0.0", null: false
+    t.text "notes"
+    t.datetime "cataloged_at"
+    t.bigint "created_by_id"
+    t.bigint "updated_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, lower((key)::text)", name: "index_crm_articles_unique_key", unique: true, where: "(key IS NOT NULL)"
+    t.index ["account_id", "catalog_status"], name: "index_crm_articles_on_account_id_and_catalog_status"
+    t.index ["account_id", "normalized_name"], name: "index_crm_articles_unique_name", unique: true
+    t.index ["account_id"], name: "index_crm_articles_on_account_id"
+    t.index ["created_by_id"], name: "index_crm_articles_on_created_by_id"
+    t.index ["line_id"], name: "index_crm_articles_on_line_id"
+    t.index ["unit_id"], name: "index_crm_articles_on_unit_id"
+    t.index ["updated_by_id"], name: "index_crm_articles_on_updated_by_id"
+  end
+
+  create_table "crm_cities", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "state_id", null: false
+    t.string "name", limit: 50, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "state_id, lower((name)::text)", name: "index_crm_cities_unique_name", unique: true
+    t.index ["account_id"], name: "index_crm_cities_on_account_id"
+    t.index ["state_id"], name: "index_crm_cities_on_state_id"
+  end
+
+  create_table "crm_countries", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", limit: 50, null: false
+    t.string "abbreviation", limit: 10
+    t.string "iso_code", limit: 3
+    t.boolean "is_default", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, lower((name)::text)", name: "index_crm_countries_unique_name", unique: true
+    t.index ["account_id"], name: "index_crm_countries_on_account_id"
+  end
+
+  create_table "crm_currencies", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", limit: 50, null: false
+    t.string "iso_code", limit: 3
+    t.string "symbol", limit: 10
+    t.string "amount_in_words", limit: 50
+    t.boolean "is_local", default: false, null: false
+    t.decimal "fixed_exchange_rate", precision: 14, scale: 6
+    t.boolean "is_default", default: false, null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, lower((name)::text)", name: "index_crm_currencies_unique_name", unique: true
+    t.index ["account_id"], name: "index_crm_currencies_on_account_id"
+  end
+
+  create_table "crm_lookups", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.integer "kind", null: false
+    t.string "name", limit: 100, null: false
+    t.boolean "is_default", default: false, null: false
+    t.integer "position", default: 0, null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, kind, lower((name)::text)", name: "index_crm_lookups_unique_name", unique: true
+    t.index ["account_id"], name: "index_crm_lookups_on_account_id"
+  end
+
+  create_table "crm_organization_addresses", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "organization_id", null: false
+    t.string "consignee_name", limit: 100, null: false
+    t.string "street", limit: 100
+    t.string "exterior_number", limit: 10
+    t.string "interior_number", limit: 10
+    t.string "neighborhood", limit: 100
+    t.string "town", limit: 100
+    t.string "reference", limit: 100
+    t.bigint "city_id"
+    t.string "postal_code", limit: 10
+    t.string "tax_id", limit: 18
+    t.string "phone", limit: 35
+    t.string "phone2", limit: 35
+    t.string "email"
+    t.string "contact_name", limit: 100
+    t.boolean "is_primary", default: false, null: false
+    t.boolean "for_billing", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_crm_organization_addresses_on_account_id"
+    t.index ["city_id"], name: "index_crm_organization_addresses_on_city_id"
+    t.index ["organization_id"], name: "index_crm_organization_addresses_on_organization_id"
+    t.index ["organization_id"], name: "index_crm_organization_addresses_one_billing", unique: true, where: "for_billing"
+    t.index ["organization_id"], name: "index_crm_organization_addresses_one_primary", unique: true, where: "is_primary"
+  end
+
+  create_table "crm_organization_contacts", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "organization_id", null: false
+    t.integer "contact_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_crm_organization_contacts_on_account_id"
+    t.index ["contact_id"], name: "index_crm_organization_contacts_on_contact_id", unique: true
+    t.index ["organization_id"], name: "index_crm_organization_contacts_on_organization_id"
+  end
+
+  create_table "crm_organizations", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.integer "organization_type", default: 2, null: false
+    t.string "key", limit: 20
+    t.string "legal_name", limit: 100, null: false
+    t.string "trade_name", limit: 100, null: false
+    t.string "phone", limit: 35
+    t.string "email"
+    t.string "tax_id", limit: 18
+    t.bigint "customer_type_id"
+    t.bigint "rating_id"
+    t.bigint "industry_id"
+    t.bigint "origin_id"
+    t.bigint "zone_id"
+    t.bigint "collector_id"
+    t.bigint "seller_id"
+    t.bigint "payment_term_id"
+    t.bigint "currency_id"
+    t.boolean "respect_seller", default: false, null: false
+    t.decimal "credit_limit", precision: 14, scale: 2, default: "0.0", null: false
+    t.string "status", limit: 1, default: "A", null: false
+    t.date "suspended_on"
+    t.string "suspension_reason", limit: 250
+    t.boolean "charge_taxes", default: true, null: false
+    t.boolean "withholds_taxes", default: false, null: false
+    t.string "cfdi_use", limit: 4
+    t.string "sat_payment_form", limit: 3
+    t.string "invoice_email"
+    t.text "notes"
+    t.datetime "converted_at"
+    t.bigint "created_by_id"
+    t.bigint "updated_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, lower((key)::text)", name: "index_crm_organizations_unique_key", unique: true, where: "(key IS NOT NULL)"
+    t.index "account_id, lower((legal_name)::text)", name: "index_crm_organizations_unique_legal_name", unique: true
+    t.index "account_id, lower((trade_name)::text)", name: "index_crm_organizations_unique_trade_name", unique: true
+    t.index ["account_id", "organization_type"], name: "index_crm_organizations_on_account_id_and_organization_type"
+    t.index ["account_id"], name: "index_crm_organizations_on_account_id"
+    t.index ["collector_id"], name: "index_crm_organizations_on_collector_id"
+    t.index ["created_by_id"], name: "index_crm_organizations_on_created_by_id"
+    t.index ["currency_id"], name: "index_crm_organizations_on_currency_id"
+    t.index ["customer_type_id"], name: "index_crm_organizations_on_customer_type_id"
+    t.index ["industry_id"], name: "index_crm_organizations_on_industry_id"
+    t.index ["origin_id"], name: "index_crm_organizations_on_origin_id"
+    t.index ["payment_term_id"], name: "index_crm_organizations_on_payment_term_id"
+    t.index ["rating_id"], name: "index_crm_organizations_on_rating_id"
+    t.index ["seller_id"], name: "index_crm_organizations_on_seller_id"
+    t.index ["updated_by_id"], name: "index_crm_organizations_on_updated_by_id"
+    t.index ["zone_id"], name: "index_crm_organizations_on_zone_id"
+  end
+
+  create_table "crm_payment_term_installments", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "payment_term_id", null: false
+    t.integer "days", default: 0, null: false
+    t.decimal "percent", precision: 5, scale: 2, default: "100.0", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_crm_payment_term_installments_on_account_id"
+    t.index ["payment_term_id"], name: "index_crm_payment_term_installments_on_payment_term_id"
+  end
+
+  create_table "crm_payment_terms", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", limit: 100, null: false
+    t.decimal "early_payment_discount_percent", precision: 5, scale: 2, default: "0.0", null: false
+    t.integer "early_payment_days", default: 0, null: false
+    t.boolean "is_default", default: false, null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, lower((name)::text)", name: "index_crm_payment_terms_unique_name", unique: true
+    t.index ["account_id"], name: "index_crm_payment_terms_on_account_id"
+  end
+
+  create_table "crm_quote_item_taxes", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "item_id", null: false
+    t.bigint "tax_id"
+    t.string "name", limit: 30, null: false
+    t.integer "tax_type", null: false
+    t.decimal "percent", precision: 9, scale: 6, default: "0.0", null: false
+    t.decimal "base_amount", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "amount", precision: 18, scale: 6, default: "0.0", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.decimal "gross_base_amount", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "gross_amount", precision: 18, scale: 6, default: "0.0", null: false
+    t.index ["account_id"], name: "index_crm_quote_item_taxes_on_account_id"
+    t.index ["item_id", "tax_id"], name: "index_crm_quote_item_taxes_on_item_id_and_tax_id", unique: true
+    t.index ["item_id"], name: "index_crm_quote_item_taxes_on_item_id"
+    t.index ["tax_id"], name: "index_crm_quote_item_taxes_on_tax_id"
+  end
+
+  create_table "crm_quote_items", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "quote_id", null: false
+    t.bigint "parent_item_id"
+    t.integer "position", default: 0, null: false
+    t.string "role", limit: 1, default: "N", null: false
+    t.bigint "article_id"
+    t.string "key", limit: 20
+    t.string "description", limit: 200, null: false
+    t.string "unit", limit: 20
+    t.bigint "price_list_id"
+    t.decimal "quantity", precision: 18, scale: 5, default: "1.0", null: false
+    t.decimal "unit_price", precision: 18, scale: 6, default: "0.0", null: false
+    t.decimal "discount_percent", precision: 9, scale: 6, default: "0.0", null: false
+    t.decimal "gross_amount", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "discount_amount", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "net_amount", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "tax_amount", precision: 18, scale: 6, default: "0.0", null: false
+    t.decimal "withholding_amount", precision: 18, scale: 6, default: "0.0", null: false
+    t.text "notes"
+    t.text "extra_notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_crm_quote_items_on_account_id"
+    t.index ["article_id"], name: "index_crm_quote_items_on_article_id"
+    t.index ["parent_item_id"], name: "index_crm_quote_items_on_parent_item_id"
+    t.index ["price_list_id"], name: "index_crm_quote_items_on_price_list_id"
+    t.index ["quote_id"], name: "index_crm_quote_items_on_quote_id"
+  end
+
+  create_table "crm_quote_series", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "user_id", null: false
+    t.string "series", limit: 8, null: false
+    t.integer "last_number", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, upper((series)::text)", name: "index_crm_quote_series_unique_series", unique: true
+    t.index ["account_id", "user_id"], name: "index_crm_quote_series_on_account_id_and_user_id", unique: true
+    t.index ["account_id"], name: "index_crm_quote_series_on_account_id"
+    t.index ["user_id"], name: "index_crm_quote_series_on_user_id"
+  end
+
+  create_table "crm_quote_taxes", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "quote_id", null: false
+    t.bigint "tax_id"
+    t.string "name", limit: 30, null: false
+    t.integer "tax_type", null: false
+    t.decimal "percent", precision: 9, scale: 6, default: "0.0", null: false
+    t.decimal "base_amount", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "gross_base_amount", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "amount", precision: 18, scale: 6, default: "0.0", null: false
+    t.decimal "gross_amount", precision: 18, scale: 6, default: "0.0", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_crm_quote_taxes_on_account_id"
+    t.index ["quote_id", "tax_id"], name: "index_crm_quote_taxes_on_quote_id_and_tax_id", unique: true
+    t.index ["quote_id"], name: "index_crm_quote_taxes_on_quote_id"
+    t.index ["tax_id"], name: "index_crm_quote_taxes_on_tax_id"
+  end
+
+  create_table "crm_quotes", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "series", limit: 8, null: false
+    t.integer "number", null: false
+    t.string "folio", limit: 20, null: false
+    t.string "status", limit: 1, default: "N", null: false
+    t.bigint "organization_id", null: false
+    t.integer "contact_id"
+    t.bigint "shipping_address_id"
+    t.bigint "seller_id"
+    t.bigint "currency_id"
+    t.bigint "payment_term_id"
+    t.decimal "exchange_rate", precision: 18, scale: 6, default: "1.0", null: false
+    t.date "quote_date", null: false
+    t.date "valid_until"
+    t.date "delivery_date"
+    t.string "cfdi_use", limit: 4
+    t.string "sat_payment_method", limit: 3
+    t.string "purchase_order", limit: 35
+    t.date "purchase_order_date"
+    t.text "header_notes"
+    t.text "footer_notes"
+    t.string "extra_discount_type", limit: 1, default: "P", null: false
+    t.decimal "extra_discount_value", precision: 15, scale: 6, default: "0.0", null: false
+    t.decimal "extra_discount_percent", precision: 9, scale: 6, default: "0.0", null: false
+    t.decimal "extra_discount_amount", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "freight", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "other_charges", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "subtotal", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "discount_total", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "net_amount", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "tax_total", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "withholding_total", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "total", precision: 15, scale: 2, default: "0.0", null: false
+    t.datetime "status_changed_at"
+    t.bigint "status_changed_by_id"
+    t.bigint "created_by_id"
+    t.bigint "updated_by_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "public_token", null: false
+    t.index ["account_id", "folio"], name: "index_crm_quotes_on_account_id_and_folio", unique: true
+    t.index ["account_id", "status", "quote_date"], name: "index_crm_quotes_on_account_id_and_status_and_quote_date"
+    t.index ["account_id"], name: "index_crm_quotes_on_account_id"
+    t.index ["contact_id"], name: "index_crm_quotes_on_contact_id"
+    t.index ["created_by_id"], name: "index_crm_quotes_on_created_by_id"
+    t.index ["currency_id"], name: "index_crm_quotes_on_currency_id"
+    t.index ["organization_id"], name: "index_crm_quotes_on_organization_id"
+    t.index ["payment_term_id"], name: "index_crm_quotes_on_payment_term_id"
+    t.index ["public_token"], name: "index_crm_quotes_on_public_token", unique: true
+    t.index ["seller_id"], name: "index_crm_quotes_on_seller_id"
+    t.index ["shipping_address_id"], name: "index_crm_quotes_on_shipping_address_id"
+    t.index ["status_changed_by_id"], name: "index_crm_quotes_on_status_changed_by_id"
+    t.index ["updated_by_id"], name: "index_crm_quotes_on_updated_by_id"
+  end
+
+  create_table "crm_sellers", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", limit: 100, null: false
+    t.text "notes"
+    t.bigint "user_id"
+    t.boolean "is_default", default: false, null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, lower((name)::text)", name: "index_crm_sellers_unique_name", unique: true
+    t.index ["account_id", "user_id"], name: "index_crm_sellers_unique_user", unique: true, where: "(user_id IS NOT NULL)"
+    t.index ["account_id"], name: "index_crm_sellers_on_account_id"
+    t.index ["user_id"], name: "index_crm_sellers_on_user_id"
+  end
+
+  create_table "crm_settings", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.boolean "require_delivery_date", default: false, null: false
+    t.boolean "show_article_notes", default: true, null: false
+    t.boolean "show_kit_components", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_crm_settings_on_account_id", unique: true
+  end
+
+  create_table "crm_states", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "country_id", null: false
+    t.string "name", limit: 50, null: false
+    t.string "abbreviation", limit: 10
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "country_id, lower((name)::text)", name: "index_crm_states_unique_name", unique: true
+    t.index ["account_id"], name: "index_crm_states_on_account_id"
+    t.index ["country_id"], name: "index_crm_states_on_country_id"
+  end
+
+  create_table "crm_taxes", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", limit: 30, null: false
+    t.integer "tax_type", default: 1, null: false
+    t.decimal "percent", precision: 9, scale: 6, default: "0.0", null: false
+    t.boolean "is_default", default: false, null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, lower((name)::text)", name: "index_crm_taxes_unique_name", unique: true
+    t.index ["account_id"], name: "index_crm_taxes_on_account_id"
+  end
+
+  create_table "crm_units", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", limit: 20, null: false
+    t.string "sat_key", limit: 3
+    t.boolean "is_default", default: false, null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, lower((name)::text)", name: "index_crm_units_unique_name", unique: true
+    t.index ["account_id"], name: "index_crm_units_on_account_id"
+  end
+
   create_table "csat_survey_responses", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "conversation_id", null: false
@@ -1516,8 +2224,16 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "organization_id"
+    t.bigint "equipment_type_id"
+    t.string "identifier"
+    t.string "identifier_key"
+    t.jsonb "fields", default: {}, null: false
+    t.decimal "meter_value", precision: 12, scale: 1
+    t.datetime "meter_read_at"
+    t.index ["account_id", "identifier_key"], name: "index_customer_assets_on_account_identifier", unique: true, where: "(identifier_key IS NOT NULL)"
     t.index ["account_id"], name: "index_customer_assets_on_account_id"
     t.index ["contact_id"], name: "index_customer_assets_on_contact_id"
+    t.index ["equipment_type_id"], name: "index_customer_assets_on_equipment_type_id"
     t.index ["organization_id"], name: "index_customer_assets_on_organization_id"
   end
 
@@ -1544,6 +2260,45 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["account_id"], name: "index_data_imports_on_account_id"
   end
 
+  create_table "demo_imports", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "user_id"
+    t.string "name", null: false
+    t.string "source"
+    t.jsonb "created_ids", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_demo_imports_on_account_id"
+    t.index ["user_id"], name: "index_demo_imports_on_user_id"
+  end
+
+  create_table "document_requests", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "organization_id"
+    t.bigint "contact_id"
+    t.bigint "user_id"
+    t.string "name", null: false
+    t.text "description"
+    t.string "frequency", default: "monthly", null: false
+    t.integer "day", default: 5, null: false
+    t.string "last_period"
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_document_requests_on_account_id"
+    t.index ["contact_id"], name: "index_document_requests_on_contact_id"
+    t.index ["organization_id"], name: "index_document_requests_on_organization_id"
+  end
+
+  create_table "email_suppressions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "email", null: false
+    t.string "reason", null: false
+    t.datetime "created_at", null: false
+    t.index ["account_id", "email"], name: "index_email_suppressions_on_account_id_and_email", unique: true
+    t.index ["account_id"], name: "index_email_suppressions_on_account_id"
+  end
+
   create_table "email_templates", force: :cascade do |t|
     t.string "name", null: false
     t.text "body", null: false
@@ -1553,6 +2308,59 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
     t.index ["name", "account_id"], name: "index_email_templates_on_name_and_account_id", unique: true
+  end
+
+  create_table "equipment_readings", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "customer_asset_id", null: false
+    t.bigint "case_ticket_id"
+    t.bigint "user_id"
+    t.decimal "value", precision: 12, scale: 1, null: false
+    t.datetime "read_at", null: false
+    t.string "source", default: "manual", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_equipment_readings_on_account_id"
+    t.index ["case_ticket_id"], name: "index_equipment_readings_on_case_ticket_id"
+    t.index ["customer_asset_id", "read_at"], name: "index_equipment_readings_on_customer_asset_id_and_read_at"
+    t.index ["customer_asset_id"], name: "index_equipment_readings_on_customer_asset_id"
+    t.index ["user_id"], name: "index_equipment_readings_on_user_id"
+  end
+
+  create_table "equipment_receptions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "case_ticket_id", null: false
+    t.bigint "customer_asset_id"
+    t.bigint "user_id"
+    t.decimal "meter_value", precision: 12, scale: 1
+    t.jsonb "answers", default: {}, null: false
+    t.text "reported_fault"
+    t.datetime "promised_at"
+    t.text "signature"
+    t.string "signed_by"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_equipment_receptions_on_account_id"
+    t.index ["case_ticket_id"], name: "index_equipment_receptions_on_case_ticket_id", unique: true
+    t.index ["customer_asset_id"], name: "index_equipment_receptions_on_customer_asset_id"
+    t.index ["user_id"], name: "index_equipment_receptions_on_user_id"
+  end
+
+  create_table "equipment_types", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.string "plural"
+    t.string "identifier_label", default: "Serie", null: false
+    t.string "meter_unit"
+    t.string "technician_label", default: "Técnico", null: false
+    t.jsonb "fields", default: [], null: false
+    t.jsonb "intake_items", default: [], null: false
+    t.string "preset"
+    t.integer "position", default: 0, null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_equipment_types_on_account_id"
   end
 
   create_table "erp_collection_bots", force: :cascade do |t|
@@ -1870,6 +2678,8 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "organization_id"
+    t.integer "every_usage"
+    t.decimal "next_due_usage", precision: 12, scale: 1
     t.index ["account_id"], name: "index_maintenance_plans_on_account_id"
     t.index ["active", "next_due_on"], name: "index_maintenance_plans_on_active_and_next_due_on"
     t.index ["assignee_id"], name: "index_maintenance_plans_on_assignee_id"
@@ -1922,6 +2732,55 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["inbox_id"], name: "index_messages_on_inbox_id"
     t.index ["sender_type", "sender_id"], name: "index_messages_on_sender_type_and_sender_id"
     t.index ["source_id"], name: "index_messages_on_source_id"
+  end
+
+  create_table "motor2_reports", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "tracking_template_id"
+    t.bigint "user_id"
+    t.string "kind", null: false
+    t.string "status", default: "new", null: false
+    t.jsonb "turns", default: [], null: false
+    t.text "reply"
+    t.text "expected"
+    t.text "diagnosis"
+    t.jsonb "trace", default: {}, null: false
+    t.datetime "fixed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_motor2_reports_on_account_id"
+    t.index ["status"], name: "index_motor2_reports_on_status"
+    t.index ["tracking_template_id"], name: "index_motor2_reports_on_tracking_template_id"
+    t.index ["user_id"], name: "index_motor2_reports_on_user_id"
+  end
+
+  create_table "motor2_tests", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "tracking_template_id", null: false
+    t.string "name", null: false
+    t.jsonb "turns", default: [], null: false
+    t.text "expected"
+    t.string "origin", default: "manual", null: false
+    t.jsonb "last_run", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_motor2_tests_on_account_id"
+    t.index ["tracking_template_id"], name: "index_motor2_tests_on_tracking_template_id"
+  end
+
+  create_table "motor2_versions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "tracking_template_id", null: false
+    t.bigint "user_id"
+    t.integer "version", null: false
+    t.string "source", default: "manual", null: false
+    t.string "note"
+    t.jsonb "snapshot", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.index ["account_id"], name: "index_motor2_versions_on_account_id"
+    t.index ["tracking_template_id", "version"], name: "index_motor2_versions_on_tracking_template_id_and_version", unique: true
+    t.index ["tracking_template_id"], name: "index_motor2_versions_on_tracking_template_id"
+    t.index ["user_id"], name: "index_motor2_versions_on_user_id"
   end
 
   create_table "notes", force: :cascade do |t|
@@ -1980,6 +2839,36 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["user_id"], name: "index_notifications_on_user_id"
   end
 
+  create_table "obligation_assignments", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "obligation_type_id", null: false
+    t.bigint "organization_id"
+    t.bigint "contact_id"
+    t.bigint "user_id"
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_obligation_assignments_on_account_id"
+    t.index ["contact_id"], name: "index_obligation_assignments_on_contact_id"
+    t.index ["obligation_type_id"], name: "index_obligation_assignments_on_obligation_type_id"
+    t.index ["organization_id"], name: "index_obligation_assignments_on_organization_id"
+  end
+
+  create_table "obligation_types", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.string "frequency", default: "monthly", null: false
+    t.integer "due_day", default: 17, null: false
+    t.integer "due_month"
+    t.string "preset"
+    t.boolean "active", default: true, null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "name"], name: "index_obligation_types_on_account_id_and_name", unique: true
+    t.index ["account_id"], name: "index_obligation_types_on_account_id"
+  end
+
   create_table "organization_events", force: :cascade do |t|
     t.bigint "organization_id", null: false
     t.bigint "user_id"
@@ -2008,10 +2897,64 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.datetime "became_customer_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.decimal "hourly_rate", precision: 14, scale: 2
     t.index ["account_id", "stage"], name: "index_organizations_on_account_id_and_stage"
     t.index ["account_id", "tax_id"], name: "index_organizations_on_account_id_and_tax_id", unique: true, where: "(tax_id IS NOT NULL)"
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["owner_id"], name: "index_organizations_on_owner_id"
+  end
+
+  create_table "part_orders", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "case_ticket_id", null: false
+    t.bigint "catalog_item_id"
+    t.bigint "user_id"
+    t.string "description", null: false
+    t.decimal "quantity", precision: 12, scale: 2, default: "1.0", null: false
+    t.string "supplier"
+    t.decimal "unit_cost", precision: 14, scale: 2
+    t.date "expected_on"
+    t.integer "status", default: 0, null: false
+    t.datetime "arrived_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "quote_id"
+    t.bigint "delivery_task_id"
+    t.datetime "customer_notified_at"
+    t.index ["account_id"], name: "index_part_orders_on_account_id"
+    t.index ["case_ticket_id"], name: "index_part_orders_on_case_ticket_id"
+    t.index ["catalog_item_id"], name: "index_part_orders_on_catalog_item_id"
+    t.index ["user_id"], name: "index_part_orders_on_user_id"
+  end
+
+  create_table "payment_claims", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "receivable_customer_id", null: false
+    t.bigint "conversation_id"
+    t.bigint "message_id"
+    t.decimal "amount", precision: 14, scale: 2
+    t.string "note"
+    t.string "status", default: "pending", null: false
+    t.bigint "reviewed_by_id"
+    t.datetime "reviewed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_payment_claims_on_account_id"
+    t.index ["receivable_customer_id"], name: "index_payment_claims_on_receivable_customer_id"
+  end
+
+  create_table "payment_promises", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "receivable_customer_id", null: false
+    t.bigint "conversation_id"
+    t.date "promised_on", null: false
+    t.decimal "amount", precision: 14, scale: 2
+    t.string "status", default: "pending", null: false
+    t.string "note"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_payment_promises_on_account_id"
+    t.index ["receivable_customer_id"], name: "index_payment_promises_on_receivable_customer_id"
   end
 
   create_table "platform_app_permissibles", force: :cascade do |t|
@@ -2067,6 +3010,20 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["user_id"], name: "index_portals_members_on_user_id"
   end
 
+  create_table "prospect_lists", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "tracking_campaign_id"
+    t.bigint "uploaded_by_id"
+    t.string "name", null: false
+    t.integer "cleanup_days", default: 30, null: false
+    t.jsonb "stats", default: {}, null: false
+    t.datetime "cleaned_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_prospect_lists_on_account_id"
+    t.index ["tracking_campaign_id"], name: "index_prospect_lists_on_tracking_campaign_id"
+  end
+
   create_table "published_prompt_files", force: :cascade do |t|
     t.bigint "published_prompt_id", null: false
     t.string "name", null: false
@@ -2102,6 +3059,16 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["user_id"], name: "index_published_prompts_on_user_id"
   end
 
+  create_table "quote_formats", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.boolean "is_default", default: false, null: false
+    t.jsonb "settings", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_quote_formats_on_account_id"
+  end
+
   create_table "quote_items", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "quote_id", null: false
@@ -2117,9 +3084,31 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.integer "position", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "tax_rate_id"
+    t.jsonb "withholdings", default: [], null: false
+    t.boolean "accepted"
     t.index ["account_id"], name: "index_quote_items_on_account_id"
     t.index ["catalog_item_id"], name: "index_quote_items_on_catalog_item_id"
     t.index ["quote_id"], name: "index_quote_items_on_quote_id"
+  end
+
+  create_table "quote_milestones", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "quote_id", null: false
+    t.integer "position", default: 0, null: false
+    t.string "label", null: false
+    t.decimal "percent", precision: 6, scale: 2
+    t.decimal "amount", precision: 14, scale: 2, default: "0.0", null: false
+    t.string "due_kind", default: "manual", null: false
+    t.date "due_on"
+    t.string "status", default: "pending", null: false
+    t.datetime "notified_at"
+    t.datetime "paid_at"
+    t.bigint "receivable_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_quote_milestones_on_account_id"
+    t.index ["quote_id"], name: "index_quote_milestones_on_quote_id"
   end
 
   create_table "quotes", force: :cascade do |t|
@@ -2152,6 +3141,9 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "organization_id"
+    t.boolean "apply_withholdings", default: false, null: false
+    t.decimal "withholding_total", precision: 14, scale: 2, default: "0.0", null: false
+    t.bigint "quote_format_id"
     t.index ["account_id", "number", "version"], name: "index_quotes_on_account_id_and_number_and_version", unique: true
     t.index ["account_id", "status"], name: "index_quotes_on_account_id_and_status"
     t.index ["account_id"], name: "index_quotes_on_account_id"
@@ -2163,6 +3155,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["outcome_reason_id"], name: "index_quotes_on_outcome_reason_id"
     t.index ["parent_quote_id"], name: "index_quotes_on_parent_quote_id"
     t.index ["public_token"], name: "index_quotes_on_public_token", unique: true
+    t.index ["quote_format_id"], name: "index_quotes_on_quote_format_id"
   end
 
   create_table "ready_agent_sessions", force: :cascade do |t|
@@ -2198,6 +3191,73 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_ready_agents_on_account_id"
     t.index ["created_by_id"], name: "index_ready_agents_on_created_by_id"
+  end
+
+  create_table "receivable_customers", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "external_key", null: false
+    t.string "name", null: false
+    t.string "rfc"
+    t.string "contact_name"
+    t.string "phone"
+    t.string "email"
+    t.bigint "collector_id"
+    t.bigint "organization_id"
+    t.bigint "contact_id"
+    t.string "link_status", default: "pending", null: false
+    t.datetime "last_contacted_at"
+    t.integer "touches", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "external_key"], name: "index_receivable_customers_on_account_id_and_external_key", unique: true
+    t.index ["account_id", "link_status"], name: "index_receivable_customers_on_account_id_and_link_status"
+    t.index ["account_id"], name: "index_receivable_customers_on_account_id"
+    t.index ["contact_id"], name: "index_receivable_customers_on_contact_id"
+  end
+
+  create_table "receivable_events", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "receivable_id", null: false
+    t.bigint "receivable_import_id"
+    t.string "kind", null: false
+    t.decimal "amount", precision: 14, scale: 2
+    t.datetime "created_at", null: false
+    t.index ["account_id"], name: "index_receivable_events_on_account_id"
+    t.index ["receivable_id"], name: "index_receivable_events_on_receivable_id"
+  end
+
+  create_table "receivable_imports", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "user_id"
+    t.string "source", default: "upload", null: false
+    t.string "source_ref"
+    t.jsonb "stats", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_receivable_imports_on_account_id"
+  end
+
+  create_table "receivables", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "receivable_customer_id", null: false
+    t.string "source", default: "upload", null: false
+    t.string "folio", null: false
+    t.date "issued_on"
+    t.date "due_on", null: false
+    t.decimal "total", precision: 14, scale: 2
+    t.decimal "balance", precision: 14, scale: 2, default: "0.0", null: false
+    t.string "currency", default: "MXN", null: false
+    t.string "status", default: "open", null: false
+    t.datetime "paid_at"
+    t.datetime "disputed_at"
+    t.datetime "claimed_at"
+    t.bigint "last_import_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "receivable_customer_id", "folio"], name: "index_receivables_on_customer_folio", unique: true
+    t.index ["account_id", "status", "due_on"], name: "index_receivables_on_account_id_and_status_and_due_on"
+    t.index ["account_id"], name: "index_receivables_on_account_id"
+    t.index ["receivable_customer_id"], name: "index_receivables_on_receivable_customer_id"
   end
 
   create_table "related_categories", force: :cascade do |t|
@@ -2346,6 +3406,42 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["account_id"], name: "index_task_outcomes_on_account_id"
   end
 
+  create_table "task_recurrences", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "user_id", null: false
+    t.bigint "assignee_id"
+    t.bigint "contact_id"
+    t.bigint "organization_id"
+    t.bigint "case_ticket_id"
+    t.string "title", null: false
+    t.text "description"
+    t.integer "priority", default: 1, null: false
+    t.integer "estimated_minutes"
+    t.string "mode", default: "fixed", null: false
+    t.integer "every", default: 1, null: false
+    t.string "unit", default: "week", null: false
+    t.integer "weekdays", default: [], null: false, array: true
+    t.string "at_time"
+    t.string "time_zone"
+    t.date "starts_on", null: false
+    t.date "ends_on"
+    t.integer "max_count"
+    t.integer "generated_count", default: 0, null: false
+    t.integer "missed_count", default: 0, null: false
+    t.date "next_on"
+    t.date "last_generated_on"
+    t.string "status", default: "active", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_task_recurrences_on_account_id"
+    t.index ["assignee_id"], name: "index_task_recurrences_on_assignee_id"
+    t.index ["case_ticket_id"], name: "index_task_recurrences_on_case_ticket_id"
+    t.index ["contact_id"], name: "index_task_recurrences_on_contact_id"
+    t.index ["organization_id"], name: "index_task_recurrences_on_organization_id"
+    t.index ["status", "next_on"], name: "index_task_recurrences_on_status_and_next_on"
+    t.index ["user_id"], name: "index_task_recurrences_on_user_id"
+  end
+
   create_table "task_reports", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "case_task_id"
@@ -2364,6 +3460,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.bigint "case_time_entry_id"
     t.integer "minutes"
     t.boolean "progress", default: false, null: false
+    t.string "billing"
     t.index ["account_id", "closed_at"], name: "index_task_reports_on_account_id_and_closed_at"
     t.index ["account_id"], name: "index_task_reports_on_account_id"
     t.index ["case_meeting_id"], name: "index_task_reports_on_case_meeting_id"
@@ -2374,6 +3471,19 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["organization_id"], name: "index_task_reports_on_organization_id"
     t.index ["task_outcome_id"], name: "index_task_reports_on_task_outcome_id"
     t.index ["user_id"], name: "index_task_reports_on_user_id"
+  end
+
+  create_table "tax_rates", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.integer "kind", default: 0, null: false
+    t.decimal "percent", precision: 7, scale: 4, default: "0.0", null: false
+    t.boolean "exempt", default: false, null: false
+    t.boolean "is_default", default: false, null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_tax_rates_on_account_id"
   end
 
   create_table "team_members", force: :cascade do |t|
@@ -2447,6 +3557,18 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.index ["user_id"], name: "index_tracking_assistant_sessions_on_user_id"
   end
 
+  create_table "tracking_campaign_clicks", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "tracking_campaign_id", null: false
+    t.bigint "contact_tracking_id", null: false
+    t.bigint "contact_id", null: false
+    t.string "url", limit: 2000, null: false
+    t.datetime "created_at", null: false
+    t.index ["account_id"], name: "index_tracking_campaign_clicks_on_account_id"
+    t.index ["tracking_campaign_id", "contact_id"], name: "index_campaign_clicks_on_campaign_and_contact"
+    t.index ["tracking_campaign_id"], name: "index_tracking_campaign_clicks_on_tracking_campaign_id"
+  end
+
   create_table "tracking_campaign_entries", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "tracking_campaign_id", null: false
@@ -2502,11 +3624,16 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.boolean "retry_not_now", default: true, null: false
     t.bigint "event_id"
     t.string "event_status"
+    t.string "engine", default: "1", null: false
+    t.jsonb "brief", default: {}, null: false
+    t.jsonb "touches", default: {}, null: false
+    t.bigint "test_of_id"
     t.index ["account_id", "purpose"], name: "index_tracking_campaigns_on_account_id_and_purpose"
     t.index ["account_id", "status"], name: "index_tracking_campaigns_on_account_id_and_status"
     t.index ["account_id"], name: "index_tracking_campaigns_on_account_id"
     t.index ["event_id"], name: "index_tracking_campaigns_on_event_id"
     t.index ["inbox_id"], name: "index_tracking_campaigns_on_inbox_id"
+    t.index ["test_of_id"], name: "index_tracking_campaigns_on_test_of_id"
     t.index ["tracking_template_id"], name: "index_tracking_campaigns_on_tracking_template_id"
     t.index ["user_id"], name: "index_tracking_campaigns_on_user_id"
   end
@@ -2584,9 +3711,18 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     t.text "email_signature"
     t.string "customer_display_name"
     t.jsonb "resources", default: {}, null: false
+    t.string "engine", default: "1", null: false
+    t.jsonb "motor2", default: {}, null: false
+    t.boolean "testing", default: false, null: false
+    t.string "agent_function"
+    t.boolean "attending", default: false, null: false
+    t.bigint "attend_inbox_ids", default: [], null: false, array: true
+    t.boolean "campaign_owned", default: false, null: false
+    t.index ["account_id", "campaign_owned"], name: "index_tracking_templates_on_account_id_and_campaign_owned"
     t.index ["account_id", "name"], name: "index_tracking_templates_on_account_id_and_name", unique: true
     t.index ["account_id"], name: "index_tracking_templates_on_account_id"
     t.index ["archived_at"], name: "index_tracking_templates_on_archived_at"
+    t.index ["attend_inbox_ids"], name: "index_tracking_templates_on_attend_inbox_ids", using: :gin
     t.index ["inbox_id"], name: "index_tracking_templates_on_inbox_id"
     t.index ["kbase_hook_id"], name: "index_tracking_templates_on_kbase_hook_id"
     t.index ["published_prompt_id"], name: "index_tracking_templates_on_published_prompt_id"
@@ -2733,8 +3869,21 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
   add_foreign_key "account_users", "contacts", column: "agent_contact_id"
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "agent_test_batches", "accounts"
+  add_foreign_key "agent_test_batches", "tracking_templates"
+  add_foreign_key "agent_test_batches", "users", column: "created_by_id"
+  add_foreign_key "agent_test_cases", "accounts"
+  add_foreign_key "agent_test_cases", "agent_test_batches"
+  add_foreign_key "agent_test_logs", "accounts"
+  add_foreign_key "agent_test_logs", "tracking_templates"
+  add_foreign_key "agent_test_logs", "users"
+  add_foreign_key "agent_test_runs", "accounts"
+  add_foreign_key "agent_test_runs", "agent_test_batches"
+  add_foreign_key "agent_test_runs", "tracking_templates"
+  add_foreign_key "agent_test_runs", "users", column: "created_by_id"
   add_foreign_key "ai_agent_attachments", "accounts"
   add_foreign_key "ai_agent_attachments", "tracking_templates"
+  add_foreign_key "ai_agent_attachments", "tracking_campaigns", on_delete: :cascade
   add_foreign_key "ai_follow_up_presets", "accounts"
   add_foreign_key "ai_follow_up_presets", "users", column: "created_by_id", on_delete: :nullify
   add_foreign_key "ai_follow_ups", "accounts"
@@ -2746,8 +3895,14 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
   add_foreign_key "assistant_guide_gaps", "users", on_delete: :nullify
   add_foreign_key "assistant_threads", "accounts", on_delete: :cascade
   add_foreign_key "assistant_threads", "users", on_delete: :cascade
-  add_foreign_key "canned_response_categories", "accounts", on_delete: :cascade
-  add_foreign_key "canned_responses", "canned_response_categories", column: "category_id", on_delete: :nullify
+  add_foreign_key "canned_response_audits", "accounts"
+  add_foreign_key "canned_response_findings", "accounts"
+  add_foreign_key "canned_response_findings", "canned_responses", column: "other_canned_response_id", on_delete: :cascade
+  add_foreign_key "canned_response_findings", "canned_responses", on_delete: :cascade
+  add_foreign_key "canned_response_fixes", "accounts"
+  add_foreign_key "canned_response_fixes", "canned_response_findings", column: "finding_id", on_delete: :nullify
+  add_foreign_key "canned_response_fixes", "canned_responses", on_delete: :nullify
+  add_foreign_key "canned_response_fixes", "users", on_delete: :nullify
   add_foreign_key "case_ai_configs", "accounts"
   add_foreign_key "case_categories", "case_types"
   add_foreign_key "case_events", "case_tasks", on_delete: :nullify
@@ -2762,6 +3917,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
   add_foreign_key "case_meetings", "case_tickets"
   add_foreign_key "case_meetings", "contacts", on_delete: :cascade
   add_foreign_key "case_meetings", "organizations", on_delete: :nullify
+  add_foreign_key "case_meetings", "task_recurrences", on_delete: :nullify
   add_foreign_key "case_meetings", "users", column: "cancelled_by_id", on_delete: :nullify
   add_foreign_key "case_meetings", "users", column: "held_by_id", on_delete: :nullify
   add_foreign_key "case_meetings", "users", column: "organizer_id", on_delete: :nullify
@@ -2782,6 +3938,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
   add_foreign_key "case_tasks", "case_type_columns", on_delete: :nullify
   add_foreign_key "case_tasks", "contacts", on_delete: :cascade
   add_foreign_key "case_tasks", "organizations", on_delete: :nullify
+  add_foreign_key "case_tasks", "task_recurrences", on_delete: :nullify
   add_foreign_key "case_tasks", "users", column: "assignee_id", on_delete: :nullify
   add_foreign_key "case_tasks", "users", column: "completed_by_id", on_delete: :nullify
   add_foreign_key "case_tasks", "users", column: "requester_id", on_delete: :nullify
@@ -2816,7 +3973,16 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
   add_foreign_key "case_work_order_items", "accounts"
   add_foreign_key "case_work_order_items", "case_tickets", on_delete: :cascade
   add_foreign_key "case_work_order_items", "catalog_items", on_delete: :nullify
+  add_foreign_key "catalog_categories", "accounts"
+  add_foreign_key "catalog_categories", "catalog_categories", column: "parent_id"
   add_foreign_key "catalog_items", "accounts"
+  add_foreign_key "catalog_items", "catalog_categories"
+  add_foreign_key "catalog_items", "catalog_units"
+  add_foreign_key "catalog_items", "tax_rates"
+  add_foreign_key "catalog_units", "accounts"
+  add_foreign_key "client_obligations", "accounts", on_delete: :cascade
+  add_foreign_key "client_obligations", "obligation_assignments", on_delete: :cascade
+  add_foreign_key "client_payments", "accounts", on_delete: :cascade
   add_foreign_key "client_portal_links", "accounts", on_delete: :cascade
   add_foreign_key "client_portal_links", "contacts", on_delete: :cascade
   add_foreign_key "client_portal_links", "organizations", on_delete: :cascade
@@ -2827,6 +3993,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
   add_foreign_key "command_sessions", "users", on_delete: :cascade
   add_foreign_key "contact_trackings", "accounts"
   add_foreign_key "contact_trackings", "contacts"
+  add_foreign_key "contact_trackings", "contracts", on_delete: :nullify
   add_foreign_key "contact_trackings", "conversations"
   add_foreign_key "contact_trackings", "inboxes"
   add_foreign_key "contact_trackings", "tracking_campaigns"
@@ -2842,9 +4009,95 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
   add_foreign_key "contracts", "users", column: "assignee_id", on_delete: :nullify
   add_foreign_key "conversations", "kanban_processes"
   add_foreign_key "conversations", "kanban_type_processes"
+  add_foreign_key "crm_article_components", "accounts"
+  add_foreign_key "crm_article_components", "crm_articles", column: "article_id", on_delete: :cascade
+  add_foreign_key "crm_article_components", "crm_articles", column: "component_id"
+  add_foreign_key "crm_article_lines", "accounts"
+  add_foreign_key "crm_article_lines", "crm_lookups", column: "group_id", on_delete: :nullify
+  add_foreign_key "crm_article_prices", "accounts"
+  add_foreign_key "crm_article_prices", "crm_articles", column: "article_id", on_delete: :cascade
+  add_foreign_key "crm_article_prices", "crm_currencies", column: "currency_id", on_delete: :nullify
+  add_foreign_key "crm_article_prices", "crm_lookups", column: "price_list_id", on_delete: :cascade
+  add_foreign_key "crm_article_taxes", "accounts"
+  add_foreign_key "crm_article_taxes", "crm_articles", column: "article_id", on_delete: :cascade
+  add_foreign_key "crm_article_taxes", "crm_taxes", column: "tax_id", on_delete: :cascade
+  add_foreign_key "crm_articles", "accounts"
+  add_foreign_key "crm_articles", "crm_article_lines", column: "line_id", on_delete: :nullify
+  add_foreign_key "crm_articles", "crm_units", column: "unit_id", on_delete: :nullify
+  add_foreign_key "crm_articles", "users", column: "created_by_id", on_delete: :nullify
+  add_foreign_key "crm_articles", "users", column: "updated_by_id", on_delete: :nullify
+  add_foreign_key "crm_cities", "accounts"
+  add_foreign_key "crm_cities", "crm_states", column: "state_id", on_delete: :cascade
+  add_foreign_key "crm_countries", "accounts"
+  add_foreign_key "crm_currencies", "accounts"
+  add_foreign_key "crm_lookups", "accounts"
+  add_foreign_key "crm_organization_addresses", "accounts"
+  add_foreign_key "crm_organization_addresses", "crm_cities", column: "city_id", on_delete: :nullify
+  add_foreign_key "crm_organization_addresses", "crm_organizations", column: "organization_id", on_delete: :cascade
+  add_foreign_key "crm_organization_contacts", "accounts"
+  add_foreign_key "crm_organization_contacts", "contacts", on_delete: :cascade
+  add_foreign_key "crm_organization_contacts", "crm_organizations", column: "organization_id", on_delete: :cascade
+  add_foreign_key "crm_organizations", "accounts"
+  add_foreign_key "crm_organizations", "crm_currencies", column: "currency_id", on_delete: :nullify
+  add_foreign_key "crm_organizations", "crm_lookups", column: "collector_id", on_delete: :nullify
+  add_foreign_key "crm_organizations", "crm_lookups", column: "customer_type_id", on_delete: :nullify
+  add_foreign_key "crm_organizations", "crm_lookups", column: "industry_id", on_delete: :nullify
+  add_foreign_key "crm_organizations", "crm_lookups", column: "origin_id", on_delete: :nullify
+  add_foreign_key "crm_organizations", "crm_lookups", column: "rating_id", on_delete: :nullify
+  add_foreign_key "crm_organizations", "crm_lookups", column: "zone_id", on_delete: :nullify
+  add_foreign_key "crm_organizations", "crm_payment_terms", column: "payment_term_id", on_delete: :nullify
+  add_foreign_key "crm_organizations", "crm_sellers", column: "seller_id", on_delete: :nullify
+  add_foreign_key "crm_organizations", "users", column: "created_by_id", on_delete: :nullify
+  add_foreign_key "crm_organizations", "users", column: "updated_by_id", on_delete: :nullify
+  add_foreign_key "crm_payment_term_installments", "accounts"
+  add_foreign_key "crm_payment_term_installments", "crm_payment_terms", column: "payment_term_id", on_delete: :cascade
+  add_foreign_key "crm_payment_terms", "accounts"
+  add_foreign_key "crm_quote_item_taxes", "accounts"
+  add_foreign_key "crm_quote_item_taxes", "crm_quote_items", column: "item_id", on_delete: :cascade
+  add_foreign_key "crm_quote_item_taxes", "crm_taxes", column: "tax_id", on_delete: :nullify
+  add_foreign_key "crm_quote_items", "accounts"
+  add_foreign_key "crm_quote_items", "crm_articles", column: "article_id", on_delete: :nullify
+  add_foreign_key "crm_quote_items", "crm_lookups", column: "price_list_id", on_delete: :nullify
+  add_foreign_key "crm_quote_items", "crm_quote_items", column: "parent_item_id", on_delete: :cascade
+  add_foreign_key "crm_quote_items", "crm_quotes", column: "quote_id", on_delete: :cascade
+  add_foreign_key "crm_quote_series", "accounts"
+  add_foreign_key "crm_quote_series", "users", on_delete: :cascade
+  add_foreign_key "crm_quote_taxes", "accounts"
+  add_foreign_key "crm_quote_taxes", "crm_quotes", column: "quote_id", on_delete: :cascade
+  add_foreign_key "crm_quote_taxes", "crm_taxes", column: "tax_id", on_delete: :nullify
+  add_foreign_key "crm_quotes", "accounts"
+  add_foreign_key "crm_quotes", "contacts", on_delete: :nullify
+  add_foreign_key "crm_quotes", "crm_currencies", column: "currency_id", on_delete: :nullify
+  add_foreign_key "crm_quotes", "crm_organization_addresses", column: "shipping_address_id", on_delete: :nullify
+  add_foreign_key "crm_quotes", "crm_organizations", column: "organization_id"
+  add_foreign_key "crm_quotes", "crm_payment_terms", column: "payment_term_id", on_delete: :nullify
+  add_foreign_key "crm_quotes", "crm_sellers", column: "seller_id", on_delete: :nullify
+  add_foreign_key "crm_quotes", "users", column: "created_by_id", on_delete: :nullify
+  add_foreign_key "crm_quotes", "users", column: "status_changed_by_id", on_delete: :nullify
+  add_foreign_key "crm_quotes", "users", column: "updated_by_id", on_delete: :nullify
+  add_foreign_key "crm_sellers", "accounts"
+  add_foreign_key "crm_sellers", "users", on_delete: :nullify
+  add_foreign_key "crm_settings", "accounts"
+  add_foreign_key "crm_states", "accounts"
+  add_foreign_key "crm_states", "crm_countries", column: "country_id", on_delete: :cascade
+  add_foreign_key "crm_taxes", "accounts"
+  add_foreign_key "crm_units", "accounts"
   add_foreign_key "customer_assets", "accounts"
   add_foreign_key "customer_assets", "contacts", on_delete: :cascade
+  add_foreign_key "customer_assets", "equipment_types", on_delete: :nullify
   add_foreign_key "customer_assets", "organizations", on_delete: :nullify
+  add_foreign_key "demo_imports", "accounts", on_delete: :cascade
+  add_foreign_key "demo_imports", "users", on_delete: :nullify
+  add_foreign_key "document_requests", "accounts", on_delete: :cascade
+  add_foreign_key "equipment_readings", "accounts", on_delete: :cascade
+  add_foreign_key "equipment_readings", "case_tickets", on_delete: :nullify
+  add_foreign_key "equipment_readings", "customer_assets", on_delete: :cascade
+  add_foreign_key "equipment_readings", "users", on_delete: :nullify
+  add_foreign_key "equipment_receptions", "accounts", on_delete: :cascade
+  add_foreign_key "equipment_receptions", "case_tickets", on_delete: :cascade
+  add_foreign_key "equipment_receptions", "customer_assets", on_delete: :nullify
+  add_foreign_key "equipment_receptions", "users", on_delete: :nullify
+  add_foreign_key "equipment_types", "accounts", on_delete: :cascade
   add_foreign_key "event_attendees", "accounts"
   add_foreign_key "event_attendees", "contacts", on_delete: :cascade
   add_foreign_key "event_attendees", "events", on_delete: :cascade
@@ -2868,23 +4121,46 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
   add_foreign_key "maintenance_plans", "customer_assets", on_delete: :nullify
   add_foreign_key "maintenance_plans", "organizations", on_delete: :nullify
   add_foreign_key "maintenance_plans", "users", column: "assignee_id", on_delete: :nullify
+  add_foreign_key "motor2_reports", "accounts"
+  add_foreign_key "motor2_reports", "tracking_templates"
+  add_foreign_key "motor2_reports", "users"
+  add_foreign_key "motor2_tests", "accounts"
+  add_foreign_key "motor2_tests", "tracking_templates"
+  add_foreign_key "motor2_versions", "accounts"
+  add_foreign_key "motor2_versions", "tracking_templates"
+  add_foreign_key "motor2_versions", "users"
+  add_foreign_key "obligation_assignments", "accounts", on_delete: :cascade
+  add_foreign_key "obligation_assignments", "obligation_types", on_delete: :cascade
+  add_foreign_key "obligation_types", "accounts", on_delete: :cascade
   add_foreign_key "organization_events", "organizations", on_delete: :cascade
   add_foreign_key "organization_events", "users", on_delete: :nullify
   add_foreign_key "organizations", "accounts"
   add_foreign_key "organizations", "users", column: "owner_id", on_delete: :nullify
+  add_foreign_key "part_orders", "accounts", on_delete: :cascade
+  add_foreign_key "part_orders", "case_tickets", on_delete: :cascade
+  add_foreign_key "part_orders", "catalog_items", on_delete: :nullify
+  add_foreign_key "part_orders", "users", on_delete: :nullify
+  add_foreign_key "payment_claims", "accounts"
+  add_foreign_key "payment_claims", "receivable_customers", on_delete: :cascade
+  add_foreign_key "payment_promises", "accounts"
+  add_foreign_key "payment_promises", "receivable_customers", on_delete: :cascade
   add_foreign_key "published_prompt_files", "published_prompts", on_delete: :cascade
   add_foreign_key "published_prompts", "accounts"
   add_foreign_key "published_prompts", "tracking_templates", on_delete: :nullify
   add_foreign_key "published_prompts", "users", on_delete: :nullify
+  add_foreign_key "quote_formats", "accounts"
   add_foreign_key "quote_items", "accounts"
   add_foreign_key "quote_items", "catalog_items", on_delete: :nullify
   add_foreign_key "quote_items", "quotes", on_delete: :cascade
+  add_foreign_key "quote_milestones", "accounts", on_delete: :cascade
+  add_foreign_key "quote_milestones", "quotes", on_delete: :cascade
   add_foreign_key "quotes", "accounts"
   add_foreign_key "quotes", "case_outcome_reasons", column: "outcome_reason_id", on_delete: :nullify
   add_foreign_key "quotes", "case_tickets", column: "opportunity_id", on_delete: :nullify
   add_foreign_key "quotes", "case_tickets", column: "origin_ticket_id", on_delete: :nullify
   add_foreign_key "quotes", "contacts"
   add_foreign_key "quotes", "organizations", on_delete: :nullify
+  add_foreign_key "quotes", "quote_formats", on_delete: :nullify
   add_foreign_key "quotes", "quotes", column: "parent_quote_id", on_delete: :nullify
   add_foreign_key "quotes", "users", column: "assignee_id", on_delete: :nullify
   add_foreign_key "ready_agent_sessions", "accounts"
@@ -2894,6 +4170,12 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
   add_foreign_key "ready_agent_sessions", "ready_agents"
   add_foreign_key "ready_agents", "accounts"
   add_foreign_key "ready_agents", "users", column: "created_by_id"
+  add_foreign_key "receivable_customers", "accounts"
+  add_foreign_key "receivable_events", "accounts"
+  add_foreign_key "receivable_events", "receivables", on_delete: :cascade
+  add_foreign_key "receivable_imports", "accounts"
+  add_foreign_key "receivables", "accounts"
+  add_foreign_key "receivables", "receivable_customers", on_delete: :cascade
   add_foreign_key "sales_budget_lines", "accounts", on_delete: :cascade
   add_foreign_key "sales_budget_lines", "catalog_items", on_delete: :cascade
   add_foreign_key "sales_budget_lines", "contacts", on_delete: :cascade
@@ -2904,6 +4186,12 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
   add_foreign_key "scheduled_messages", "conversations"
   add_foreign_key "scheduled_messages", "users", on_delete: :cascade
   add_foreign_key "task_outcomes", "accounts"
+  add_foreign_key "task_recurrences", "accounts"
+  add_foreign_key "task_recurrences", "case_tickets", on_delete: :cascade
+  add_foreign_key "task_recurrences", "contacts", on_delete: :nullify
+  add_foreign_key "task_recurrences", "organizations", on_delete: :nullify
+  add_foreign_key "task_recurrences", "users"
+  add_foreign_key "task_recurrences", "users", column: "assignee_id", on_delete: :nullify
   add_foreign_key "task_reports", "accounts"
   add_foreign_key "task_reports", "case_meetings", on_delete: :nullify
   add_foreign_key "task_reports", "case_tasks", on_delete: :nullify
@@ -2913,6 +4201,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
   add_foreign_key "task_reports", "organizations", on_delete: :nullify
   add_foreign_key "task_reports", "task_outcomes", on_delete: :nullify
   add_foreign_key "task_reports", "users", on_delete: :nullify
+  add_foreign_key "tax_rates", "accounts"
   add_foreign_key "tracking_agent_briefs", "accounts"
   add_foreign_key "tracking_agent_briefs", "tracking_assistant_sessions", on_delete: :nullify
   add_foreign_key "tracking_agent_briefs", "tracking_templates", on_delete: :nullify
@@ -2926,9 +4215,15 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
   add_foreign_key "tracking_campaign_entries", "contacts", on_delete: :cascade
   add_foreign_key "tracking_campaign_entries", "conversations", on_delete: :nullify
   add_foreign_key "tracking_campaign_entries", "tracking_campaigns", on_delete: :cascade
+  add_foreign_key "email_suppressions", "accounts"
+  add_foreign_key "prospect_lists", "accounts"
+  add_foreign_key "prospect_lists", "tracking_campaigns", on_delete: :nullify
+  add_foreign_key "tracking_campaign_clicks", "accounts"
+  add_foreign_key "tracking_campaign_clicks", "tracking_campaigns", on_delete: :cascade
   add_foreign_key "tracking_campaigns", "accounts"
   add_foreign_key "tracking_campaigns", "events", on_delete: :nullify
   add_foreign_key "tracking_campaigns", "inboxes"
+  add_foreign_key "tracking_campaigns", "tracking_campaigns", column: "test_of_id", on_delete: :cascade
   add_foreign_key "tracking_campaigns", "tracking_templates"
   add_foreign_key "tracking_campaigns", "users", on_delete: :nullify
   add_foreign_key "tracking_deliveries", "accounts", on_delete: :cascade
@@ -2975,4 +4270,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_11_11_160000) do
     "NEW.display_id := nextval('camp_dpid_seq_' || NEW.account_id);"
   end
 
+  add_foreign_key "case_meeting_participants", "accounts"
+  add_foreign_key "case_meeting_participants", "case_meetings", on_delete: :cascade
+  add_foreign_key "case_meeting_participants", "users", on_delete: :cascade
 end

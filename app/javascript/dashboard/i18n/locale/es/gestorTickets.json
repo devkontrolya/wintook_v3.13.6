@@ -167,6 +167,13 @@
     },
     "SERVICE_REPORT": "Ver reporte de servicio",
     "ARRIVAL": "Llegó",
+    "BILLING": {
+      "LABEL": "¿Cómo se cobra este tiempo?",
+      "INCLUDED": "Entra en la póliza",
+      "BILLABLE": "Cobrable",
+      "INTERNAL": "Interno",
+      "AUTO": "Si no eliges: entra en la póliza si el cliente tiene horas incluidas en un contrato; si no, cobrable (sin cliente, interno)."
+    },
     "MINUTES": {
       "LABEL": "Tiempo dedicado",
       "OPTIONAL": "(opcional)",
@@ -365,6 +372,12 @@
     }
   },
   "CASE_TICKETS": {
+    "CONFIRM_DELETE": {
+      "TITLE": "¿Borrar «{label}»?",
+      "MESSAGE": "Ya no se podrá elegir. Lo que ya lo tenía se queda sin él.",
+      "YES": "Sí, borrar",
+      "NO": "Cancelar"
+    },
     "ASSIGN_CLIENT": {
       "BUTTON": "Ligar a un cliente",
       "TITLE": "Ligar a un cliente · {folio}",
@@ -776,6 +789,11 @@
           "TASK": "No agendadas",
           "MEETING": "Agendadas"
         },
+        "AUDIENCE": {
+          "ANY": "Quién la hace: todas",
+          "OURS": "Las nuestras",
+          "CLIENT": "Del cliente"
+        },
         "DUE": {
           "ANY": "Cualquier fecha",
           "OVERDUE": "Vencidas",
@@ -827,7 +845,10 @@
         "ESTIMATE_LABEL": "Duración estimada",
         "ESTIMATE_NONE": "Sin estimar",
         "PLANNED_LABEL": "Programada para",
-        "PLANNED_AFTER_DUE": "Queda después del vencimiento: se entregará tarde."
+        "PLANNED_AFTER_DUE": "Queda después del vencimiento: se entregará tarde.",
+        "REPEATS": "Se repite",
+        "REPEATS_SAVED": "Listo: se repite {when}.",
+        "REPEATS_ERROR": "No se pudo programar la tarea."
       },
       "ADD_NOTE": "Agregar nota",
       "REFRESH": "Actualizar",
@@ -865,6 +886,35 @@
       "MILESTONE_LABEL": "Es un hito del proyecto",
       "MILESTONE_HINT": "Cuenta para el avance del proyecto.",
       "MY_DAY": {
+        "CLIENT": {
+          "TITLE": "Esperando al cliente ({n})",
+          "OVERDUE_BADGE": "{n} vencidas",
+          "DONE_BADGE": "{n} por revisar",
+          "HINT": "Lo que le toca al cliente en tus casos. No sale en tus tareas porque lo hace él en su portal: aquí lo sigues.",
+          "GROUPS": {
+            "overdue": "Vencidas ({n})",
+            "soon": "Vencen esta semana ({n})",
+            "done": "Ya las hizo: revisa ({n})",
+            "waiting": "En espera ({n})"
+          },
+          "DONE_BY": "La hizo {who} el {date}",
+          "THE_CLIENT": "el cliente",
+          "OVERDUE_DAYS": "Vencida hace {n} día(s)",
+          "DUE": "Para el {date}",
+          "IN_PROGRESS": "en proceso",
+          "REMIND": "Recordarle",
+          "REMINDED_SHORT": "Recordado",
+          "REMINDED": "Le mandamos el recordatorio con el enlace de su portal.",
+          "OPEN": "Abrir",
+          "REVIEW": "Revisar",
+          "MORE": "Y {n} más: ábrelas desde Tareas › Del cliente.",
+          "NOT_SENT": {
+            "no_conversation": "No tiene conversación: mándale el enlace de su portal por otro medio.",
+            "window_closed": "Pasaron 24 h desde su último mensaje: WhatsApp no deja escribirle libre. Mándale una plantilla o escríbele por otro medio.",
+            "no_owner": "El caso no tiene contacto ni organización: no hay portal al cual mandarlo.",
+            "error": "No se pudo mandar; intenta de nuevo."
+          }
+        },
         "DAY_OF": "Día de:",
         "DAY_OF_ME": "Mío",
         "VIEWING": "Estás viendo el día de {name}: solo para ver, su orden lo arma esa persona.",
@@ -1513,8 +1563,32 @@
       "SAVE_ERROR": "No se pudieron guardar los ajustes."
     },
     "PORTALS": {
-      "TITLE": "Portales del cliente",
-      "HELP": "Crea portales públicos (estilo osTicket) donde tus clientes abren y consultan casos sin iniciar sesión.",
+      "TITLE": "Portal de servicio",
+      "HELP": "La puerta pública: quien no está identificado abre una solicitud o consulta su caso con su folio, sin tener cuenta.",
+      "TABS": { "SERVICE": "Portal de servicio", "CLIENT": "Portal del cliente" },
+      "CLIENT": {
+        "HELP": "La «casa» de cada cliente: una sola liga donde ve sus casos y órdenes (con su etapa, visita y reporte), sus tareas y lo que tú decidas aquí. La liga de cada cliente se comparte desde su organización, su contacto o el caso.",
+        "ALWAYS": "Siempre ve",
+        "CASES": "Sus casos y órdenes:",
+        "CASES_HINT": "con su etapa, la visita y el reporte.",
+        "CLIENT_TASKS": "Las tareas que le tocan («Lo que necesitamos de ti»):",
+        "CLIENT_TASKS_HINT": "las que en el caso (Pendientes) tienen «¿Quién la hace?: El cliente». Las trabaja desde su portal: las empieza, comenta, sube archivos y las marca como hechas.",
+        "OUR_TASKS": "Lo que estamos haciendo:",
+        "OUR_TASKS_HINT": "tus tareas con «¿Quién la hace?: Nosotros, visible al cliente», para que vea el avance. Las internas nunca las ve.",
+        "OPTIONAL": "Además, si lo activas",
+        "QUOTES": "Sus cotizaciones",
+        "QUOTES_HINT": "Las abiertas y las de los últimos 30 días, para verlas, aceptarlas o rechazarlas.",
+        "EQUIPMENT": "Sus equipos con medidor",
+        "EQUIPMENT_HINT": "Para que anote los km u horas (sirve para los mantenimientos por uso).",
+        "REQUESTS": "Abrir solicitudes nuevas",
+        "REQUESTS_HINT": "Con los tipos de caso marcados como públicos (los mismos del Portal de servicio).",
+        "HELP_CENTER": "Centro de ayuda que se liga al final",
+        "NO_HELP_CENTER": "Ninguno",
+        "WHERE": "Las ligas sueltas que recibe (seguimiento de una orden, cotización, reporte) muestran «← Tu portal» cuando ya le compartiste su portal.",
+        "SAVE": "Guardar",
+        "SAVED": "Portal del cliente guardado",
+        "ERROR": "No se pudo guardar"
+      },
       "BACK": "Volver",
       "LOADING": "Cargando portales...",
       "EMPTY": "Aún no hay portales. Crea el primero para dar a tus clientes una página de soporte.",
@@ -2654,7 +2728,8 @@
         "CHILDREN": "Casos terminados",
         "MILESTONES": "Hitos hechos",
         "HOURS": "Horas reales / presupuesto",
-        "MANUAL_HINT": "Mientras el proyecto no tenga casos ni hitos, el avance se captura a mano."
+        "MANUAL_HINT": "Mientras el proyecto no tenga casos ni hitos, el avance se captura a mano.",
+        "ESTIMATED_HOURS": "Horas estimadas (sus casos)"
       },
       "FIELDS": {
         "START": "Inicio",
@@ -2753,6 +2828,7 @@
       }
     },
     "TASK_PRIORITY": {
+      "LOADING": "Cargando el puntaje...",
       "PAGE_TITLE": "Puntaje de tareas: cómo se ordena «Mi día»",
       "INTRO": "«Mi día» ordena las tareas pendientes de cada consultor por un puntaje: cada situación suma los puntos de abajo. Más puntos = más arriba. Un peso negativo resta; en 0 no cuenta.",
       "GROUPS": {
@@ -2928,7 +3004,22 @@
         "lost_sales": "Ventas que se escapan (sin oportunidad)",
         "upset": "Clientes molestos",
         "DISCLAIMER": "Lo escribió Dali sobre una muestra; revisa las conversaciones antes de actuar.",
-        "ERROR": "No se pudo analizar."
+        "ERROR": "No se pudo analizar.",
+        "PAGE_TITLE": "Análisis de conversaciones",
+        "PERIOD_LABEL": "Período",
+        "PERIODS": {
+          "7d": "Últimos 7 días",
+          "30d": "Últimos 30 días",
+          "month": "Este mes",
+          "last_month": "Mes pasado"
+        },
+        "RUN": "Analizar",
+        "RUN_AGAIN": "Analizar de nuevo",
+        "CHANGED": "Cambiaste el período o la muestra: vuelve a analizar.",
+        "NOT_YET": "Elige el período y pulsa «Analizar».",
+        "RUNNING": "Dali está leyendo las conversaciones… puede tardar hasta un minuto.",
+        "LINK": "Ver el análisis de conversaciones con Dali",
+        "LINK_HINT": "De qué hablan tus clientes, quejas que se repiten, ventas que se escapan y clientes molestos (Informes)."
       }
     },
     "ACTIVITY": {
@@ -3029,57 +3120,7 @@
     },
     "HOME": {
       "ONBOARDING": {
-        "BUTTON": "Primeros pasos {done}/{total}",
-        "TITLE": "Primeros pasos",
-        "PROGRESS": "Llevas {done} de {total}. Cada paso se marca solo cuando lo haces.",
-        "CLOSE": "Cerrar",
-        "DO_IT": "Hazlo",
-        "AGAIN": "Ir",
-        "HOW": "¿Cómo?",
-        "ALL_DONE": "¡Listo! Ya conoces lo básico. Si algo no sabes, pregúntale a Dali.",
-        "STEPS": {
-          "whatsapp": {
-            "TITLE": "Conecta tu WhatsApp",
-            "DESC": "Para recibir y contestar a tus clientes desde aquí.",
-            "HOW": "¿Cómo conecto mi WhatsApp?"
-          },
-          "team": {
-            "TITLE": "Invita a tu equipo",
-            "DESC": "Da de alta a tus compañeros y elige qué puede ver cada uno.",
-            "HOW": "¿Cómo invito a mi equipo y les doy permisos?"
-          },
-          "organization": {
-            "TITLE": "Da de alta tu primera organización",
-            "DESC": "La empresa cliente: ahí se juntan sus contactos, casos y tareas.",
-            "HOW": "¿Cómo doy de alta una organización?"
-          },
-          "contact": {
-            "TITLE": "Da de alta tu primer contacto",
-            "DESC": "La persona con la que hablas, ligada a su organización.",
-            "HOW": "¿Cómo doy de alta un contacto y lo ligo a su organización?"
-          },
-          "case": {
-            "TITLE": "Crea tu primer caso u oportunidad",
-            "DESC": "Una venta, un soporte o un servicio, con sus etapas.",
-            "HOW": "¿Cómo creo un caso?"
-          },
-          "meeting": {
-            "TITLE": "Agenda una tarea",
-            "DESC": "Una cita, llamada o visita con día y hora.",
-            "HOW": "¿Cómo agendo una tarea?"
-          },
-          "follow_up": {
-            "TITLE": "Delega un seguimiento a la IA",
-            "DESC": "Que el agente le escriba al cliente hasta lograr lo que quieres.",
-            "HOW": "¿Cómo delego un seguimiento?"
-          },
-          "dali": {
-            "TITLE": "Pregúntale algo a Dali",
-            "DESC": "Tu asistente: busca, propone y te explica cómo usar todo.",
-            "HOW": "¿Qué puedes hacer por mí?",
-            "QUESTION": "¿Qué puedes hacer por mí?"
-          }
-        }
+        "BUTTON": "Mi capacitación {done}/{total}"
       },
       "GREETING": {
         "MORNING": "Buenos días, {name}",
@@ -3122,7 +3163,7 @@
     },
     "BACK_TO": {
       "METRICS": "Volver a métricas",
-      "DISPATCH": "Volver a Despacho",
+      "DISPATCH": "Volver a Agendar rutas",
       "QUOTE": "Volver a la cotización",
       "CASE": "Volver al caso",
       "CONVERSATION": "Volver a la conversación",
@@ -3132,7 +3173,255 @@
       "LIST": "Volver a la lista"
     }
   },
+  "QUOTE_FORMATS": {
+    "TITLE": "Formatos de cotización",
+    "DESCRIPTION": "Cómo se ve la cotización en la liga del cliente y en el PDF. Puedes tener varios y escoger uno en cada cotización.",
+    "DEFAULT": "por omisión",
+    "NEW": "Nuevo",
+    "NEW_NAME": "Formato {n}",
+    "DUPLICATE": "Duplicar",
+    "DUPLICATE_NAME": "Nombre del formato nuevo (copia de este, con todo lo que ves en pantalla):",
+    "DUPLICATE_DEFAULT": "{name} (copia)",
+    "DUPLICATE_HINT": "Crea un formato nuevo a partir de este: diseño, textos, columnas y logo",
+    "DUPLICATED": "Formato duplicado",
+    "NAME": "Nombre del formato",
+    "IS_DEFAULT": "Es el formato por omisión (Dali y los agentes también lo usan)",
+    "USED_BY": "Lo usan {count} cotizaciones.",
+    "SAVE": "Guardar formato",
+    "SAVED": "Guardado",
+    "DELETED": "Formato borrado",
+    "ERROR": "No se pudo guardar",
+    "UNSAVED": "Cambios sin guardar",
+    "DISCARD": "Hay cambios sin guardar. ¿Descartarlos?",
+    "DELETE_CONFIRM": "¿Borrar el formato «{name}»? Sus cotizaciones usarán el de por omisión.",
+    "UPLOAD": "Subir",
+    "REMOVE": "Quitar",
+    "UP": "Subir",
+    "DOWN": "Bajar",
+    "OPTIONS": "opciones",
+    "CLOSE": "cerrar",
+    "PREVIEW": "Vista previa",
+    "PREVIEW_HINT": "Con tu cotización más reciente (o una de ejemplo)",
+    "UPDATING": "Actualizando…",
+    "NO_PDF": "Este servidor todavía no genera PDF: el cliente usará «Imprimir». Hay que instalar wkhtmltopdf.",
+    "VARIABLES": "Puedes usar: {list}",
+    "ALIGN": {
+      "TITLE": "Alineación",
+      "left": "A la izquierda",
+      "center": "Al centro",
+      "right": "A la derecha",
+      "justify": "Justificado"
+    },
+    "BRAND": {
+      "TITLE": "Marca",
+      "COLOR": "Color principal",
+      "FONT": "Tipografía",
+      "PAPER": "Hoja",
+      "LETTER": "Carta",
+      "A4": "A4",
+      "LOGO_POSITION": "Logo",
+      "LOGO_SIZE": "Tamaño del logo",
+      "POSITIONS": {
+        "left": "A la izquierda",
+        "center": "Al centro",
+        "right": "A la derecha"
+      },
+      "SIZES": {
+        "small": "Chico",
+        "medium": "Mediano",
+        "large": "Grande",
+        "third": "Un tercio del ancho",
+        "half": "La mitad del ancho",
+        "two_thirds": "Dos tercios del ancho",
+        "full": "Todo el ancho (banda)"
+      },
+      "FORMAT_LOGO": "Logo de este formato (opcional)",
+      "FORMAT_LOGO_HINT": "Si no subes uno, usa el logo de la empresa. PNG, JPG o WEBP de hasta 2 MB.",
+      "BY_HEIGHT": "Por alto",
+      "BY_WIDTH": "Por ancho de la hoja",
+      "LOGO_SIZES_HINT": "Por ancho, el logo crece en proporción (no se deforma) y sin pasar de un tope de alto. Para todo el ancho sube una banda horizontal de al menos 2000 px (por ejemplo 2400 × 400).",
+      "LOGO_SMALL": "Tu imagen mide {width} × {height} px: a este tamaño se verá borrosa al imprimir. Se recomiendan al menos {min} px de ancho.",
+      "LOGO_NOT_WIDE": "Tu imagen mide {width} × {height} px: es poco horizontal y no llenará todo el ancho (se queda en el tope de alto). Para una banda usa una imagen como de 2400 × 400 px."
+    },
+    "BLOCKS": {
+      "TITLE": "Bloques",
+      "HINT": "Prende los que quieres ver y acomódalos con las flechas. Clic en el nombre para sus opciones.",
+      "header": {
+        "TITLE": "Encabezado",
+        "HINT": "Logo, datos de la empresa, folio, fecha, vigencia y vendedor. Marca qué datos de la empresa se ven.",
+        "OVERRIDE": "Cambiar datos solo en este formato (vacío = los de la empresa)",
+        "SHOW_NAME": "Mostrar el nombre de la empresa (quítalo si tu logo o banda ya lo trae)",
+        "SELLER": "Vendedor (junto al folio)",
+        "SELLER_HINT": "El teléfono es el que tiene el usuario en Ajustes › Agentes."
+      },
+      "client": {
+        "TITLE": "Cliente",
+        "HINT": "Qué datos del cliente se ven."
+      },
+      "intro": {
+        "TITLE": "Texto de entrada",
+        "HINT": "Un párrafo antes de las partidas.",
+        "PLACEHOLDER": "Estimado {{cliente}}, le presentamos nuestra propuesta…"
+      },
+      "items": {
+        "TITLE": "Partidas",
+        "HINT": "Prende las columnas que quieres ver, cámbiales el nombre si quieres (vacío = el de siempre) y ordénalas con las flechas (de arriba abajo = de izquierda a derecha). Si le pones nombre a Precio, se usa aunque cambies «precios con IVA».",
+        "PRICES_WITH_TAX": "Mostrar precios con IVA incluido",
+        "CUSTOM_TITLE": "Columnas calculadas",
+        "CUSTOM_HINT": "Una columna con tu propia fórmula por partida, por ejemplo «cantidad * precio». Solo se muestra: no cambia el subtotal, el IVA ni el total.",
+        "CUSTOM_LABEL": "Encabezado",
+        "CUSTOM_FORMULA": "Fórmula, p. ej. cantidad * precio",
+        "CUSTOM_ADD": "Columna calculada",
+        "SHOW_COLUMN": "Mostrar esta columna",
+        "IMAGE_NO_TITLE": "Foto (sin título)",
+        "CUSTOM_REMOVE": "Quitar columna",
+        "DECIMALS": "Decimales",
+        "DECIMALS_N": "{n} dec.",
+        "FORMATS": {
+          "money": "Moneda",
+          "number": "Número",
+          "percent": "Porcentaje"
+        },
+        "PRESETS_TITLE": "Ejemplos:",
+        "PRESETS": {
+          "discounted_price": "Precio con descuento",
+          "saving": "Ahorro",
+          "price_with_tax": "Precio con IVA",
+          "line_tax": "IVA de la partida"
+        },
+        "CUSTOM_VARIABLES": "Variables: {variables} (precio sin IVA; descuento e iva en %, 16 = 16 %; importe = cantidad × precio; subtotal = con descuento; total = con descuento e IVA; costo es el del catálogo y lo vería el cliente). Operaciones: + - * / ( ) > < = <>. Funciones: {functions}; si(condición, sí, no)."
+      },
+      "totals": {
+        "LABELS_TITLE": "Nombres de los renglones",
+        "LABELS_HINT": "Escribe otro nombre o déjalo vacío para usar el de siempre (en gris). Con el IVA o las retenciones desglosados, esos renglones llevan su tasa («IVA 16 %»).",
+        "TITLE": "Totales",
+        "HINT": "Subtotal, descuento, impuestos, retenciones y total.",
+        "tax_breakdown": "IVA desglosado por tasa",
+        "withholdings": "Retenciones una por una",
+        "amount_in_words": "Total con letra"
+      },
+      "terms": {
+        "TITLE": "Condiciones",
+        "HINT": "Las de por omisión de este formato; si la cotización trae las suyas, salen esas.",
+        "PLACEHOLDER": "Forma de pago, tiempo de entrega, garantía…"
+      },
+      "bank": {
+        "TITLE": "Datos para pago",
+        "HINT": "Banco, cuenta, CLABE…",
+        "PLACEHOLDER": "Banco: …\nCuenta: …\nCLABE: …"
+      },
+      "signatures": {
+        "TITLE": "Firmas",
+        "HINT": "Línea de firma del vendedor y de aceptación del cliente (con su firma si la aceptó en línea).",
+        "seller": "Firma del vendedor",
+        "client": "Firma de aceptación del cliente"
+      },
+      "footer": {
+        "TITLE": "Pie de página",
+        "HINT": "Texto al final del documento.",
+        "PLACEHOLDER": "Gracias por su preferencia · www.tuempresa.com"
+      }
+    },
+    "COMPANY": {
+      "TITLE": "Datos de la empresa",
+      "HINT": "Se usan en todos los formatos (cada formato puede cambiarlos).",
+      "legal_name": "Razón social",
+      "tax_id": "RFC",
+      "address": "Dirección",
+      "phone": "Teléfono",
+      "email": "Correo",
+      "website": "Sitio web",
+      "LOGO": "Logo de la empresa",
+      "SAVE": "Guardar datos de la empresa"
+    },
+    "SELLER": {
+      "name": "Nombre",
+      "phone": "Teléfono",
+      "email": "Correo"
+    },
+    "CLIENT": {
+      "name": "Nombre",
+      "organization": "Empresa",
+      "tax_id": "RFC",
+      "email": "Correo",
+      "phone": "Teléfono"
+    },
+    "COLUMNS": {
+      "sku": "Clave",
+      "description": "Concepto",
+      "quantity": "Cantidad",
+      "price": "Precio",
+      "total": "Total",
+      "image": "Foto del producto",
+      "category": "Categoría",
+      "unit": "Unidad",
+      "amount": "Importe (cantidad × precio)",
+      "discount": "Descuento",
+      "tax": "IVA"
+    }
+  },
   "CATALOG": {
+    "TABS": {
+      "ITEMS": "Productos",
+      "PARAMETERS": "Parámetros"
+    },
+    "PARAMS": {
+      "HINT": "Las listas que se eligen al dar de alta un producto. Lo que está en uso no se borra: se desactiva y ya no se ofrece.",
+      "ADD": "Agregar",
+      "SAVE": "Guardar",
+      "CANCEL": "Cancelar",
+      "EDIT": "Editar",
+      "DELETE": "Borrar",
+      "DEACTIVATE": "Desactivar",
+      "ACTIVATE": "Activar",
+      "INACTIVE": "Inactiva",
+      "ITEMS": "Sin productos | 1 producto | {count} productos",
+      "IN_USE": "En uso: desactívalo en lugar de borrarlo",
+      "ERROR": "No se pudo guardar",
+      "DELETE_CONFIRM": "¿Borrar «{name}»?",
+      "CATEGORIES": {
+        "TITLE": "Categorías",
+        "HINT": "Con subcategorías de un nivel (Refacciones › Frenos). Al cambiar el nombre, los productos se actualizan solos.",
+        "NAME": "Nombre de la categoría",
+        "ADD_CHILD": "Subcategoría",
+        "CHILD_NAME": "Nombre de la subcategoría",
+        "EMPTY": "Todavía no hay categorías."
+      },
+      "TAXES": {
+        "TITLE": "Impuestos",
+        "HINT": "El marcado es el de por omisión: lo usan los productos sin impuesto propio y las partidas que no son del catálogo.",
+        "NAME": "Nombre",
+        "PERCENT": "%",
+        "EXEMPT": "Exento",
+        "DEFAULT": "Por omisión",
+        "MAKE_DEFAULT": "Marcar como el de por omisión"
+      },
+      "WITHHOLDINGS": {
+        "TITLE": "Retenciones",
+        "HINT": "Ret. IVA, Ret. ISR… Cada producto lleva las suyas; la cotización las resta del total solo si el cliente es persona moral (RFC de 12)."
+      },
+      "UNITS": {
+        "TITLE": "Unidades de medida",
+        "HINT": "La abreviatura es la que sale en cotizaciones y órdenes. La clave SAT es opcional (para facturar).",
+        "NAME": "Nombre",
+        "ABBREVIATION": "Abreviatura",
+        "SAT_CODE": "Clave SAT"
+      }
+    },
+    "FORM_EXTRA": {
+      "CATEGORY_NONE": "Sin categoría",
+      "UNIT_NONE": "Sin unidad",
+      "TAX": "Impuesto",
+      "TAX_DEFAULT": "Por omisión ({name})",
+      "PRICE_INCLUDES_TAX": "El precio ya incluye el impuesto",
+      "PRICE_INCLUDES_TAX_HINT": "Al cotizar se separa el impuesto para que el total sea este precio.",
+      "SAT_CODE": "Clave SAT de producto o servicio",
+      "SAT_CODE_HINT": "Opcional. Para cuando se facture.",
+      "WITHHOLDINGS": "Retenciones",
+      "WITHHOLDINGS_HINT": "Se restan en la cotización solo si el cliente es persona moral.",
+      "MANAGE": "Editar las listas en «Parámetros»"
+    },
+    "QUOTE_TAX_MOVED": "El impuesto por omisión se cambia en Productos y servicios › Parámetros: {name}",
     "TITLE": "Catálogo de productos y servicios",
     "DESCRIPTION": "Lo que vende tu empresa y las refacciones que usa el técnico. Lo usan las cotizaciones y las órdenes de trabajo.",
     "NEW": "Producto o servicio",
@@ -3176,6 +3465,11 @@
       "CURRENCY": "Moneda",
       "COST": "Costo",
       "COST_HINT": "Opcional. Para ver el margen; solo lo ve quien tiene «Ver montos».",
+      "DURATION": "Duración (minutos)",
+      "DURATION_HINT": "Opcional. Si «Atención a clientes» agenda citas de servicio, la cita ocupa este tiempo en la agenda.",
+      "IMAGE": "Foto (opcional)",
+      "IMAGE_REMOVE": "Quitar foto",
+      "IMAGE_HINT": "PNG, JPG o WEBP de hasta 5 MB. El agente de Atención a prospectos la manda cuando recomienda este producto.",
       "DESCRIPTION": "Descripción",
       "ACTIVE": "Activo (se puede usar en cotizaciones y órdenes)",
       "SAVE": "Guardar",
@@ -3185,7 +3479,7 @@
     "ERROR": "No se pudo guardar",
     "IMPORT_DONE": "Importado: {created} nuevos, {updated} actualizados",
     "IMPORT_ERRORS": "{count} filas con error (fila {line}: {error})",
-    "IMPORT_HELP": "CSV con columnas: clave, nombre, tipo, categoria, unidad, precio, moneda, costo, descripcion, activo",
+    "IMPORT_HELP": "CSV con columnas: clave, nombre, tipo, categoria (Categoría › Subcategoría), unidad, precio, moneda, costo, descripcion, activo, impuesto, precio_con_impuesto (si/no), clave_sat, retenciones (Ret. IVA 10.67 %; Ret. ISR 10 %)",
     "PICKER": {
       "PLACEHOLDER": "Buscar en el catálogo…",
       "EMPTY": "Sin resultados",
@@ -3265,6 +3559,14 @@
       "SUBTOTAL": "Subtotal",
       "DISCOUNT_TOTAL": "Descuento",
       "TAX_TOTAL": "Impuestos",
+      "FORMAT": "Formato",
+      "FORMAT_DEFAULT": "Por omisión ({name})",
+      "WITHHOLDINGS": "Retenciones",
+      "WITHHOLDING_ADD": "+ Agregar retención",
+      "WITHHOLDING_REMOVE": "Quitar retención",
+      "WITHHOLDING_TOTAL": "Retenciones",
+      "APPLY_WITHHOLDINGS": "Aplicar retenciones",
+      "APPLY_WITHHOLDINGS_HINT": "Solo a clientes persona moral: se marca sola si el RFC de su organización tiene 12 caracteres.",
       "TOTAL": "Total",
       "TERMS": "Condiciones",
       "TERMS_PLACEHOLDER": "Forma de pago, tiempo de entrega, garantía…",
@@ -3294,6 +3596,7 @@
       "POSTPONED": "Pospuesta",
       "CANCELLED": "Cancelada",
       "REOPEN": "Reabrir",
+      "RESUME": "Retomar (vuelve a Enviada)",
       "NEW_VERSION": "Nueva versión",
       "DELETE": "Borrar borrador",
       "DELETE_CONFIRM": "¿Borrar este borrador?",
@@ -3390,8 +3693,12 @@
       "REQUIRE_CONFORMITY": "Pide la conformidad de quien recibió para terminar",
       "DELIVERY": "Reporte al cliente",
       "DELIVERY_AUTO": "Enviar solo al terminar",
-      "DELIVERY_REVIEW": "Revisar antes de enviar"
+      "DELIVERY_REVIEW": "Revisar antes de enviar",
+      "ASK_RATING": "Pedir calificación al cliente al cerrar",
+      "SURVEY_TITLE": "Al cerrar",
+      "ASK_RATING_HINT": "Al resolver o cerrar el caso se le manda al cliente su liga para calificar de 1 a 5 (Informes › Calificaciones)."
     },
+    "BILLING_NONE": "Sin definir (cuenta como póliza)",
     "ASSET": "Equipo",
     "NO_ASSET": "Sin equipo",
     "FROM_PLAN": "Del mantenimiento «{title}»"
@@ -3406,6 +3713,10 @@
     "PREV_DAY": "Día anterior",
     "NEXT_DAY": "Día siguiente",
     "EMPTY": "No tienes visitas este día.",
+    "EMPTY_OTHER": "Sin visitas este día.",
+    "WHO_ASSIGNS": "Tus visitas te las asigna tu coordinador en Servicio › Agendar rutas.",
+    "ROUTE_OF": "Ruta en campo de {name}: así ve su día en el celular.",
+    "BACK_TO_SCHEDULE": "Volver a Agendar rutas",
     "LOADING": "Cargando…",
     "STATES": {
       "pending": "Por visitar",
@@ -3455,8 +3766,9 @@
     "SENT_TO_TECH": "Enlace enviado al técnico",
     "MENU": "Mi ruta en campo",
     "PORTAL": {
-      "TITLE": "Portal del cliente",
-      "HELP": "El cliente ve en qué va su orden, confirma la visita o pide otra fecha, y califica al terminar. Va en el mensaje de «Voy en camino».",
+      "TITLE": "Ligas para el cliente",
+      "HELP": "Seguimiento de esta orden: el cliente ve en qué va, confirma la visita o pide otra fecha, ve el reporte y califica al terminar. Va en los avisos (como «Voy en camino»).",
+      "CLIENT": "Su Portal del cliente (todo lo suyo: casos, cotizaciones, tareas y equipos)",
       "COPY": "Copiar enlace",
       "COPIED": "Enlace copiado",
       "CONFIRMED": "Confirmó la visita ({date})",
@@ -3511,8 +3823,8 @@
     "AREA_ALL": "Todos",
     "AREA_SERVICE": "Soporte",
     "AREA_SALES": "Ventas",
-    "TITLE": "Despacho",
-    "HELP": "Arrastra una orden a la columna del técnico. Las que no tienen visita te piden la hora.",
+    "TITLE": "Agendar rutas",
+    "HELP": "El día de cada técnico: quién va a dónde y a qué hora. Arrastra una orden a su columna para agendar la visita.",
     "UNSCHEDULED": "Por programar",
     "UNASSIGNED": "Visitas sin técnico",
     "EMPTY_COLUMN": "Sin visitas",
@@ -3520,6 +3832,7 @@
     "CONFLICT": "Se encima",
     "CONFLICTS": "{n} choques de horario",
     "ROUTE": "Ruta en Maps",
+    "SEE_ROUTE": "Ver su ruta",
     "ZONE": "Zona",
     "ALL_ZONES": "Todas las zonas",
     "SCHEDULE_TITLE": "Agendar visita de {folio} con {name}",
@@ -3601,11 +3914,276 @@
       "UNIT": "Unidad",
       "NEXT_DUE": "Próxima fecha",
       "ASSIGNEE": "Técnico",
-      "NO_ASSIGNEE": "Sin técnico (se asigna en Despacho)",
+      "NO_ASSIGNEE": "Sin técnico (se asigna en Agendar rutas)",
       "LEAD_DAYS": "Días de anticipación",
       "NOTIFY": "Avisar al cliente cuando se genere la orden",
       "ACTIVE": "Activo",
       "EMPTY": "Sin mantenimientos recurrentes."
+    }
+  },
+  "AGENDA_PARTICIPANTS": {
+    "LABEL": "Participantes",
+    "HINT": "Otros del equipo que van contigo: la ven en su agenda y reciben aviso. Solo el responsable la concluye.",
+    "DECLINED": "no puede ir",
+    "DECLINED_NOTE": "{name} no puede ir: «{note}»",
+    "BUSY": "{name} ya tiene algo a esa hora: {what}",
+    "PARTICIPATING": "Participas",
+    "WITH": "Con: {names}",
+    "CANT_GO": "No puedo ir",
+    "CANT_GO_PROMPT": "¿Por qué no puedes ir? (le llega al responsable)",
+    "CANT_GO_SENT": "Le avisamos al responsable",
+    "ONLY_OWNER": "Solo el responsable ({name}) marca llegada y la concluye.",
+    "TOAST": "{task}"
+  },
+  "RECURRING_TASKS": {
+    "MENU": "Tareas que se repiten",
+    "TITLE": "Tareas que se repiten",
+    "SUBTITLE": "Tareas fijas que Kontrolya vuelve a crear solas cada cierto tiempo. Cada vez salen en el Mi día del responsable y se concluyen con su reporte.",
+    "REPEATS": "Se repite",
+    "MODE_FIXED": "En fecha fija",
+    "MODE_FIXED_HINT": "Toca en su fecha aunque no se haya hecho la anterior (p. ej. cada lunes).",
+    "MODE_AFTER_DONE": "Después de hacerla",
+    "MODE_AFTER_DONE_HINT": "Cuenta desde el día que la concluyes (p. ej. 30 días después).",
+    "EVERY": "Cada",
+    "AFTER_DOING_IT": "después de hacerla",
+    "UNIT_DAY": "día | días",
+    "UNIT_WEEK": "semana | semanas",
+    "UNIT_MONTH": "mes | meses",
+    "DAYS_SHORT": {
+      "0": "Do",
+      "1": "Lu",
+      "2": "Ma",
+      "3": "Mi",
+      "4": "Ju",
+      "5": "Vi",
+      "6": "Sá"
+    },
+    "DAYS_LONG": {
+      "0": "domingo",
+      "1": "lunes",
+      "2": "martes",
+      "3": "miércoles",
+      "4": "jueves",
+      "5": "viernes",
+      "6": "sábado"
+    },
+    "ENDS": "Termina",
+    "ENDS_NEVER": "Nunca",
+    "ENDS_ON": "El día",
+    "ENDS_AFTER": "Después de",
+    "TIMES": "veces",
+    "TEXT_EVERY_DAY": "Cada día",
+    "TEXT_EVERY_WEEK": "Cada semana",
+    "TEXT_EVERY_MONTH": "Cada mes",
+    "TEXT_EVERY_N": "Cada {every} {unit}",
+    "TEXT_AFTER": "{every} {unit} después de hacerla",
+    "STARTS": "Empieza",
+    "WEEKDAYS_REQUIRED": "Elige al menos un día de la semana.",
+    "CREATED": "Listo: se repetirá {text}",
+    "MINE": "Mías",
+    "ALL": "Todas",
+    "NEW": "Nueva tarea que se repite",
+    "EMPTY": "No tienes tareas que se repitan. Créala con «Nueva tarea que se repite» o en «Tarea» marcando «Se repite».",
+    "COL_TASK": "Tarea",
+    "COL_ASSIGNEE": "Responsable",
+    "COL_REPEATS": "Se repite",
+    "COL_NEXT": "Próxima",
+    "COL_RESULTS": "Cumplimiento",
+    "COL_STATUS": "Estado",
+    "NEXT_WAITING": "Cuando concluya la pendiente",
+    "ON_TIME": "a tiempo",
+    "LATE": "tarde",
+    "MISSED": "no hechas",
+    "PENDING": "pendiente",
+    "STATUS_ACTIVE": "Activa",
+    "STATUS_PAUSED": "En pausa",
+    "EDIT": "Editar",
+    "PAUSE": "Pausar",
+    "RESUME": "Reanudar",
+    "END": "Terminar",
+    "END_CONFIRM": "¿Terminar «{title}»? Ya no se creará otra vez; las tareas que ya creó se quedan.",
+    "EDIT_TITLE": "Editar tarea que se repite",
+    "SAVE": "Guardar",
+    "CANCEL": "Cancelar",
+    "TIME": "Hora (opcional)",
+    "TIME_HINT": "Con hora sale como tarea agendada.",
+    "SAVED": "Guardada",
+    "ERROR": "No se pudo guardar",
+    "PROGRAMMED_BY": "Programó: {name}",
+    "RECURRING_BADGE": "Se repite"
+  },
+  "WORKSHOP": {
+    "TYPES": {
+      "TITLE": "Tipos de equipo",
+      "SUBTITLE": "Lo que recibe tu taller (autos, montacargas, computadoras…): cómo se identifica, su medidor de uso, sus datos y qué se revisa al recibirlo.",
+      "NEW": "Nuevo tipo",
+      "EMPTY": "Aún no hay tipos de equipo: agrega una plantilla o crea uno.",
+      "ASSETS": "{n} equipos",
+      "INACTIVE": "Inactivo",
+      "EDIT": "Editar",
+      "DELETE": "Quitar",
+      "DELETE_CONFIRM": "¿Quitar «{name}»? Si ya tiene equipos, solo se desactiva.",
+      "SAVED": "Tipo de equipo guardado",
+      "ERROR": "No se pudo guardar",
+      "FORM": {
+        "NAME": "Nombre (singular)",
+        "NAME_PLACEHOLDER": "Vehículo, Montacargas, Computadora…",
+        "PLURAL": "Plural",
+        "IDENTIFIER": "Se identifica por",
+        "IDENTIFIER_PLACEHOLDER": "Placas, Núm. económico, Serie",
+        "METER": "Medidor de uso",
+        "METER_NONE": "Ninguno",
+        "NO_METER": "Sin medidor",
+        "METER_KM": "Kilómetros (km)",
+        "METER_HOURS": "Horas (horómetro)",
+        "TECHNICIAN": "Cómo le dicen al técnico",
+        "TECHNICIAN_PLACEHOLDER": "Mecánico, Técnico",
+        "FIELDS": "Datos del equipo",
+        "FIELDS_HINT": "Lo que se captura de cada equipo además de marca y modelo (VIN, año, capacidad…).",
+        "INTAKE": "Hoja de recepción",
+        "INTAKE_HINT": "Lo que se revisa al recibirlo. Lo obligatorio se pide antes de crear la orden.",
+        "LABEL": "Nombre",
+        "TYPE": "Tipo",
+        "OPTIONS": "Opciones (separadas por coma)",
+        "REQUIRED": "Obligatorio",
+        "ADD_FIELD": "Agregar dato",
+        "ADD_ITEM": "Agregar punto",
+        "ACTIVE": "Activo",
+        "FIELD_TYPES": {
+          "text": "Texto",
+          "number": "Número",
+          "date": "Fecha",
+          "list": "Lista"
+        },
+        "INTAKE_KINDS": {
+          "yes_no": "Sí / No",
+          "level": "Nivel",
+          "text": "Texto",
+          "photo": "Foto"
+        }
+      }
+    },
+    "SETUP": {
+      "TITLE": "Taller",
+      "ACTIVE": "El taller está activo: las órdenes de «{name}» se reciben con su equipo.",
+      "INACTIVE": "Activa el taller para recibir equipos: crea el tipo de caso «Servicio en taller» con sus etapas (Recibido → En diagnóstico → Esperando autorización → Esperando refacción → En reparación → Control de calidad → Listo para entregar → Entregado) y «Mano de obra (hora)» en el Catálogo. Los tipos de equipo los agregas abajo.",
+      "PRESETS": "Plantillas de equipo",
+      "PRESETS_HINT": "Listas para usar: agrega las que reciba tu taller y después ajústalas (o crea un tipo nuevo).",
+      "ADD": "Agregar",
+      "ADDED": "Agregada",
+      "BUTTON": "Activar taller",
+      "DONE": "Taller activo: {type}",
+      "RECEIVE": "Recibir equipo",
+      "AI_AGENT": "Para que tus clientes pregunten por WhatsApp cómo va su equipo, agenden su entrada o reporten una garantía, configúralo en el agente de Atención a clientes.",
+      "AI_AGENT_LINK": "Agentes listos › Atención a clientes"
+    },
+    "RECEPTION": {
+      "TITLE": "Recibir equipo",
+      "SUBTITLE": "Busca el equipo por su identificador; si es nuevo, dalo de alta con su cliente.",
+      "NO_WORKSHOP": "Primero activa el taller en Catálogos › Tipos de taller.",
+      "GO_SETUP": "Ir a Tipos de taller",
+      "SEARCH": "Placas, número económico o serie",
+      "FIND": "Buscar",
+      "FOUND": "Es de {name}",
+      "ORDERS": "{n} órdenes antes",
+      "NOT_FOUND": "No está registrado: dalo de alta abajo.",
+      "CUSTOMER": "Cliente",
+      "PICK_CONTACT": "Buscar cliente…",
+      "NEW_CONTACT": "Cliente nuevo",
+      "CONTACT_NAME": "Nombre",
+      "CONTACT_PHONE": "Teléfono (WhatsApp)",
+      "EQUIPMENT": "Equipo",
+      "TYPE": "Tipo de equipo",
+      "BRAND": "Marca",
+      "MODEL": "Modelo",
+      "METER": "Lectura ({unit})",
+      "SHEET": "Hoja de recepción",
+      "LEVELS": "Vacío|1/4|1/2|3/4|Lleno",
+      "YES": "Sí",
+      "NO": "No",
+      "FAULT": "¿Qué le pasa? (con las palabras del cliente)",
+      "PROMISED": "Fecha promesa",
+      "TECHNICIAN": "{label} asignado",
+      "PHOTOS": "Fotos",
+      "SIGNATURE": "Firma del cliente",
+      "SIGNED_BY": "Quién entrega",
+      "CLEAR": "Borrar firma",
+      "SUBMIT": "Recibir y crear la orden",
+      "CREATED": "Orden {folio} creada; se le avisó al cliente.",
+      "WARRANTY": "Este equipo regresa en garantía de {folio}.",
+      "ERROR": "No se pudo recibir el equipo"
+    },
+    "PANEL": {
+      "TITLE": "Taller",
+      "EQUIPMENT": "Equipo",
+      "PROMISED": "Fecha promesa",
+      "OVERDUE": "Se pasó la fecha promesa",
+      "WARRANTY_OF": "Garantía de {folio}",
+      "WARRANTY": "Garantía hasta {date}",
+      "WARRANTY_USAGE": " o {usage} {unit}",
+      "RECEPTION": "Recepción",
+      "FAULT": "Falla reportada",
+      "SIGNED": "Firmó: {name}",
+      "RECEIVED_BY": "Recibió: {name}",
+      "READINGS": "Lecturas",
+      "ADD_READING": "Anotar lectura",
+      "READING_SAVED": "Lectura guardada",
+      "PARTS": "Refacciones pedidas",
+      "NO_PARTS": "Sin refacciones pedidas.",
+      "ADD_PART": "Pedir refacción",
+      "PART": "Refacción",
+      "SUPPLIER": "Proveedor",
+      "COST": "Costo",
+      "QTY": "Cant.",
+      "EXPECTED": "Llega",
+      "ARRIVED": "Llegó",
+      "CANCEL": "Cancelar",
+      "REMOVE": "Quitar",
+      "STATUS": {
+        "ordered": "Pedida",
+        "arrived": "Llegó",
+        "cancelled": "Cancelada"
+      },
+      "MARGIN": "Margen",
+      "CHARGED": "Cobrado",
+      "COSTS": "Costo",
+      "SOURCES": {
+        "reception": "recepción",
+        "manual": "a mano",
+        "portal": "portal",
+        "whatsapp": "WhatsApp"
+      }
+    },
+    "LIST": {
+      "TITLE": "Equipos",
+      "SUBTITLE": "Los equipos de todos tus clientes: búscalos por placas, serie, modelo o cliente.",
+      "SEARCH": "Placas, serie, modelo o cliente",
+      "ALL_TYPES": "Todos los tipos",
+      "EMPTY": "No hay equipos con esa búsqueda. Se dan de alta al recibirlos en el taller o en el contacto › Equipos.",
+      "IDENTIFIER": "Identificador",
+      "EQUIPMENT": "Equipo",
+      "CUSTOMER": "Cliente",
+      "READING": "Última lectura",
+      "OPEN_ORDER": "Orden abierta",
+      "RECEIVE": "Recibir equipo",
+      "MORE": "Ver más"
+    },
+    "CARD": {
+      "DAYS": "{n} d en la etapa",
+      "PROMISED": "Promesa",
+      "WAITING": "Espera: {parts}",
+      "WARRANTY": "Garantía"
+    },
+    "ASSET": {
+      "TYPE": "Tipo de equipo",
+      "NO_TYPE": "Sin tipo",
+      "IDENTIFIER": "Identificador",
+      "METER": "Última lectura"
+    },
+    "USAGE": {
+      "EVERY": "Y/o cada",
+      "HINT": "Con un equipo con medidor: también toca por uso (lo que llegue primero).",
+      "NEXT": "Próximo a los {value} {unit} (lleva ~{estimate}; {date})"
     }
   }
 }

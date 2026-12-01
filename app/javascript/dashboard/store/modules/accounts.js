@@ -46,6 +46,12 @@ export const getters = {
     const { features = {} } = findRecordById($state, id);
     return features[featureName] || false;
   },
+  // Plan-Organizador-Sectores — ¿la cuenta tiene prendida la capacidad? (Ajustes › Tu empresa). Si la
+  // cuenta aún no trae la lista (respuesta vieja), todo va prendido, como antes.
+  hasCapability: $state => (id, key) => {
+    const { capabilities } = findRecordById($state, id);
+    return !Array.isArray(capabilities) || capabilities.includes(key);
+  },
 };
 
 export const actions = {

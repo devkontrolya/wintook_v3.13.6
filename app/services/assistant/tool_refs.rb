@@ -3,7 +3,21 @@
 # Asistente (Dali) — cómo se le cuentan al modelo los registros (casos, contactos,
 # tareas, agenda, actividad): pocos datos, fechas en la hora local del usuario.
 module Assistant::ToolRefs
+  # Plan-Organizador-Sectores §8 — lo que Dali contesta si la capacidad está apagada.
+  def capability_off_hint(key)
+    { available: false, hint: I18n.t('capabilities.turned_off', name: Kontrolya::Capabilities::CATALOG.dig(key.to_s, 'name')) }
+  end
+
   private
+
+  # Los registros de un grupo de GlobalSearch con su ref y en qué campo apareció (`match`).
+  def with_match(group, scope)
+    records = scope.where(id: group[:items].pluck(:id)).index_by(&:id)
+    group[:items].filter_map do |item|
+      record = records[item[:id]]
+      record && yield(record).merge(match: item[:match]).compact
+    end
+  end
 
   def open_cases_of(contact)
     cases.where(contact_id: contact.id).where.not(status: CaseTicket::CLOSED_STATUSES)

@@ -22,7 +22,7 @@ class Api::V1::Accounts::OrganizationsController < Api::V1::Accounts::BaseContro
   require 'csv'
 
   PER_PAGE = 50
-  FIELDS = %i[name kind tax_id website email_domain industry phone_number address owner_id notes].freeze
+  FIELDS = %i[name kind tax_id website email_domain industry phone_number address owner_id notes hourly_rate].freeze # hourly_rate: F1.3
 
   before_action :set_organization, except: %i[index create suggestions apply_suggestions template import metrics
                                               change_preview change_contact]
@@ -228,7 +228,7 @@ class Api::V1::Accounts::OrganizationsController < Api::V1::Accounts::BaseContro
 
   def organization_json(organization, detail: false)
     json = organization.slice(:id, :name, :stage, :kind, :tax_id, :website, :email_domain, :industry, :phone_number,
-                              :address, :owner_id, :custom_attributes, :notes, :became_prospect_at, :became_customer_at,
+                              :address, :owner_id, :custom_attributes, :notes, :hourly_rate, :became_prospect_at, :became_customer_at,
                               :created_at)
     json[:owner] = organization.owner&.slice(:id, :name)
     json[:contacts_count] = @contact_counts ? @contact_counts[organization.id].to_i : organization.contacts.count

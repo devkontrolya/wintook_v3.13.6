@@ -16,6 +16,8 @@ import {
 } from 'dashboard/helper/assistantState';
 import AssistantChat from 'dashboard/components/assistant/AssistantChat.vue';
 import DaliNotifications from './DaliNotifications.vue'; // campanita, franja y avisos push
+import AppVersionBanner from 'dashboard/components/app/AppVersionBanner.vue'; // «Hay una versión nueva»
+import { reloadApp } from 'dashboard/helper/appVersion';
 import { daliPushState } from 'dashboard/helper/daliPush';
 import { markDaliReturn } from 'dashboard/helper/daliPortal';
 import { frontendURL } from 'dashboard/helper/URLHelper';
@@ -24,7 +26,7 @@ const T = 'ASSISTANT.PORTAL';
 
 export default {
   name: 'DaliApp',
-  components: { AssistantChat, DaliNotifications },
+  components: { AssistantChat, DaliNotifications, AppVersionBanner },
   data() {
     return {
       state: assistantState,
@@ -60,19 +62,23 @@ export default {
     },
   },
   mounted() {
-    document.title = this.name;
+    document.title = this.appTitle();
     window.addEventListener('beforeinstallprompt', this.onInstallPrompt);
   },
   beforeDestroy() {
     window.removeEventListener('beforeinstallprompt', this.onInstallPrompt);
   },
   methods: {
+    // Título de la app sin «Dali» (2026-11-30): el nombre de la empresa o Kontrolya.
+    appTitle() {
+      return this.accountName || 'Kontrolya';
+    },
     t(key, params) {
       return this.$t(`${T}.${key}`, { name: this.name, ...params });
     },
     onLoaded(data) {
       this.shortcuts = data.shortcuts || [];
-      document.title = data.name || this.name;
+      document.title = this.appTitle();
       this.chatLoaded = true;
       const { conversation } = this.$route.query;
       if (conversation) this.openFromNotice(conversation);
@@ -107,6 +113,10 @@ export default {
       await this.installPrompt.userChoice;
       this.installPrompt = null;
     },
+    reload() {
+      this.menuOpen = false;
+      reloadApp();
+    },
     reset() {
       this.menuOpen = false;
       this.$refs.chat.reset();
@@ -138,14 +148,16 @@ export default {
     <header
       class="relative flex items-center gap-3 px-4 py-3 border-b border-slate-100 dark:border-slate-800"
     >
-      <span
-        class="flex items-center justify-center rounded-full w-9 h-9 shrink-0 bg-woot-50 text-woot-600 dark:bg-woot-900/40"
-      >
-        <fluent-icon icon="wand" size="18" />
-      </span>
+      <!-- Sin la palabra «Dali» (2026-11-30): el logo de Kontrolya, el mismo de la barra de arriba. -->
+      <img
+        src="/brand-assets/kontrolya/logo.png"
+        alt="Kontrolya"
+        class="object-contain w-auto h-8 max-w-[9rem] shrink-0 select-none"
+        draggable="false"
+        data-test="dali-logo"
+      />
       <div class="flex flex-col flex-1 min-w-0">
-        <span class="text-base font-semibold truncate">{{ name }}</span>
-        <span class="text-xs truncate text-slate-500">{{ accountName }}</span>
+        <span class="text-sm font-medium truncate">{{ accountName }}</span>
       </div>
       <!-- Portal de campo (Mi ruta): llegar, fotos, firma; regresa con «Volver a Dali» -->
       <woot-button
@@ -183,6 +195,14 @@ export default {
           {{ t('OPEN_PLATFORM') }}
         </button>
         <button
+          type="button"
+          class="dali-menu-item"
+          data-test="dali-reload"
+          @click="reload"
+        >
+          {{ $t('APP_UPDATE.MENU') }}
+        </button>
+        <button
           v-if="menuOpen && pushOff()"
           type="button"
           class="dali-menu-item"
@@ -215,6 +235,7 @@ export default {
         </template>
       </div>
     </header>
+    <AppVersionBanner />
 
     <AssistantChat
       ref="chat"

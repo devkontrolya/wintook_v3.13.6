@@ -23,7 +23,17 @@ export default {
     return { form: this.blank(), stage: 'prospect', saving: false };
   },
   computed: {
-    ...mapGetters({ agents: 'agents/getAgents' }),
+    ...mapGetters({
+      agents: 'agents/getAgents',
+      accountId: 'getCurrentAccountId',
+    }),
+    // Plan-Organizador-Sectores F1.3 — tarifa por hora del cliente (Horas por cobrar).
+    billableHours() {
+      return this.$store.getters['accounts/hasCapability'](
+        this.accountId,
+        'billable_hours'
+      );
+    },
     isEdit() {
       return !!(this.organization && this.organization.id);
     },
@@ -68,6 +78,7 @@ export default {
         address: '',
         owner_id: null,
         notes: '',
+        hourly_rate: '',
       };
     },
     // Su empresa escrita → Empresa; sin ella → Público en general con su nombre.
@@ -96,6 +107,9 @@ export default {
         owner_id: form.owner_id || null,
         notes: form.notes,
       };
+      if (this.billableHours) {
+        data.hourly_rate = form.hourly_rate === '' ? null : form.hourly_rate;
+      }
       // Público en general no factura: sin RFC ni datos de empresa.
       if (this.isCompany) {
         Object.assign(data, {
@@ -254,6 +268,19 @@ export default {
           </label>
         </div>
 
+        <label v-if="billableHours">
+          {{ $t('ORGANIZATIONS.FORM.HOURLY_RATE') }}
+          <input
+            v-model="form.hourly_rate"
+            type="number"
+            min="0"
+            step="0.01"
+            data-test="organization-hourly-rate"
+          />
+          <span class="text-xs text-slate-500 dark:text-slate-400">{{
+            $t('ORGANIZATIONS.FORM.HOURLY_RATE_HINT')
+          }}</span>
+        </label>
         <label>
           {{ $t('ORGANIZATIONS.FORM.ADDRESS') }}
           <textarea v-model="form.address" rows="2" />
