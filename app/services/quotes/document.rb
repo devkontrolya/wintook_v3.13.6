@@ -11,7 +11,7 @@ class Quotes::Document
   include Quotes::DocumentColumns
   include Quotes::DocumentPages
 
-  VARIABLES = %w[cliente empresa_cliente folio vendedor vendedor_telefono vendedor_correo vigencia empresa].freeze
+  VARIABLES = %w[cliente empresa_cliente folio vendedor vendedor_telefono vendedor_correo vigencia condicion_pago empresa].freeze
   LOGO_SIZES = { 'small' => 40, 'medium' => 64, 'large' => 96 }.freeze
   LOGO_WIDTHS = { 'third' => 33, 'half' => 50, 'two_thirds' => 67, 'full' => 100 }.freeze # % de la hoja
   LOGO_MAX_HEIGHT = { 'full' => 220 }.tap { |h| h.default = 180 }.freeze
@@ -98,6 +98,12 @@ class Quotes::Document
     config.dig('header', 'seller_fields').filter_map { |key| [key, values[key]] if values[key].present? }
   end
 
+  # Los datos de la cotización que pide el formato bajo el folio y la fecha, y que tiene: [[llave, texto]].
+  def quote_rows
+    values = { 'valid_until' => @quote.valid_until&.strftime('%d/%m/%Y'), 'payment_term' => @quote.payment_term_name }
+    config.dig('header', 'quote_fields').filter_map { |key| [key, values[key]] if values[key].present? }
+  end
+
   def rows
     @rows ||= @quote.items.map { |item| row(item) }
   end
@@ -160,7 +166,8 @@ class Quotes::Document
   def variables
     { 'cliente' => @quote.contact&.name, 'empresa_cliente' => (@quote.organization || @quote.contact&.organization)&.name,
       'folio' => folio, 'vendedor' => seller['name'], 'vendedor_telefono' => seller['phone'], 'vendedor_correo' => seller['email'],
-      'vigencia' => @quote.valid_until&.strftime('%d/%m/%Y'), 'empresa' => company['legal_name'] }
+      'vigencia' => @quote.valid_until&.strftime('%d/%m/%Y'), 'condicion_pago' => @quote.payment_term_name,
+      'empresa' => company['legal_name'] }
   end
 
   def seller

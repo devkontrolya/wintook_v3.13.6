@@ -89,7 +89,10 @@
       "CANCEL": "Cancel",
       "SAVE": "Save",
       "HOURLY_RATE": "Hourly rate",
-      "HOURLY_RATE_HINT": "For «Billable hours». Empty: the account rate."
+      "HOURLY_RATE_HINT": "For «Billable hours». Empty: the account rate.",
+      "PAYMENT_TERM": "Payment terms",
+      "PAYMENT_TERM_NONE": "The account default",
+      "PAYMENT_TERM_HINT": "Their new quotes take it (Catalogs › Payment terms)."
     },
     "CONTACT": {
       "TITLE": "Organization",

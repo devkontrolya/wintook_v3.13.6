@@ -15,6 +15,7 @@ import { useAlert } from 'dashboard/composables';
 import QuotesAPI from 'dashboard/api/quotes';
 import CatalogItemsAPI from 'dashboard/api/catalogItems';
 import QuoteFormatsAPI from 'dashboard/api/quoteFormats';
+import PaymentTermsAPI from 'dashboard/api/paymentTerms';
 import ContactAPI from 'dashboard/api/contacts';
 import CaseTicketsAPI from 'dashboard/api/caseTickets';
 import Spinner from 'shared/components/Spinner.vue';
@@ -55,6 +56,7 @@ export default {
       prompt: null,
       taxes: [], // Productos y servicios › Parámetros: trasladados y retenciones
       formats: [], // Cotizaciones › Formatos
+      paymentTerms: [], // Catálogos › Condiciones de pago
     };
   },
   computed: {
@@ -187,6 +189,18 @@ export default {
     defaultRate() {
       return this.transferTaxes.find(tax => tax.is_default) || null;
     },
+    // Las activas y, si la cotización trae una que ya no está activa (o se borró), esa también con su nombre.
+    paymentTermOptions() {
+      const list = this.paymentTerms.filter(term => term.active);
+      const id = Number(this.form.payment_term_id);
+      if (!id || list.some(term => term.id === id)) return list;
+      const current = this.paymentTerms.find(term => term.id === id);
+      const name =
+        (this.quote && this.quote.payment_term_name) ||
+        (current && current.name) ||
+        '—';
+      return [...list, { id, name }];
+    },
   },
   watch: {
     quoteId: 'load',
@@ -197,6 +211,7 @@ export default {
     this.$store.dispatch('caseTickets/fetchSettings');
     this.fetchTaxes();
     this.fetchFormats();
+    this.fetchPaymentTerms();
     this.load();
   },
   methods: {
@@ -213,6 +228,7 @@ export default {
         origin_ticket_id: '',
         apply_withholdings: false,
         quote_format_id: '',
+        payment_term_id: '',
       };
     },
     async fetchFormats() {
@@ -223,6 +239,21 @@ export default {
         this.formats = [];
       }
     },
+    async fetchPaymentTerms() {
+      try {
+        const { data } = await PaymentTermsAPI.list();
+        this.paymentTerms = data.payment_terms || [];
+      } catch {
+        this.paymentTerms = [];
+      }
+      this.applyDefaultPaymentTerm();
+    },
+    // Cotización nueva sin cliente todavía: la predeterminada de la cuenta (con cliente, la suya: fetchWithholdingsDefault).
+    applyDefaultPaymentTerm() {
+      if (!this.isNew || this.form.payment_term_id) return;
+      const term = this.paymentTerms.find(t => t.is_default && t.active);
+      if (term) this.form.payment_term_id = term.id;
+    },
     async fetchTaxes() {
       try {
         const { data } = await CatalogItemsAPI.parameters();
@@ -231,7 +262,8 @@ export default {
         this.taxes = []; // sin lista: «Imp. %» se escribe a mano
       }
     },
-    // Retenciones: se marca sola si el cliente (o su organización) es persona moral.
+    // Retenciones: se marca sola si el cliente (o su organización) es persona moral. La condición de pago: la del
+    // cliente o, si no tiene, la predeterminada de la cuenta.
     async fetchWithholdingsDefault() {
       if (!this.isNew || !this.form.contact) return;
       try {
@@ -240,6 +272,7 @@ export default {
           organization_id: this.form.organization && this.form.organization.id,
         });
         this.form.apply_withholdings = !!data.apply;
+        this.form.payment_term_id = data.payment_term_id || '';
       } catch {
         // se queda como está
       }
@@ -303,6 +336,7 @@ export default {
         origin_ticket_id: quote.origin_ticket ? quote.origin_ticket.id : '',
         apply_withholdings: !!quote.apply_withholdings,
         quote_format_id: quote.quote_format_id || '',
+        payment_term_id: quote.payment_term_id || '',
       };
       this.items = (quote.items || []).map(item => ({
         ...item,
@@ -322,6 +356,7 @@ export default {
       this.quote = null;
       this.form.opportunity_id = oppId || '';
       this.form.origin_ticket_id = originId || '';
+      this.applyDefaultPaymentTerm();
       if (contactId) {
         try {
           const { data } = await ContactAPI.show(contactId);
@@ -781,6 +816,26 @@ export default {
             :disabled="!editable"
             class="!mb-0"
           />
+        </label>
+        <!-- Catálogos › Condiciones de pago: la del cliente o la predeterminada al crearla -->
+        <label v-if="paymentTermOptions.length || form.payment_term_id">
+          {{ $t('QUOTES.EDITOR.PAYMENT_TERM') }}
+          <select
+            v-model="form.payment_term_id"
+            class="!mb-0"
+            :disabled="!editable"
+          >
+            <option value="">
+              {{ $t('QUOTES.EDITOR.PAYMENT_TERM_NONE') }}
+            </option>
+            <option
+              v-for="term in paymentTermOptions"
+              :key="term.id"
+              :value="term.id"
+            >
+              {{ term.name }}
+            </option>
+          </select>
         </label>
         <!-- Cotizaciones › Formatos: cómo se ve (liga del cliente y PDF) -->
         <label v-if="formats.length > 1 || form.quote_format_id">

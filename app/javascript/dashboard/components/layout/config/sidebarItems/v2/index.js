@@ -176,6 +176,7 @@ const caseSettingsItems = (accountId, names, labels = {}) =>
 // permiso deja abrir (Secondary filtra por ruta).
 const CATALOG_ORDER = [
   'gestorTickets_catalog',
+  'payment_terms',
   'labels_list',
   'attributes_list',
   'whatsapp_templates_index',
@@ -203,6 +204,14 @@ const catalogItems = accountId => {
       featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
       toState: url('tickets/catalog'),
       toStateName: 'gestorTickets_catalog',
+    },
+    // Las condiciones de pago de las cotizaciones («Crédito 30 días»…).
+    {
+      icon: 'receipt',
+      label: 'PAYMENT_TERMS',
+      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
+      toState: url('tickets/payment-terms'),
+      toStateName: 'payment_terms',
     },
     ...caseSettingsItems(accountId, [CLOSE_REASONS, TASK_OUTCOMES]),
     ...caseSettingsItems(accountId, SERVICE_CATALOGS, {
@@ -783,6 +792,7 @@ const catalogos = accountId => ({
     ...CATALOG_CASE_SETTINGS,
     'gestorTickets_type_detail',
     'gestorTickets_catalog',
+    'payment_terms',
     'workshop_equipment_types',
     'contract_types',
     'obligation_types',

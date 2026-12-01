@@ -47,7 +47,8 @@ module Quotes::FormatSettings
     company = raw['company'].is_a?(Hash) ? Quotes::Company.clean(raw['company']) : {}
     show_name = BOOL.cast(raw['show_name']) unless raw['show_name'].nil?
     { 'fields' => pick(raw['fields'], QuoteFormat::COMPANY_FIELDS), 'show_name' => show_name, 'company' => company,
-      'seller_fields' => pick(raw['seller_fields'], QuoteFormat::SELLER_FIELDS) }.compact
+      'seller_fields' => pick(raw['seller_fields'], QuoteFormat::SELLER_FIELDS),
+      'quote_fields' => pick(raw['quote_fields'], QuoteFormat::QUOTE_FIELDS) }.compact
   end
 
   def items(raw)

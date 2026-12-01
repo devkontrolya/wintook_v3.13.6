@@ -424,6 +424,9 @@ es:
       logo: 'El logo debe ser PNG, JPG o WEBP de hasta 2 MB.'
       not_found: 'Formato no encontrado'
       formula: 'La columna «%{label}» tiene un error en su fórmula: %{error}'
+    quote_fields:
+      valid_until: 'Vigente hasta'
+      payment_term: 'Condición de pago'
     page_of_html: 'Hoja %{page} de %{total}'
     default_name: 'Formato principal'
     client: 'Cliente'
@@ -514,6 +517,9 @@ es:
       opportunity_required: 'Tu empresa pide que toda cotización tenga oportunidad'
       no_sales_type: 'Crea primero un tipo de oportunidad en Ajustes › Casos y etapas'
       no_conversation: 'El cliente no tiene conversaciones; copia el enlace y envíaselo por otro medio'
+  payment_terms:
+    not_found: 'No se encontró la condición de pago.'
+    in_use: 'La usan cotizaciones o clientes: desactívala para que ya no se ofrezca.'
   catalog_parameters:
     not_found: 'No se encontró en la lista.'
     in_use: 'Está en uso: desactívalo para que ya no se ofrezca.'

@@ -122,6 +122,14 @@ export const routes = [
     component: () =>
       import('../../../views/clientPayments/ClientPaymentsList.vue'),
   },
+  // Catálogos › Condiciones de pago (las de las cotizaciones y los clientes).
+  {
+    path: frontendURL('accounts/:accountId/tickets/payment-terms'),
+    name: 'payment_terms',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/gestorTickets/catalog/PaymentTerms.vue'),
+  },
   {
     path: frontendURL('accounts/:accountId/tickets/obligation-types'),
     name: 'obligation_types',

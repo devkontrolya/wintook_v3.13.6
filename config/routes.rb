@@ -172,9 +172,14 @@ Rails.application.routes.draw do
               delete :logo, action: :remove_logo
             end
           end
+          # Catálogos › Condiciones de pago
+          resources :payment_terms, only: [:index, :create, :update, :destroy] do
+            post :presets, on: :collection
+          end
           resources :quotes, only: [:index, :show, :create, :update, :destroy] do
             get :summary, on: :collection
-            get :withholdings_default, on: :collection # retenciones: ¿el cliente es persona moral?
+            # lo que la cotización nueva toma del cliente: retenciones (persona moral) y su condición de pago
+            get :withholdings_default, on: :collection
             member do
               post :transition
               post :new_version

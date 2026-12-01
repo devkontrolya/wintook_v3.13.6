@@ -25,7 +25,8 @@
 #   brand    color, tipografía, hoja (carta/A4), logo (posición y tamaño: por alto o por ancho, hasta una banda)
 #   blocks   [{ key, on, align? }] en orden: header, client, intro, items, totals, terms, bank, signatures, footer
 #   header   qué datos de la empresa se ven (show_name: la razón social); company: los que cambian en este formato;
-#            seller_fields: qué datos del vendedor salen junto al folio (nombre, teléfono, correo)
+#            seller_fields: qué datos del vendedor salen junto al folio (nombre, teléfono, correo);
+#            quote_fields: los de la cotización bajo el folio y la fecha (vigencia, condición de pago)
 #   client   qué datos del cliente · intro/terms/bank/footer: textos (intro con variables {{cliente}}…)
 #   items    order: todas las columnas en orden (ITEM_COLUMNS y las calculadas custom_N) · columns: las que se ven ·
 #            precios con IVA · custom_columns: columnas calculadas [{ key, label, formula, format, decimals }] ·
@@ -42,6 +43,8 @@ class QuoteFormat < ApplicationRecord
   COMPANY_FIELDS = %w[legal_name tax_id address phone email website].freeze
   CLIENT_FIELDS = %w[name organization tax_id email phone].freeze
   SELLER_FIELDS = %w[name phone email].freeze # el teléfono: account_users.phone (Ajustes › Agentes)
+  # Los datos de la cotización bajo el folio y la fecha (payment_term: Catálogos › Condiciones de pago).
+  QUOTE_FIELDS = %w[valid_until payment_term].freeze
   # Las columnas de las partidas en su orden de fábrica; todas se pueden mover y ocultar (items.order / items.columns).
   ITEM_COLUMNS = %w[image sku description category quantity unit price amount discount tax total].freeze
   # Las que antes siempre salían: un formato sin items.order (de antes de poder ordenar) las muestra.
@@ -57,7 +60,7 @@ class QuoteFormat < ApplicationRecord
   #           página en todas y el pie del documento al final)
   PAGE_HEADERS = %w[first all reduced].freeze
   PAGE_FOOTERS = %w[end last all page_and_end].freeze
-  REDUCED_FIELDS = %w[logo company folio client date].freeze
+  REDUCED_FIELDS = %w[logo company folio client date payment_term].freeze
   PAGE_FOOTER_FIELDS = %w[contact folio].freeze
   HEADER_HEIGHTS = %w[auto 25 40 60 80].freeze # mm; auto = calculado con el logo y las líneas
   # signatures: in_place (donde esté el bloque Firmas) · last (al pie de la última hoja) · all (al pie de cada hoja)
@@ -80,7 +83,7 @@ class QuoteFormat < ApplicationRecord
     'brand' => { 'color' => '#4f46e5', 'font' => 'Inter', 'paper' => 'letter', 'logo_position' => 'left', 'logo_size' => 'medium' },
     'blocks' => BLOCKS.map { |key| { 'key' => key, 'on' => %w[intro bank].exclude?(key) } },
     'header' => { 'fields' => %w[legal_name tax_id address phone email], 'show_name' => true, 'company' => {},
-                  'seller_fields' => %w[name] },
+                  'seller_fields' => %w[name], 'quote_fields' => %w[valid_until] },
     'client' => { 'fields' => %w[name organization email phone] },
     'intro' => { 'text' => '' },
     'items' => { 'columns' => %w[unit discount tax], 'prices_with_tax' => false },

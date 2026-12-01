@@ -3208,7 +3208,8 @@
         "company": "Company",
         "folio": "Number",
         "client": "Customer",
-        "date": "Date"
+        "date": "Date",
+        "payment_term": "Payment terms"
       },
       "HEADER_HEIGHT": "Header height on each page",
       "HEIGHT_AUTO": "Automatic (from the logo and data)",
@@ -3290,11 +3291,13 @@
       "HINT": "Turn on the ones you want and order them with the arrows. Click the name for its options.",
       "header": {
         "TITLE": "Header",
-        "HINT": "Logo, company data, folio, date, validity and seller. Choose which company data shows.",
+        "HINT": "Logo, company data, folio, date, validity, payment terms and seller. Choose which company data shows.",
         "OVERRIDE": "Change data only in this format (empty = company data)",
         "SHOW_NAME": "Show the company name (turn off if your logo or banner already includes it)",
         "SELLER": "Salesperson (next to the number)",
-        "SELLER_HINT": "The phone is the one set for the user in Settings › Agents."
+        "SELLER_HINT": "The phone is the one set for the user in Settings › Agents.",
+        "QUOTE": "Quote details (under the number and date)",
+        "QUOTE_HINT": "The payment term is the one chosen in the quote (Catalogs › Payment terms); if it has none, it is not shown."
       },
       "client": {
         "TITLE": "Customer",
@@ -3375,6 +3378,10 @@
       "website": "Website",
       "LOGO": "Company logo",
       "SAVE": "Save company data"
+    },
+    "QUOTE_FIELDS": {
+      "valid_until": "Valid until",
+      "payment_term": "Payment terms"
     },
     "SELLER": {
       "name": "Name",
@@ -3528,6 +3535,38 @@
       "FREE": "Use «{text}» without catalog"
     }
   },
+  "PAYMENT_TERMS": {
+    "TITLE": "Payment terms",
+    "SUBTITLE": "The ones chosen in quotes and for each client: «Cash», «Net 30»… A new quote takes the client's or, if it has none, the default.",
+    "NEW": "New payment term",
+    "EDIT": "Edit payment term",
+    "NAME": "Name",
+    "NAME_PLACEHOLDER": "Net 30",
+    "QUOTES": "Quotes",
+    "CLIENTS": "Clients",
+    "DEFAULT": "Default",
+    "INACTIVE": "inactive",
+    "MAKE_DEFAULT": "Make default",
+    "IS_DEFAULT": "Default (used by quotes for clients without their own)",
+    "ACTIVE": "Active (offered in quotes and clients)",
+    "ACTIVATE": "Activate",
+    "DEACTIVATE": "Deactivate",
+    "REMOVE": "Delete",
+    "REMOVE_CONFIRM": "Delete «{name}»?",
+    "RENAME_HINT": "If you rename it, drafts take the new name; quotes already sent keep the one the client saw.",
+    "PRESETS": "Common ones",
+    "PRESETS_HINT": "Add them with one click; you can rename or deactivate them later.",
+    "ADD_PICKED": "Add selected",
+    "ADD_ALL": "Add all",
+    "EMPTY": "There are no payment terms yet.",
+    "HINT": "Terms used by quotes or clients cannot be deleted: deactivate them so they are no longer offered.",
+    "LOADING": "Loading…",
+    "LOAD_ERROR": "Could not load the payment terms.",
+    "SAVED": "Saved",
+    "SAVE_ERROR": "Could not save.",
+    "CANCEL": "Cancel",
+    "SAVE": "Save"
+  },
   "QUOTES": {
     "TITLE": "Quotes",
     "NEW": "Quote",
@@ -3603,6 +3642,8 @@
       "TAX_TOTAL": "Taxes",
       "FORMAT": "Format",
       "FORMAT_DEFAULT": "Default ({name})",
+      "PAYMENT_TERM": "Payment terms",
+      "PAYMENT_TERM_NONE": "No payment terms",
       "WITHHOLDINGS": "Withholdings",
       "WITHHOLDING_ADD": "+ Add withholding",
       "WITHHOLDING_REMOVE": "Remove withholding",

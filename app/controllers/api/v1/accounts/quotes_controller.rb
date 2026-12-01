@@ -60,9 +60,13 @@ class Api::V1::Accounts::QuotesController < Api::V1::Accounts::BaseController
   end
 
   # ¿Se aplican retenciones a la cotización de este cliente? Solo si es persona moral (RFC de 12).
+  # Lo que la cotización nueva toma del cliente: si se retiene (persona moral) y su condición de pago (la suya o la
+  # predeterminada de la cuenta).
   def withholdings_default
     contact = Current.account.contacts.find_by(id: params[:contact_id])
-    render json: { apply: Quotes::Withholdings.for_contact(contact, params[:organization_id]) }
+    organization = Current.account.organizations.find_by(id: params[:organization_id]) if params[:organization_id].present?
+    term = PaymentTerm.for_client(Current.account, organization || contact&.organization)
+    render json: { apply: Quotes::Withholdings.for_contact(contact, params[:organization_id]), payment_term_id: term&.id }
   end
 
   def destroy
@@ -205,7 +209,7 @@ class Api::V1::Accounts::QuotesController < Api::V1::Accounts::BaseController
 
   def quote_params
     params.require(:quote).permit(:contact_id, :organization_id, :assignee_id, :opportunity_id, :origin_ticket_id, :currency,
-                                  :valid_until, :terms, :notes, :apply_withholdings, :quote_format_id)
+                                  :valid_until, :terms, :notes, :apply_withholdings, :quote_format_id, :payment_term_id)
   end
 
   def render_error(message)

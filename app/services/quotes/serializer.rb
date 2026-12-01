@@ -50,6 +50,7 @@ class Quotes::Serializer
   def details
     {
       terms: @quote.terms, notes: @quote.notes, editable: @quote.editable?,
+      payment_term_id: @quote.payment_term_id, payment_term_name: @quote.payment_term_name, # Catálogos › Condiciones de pago
       opportunity_quotes: @quote.opportunity ? @quote.opportunity.quotes.where.not(id: @quote.id).live.count : 0,
       items: @quote.items.map { |item| item_json(item) }
     }

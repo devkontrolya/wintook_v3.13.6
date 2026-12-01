@@ -12,6 +12,7 @@
 #  notes              :text
 #  number             :integer          not null
 #  outcome_note       :text
+#  payment_term_name  :string(60)
 #  postponed_until    :date
 #  public_token       :string           not null
 #  sent_at            :datetime
@@ -34,6 +35,7 @@
 #  origin_ticket_id   :bigint
 #  outcome_reason_id  :bigint
 #  parent_quote_id    :bigint
+#  payment_term_id    :bigint
 #  quote_format_id    :bigint
 #
 # Indexes
@@ -48,6 +50,7 @@
 #  index_quotes_on_origin_ticket_id                   (origin_ticket_id)
 #  index_quotes_on_outcome_reason_id                  (outcome_reason_id)
 #  index_quotes_on_parent_quote_id                    (parent_quote_id)
+#  index_quotes_on_payment_term_id                    (payment_term_id)
 #  index_quotes_on_public_token                       (public_token) UNIQUE
 #  index_quotes_on_quote_format_id                    (quote_format_id)
 #
@@ -61,6 +64,7 @@
 #  fk_rails_...  (origin_ticket_id => case_tickets.id) ON DELETE => nullify
 #  fk_rails_...  (outcome_reason_id => case_outcome_reasons.id) ON DELETE => nullify
 #  fk_rails_...  (parent_quote_id => quotes.id) ON DELETE => nullify
+#  fk_rails_...  (payment_term_id => payment_terms.id) ON DELETE => nullify
 #  fk_rails_...  (quote_format_id => quote_formats.id) ON DELETE => nullify
 #
 
@@ -86,6 +90,8 @@ class Quote < ApplicationRecord
   belongs_to :parent_quote, class_name: 'Quote', optional: true
   belongs_to :outcome_reason, class_name: 'CaseOutcomeReason', optional: true
   belongs_to :quote_format, optional: true # Cotizaciones › Formatos (sin él, el de por omisión)
+  # Catálogos › Condiciones de pago: la elegida y la copia de su nombre (la que sale en el documento).
+  belongs_to :payment_term, optional: true
   has_many :items, -> { order(:position, :id) }, class_name: 'QuoteItem', dependent: :destroy, inverse_of: :quote
   # Plan-Organizador-Sectores F1.6 — cobro por hitos (anticipo, avances, finiquito).
   has_many :milestones, -> { order(:position, :id) }, class_name: 'QuoteMilestone', dependent: :destroy, inverse_of: :quote
@@ -97,6 +103,7 @@ class Quote < ApplicationRecord
   before_validation :assign_number, on: :create
   validate -> { errors.add(:quote_format, :invalid) if quote_format && quote_format.account_id != account_id }
   before_validation -> { self.currency = currency.to_s.upcase.presence || 'MXN' }
+  before_save -> { self.payment_term_name = payment_term&.name }, if: :payment_term_id_changed?
   # Plan-Organizaciones O3 — enviada → prospecto; aceptada → cliente (si la regla está encendida).
   after_commit -> { Organizations::StageRules.call(:prospect_on_quote_sent, self) },
                on: %i[create update], if: -> { saved_change_to_status? && sent? }
@@ -180,6 +187,7 @@ class Quote < ApplicationRecord
   def links_belong_to_account
     errors.add(:contact, 'no es de la cuenta') if foreign?(contact)
     errors.add(:origin_ticket, 'no es de la cuenta') if foreign?(origin_ticket)
+    errors.add(:payment_term, 'no es de la cuenta') if foreign?(payment_term)
     errors.add(:opportunity, 'no es una oportunidad de la cuenta') if opportunity && (foreign?(opportunity) || !opportunity.commercial?)
   end
 

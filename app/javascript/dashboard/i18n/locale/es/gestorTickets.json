@@ -3219,7 +3219,8 @@
         "company": "Empresa",
         "folio": "Folio",
         "client": "Cliente",
-        "date": "Fecha"
+        "date": "Fecha",
+        "payment_term": "Condición de pago"
       },
       "HEADER_HEIGHT": "Alto del encabezado en cada hoja",
       "HEIGHT_AUTO": "Automático (según el logo y los datos)",
@@ -3301,11 +3302,13 @@
       "HINT": "Prende los que quieres ver y acomódalos con las flechas. Clic en el nombre para sus opciones.",
       "header": {
         "TITLE": "Encabezado",
-        "HINT": "Logo, datos de la empresa, folio, fecha, vigencia y vendedor. Marca qué datos de la empresa se ven.",
+        "HINT": "Logo, datos de la empresa, folio, fecha, vigencia, condición de pago y vendedor. Marca qué datos de la empresa se ven.",
         "OVERRIDE": "Cambiar datos solo en este formato (vacío = los de la empresa)",
         "SHOW_NAME": "Mostrar el nombre de la empresa (quítalo si tu logo o banda ya lo trae)",
         "SELLER": "Vendedor (junto al folio)",
-        "SELLER_HINT": "El teléfono es el que tiene el usuario en Ajustes › Agentes."
+        "SELLER_HINT": "El teléfono es el que tiene el usuario en Ajustes › Agentes.",
+        "QUOTE": "Datos de la cotización (bajo el folio y la fecha)",
+        "QUOTE_HINT": "La condición de pago es la que se eligió en la cotización (Catálogos › Condiciones de pago); si no tiene, no sale."
       },
       "client": {
         "TITLE": "Cliente",
@@ -3386,6 +3389,10 @@
       "website": "Sitio web",
       "LOGO": "Logo de la empresa",
       "SAVE": "Guardar datos de la empresa"
+    },
+    "QUOTE_FIELDS": {
+      "valid_until": "Vigencia",
+      "payment_term": "Condición de pago"
     },
     "SELLER": {
       "name": "Nombre",
@@ -3539,6 +3546,38 @@
       "FREE": "Usar «{text}» sin catálogo"
     }
   },
+  "PAYMENT_TERMS": {
+    "TITLE": "Condiciones de pago",
+    "SUBTITLE": "Las que se eligen en la cotización y en cada cliente: «Contado», «Crédito 30 días»… La cotización nueva toma la del cliente o, si no tiene, la predeterminada.",
+    "NEW": "Nueva condición",
+    "EDIT": "Editar condición",
+    "NAME": "Nombre",
+    "NAME_PLACEHOLDER": "Crédito 30 días",
+    "QUOTES": "Cotizaciones",
+    "CLIENTS": "Clientes",
+    "DEFAULT": "Predeterminada",
+    "INACTIVE": "desactivada",
+    "MAKE_DEFAULT": "Hacer predeterminada",
+    "IS_DEFAULT": "Predeterminada (la toman las cotizaciones de clientes sin condición propia)",
+    "ACTIVE": "Activa (se ofrece en cotizaciones y clientes)",
+    "ACTIVATE": "Activar",
+    "DEACTIVATE": "Desactivar",
+    "REMOVE": "Borrar",
+    "REMOVE_CONFIRM": "¿Borrar «{name}»?",
+    "RENAME_HINT": "Si la renombras, los borradores toman el nombre nuevo; las cotizaciones ya enviadas conservan el que vio el cliente.",
+    "PRESETS": "Las comunes",
+    "PRESETS_HINT": "Agrégalas con un clic; después las puedes renombrar o desactivar.",
+    "ADD_PICKED": "Agregar las marcadas",
+    "ADD_ALL": "Agregar todas",
+    "EMPTY": "Todavía no hay condiciones de pago.",
+    "HINT": "Las que ya usan cotizaciones o clientes no se borran: desactívalas para que ya no se ofrezcan.",
+    "LOADING": "Cargando…",
+    "LOAD_ERROR": "No se pudieron cargar las condiciones de pago.",
+    "SAVED": "Guardado",
+    "SAVE_ERROR": "No se pudo guardar.",
+    "CANCEL": "Cancelar",
+    "SAVE": "Guardar"
+  },
   "QUOTES": {
     "TITLE": "Cotizaciones",
     "NEW": "Cotización",
@@ -3614,6 +3653,8 @@
       "TAX_TOTAL": "Impuestos",
       "FORMAT": "Formato",
       "FORMAT_DEFAULT": "Por omisión ({name})",
+      "PAYMENT_TERM": "Condición de pago",
+      "PAYMENT_TERM_NONE": "Sin condición de pago",
       "WITHHOLDINGS": "Retenciones",
       "WITHHOLDING_ADD": "+ Agregar retención",
       "WITHHOLDING_REMOVE": "Quitar retención",

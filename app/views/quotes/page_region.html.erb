@@ -50,8 +50,11 @@
                 <% end %>
               </td>
               <td class="q-small q-muted" style="text-align: right; vertical-align: middle; white-space: nowrap;">
-                <% if doc.reduced_field?('folio') %><strong style="color: #1e293b;"><%= doc.folio %></strong><% end %>
-                <% if doc.reduced_field?('date') %><%= ' · ' if doc.reduced_field?('folio') %><%= doc.date.strftime('%d/%m/%Y') %><% end %>
+                <% parts = [] %>
+                <% parts << tag.strong(doc.folio, style: 'color: #1e293b;') if doc.reduced_field?('folio') %>
+                <% parts << doc.date.strftime('%d/%m/%Y') if doc.reduced_field?('date') %>
+                <% parts << doc.quote.payment_term_name if doc.reduced_field?('payment_term') && doc.quote.payment_term_name.present? %>
+                <%= safe_join(parts, ' · ') %>
               </td>
             </tr>
           </table>

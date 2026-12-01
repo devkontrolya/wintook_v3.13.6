@@ -32,8 +32,8 @@
         <p class="q-title"><%= t('public_quotes.title').upcase %></p>
         <div style="font-size: 14px; font-weight: bold;"><%= doc.folio %></div>
         <div class="q-small q-muted"><%= t('public_quotes.date') %>: <%= doc.date.strftime('%d/%m/%Y') %></div>
-        <% if doc.quote.valid_until %>
-          <div class="q-small q-muted"><%= t('public_quotes.valid_until') %>: <%= doc.quote.valid_until.strftime('%d/%m/%Y') %></div>
+        <% doc.quote_rows.each do |key, value| %>
+          <div class="q-small q-muted"><%= t("quote_formats.quote_fields.#{key}") %>: <%= value %></div>
         <% end %>
         <% doc.seller_rows.each do |key, value| %>
           <div class="q-small q-muted"><%= key == 'name' ? t('public_quotes.seller') : t("quote_formats.company.#{key}") %>: <%= value %></div>

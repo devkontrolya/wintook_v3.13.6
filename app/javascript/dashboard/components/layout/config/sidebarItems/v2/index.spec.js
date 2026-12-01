@@ -177,6 +177,7 @@ describe('Menú v2', () => {
     expect(catalogos.parentNav).toBe('catalogos');
     expect(catalogos.menuItems.map(i => i.label)).toEqual([
       'CATALOG_PRODUCTS',
+      'PAYMENT_TERMS',
       'LABELS',
       'CUSTOM_ATTRIBUTES',
       'WHATSAPP_TEMPLATES',
@@ -202,6 +203,7 @@ describe('Menú v2', () => {
       'whatsapp_templates_edit',
       'whatsapp_templates_show',
       'gestorTickets_catalog',
+      'payment_terms',
       'gestorTickets_close_reasons',
       'gestorTickets_types',
       'gestorTickets_type_detail',

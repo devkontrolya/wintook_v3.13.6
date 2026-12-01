@@ -20,6 +20,8 @@ const COMPANY_FIELDS = [
 ];
 const CLIENT_FIELDS = ['name', 'organization', 'tax_id', 'email', 'phone'];
 const SELLER_FIELDS = ['name', 'phone', 'email'];
+// Los de la cotización bajo el folio y la fecha (QuoteFormat::QUOTE_FIELDS).
+const QUOTE_FIELDS = ['valid_until', 'payment_term'];
 const TEXT_BLOCKS = ['intro', 'terms', 'bank', 'footer'];
 // Columnas calculadas: ejemplos listos para agregar (la etiqueta sale de BLOCKS.items.PRESETS).
 const FORMULA_PRESETS = {
@@ -66,6 +68,7 @@ export default {
       companyFields: COMPANY_FIELDS,
       clientFields: CLIENT_FIELDS,
       sellerFields: SELLER_FIELDS,
+      quoteFields: QUOTE_FIELDS,
       textBlocks: TEXT_BLOCKS,
       logoHeights: LOGO_HEIGHTS,
       logoWidths: Object.keys(LOGO_WIDTHS),
@@ -854,6 +857,27 @@ export default {
                         {{ t(`COMPANY.${field}`) }}
                       </label>
                     </div>
+                    <p class="mt-1 mb-0 fmt-label">
+                      {{ t('BLOCKS.header.QUOTE') }}
+                    </p>
+                    <div class="flex flex-wrap gap-x-3 gap-y-1">
+                      <label
+                        v-for="field in quoteFields"
+                        :key="`q${field}`"
+                        class="flex items-center gap-1 mb-0 text-sm"
+                      >
+                        <input
+                          type="checkbox"
+                          class="m-0"
+                          :checked="has(['header', 'quote_fields'], field)"
+                          @change="toggleIn(['header', 'quote_fields'], field)"
+                        />
+                        {{ t(`QUOTE_FIELDS.${field}`) }}
+                      </label>
+                    </div>
+                    <span class="fmt-hint">{{
+                      t('BLOCKS.header.QUOTE_HINT')
+                    }}</span>
                     <p class="mt-1 mb-0 fmt-label">
                       {{ t('BLOCKS.header.SELLER') }}
                     </p>
