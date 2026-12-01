@@ -122,8 +122,16 @@ class Quotes::Document
 
   def amount_in_words = Quotes::AmountInWords.call(totals[:total], @quote.currency)
 
-  # Condiciones: las de la cotización o, si no tiene, las del formato.
-  def terms = @quote.terms.presence || fill(config.dig('terms', 'text'))
+  # Condiciones. Si el formato trae las suyas, mandan esas (en la cotización se bloquean);
+  # si no, la condición general elegida (Catálogos › Condiciones generales) y después el texto libre de la cotización,
+  # con sus variables llenas. Las enviadas o cerradas antes de esto (terms_legacy): las suyas o, si no, las del formato.
+  def terms
+    return @quote.terms.presence || format_terms if @quote.terms_legacy? # como antes
+
+    format_terms.presence || [@quote.general_condition_text, @quote.terms].compact_blank.map { |text| fill(text) }.join("\n\n")
+  end
+
+  def format_terms = fill(config.dig('terms', 'text'))
   def text(block) = fill(config.dig(block, 'text'))
 
   def money(value) = "#{ActiveSupport::NumberHelper.number_to_currency(value, unit: '$', precision: 2)} #{@quote.currency}"

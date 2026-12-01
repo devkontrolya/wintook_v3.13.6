@@ -23,7 +23,8 @@ class Quotes::Builder
     Quote.transaction do
       copy = @account.quotes.create!(
         quote.attributes.slice(*%w[contact_id assignee_id opportunity_id origin_ticket_id currency terms notes number
-                                   apply_withholdings quote_format_id payment_term_id payment_term_name])
+                                   apply_withholdings quote_format_id payment_term_id payment_term_name
+                                   general_condition_id general_condition_text])
              .merge(version: next_version(quote), parent_quote: quote, valid_until: VALID_DAYS.days.from_now.to_date)
       )
       quote.items.each do |item|

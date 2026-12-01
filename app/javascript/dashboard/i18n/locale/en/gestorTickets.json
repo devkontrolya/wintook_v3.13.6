@@ -3347,7 +3347,7 @@
       },
       "terms": {
         "TITLE": "Terms",
-        "HINT": "This format's default terms; if the quote has its own, those show.",
+        "HINT": "If you write terms here, these win: in the quote the general condition and the free text are locked. Empty: each quote chooses its own (Catalogs › General conditions).",
         "PLACEHOLDER": "Payment terms, delivery time, warranty…"
       },
       "bank": {
@@ -3567,6 +3567,33 @@
     "CANCEL": "Cancel",
     "SAVE": "Save"
   },
+  "GENERAL_CONDITIONS": {
+    "TITLE": "General conditions",
+    "SUBTITLE": "Terms texts (warranty, delivery, payment…) chosen in the quote. The content is printed; the title only identifies it.",
+    "NEW": "New general condition",
+    "EDIT": "Edit general condition",
+    "NAME": "Title",
+    "NAME_PLACEHOLDER": "Warranty and delivery",
+    "NAME_HINT": "Only to identify it in the list; it is not printed.",
+    "CONTENT": "Content",
+    "VARIABLES": "You can use: {list}",
+    "QUOTES": "Quotes",
+    "INACTIVE": "inactive",
+    "ACTIVE": "Active (offered in quotes)",
+    "ACTIVATE": "Activate",
+    "DEACTIVATE": "Deactivate",
+    "REMOVE": "Delete",
+    "REMOVE_CONFIRM": "Delete «{name}»?",
+    "EDIT_HINT": "If you change the content, drafts take the new one; quotes already sent keep the one the client saw.",
+    "EMPTY": "There are no general conditions yet.",
+    "HINT": "Conditions used by quotes cannot be deleted: deactivate them so they are no longer offered.",
+    "LOADING": "Loading…",
+    "LOAD_ERROR": "Could not load the general conditions.",
+    "SAVED": "Saved",
+    "SAVE_ERROR": "Could not save.",
+    "CANCEL": "Cancel",
+    "SAVE": "Save"
+  },
   "QUOTES": {
     "TITLE": "Quotes",
     "NEW": "Quote",
@@ -3651,6 +3678,13 @@
       "APPLY_WITHHOLDINGS": "Apply withholdings",
       "APPLY_WITHHOLDINGS_HINT": "Only for company customers: checked automatically when the organization RFC has 12 characters.",
       "TOTAL": "Total",
+      "GENERAL_CONDITION": "General condition",
+      "GENERAL_CONDITION_NONE": "No general condition",
+      "TERMS_EXTRA": "Additional terms (after the general condition)",
+      "TERMS_LOCK": {
+        "FORMAT_TERMS": "This format has its own terms: those are printed. What you have here is kept, but not printed.",
+        "BLOCK_OFF": "This format has the Terms block turned off: no terms are printed. What you have here is kept, but not printed."
+      },
       "TERMS": "Terms",
       "TERMS_PLACEHOLDER": "Payment terms, delivery time, warranty…",
       "NOTES": "Internal notes",

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_12_05_100000) do
+ActiveRecord::Schema[7.0].define(version: 2026_12_05_110000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -2482,6 +2482,17 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_05_100000) do
     t.datetime "updated_at", precision: nil, null: false
   end
 
+  create_table "general_conditions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "title", limit: 100, null: false
+    t.text "body", null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "account_id, lower((title)::text)", name: "index_general_conditions_on_account_and_title", unique: true
+    t.index ["account_id"], name: "index_general_conditions_on_account_id"
+  end
+
   create_table "google_sheet_rows", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "knowledge_source_id", null: false
@@ -3159,11 +3170,15 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_05_100000) do
     t.bigint "quote_format_id"
     t.bigint "payment_term_id"
     t.string "payment_term_name", limit: 60
+    t.bigint "general_condition_id"
+    t.text "general_condition_text"
+    t.boolean "terms_legacy", default: false, null: false
     t.index ["account_id", "number", "version"], name: "index_quotes_on_account_id_and_number_and_version", unique: true
     t.index ["account_id", "status"], name: "index_quotes_on_account_id_and_status"
     t.index ["account_id"], name: "index_quotes_on_account_id"
     t.index ["assignee_id"], name: "index_quotes_on_assignee_id"
     t.index ["contact_id"], name: "index_quotes_on_contact_id"
+    t.index ["general_condition_id"], name: "index_quotes_on_general_condition_id"
     t.index ["opportunity_id"], name: "index_quotes_on_opportunity_id"
     t.index ["organization_id"], name: "index_quotes_on_organization_id"
     t.index ["origin_ticket_id"], name: "index_quotes_on_origin_ticket_id"
@@ -4182,6 +4197,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_05_100000) do
   add_foreign_key "quotes", "quotes", column: "parent_quote_id", on_delete: :nullify
   add_foreign_key "quotes", "users", column: "assignee_id", on_delete: :nullify
   add_foreign_key "quotes", "payment_terms", on_delete: :nullify
+  add_foreign_key "quotes", "general_conditions", on_delete: :nullify
   add_foreign_key "ready_agent_sessions", "accounts"
   add_foreign_key "ready_agent_sessions", "case_meetings", on_delete: :nullify
   add_foreign_key "ready_agent_sessions", "contacts"
@@ -4235,6 +4251,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_05_100000) do
   add_foreign_key "tracking_campaign_entries", "conversations", on_delete: :nullify
   add_foreign_key "tracking_campaign_entries", "tracking_campaigns", on_delete: :cascade
   add_foreign_key "email_suppressions", "accounts"
+  add_foreign_key "general_conditions", "accounts"
   add_foreign_key "prospect_lists", "accounts"
   add_foreign_key "prospect_lists", "tracking_campaigns", on_delete: :nullify
   add_foreign_key "tracking_campaign_clicks", "accounts"

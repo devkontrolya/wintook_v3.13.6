@@ -176,6 +176,7 @@ Rails.application.routes.draw do
           resources :payment_terms, only: [:index, :create, :update, :destroy] do
             post :presets, on: :collection
           end
+          resources :general_conditions, only: [:index, :create, :update, :destroy] # Catálogos › Condiciones generales
           resources :quotes, only: [:index, :show, :create, :update, :destroy] do
             get :summary, on: :collection
             # lo que la cotización nueva toma del cliente: retenciones (persona moral) y su condición de pago

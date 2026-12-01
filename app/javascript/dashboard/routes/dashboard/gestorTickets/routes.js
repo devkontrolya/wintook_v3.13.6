@@ -130,6 +130,14 @@ export const routes = [
     component: () =>
       import('../../../views/gestorTickets/catalog/PaymentTerms.vue'),
   },
+  // Catálogos › Condiciones generales (los textos de condiciones de las cotizaciones).
+  {
+    path: frontendURL('accounts/:accountId/tickets/general-conditions'),
+    name: 'general_conditions',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/gestorTickets/catalog/GeneralConditions.vue'),
+  },
   {
     path: frontendURL('accounts/:accountId/tickets/obligation-types'),
     name: 'obligation_types',

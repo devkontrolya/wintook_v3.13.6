@@ -16,6 +16,7 @@ import QuotesAPI from 'dashboard/api/quotes';
 import CatalogItemsAPI from 'dashboard/api/catalogItems';
 import QuoteFormatsAPI from 'dashboard/api/quoteFormats';
 import PaymentTermsAPI from 'dashboard/api/paymentTerms';
+import GeneralConditionsAPI from 'dashboard/api/generalConditions';
 import ContactAPI from 'dashboard/api/contacts';
 import CaseTicketsAPI from 'dashboard/api/caseTickets';
 import Spinner from 'shared/components/Spinner.vue';
@@ -57,6 +58,7 @@ export default {
       taxes: [], // Productos y servicios › Parámetros: trasladados y retenciones
       formats: [], // Cotizaciones › Formatos
       paymentTerms: [], // Catálogos › Condiciones de pago
+      generalConditions: [], // Catálogos › Condiciones generales
     };
   },
   computed: {
@@ -189,6 +191,35 @@ export default {
     defaultRate() {
       return this.transferTaxes.find(tax => tax.is_default) || null;
     },
+    // Condiciones: si el formato trae las suyas (o tiene apagado el bloque Condiciones), la condición general y el
+    // texto libre se bloquean: se imprimen las del formato (o ninguna). Las enviadas antes de esto (terms_legacy) no.
+    termsLock() {
+      const format = this.currentFormat;
+      if (!format || (this.quote && this.quote.terms_legacy)) return null;
+      const block = (format.settings.blocks || []).find(b => b.key === 'terms');
+      if (block && !block.on) return 'BLOCK_OFF';
+      const text = format.settings.terms && format.settings.terms.text;
+      return text && text.trim() ? 'FORMAT_TERMS' : null;
+    },
+    generalConditionOptions() {
+      const list = this.generalConditions.filter(c => c.active);
+      const id = Number(this.form.general_condition_id);
+      const current = this.generalConditions.find(c => c.id === id);
+      if (!id || list.some(c => c.id === id)) return list;
+      return [...list, current || { id, title: '—' }];
+    },
+    // Lo que se imprime de la elegida: la copia de la cotización si ya no es borrador; si no, la del catálogo.
+    generalConditionText() {
+      const id = Number(this.form.general_condition_id);
+      if (!id) return '';
+      const keep =
+        this.quote &&
+        this.quote.status !== 'draft' &&
+        this.quote.general_condition_id === id;
+      if (keep) return this.quote.general_condition_text || '';
+      const current = this.generalConditions.find(c => c.id === id);
+      return current ? current.body : '';
+    },
     // Las activas y, si la cotización trae una que ya no está activa (o se borró), esa también con su nombre.
     paymentTermOptions() {
       const list = this.paymentTerms.filter(term => term.active);
@@ -212,6 +243,7 @@ export default {
     this.fetchTaxes();
     this.fetchFormats();
     this.fetchPaymentTerms();
+    this.fetchGeneralConditions();
     this.load();
   },
   methods: {
@@ -229,7 +261,16 @@ export default {
         apply_withholdings: false,
         quote_format_id: '',
         payment_term_id: '',
+        general_condition_id: '',
       };
+    },
+    async fetchGeneralConditions() {
+      try {
+        const { data } = await GeneralConditionsAPI.list();
+        this.generalConditions = data.general_conditions || [];
+      } catch {
+        this.generalConditions = [];
+      }
     },
     async fetchFormats() {
       try {
@@ -337,6 +378,7 @@ export default {
         apply_withholdings: !!quote.apply_withholdings,
         quote_format_id: quote.quote_format_id || '',
         payment_term_id: quote.payment_term_id || '',
+        general_condition_id: quote.general_condition_id || '',
       };
       this.items = (quote.items || []).map(item => ({
         ...item,
@@ -1188,15 +1230,54 @@ export default {
       <section
         class="grid grid-cols-1 gap-4 p-4 mb-4 bg-white border rounded-lg md:grid-cols-2 dark:bg-slate-800 border-slate-75 dark:border-slate-700"
       >
-        <label>
-          {{ $t('QUOTES.EDITOR.TERMS') }}
-          <textarea
-            v-model="form.terms"
-            rows="4"
-            :placeholder="termsPlaceholder"
-            :disabled="!editable"
-          />
-        </label>
+        <div class="flex flex-col gap-2">
+          <label
+            v-if="generalConditionOptions.length || form.general_condition_id"
+          >
+            {{ $t('QUOTES.EDITOR.GENERAL_CONDITION') }}
+            <select
+              v-model="form.general_condition_id"
+              class="!mb-0"
+              :disabled="!editable || !!termsLock"
+            >
+              <option value="">
+                {{ $t('QUOTES.EDITOR.GENERAL_CONDITION_NONE') }}
+              </option>
+              <option
+                v-for="condition in generalConditionOptions"
+                :key="condition.id"
+                :value="condition.id"
+              >
+                {{ condition.title }}
+              </option>
+            </select>
+          </label>
+          <p
+            v-if="generalConditionText && !termsLock"
+            class="p-2 m-0 overflow-y-auto text-xs whitespace-pre-line rounded max-h-32 bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300"
+          >
+            {{ generalConditionText }}
+          </p>
+          <label>
+            {{
+              generalConditionOptions.length || form.general_condition_id
+                ? $t('QUOTES.EDITOR.TERMS_EXTRA')
+                : $t('QUOTES.EDITOR.TERMS')
+            }}
+            <textarea
+              v-model="form.terms"
+              rows="4"
+              :placeholder="termsPlaceholder"
+              :disabled="!editable || !!termsLock"
+            />
+          </label>
+          <p
+            v-if="termsLock"
+            class="m-0 text-xs text-amber-700 dark:text-amber-400"
+          >
+            {{ $t(`QUOTES.EDITOR.TERMS_LOCK.${termsLock}`) }}
+          </p>
+        </div>
         <label>
           {{ $t('QUOTES.EDITOR.NOTES') }}
           <textarea

@@ -9,6 +9,7 @@
 #  currency           :string(3)        default("MXN"), not null
 #  decided_at         :datetime
 #  discount_total     :decimal(14, 2)   default(0.0), not null
+#  general_condition_text :text
 #  notes              :text
 #  number             :integer          not null
 #  outcome_note       :text
@@ -20,6 +21,7 @@
 #  subtotal           :decimal(14, 2)   default(0.0), not null
 #  tax_total          :decimal(14, 2)   default(0.0), not null
 #  terms              :text
+#  terms_legacy       :boolean          default(FALSE), not null
 #  total              :decimal(14, 2)   default(0.0), not null
 #  valid_until        :date
 #  version            :integer          default(1), not null
@@ -30,6 +32,7 @@
 #  account_id         :bigint           not null
 #  assignee_id        :bigint
 #  contact_id         :bigint           not null
+#  general_condition_id :bigint
 #  opportunity_id     :bigint
 #  organization_id    :bigint
 #  origin_ticket_id   :bigint
@@ -45,6 +48,7 @@
 #  index_quotes_on_account_id_and_status              (account_id,status)
 #  index_quotes_on_assignee_id                        (assignee_id)
 #  index_quotes_on_contact_id                         (contact_id)
+#  index_quotes_on_general_condition_id               (general_condition_id)
 #  index_quotes_on_opportunity_id                     (opportunity_id)
 #  index_quotes_on_organization_id                    (organization_id)
 #  index_quotes_on_origin_ticket_id                   (origin_ticket_id)
@@ -64,6 +68,7 @@
 #  fk_rails_...  (origin_ticket_id => case_tickets.id) ON DELETE => nullify
 #  fk_rails_...  (outcome_reason_id => case_outcome_reasons.id) ON DELETE => nullify
 #  fk_rails_...  (parent_quote_id => quotes.id) ON DELETE => nullify
+#  fk_rails_...  (general_condition_id => general_conditions.id) ON DELETE => nullify
 #  fk_rails_...  (payment_term_id => payment_terms.id) ON DELETE => nullify
 #  fk_rails_...  (quote_format_id => quote_formats.id) ON DELETE => nullify
 #
@@ -92,6 +97,9 @@ class Quote < ApplicationRecord
   belongs_to :quote_format, optional: true # Cotizaciones › Formatos (sin él, el de por omisión)
   # Catálogos › Condiciones de pago: la elegida y la copia de su nombre (la que sale en el documento).
   belongs_to :payment_term, optional: true
+  # Catálogos › Condiciones generales: la elegida y la copia de su contenido. terms_legacy: enviada o cerrada antes
+  # de esto (sus condiciones escritas tapan las del formato, como antes; Quotes::Document#terms).
+  belongs_to :general_condition, optional: true
   has_many :items, -> { order(:position, :id) }, class_name: 'QuoteItem', dependent: :destroy, inverse_of: :quote
   # Plan-Organizador-Sectores F1.6 — cobro por hitos (anticipo, avances, finiquito).
   has_many :milestones, -> { order(:position, :id) }, class_name: 'QuoteMilestone', dependent: :destroy, inverse_of: :quote
@@ -104,6 +112,7 @@ class Quote < ApplicationRecord
   validate -> { errors.add(:quote_format, :invalid) if quote_format && quote_format.account_id != account_id }
   before_validation -> { self.currency = currency.to_s.upcase.presence || 'MXN' }
   before_save -> { self.payment_term_name = payment_term&.name }, if: :payment_term_id_changed?
+  before_save -> { self.general_condition_text = general_condition&.body }, if: :general_condition_id_changed?
   # Plan-Organizaciones O3 — enviada → prospecto; aceptada → cliente (si la regla está encendida).
   after_commit -> { Organizations::StageRules.call(:prospect_on_quote_sent, self) },
                on: %i[create update], if: -> { saved_change_to_status? && sent? }
@@ -185,9 +194,9 @@ class Quote < ApplicationRecord
   end
 
   def links_belong_to_account
-    errors.add(:contact, 'no es de la cuenta') if foreign?(contact)
-    errors.add(:origin_ticket, 'no es de la cuenta') if foreign?(origin_ticket)
-    errors.add(:payment_term, 'no es de la cuenta') if foreign?(payment_term)
+    %i[contact origin_ticket payment_term general_condition].each do |link|
+      errors.add(link, 'no es de la cuenta') if foreign?(public_send(link))
+    end
     errors.add(:opportunity, 'no es una oportunidad de la cuenta') if opportunity && (foreign?(opportunity) || !opportunity.commercial?)
   end
 

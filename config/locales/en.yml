@@ -532,6 +532,9 @@ en:
       opportunity_required: 'Your company requires every quote to have an opportunity'
       no_sales_type: 'First create an opportunity type in Settings › Cases and stages'
       no_conversation: 'The customer has no conversations; copy the link and send it another way'
+  general_conditions:
+    not_found: 'General condition not found.'
+    in_use: 'Quotes use it: deactivate it so it is no longer offered.'
   payment_terms:
     not_found: 'Payment term not found.'
     in_use: 'Quotes or clients use it: deactivate it so it is no longer offered.'

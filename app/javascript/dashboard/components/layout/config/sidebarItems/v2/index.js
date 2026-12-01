@@ -177,6 +177,7 @@ const caseSettingsItems = (accountId, names, labels = {}) =>
 const CATALOG_ORDER = [
   'gestorTickets_catalog',
   'payment_terms',
+  'general_conditions',
   'labels_list',
   'attributes_list',
   'whatsapp_templates_index',
@@ -212,6 +213,14 @@ const catalogItems = accountId => {
       featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
       toState: url('tickets/payment-terms'),
       toStateName: 'payment_terms',
+    },
+    // Los textos de condiciones que se eligen en la cotización.
+    {
+      icon: 'document',
+      label: 'GENERAL_CONDITIONS',
+      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
+      toState: url('tickets/general-conditions'),
+      toStateName: 'general_conditions',
     },
     ...caseSettingsItems(accountId, [CLOSE_REASONS, TASK_OUTCOMES]),
     ...caseSettingsItems(accountId, SERVICE_CATALOGS, {
@@ -793,6 +802,7 @@ const catalogos = accountId => ({
     'gestorTickets_type_detail',
     'gestorTickets_catalog',
     'payment_terms',
+    'general_conditions',
     'workshop_equipment_types',
     'contract_types',
     'obligation_types',

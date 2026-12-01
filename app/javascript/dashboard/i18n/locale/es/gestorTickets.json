@@ -3358,7 +3358,7 @@
       },
       "terms": {
         "TITLE": "Condiciones",
-        "HINT": "Las de por omisión de este formato; si la cotización trae las suyas, salen esas.",
+        "HINT": "Si escribes condiciones aquí, mandan estas: en la cotización se bloquean la condición general y el texto libre. Vacío: cada cotización elige las suyas (Catálogos › Condiciones generales).",
         "PLACEHOLDER": "Forma de pago, tiempo de entrega, garantía…"
       },
       "bank": {
@@ -3578,6 +3578,33 @@
     "CANCEL": "Cancelar",
     "SAVE": "Guardar"
   },
+  "GENERAL_CONDITIONS": {
+    "TITLE": "Condiciones generales",
+    "SUBTITLE": "Textos de condiciones (garantía, entrega, forma de pago…) que se eligen en la cotización. Se imprime el contenido; el título solo sirve para identificarla.",
+    "NEW": "Nueva condición general",
+    "EDIT": "Editar condición general",
+    "NAME": "Título",
+    "NAME_PLACEHOLDER": "Garantía y entrega",
+    "NAME_HINT": "Solo para identificarla en la lista; no se imprime.",
+    "CONTENT": "Contenido",
+    "VARIABLES": "Puedes usar: {list}",
+    "QUOTES": "Cotizaciones",
+    "INACTIVE": "desactivada",
+    "ACTIVE": "Activa (se ofrece en las cotizaciones)",
+    "ACTIVATE": "Activar",
+    "DEACTIVATE": "Desactivar",
+    "REMOVE": "Borrar",
+    "REMOVE_CONFIRM": "¿Borrar «{name}»?",
+    "EDIT_HINT": "Si cambias el contenido, los borradores toman el nuevo; las cotizaciones ya enviadas conservan el que vio el cliente.",
+    "EMPTY": "Todavía no hay condiciones generales.",
+    "HINT": "Las que ya usan cotizaciones no se borran: desactívalas para que ya no se ofrezcan.",
+    "LOADING": "Cargando…",
+    "LOAD_ERROR": "No se pudieron cargar las condiciones generales.",
+    "SAVED": "Guardado",
+    "SAVE_ERROR": "No se pudo guardar.",
+    "CANCEL": "Cancelar",
+    "SAVE": "Guardar"
+  },
   "QUOTES": {
     "TITLE": "Cotizaciones",
     "NEW": "Cotización",
@@ -3662,6 +3689,13 @@
       "APPLY_WITHHOLDINGS": "Aplicar retenciones",
       "APPLY_WITHHOLDINGS_HINT": "Solo a clientes persona moral: se marca sola si el RFC de su organización tiene 12 caracteres.",
       "TOTAL": "Total",
+      "GENERAL_CONDITION": "Condición general",
+      "GENERAL_CONDITION_NONE": "Sin condición general",
+      "TERMS_EXTRA": "Condiciones adicionales (después de la condición general)",
+      "TERMS_LOCK": {
+        "FORMAT_TERMS": "Este formato trae sus propias condiciones: se imprimen esas. Lo que tengas aquí se conserva, pero no sale.",
+        "BLOCK_OFF": "Este formato tiene apagado el bloque Condiciones: no se imprimen condiciones. Lo que tengas aquí se conserva, pero no sale."
+      },
       "TERMS": "Condiciones",
       "TERMS_PLACEHOLDER": "Forma de pago, tiempo de entrega, garantía…",
       "NOTES": "Notas internas",

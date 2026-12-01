@@ -209,7 +209,8 @@ class Api::V1::Accounts::QuotesController < Api::V1::Accounts::BaseController
 
   def quote_params
     params.require(:quote).permit(:contact_id, :organization_id, :assignee_id, :opportunity_id, :origin_ticket_id, :currency,
-                                  :valid_until, :terms, :notes, :apply_withholdings, :quote_format_id, :payment_term_id)
+                                  :valid_until, :terms, :notes, :apply_withholdings, :quote_format_id, :payment_term_id,
+                                  :general_condition_id)
   end
 
   def render_error(message)
