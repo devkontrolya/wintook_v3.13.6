@@ -61,6 +61,7 @@ export default {
         'amount_in_words',
       ],
       previewLoading: false,
+      pdfLoading: false,
       timer: null,
       companyFields: COMPANY_FIELDS,
       clientFields: CLIENT_FIELDS,
@@ -100,6 +101,21 @@ export default {
           max: 0,
         }
       );
+    },
+    // Hojas del PDF: las opciones que manda el servidor y si su wkhtmltopdf las soporta.
+    pageOptions() {
+      return (
+        (this.data && this.data.pages) || {
+          headers: [],
+          footers: [],
+          reduced_fields: [],
+          page_footer_fields: [],
+          header_heights: [],
+        }
+      );
+    },
+    pdfPaged() {
+      return !!(this.data && this.data.pdf_paged);
     },
     customColumns() {
       return (this.settings && this.settings.items.custom_columns) || [];
@@ -202,6 +218,28 @@ export default {
         // la vista previa se queda como estaba
       } finally {
         this.previewLoading = false;
+      }
+    },
+    // El PDF por hojas de lo que está en pantalla, en otra pestaña (se abre antes de pedirlo: si no, el navegador
+    // lo bloquea como ventana emergente).
+    async openPdf() {
+      const tab = window.open('', '_blank');
+      this.pdfLoading = true;
+      try {
+        const { data } = await QuoteFormatsAPI.pdfPreview(
+          this.settings,
+          this.selectedId
+        );
+        const url = URL.createObjectURL(
+          new Blob([data], { type: 'application/pdf' })
+        );
+        if (tab) tab.location.href = url;
+        else window.open(url, '_blank');
+      } catch {
+        if (tab) tab.close();
+        useAlert(this.t('PAGES.PDF_ERROR'));
+      } finally {
+        this.pdfLoading = false;
       }
     },
     async request(call, message = 'SAVED') {
@@ -1131,6 +1169,135 @@ export default {
                 </div>
               </div>
             </section>
+
+            <!-- Hojas del PDF: encabezado y pie por hoja -->
+            <section class="fmt-box">
+              <h2 class="fmt-title">{{ t('PAGES.TITLE') }}</h2>
+              <p class="fmt-hint">{{ t('PAGES.HINT') }}</p>
+              <p v-if="!pdfPaged" class="m-0 text-xs text-amber-700">
+                {{ t('PAGES.NOT_SUPPORTED') }}
+              </p>
+              <label class="block">
+                <span class="fmt-label">{{ t('PAGES.HEADER') }}</span>
+                <select
+                  :value="settings.pages.header"
+                  class="!mb-0 text-sm"
+                  @change="setOption('pages', 'header', $event.target.value)"
+                >
+                  <option
+                    v-for="mode in pageOptions.headers"
+                    :key="mode"
+                    :value="mode"
+                  >
+                    {{ t(`PAGES.HEADERS.${mode}`) }}
+                  </option>
+                </select>
+              </label>
+              <div
+                v-if="settings.pages.header === 'reduced'"
+                class="flex flex-wrap gap-x-3 gap-y-1"
+              >
+                <span class="w-full fmt-hint">
+                  {{ t('PAGES.REDUCED_TITLE') }}
+                </span>
+                <label
+                  v-for="field in pageOptions.reduced_fields"
+                  :key="field"
+                  class="flex items-center gap-1 mb-0 text-sm"
+                >
+                  <input
+                    type="checkbox"
+                    class="m-0"
+                    :checked="has(['pages', 'reduced_fields'], field)"
+                    @change="toggleIn(['pages', 'reduced_fields'], field)"
+                  />
+                  {{ t(`PAGES.REDUCED_FIELDS.${field}`) }}
+                </label>
+              </div>
+              <label v-if="settings.pages.header === 'all'" class="block">
+                <span class="fmt-label">{{ t('PAGES.HEADER_HEIGHT') }}</span>
+                <select
+                  :value="settings.pages.header_height"
+                  class="!mb-0 text-sm"
+                  @change="
+                    setOption('pages', 'header_height', $event.target.value)
+                  "
+                >
+                  <option
+                    v-for="height in pageOptions.header_heights"
+                    :key="height"
+                    :value="height"
+                  >
+                    {{
+                      height === 'auto'
+                        ? t('PAGES.HEIGHT_AUTO')
+                        : t('PAGES.HEIGHT_MM', { mm: height })
+                    }}
+                  </option>
+                </select>
+              </label>
+              <label class="block">
+                <span class="fmt-label">{{ t('PAGES.FOOTER') }}</span>
+                <select
+                  :value="settings.pages.footer"
+                  class="!mb-0 text-sm"
+                  @change="setOption('pages', 'footer', $event.target.value)"
+                >
+                  <option
+                    v-for="mode in pageOptions.footers"
+                    :key="mode"
+                    :value="mode"
+                  >
+                    {{ t(`PAGES.FOOTERS.${mode}`) }}
+                  </option>
+                </select>
+              </label>
+              <template v-if="settings.pages.footer === 'page_and_end'">
+                <textarea
+                  :value="settings.pages.page_footer_text"
+                  rows="2"
+                  maxlength="300"
+                  class="!mb-0 text-sm"
+                  :placeholder="
+                    t('PAGES.PAGE_FOOTER_PLACEHOLDER', {
+                      folio: '{{folio}}',
+                      cliente: '{{cliente}}',
+                    })
+                  "
+                  @input="
+                    setOption('pages', 'page_footer_text', $event.target.value)
+                  "
+                />
+                <div class="flex flex-wrap gap-x-3 gap-y-1">
+                  <label
+                    v-for="field in pageOptions.page_footer_fields"
+                    :key="field"
+                    class="flex items-center gap-1 mb-0 text-sm"
+                  >
+                    <input
+                      type="checkbox"
+                      class="m-0"
+                      :checked="has(['pages', 'page_footer_fields'], field)"
+                      @change="toggleIn(['pages', 'page_footer_fields'], field)"
+                    />
+                    {{ t(`PAGES.PAGE_FOOTER_FIELDS.${field}`) }}
+                  </label>
+                </div>
+              </template>
+              <label
+                v-for="key in ['page_numbers', 'repeat_table_header']"
+                :key="key"
+                class="flex items-center gap-1 mb-0 text-sm"
+              >
+                <input
+                  type="checkbox"
+                  class="m-0"
+                  :checked="settings.pages[key]"
+                  @change="setOption('pages', key, $event.target.checked)"
+                />
+                {{ t(`PAGES.${key.toUpperCase()}`) }}
+              </label>
+            </section>
           </fieldset>
 
           <!-- Datos de la empresa: para todos los formatos -->
@@ -1213,8 +1380,19 @@ export default {
           <span class="text-sm font-medium text-slate-700 dark:text-slate-200">
             {{ t('PREVIEW') }}
           </span>
-          <span class="text-xs text-slate-500">
+          <span class="flex items-center gap-2 text-xs text-slate-500">
             {{ previewLoading ? t('UPDATING') : t('PREVIEW_HINT') }}
+            <woot-button
+              v-if="data && data.pdf"
+              size="tiny"
+              variant="smooth"
+              icon="document"
+              :is-loading="pdfLoading"
+              :title="t('PAGES.VIEW_PDF_HINT')"
+              @click="openPdf"
+            >
+              {{ t('PAGES.VIEW_PDF') }}
+            </woot-button>
           </span>
         </div>
         <iframe

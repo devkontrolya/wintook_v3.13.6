@@ -439,6 +439,7 @@ en:
       logo: 'The logo must be a PNG, JPG or WEBP up to 2 MB.'
       not_found: 'Format not found'
       formula: 'Column «%{label}» has an error in its formula: %{error}'
+    page_of_html: 'Page %{page} of %{total}'
     default_name: 'Main format'
     client: 'Customer'
     bank: 'Payment details'

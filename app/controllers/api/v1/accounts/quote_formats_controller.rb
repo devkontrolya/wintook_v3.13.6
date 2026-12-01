@@ -7,13 +7,14 @@
 #   POST   /quote_formats/:id/logo            (logo) · DELETE /quote_formats/:id/logo   el logo propio del formato
 #   PATCH  /quote_formats/company             (company: legal_name, tax_id, address, phone, email, website)
 #   POST   /quote_formats/company_logo        (logo) · DELETE /quote_formats/company_logo
+#   POST   /quote_formats/pdf_preview         (settings, id?, quote_id?) → el PDF por hojas de lo que está en pantalla
 #   POST   /quote_formats/preview             (settings, id?, quote_id?) → { html, formula_errors } con una cotización real
 #                                             o de ejemplo; formula_errors: el error de cada columna calculada (nil = bien)
 #
 # Los usa quien ve cotizaciones (para escoger el formato); los cambia quien edita el catálogo (Ventas en «Todo»).
 class Api::V1::Accounts::QuoteFormatsController < Api::V1::Accounts::BaseController
   before_action :check_read_access
-  before_action :check_write_access, except: %i[index preview]
+  before_action :check_write_access, except: %i[index preview pdf_preview]
   before_action :set_format, only: %i[update destroy duplicate logo remove_logo]
 
   def index
@@ -85,13 +86,27 @@ class Api::V1::Accounts::QuoteFormatsController < Api::V1::Accounts::BaseControl
 
   # La vista previa con lo que está en pantalla (sin guardar).
   def preview
-    format = Current.account.quote_formats.find_by(id: params[:id]) || Current.account.quote_formats.new(name: 'preview')
-    format.settings = Quotes::FormatSettings.clean(params.fetch(:settings, {}).to_unsafe_h) if params.key?(:settings)
-    doc = Quotes::Document.new(sample_quote, format: format)
+    doc = Quotes::Document.new(sample_quote, format: preview_format)
     render json: { html: preview_html(doc), formula_errors: doc.custom_columns.pluck('error') }
   end
 
+  # El PDF de lo que está en pantalla, por hojas (el diseñador lo abre en otra pestaña con «Ver PDF»).
+  def pdf_preview
+    return render_error(I18n.t('quote_formats.pdf_unavailable')) unless Quotes::Pdf.available?
+
+    pdf = Quotes::Pdf.new(sample_quote, format: preview_format)
+    send_data pdf.render, filename: pdf.filename, type: 'application/pdf', disposition: 'inline'
+  rescue Quotes::Pdf::Error => e
+    render_error(e.message)
+  end
+
   private
+
+  def preview_format
+    format = Current.account.quote_formats.find_by(id: params[:id]) || Current.account.quote_formats.new(name: 'preview')
+    format.settings = Quotes::FormatSettings.clean(params.fetch(:settings, {}).to_unsafe_h) if params.key?(:settings)
+    format
+  end
 
   def copy_name = (params[:name].to_s.squish.presence || "#{@format.name} (#{I18n.t('quote_formats.copy')})").first(80)
 
@@ -118,11 +133,13 @@ class Api::V1::Accounts::QuoteFormatsController < Api::V1::Accounts::BaseControl
     { formats: Current.account.quote_formats.ordered.map { |f| format_json(f) },
       company: Quotes::Company.clean(setting.company_profile.to_h)
                               .merge('logo_url' => logo_url(setting.company_logo), 'logo_px' => logo_px(setting.company_logo)),
-      account_name: Current.account.name, can_edit: writable?, pdf: Quotes::Pdf.available?,
+      account_name: Current.account.name, can_edit: writable?, pdf: Quotes::Pdf.available?, pdf_paged: Quotes::Pdf.paged?,
       variables: Quotes::Document::VARIABLES, fonts: QuoteFormat::FONTS, blocks: QuoteFormat::BLOCKS,
       aligns: QuoteFormat::ALIGNS, alignable: QuoteFormat::ALIGNABLE,
       formula: { variables: Quotes::Formula::VARIABLES, functions: Quotes::Formula::FUNCTIONS.keys,
                  formats: QuoteFormat::CUSTOM_FORMATS, max: QuoteFormat::CUSTOM_COLUMNS_MAX },
+      pages: { headers: QuoteFormat::PAGE_HEADERS, footers: QuoteFormat::PAGE_FOOTERS, reduced_fields: QuoteFormat::REDUCED_FIELDS,
+               page_footer_fields: QuoteFormat::PAGE_FOOTER_FIELDS, header_heights: QuoteFormat::HEADER_HEIGHTS },
       defaults: QuoteFormat::DEFAULTS, default_labels: default_labels }
   end
 

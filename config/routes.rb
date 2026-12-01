@@ -164,6 +164,7 @@ Rails.application.routes.draw do
               post :company_logo
               delete :company_logo, action: :remove_company_logo
               post :preview
+              post :pdf_preview
             end
             member do
               post :duplicate

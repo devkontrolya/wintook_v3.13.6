@@ -3192,6 +3192,45 @@
     "PREVIEW": "Preview",
     "PREVIEW_HINT": "With your latest quote (or a sample)",
     "UPDATING": "Updating…",
+    "PAGES": {
+      "TITLE": "PDF pages",
+      "HINT": "What goes at the top and bottom of each PDF page, like in a report writer. The preview on the right is continuous: use «View PDF» to see the pages. The customer link is continuous too.",
+      "NOT_SUPPORTED": "This server builds the PDF without per-page header or footer: these options are saved, but the PDF stays continuous until the patched wkhtmltopdf is installed.",
+      "HEADER": "Header",
+      "HEADERS": {
+        "first": "Only on the first page",
+        "all": "The same on every page",
+        "reduced": "Full on the first page, reduced on the rest"
+      },
+      "REDUCED_TITLE": "The reduced one (from page 2) shows:",
+      "REDUCED_FIELDS": {
+        "logo": "Logo",
+        "company": "Company",
+        "folio": "Number",
+        "client": "Customer",
+        "date": "Date"
+      },
+      "HEADER_HEIGHT": "Header height on each page",
+      "HEIGHT_AUTO": "Automatic (from the logo and data)",
+      "HEIGHT_MM": "{mm} mm",
+      "FOOTER": "Footer",
+      "FOOTERS": {
+        "end": "At the end of the document",
+        "last": "At the bottom of the last page",
+        "all": "The same on every page",
+        "page_and_end": "Page footer on every page and the document footer at the end"
+      },
+      "PAGE_FOOTER_PLACEHOLDER": "Page footer text, e.g. Quote {folio} for {cliente}",
+      "PAGE_FOOTER_FIELDS": {
+        "contact": "Company phone, email and website",
+        "folio": "Number"
+      },
+      "PAGE_NUMBERS": "Page number («Page 1 of 3»)",
+      "REPEAT_TABLE_HEADER": "Repeat the table headings on each page",
+      "VIEW_PDF": "View PDF",
+      "VIEW_PDF_HINT": "Opens the paged PDF of what you have on screen, unsaved",
+      "PDF_ERROR": "The PDF could not be generated."
+    },
     "NO_PDF": "This server cannot generate PDFs yet: the customer will use Print. wkhtmltopdf must be installed.",
     "VARIABLES": "You can use: {list}",
     "ALIGN": {

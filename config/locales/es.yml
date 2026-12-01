@@ -424,6 +424,7 @@ es:
       logo: 'El logo debe ser PNG, JPG o WEBP de hasta 2 MB.'
       not_found: 'Formato no encontrado'
       formula: 'La columna «%{label}» tiene un error en su fórmula: %{error}'
+    page_of_html: 'Hoja %{page} de %{total}'
     default_name: 'Formato principal'
     client: 'Cliente'
     bank: 'Datos para pago'

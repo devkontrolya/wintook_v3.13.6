@@ -9,6 +9,7 @@
 # inline_images: el logo y las fotos van dentro del HTML (data:) para el PDF; si no, con su URL.
 class Quotes::Document
   include Quotes::DocumentColumns
+  include Quotes::DocumentPages
 
   VARIABLES = %w[cliente empresa_cliente folio vendedor vendedor_telefono vendedor_correo vigencia empresa].freeze
   LOGO_SIZES = { 'small' => 40, 'medium' => 64, 'large' => 96 }.freeze
@@ -18,15 +19,18 @@ class Quotes::Document
 
   attr_reader :quote, :format
 
-  def initialize(quote, format: nil, inline_images: false)
+  # paged: el PDF por hojas (Quotes::Pdf con wkhtmltopdf parchado): el encabezado y el pie pueden salir en cada hoja.
+  def initialize(quote, format: nil, inline_images: false, paged: false)
     @quote = quote
     @format = format || QuoteFormat.for(quote)
     @inline = inline_images
+    @paged = paged
   end
 
   def config = @format.config
   def brand = config['brand']
-  def blocks = config['blocks'].select { |b| b['on'] }.pluck('key')
+  # Los bloques prendidos, en orden; en el PDF por hojas, sin los que van arriba o abajo de cada hoja.
+  def blocks = config['blocks'].select { |b| b['on'] }.pluck('key') - in_page_regions
   def logo_height = LOGO_SIZES.fetch(brand['logo_size'], 64)
   def company = @company ||= Quotes::Company.for(@quote.account, @format)
   def company_fields = config.dig('header', 'fields').select { |key| company[key].present? }

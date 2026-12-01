@@ -3203,6 +3203,45 @@
     "PREVIEW": "Vista previa",
     "PREVIEW_HINT": "Con tu cotización más reciente (o una de ejemplo)",
     "UPDATING": "Actualizando…",
+    "PAGES": {
+      "TITLE": "Hojas del PDF",
+      "HINT": "Qué sale arriba y abajo de cada hoja del PDF, como en un reporteador. La vista previa de la derecha es continua: para ver las hojas usa «Ver PDF». La liga del cliente también es continua.",
+      "NOT_SUPPORTED": "Este servidor genera el PDF sin encabezado ni pie por hoja: estas opciones se guardan, pero el PDF sale continuo hasta que se instale el wkhtmltopdf parchado.",
+      "HEADER": "Encabezado",
+      "HEADERS": {
+        "first": "Solo en la primera hoja",
+        "all": "El mismo en todas las hojas",
+        "reduced": "Completo en la primera y reducido en las demás"
+      },
+      "REDUCED_TITLE": "El reducido (de la 2ª hoja en adelante) lleva:",
+      "REDUCED_FIELDS": {
+        "logo": "Logo",
+        "company": "Empresa",
+        "folio": "Folio",
+        "client": "Cliente",
+        "date": "Fecha"
+      },
+      "HEADER_HEIGHT": "Alto del encabezado en cada hoja",
+      "HEIGHT_AUTO": "Automático (según el logo y los datos)",
+      "HEIGHT_MM": "{mm} mm",
+      "FOOTER": "Pie",
+      "FOOTERS": {
+        "end": "Al final del documento",
+        "last": "Al pie de la última hoja",
+        "all": "El mismo en todas las hojas",
+        "page_and_end": "Pie de página en todas y el del documento al final"
+      },
+      "PAGE_FOOTER_PLACEHOLDER": "Texto del pie de página, p. ej. Cotización {folio} para {cliente}",
+      "PAGE_FOOTER_FIELDS": {
+        "contact": "Teléfono, correo y web de la empresa",
+        "folio": "Folio"
+      },
+      "PAGE_NUMBERS": "Número de hoja («Hoja 1 de 3»)",
+      "REPEAT_TABLE_HEADER": "Repetir los títulos de la tabla en cada hoja",
+      "VIEW_PDF": "Ver PDF",
+      "VIEW_PDF_HINT": "Abre el PDF por hojas de lo que tienes en pantalla, sin guardar",
+      "PDF_ERROR": "No se pudo generar el PDF."
+    },
     "NO_PDF": "Este servidor todavía no genera PDF: el cliente usará «Imprimir». Hay que instalar wkhtmltopdf.",
     "VARIABLES": "Puedes usar: {list}",
     "ALIGN": {

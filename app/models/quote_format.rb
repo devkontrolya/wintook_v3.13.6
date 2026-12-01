@@ -32,6 +32,8 @@
 #            labels: { columna => nombre propio } (vacío = el de siempre)
 #   totals   IVA desglosado, retenciones una por una, total con letra · labels: { renglón => nombre propio }
 #   signatures  firma del vendedor y del cliente
+#   pages    hojas del PDF: header/footer (PAGE_HEADERS/PAGE_FOOTERS), page_numbers, repeat_table_header,
+#            header_height, reduced_fields, page_footer_fields y page_footer_text (con variables)
 # Los datos de la empresa salen de case_settings.company_profile (Quotes::Company). Lo que no esté en settings
 # toma el valor de DEFAULTS (config).
 class QuoteFormat < ApplicationRecord
@@ -49,6 +51,15 @@ class QuoteFormat < ApplicationRecord
                    'withholdings' => 'quote_formats.withholdings', 'total' => 'public_quotes.total',
                    'amount_in_words' => 'quote_formats.amount_in_words' }.freeze
   LABEL_MAX = 40
+  # Hojas del PDF (pages): encabezado y pie por hoja, como en un reporteador (Quotes::Pdf con wkhtmltopdf parchado).
+  #   header: first (solo en la 1ª, como siempre) · all (el mismo en todas) · reduced (completo en la 1ª y uno reducido después)
+  #   footer: end (al final del documento) · last (al pie de la última hoja) · all (en todas) · page_and_end (pie de
+  #           página en todas y el pie del documento al final)
+  PAGE_HEADERS = %w[first all reduced].freeze
+  PAGE_FOOTERS = %w[end last all page_and_end].freeze
+  REDUCED_FIELDS = %w[logo company folio client date].freeze
+  PAGE_FOOTER_FIELDS = %w[contact folio].freeze
+  HEADER_HEIGHTS = %w[auto 25 40 60 80].freeze # mm; auto = calculado con el logo y las líneas
   # Columnas calculadas de las partidas (Quotes::Formula): cuántas y cómo se muestra el resultado.
   CUSTOM_COLUMNS_MAX = 5
   CUSTOM_FORMATS = %w[money number percent].freeze
@@ -70,7 +81,10 @@ class QuoteFormat < ApplicationRecord
     'terms' => { 'text' => '' },
     'bank' => { 'text' => '' },
     'signatures' => { 'seller' => false, 'client' => true },
-    'footer' => { 'text' => '' }
+    'footer' => { 'text' => '' },
+    'pages' => { 'header' => 'first', 'footer' => 'end', 'page_numbers' => true, 'repeat_table_header' => true,
+                 'header_height' => 'auto', 'reduced_fields' => %w[logo company folio], 'page_footer_fields' => %w[contact],
+                 'page_footer_text' => '' }
   }.freeze
 
   belongs_to :account

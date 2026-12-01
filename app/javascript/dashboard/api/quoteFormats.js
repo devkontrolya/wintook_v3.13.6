@@ -54,6 +54,15 @@ class QuoteFormatsAPI extends ApiClient {
   preview(settings, id = null) {
     return axios.post(`${this.url}/preview`, { settings, id });
   }
+
+  // Lo mismo, como PDF por hojas (Blob).
+  pdfPreview(settings, id = null) {
+    return axios.post(
+      `${this.url}/pdf_preview`,
+      { settings, id },
+      { responseType: 'blob' }
+    );
+  }
 }
 
 export default new QuoteFormatsAPI();
