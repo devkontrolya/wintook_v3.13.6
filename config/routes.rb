@@ -164,16 +164,25 @@ Rails.application.routes.draw do
               post :company_logo
               delete :company_logo, action: :remove_company_logo
               post :preview
+              post :pdf_preview
+              post :import # (file) el .json que bajó «Exportar» (en esta u otra cuenta)
             end
             member do
               post :duplicate
+              post :export # (settings, name, logo, company) → el .json del formato
               post :logo
               delete :logo, action: :remove_logo
             end
           end
+          # Catálogos › Condiciones de pago
+          resources :payment_terms, only: [:index, :create, :update, :destroy] do
+            post :presets, on: :collection
+          end
+          resources :general_conditions, only: [:index, :create, :update, :destroy] # Catálogos › Condiciones generales
           resources :quotes, only: [:index, :show, :create, :update, :destroy] do
             get :summary, on: :collection
-            get :withholdings_default, on: :collection # retenciones: ¿el cliente es persona moral?
+            # lo que la cotización nueva toma del cliente: retenciones (persona moral) y su condición de pago
+            get :withholdings_default, on: :collection
             member do
               post :transition
               post :new_version

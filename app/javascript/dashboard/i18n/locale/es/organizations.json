@@ -89,7 +89,10 @@
       "CANCEL": "Cancelar",
       "SAVE": "Guardar",
       "HOURLY_RATE": "Tarifa por hora",
-      "HOURLY_RATE_HINT": "Para «Horas por cobrar». Vacío: la tarifa de la cuenta."
+      "HOURLY_RATE_HINT": "Para «Horas por cobrar». Vacío: la tarifa de la cuenta.",
+      "PAYMENT_TERM": "Condición de pago",
+      "PAYMENT_TERM_NONE": "La predeterminada de la cuenta",
+      "PAYMENT_TERM_HINT": "Sus cotizaciones nuevas la toman (Catálogos › Condiciones de venta)."
     },
     "CONTACT": {
       "TITLE": "Organización",

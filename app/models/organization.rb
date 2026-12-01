@@ -19,6 +19,7 @@
 #  updated_at         :datetime         not null
 #  account_id         :bigint           not null
 #  owner_id           :bigint
+#  payment_term_id    :bigint
 #  tax_id             :string
 #
 # Indexes
@@ -27,11 +28,13 @@
 #  index_organizations_on_account_id_and_stage   (account_id,stage)
 #  index_organizations_on_account_id_and_tax_id  (account_id,tax_id) UNIQUE WHERE (tax_id IS NOT NULL)
 #  index_organizations_on_owner_id               (owner_id)
+#  index_organizations_on_payment_term_id        (payment_term_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (owner_id => users.id) ON DELETE => nullify
+#  fk_rails_...  (payment_term_id => payment_terms.id) ON DELETE => nullify
 #
 # Plan-Organizaciones O1 — la empresa o el público en general detrás de los contactos.
 #
@@ -45,6 +48,8 @@
 class Organization < ApplicationRecord
   belongs_to :account
   belongs_to :owner, class_name: 'User', optional: true
+  # Catálogos › Condiciones de pago: la que toman sus cotizaciones nuevas (PaymentTerm.for_client).
+  belongs_to :payment_term, optional: true
   has_many :contacts, dependent: :nullify
   has_many :events, class_name: 'OrganizationEvent', dependent: :destroy
 
@@ -56,6 +61,7 @@ class Organization < ApplicationRecord
   validates :name, presence: true, length: { maximum: 200 }
   validates :tax_id, uniqueness: { scope: :account_id, case_sensitive: false }, allow_nil: true
   validate :owner_in_account
+  validate -> { errors.add(:payment_term_id, 'no es de la cuenta') if payment_term && payment_term.account_id != account_id }
 
   scope :ordered, -> { order(:name) }
 

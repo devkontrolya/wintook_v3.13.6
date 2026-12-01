@@ -8,6 +8,7 @@
 import { mapGetters } from 'vuex';
 import { useAlert } from 'dashboard/composables';
 import OrganizationsAPI from 'dashboard/api/organizations';
+import PaymentTermsAPI from 'dashboard/api/paymentTerms';
 import { KINDS, STAGES } from './organizationHelpers';
 
 export default {
@@ -20,7 +21,12 @@ export default {
   },
   emits: ['close', 'saved'],
   data() {
-    return { form: this.blank(), stage: 'prospect', saving: false };
+    return {
+      form: this.blank(),
+      stage: 'prospect',
+      saving: false,
+      paymentTerms: null, // Catálogos › Condiciones de pago (null: sin acceso o sin cargar → no se manda)
+    };
   },
   computed: {
     ...mapGetters({
@@ -49,6 +55,12 @@ export default {
     canSave() {
       return !!(this.form.name || '').trim();
     },
+    // Las activas y la que ya tiene aunque esté desactivada.
+    paymentTermOptions() {
+      return (this.paymentTerms || []).filter(
+        term => term.active || term.id === Number(this.form.payment_term_id)
+      );
+    },
   },
   watch: {
     show: {
@@ -64,6 +76,7 @@ export default {
   },
   mounted() {
     this.$store.dispatch('agents/get');
+    this.fetchPaymentTerms();
   },
   methods: {
     blank() {
@@ -79,7 +92,16 @@ export default {
         owner_id: null,
         notes: '',
         hourly_rate: '',
+        payment_term_id: '',
       };
+    },
+    async fetchPaymentTerms() {
+      try {
+        const { data } = await PaymentTermsAPI.list();
+        this.paymentTerms = data.payment_terms || [];
+      } catch {
+        this.paymentTerms = null;
+      }
     },
     // Su empresa escrita → Empresa; sin ella → Público en general con su nombre.
     fromContact() {
@@ -107,6 +129,9 @@ export default {
         owner_id: form.owner_id || null,
         notes: form.notes,
       };
+      if (this.paymentTerms) {
+        data.payment_term_id = form.payment_term_id || null;
+      }
       if (this.billableHours) {
         data.hourly_rate = form.hourly_rate === '' ? null : form.hourly_rate;
       }
@@ -268,6 +293,24 @@ export default {
           </label>
         </div>
 
+        <label v-if="paymentTermOptions.length">
+          {{ $t('ORGANIZATIONS.FORM.PAYMENT_TERM') }}
+          <select v-model="form.payment_term_id">
+            <option value="">
+              {{ $t('ORGANIZATIONS.FORM.PAYMENT_TERM_NONE') }}
+            </option>
+            <option
+              v-for="term in paymentTermOptions"
+              :key="term.id"
+              :value="term.id"
+            >
+              {{ term.name }}
+            </option>
+          </select>
+          <span class="text-xs text-slate-500 dark:text-slate-400">{{
+            $t('ORGANIZATIONS.FORM.PAYMENT_TERM_HINT')
+          }}</span>
+        </label>
         <label v-if="billableHours">
           {{ $t('ORGANIZATIONS.FORM.HOURLY_RATE') }}
           <input

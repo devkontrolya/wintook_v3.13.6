@@ -122,6 +122,14 @@ export const routes = [
     component: () =>
       import('../../../views/clientPayments/ClientPaymentsList.vue'),
   },
+  // Catálogos › Condiciones de venta: Condiciones de pago | Condiciones generales (?tab=general).
+  {
+    path: frontendURL('accounts/:accountId/tickets/sales-conditions'),
+    name: 'sales_conditions',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/gestorTickets/catalog/SalesConditions.vue'),
+  },
   {
     path: frontendURL('accounts/:accountId/tickets/obligation-types'),
     name: 'obligation_types',

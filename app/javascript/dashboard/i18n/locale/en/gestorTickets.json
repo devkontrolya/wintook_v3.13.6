@@ -3171,6 +3171,24 @@
     "DUPLICATE": "Duplicate",
     "DUPLICATE_NAME": "Name of the new format (a copy of this one, with everything on screen):",
     "DUPLICATE_DEFAULT": "{name} (copy)",
+    "TRANSFER": {
+      "EXPORT": "Export",
+      "EXPORT_HINT": "Download the design as a file to import it into another account",
+      "EXPORT_TITLE": "Export «{name}»",
+      "EXPORT_INTRO": "A .json file is downloaded with the design as shown on screen (even if not saved). In the other account, use «Import» in Quote formats.",
+      "WITH_LOGO": "Include the format's logo",
+      "WITH_LOGO_HINT": "It goes inside the file.",
+      "NO_OWN_LOGO": "This format uses the company logo: in the other account it will use that company's logo.",
+      "WITH_COMPANY": "Include the company data specific to this format",
+      "WITH_COMPANY_HINT": "Legal name, tax ID, address… changed only in this format. Uncheck it if the other account belongs to another company.",
+      "NO_OWN_COMPANY": "This format uses the company data: in the other account it will use that company's data.",
+      "DOWNLOAD": "Download",
+      "CANCEL": "Cancel",
+      "EXPORTED": "Format exported",
+      "IMPORT": "Import",
+      "IMPORT_HINT": "Create a new format from an exported file (from this or another account)",
+      "IMPORTED": "Format imported: check it with the preview"
+    },
     "DUPLICATE_HINT": "Create a new format from this one: design, texts, columns and logo",
     "DUPLICATED": "Format duplicated",
     "NAME": "Format name",
@@ -3192,6 +3210,54 @@
     "PREVIEW": "Preview",
     "PREVIEW_HINT": "With your latest quote (or a sample)",
     "UPDATING": "Updating…",
+    "PAGES": {
+      "TITLE": "PDF pages",
+      "HINT": "What goes at the top and bottom of each PDF page, like in a report writer. The preview on the right is continuous: use «View PDF» to see the pages. The customer link is continuous too.",
+      "NOT_SUPPORTED": "This server builds the PDF without per-page header or footer: these options are saved, but the PDF stays continuous until the patched wkhtmltopdf is installed.",
+      "HEADER": "Header",
+      "HEADERS": {
+        "first": "Only on the first page",
+        "all": "The same on every page",
+        "reduced": "Full on the first page, reduced on the rest"
+      },
+      "REDUCED_TITLE": "The reduced one (from page 2) shows:",
+      "REDUCED_FIELDS": {
+        "logo": "Logo",
+        "company": "Company",
+        "folio": "Number",
+        "client": "Customer",
+        "date": "Date",
+        "payment_term": "Payment terms"
+      },
+      "HEADER_HEIGHT": "Header height on each page",
+      "HEIGHT_AUTO": "Automatic (from the logo and data)",
+      "HEIGHT_MM": "{mm} mm",
+      "FOOTER": "Footer",
+      "FOOTERS": {
+        "end": "At the end of the document",
+        "last": "At the bottom of the last page",
+        "all": "The same on every page",
+        "page_and_end": "A short line on every page and the Footer block at the end"
+      },
+      "PAGE_FOOTER_PLACEHOLDER": "Page footer text, e.g. Quote {folio} for {cliente}",
+      "PAGE_FOOTER_FIELDS": {
+        "contact": "Company phone, email and website",
+        "folio": "Number"
+      },
+      "PAGE_NUMBERS": "Page number («Page 1 of 3»)",
+      "REPEAT_TABLE_HEADER": "Repeat the table headings on each page",
+      "VIEW_PDF": "View PDF",
+      "VIEW_PDF_HINT": "Opens the paged PDF of what you have on screen, unsaved",
+      "PDF_ERROR": "The PDF could not be generated.",
+      "SIGNATURES": "Signatures",
+      "SIGNATURES_MODES": {
+        "in_place": "In place (where the Signatures block is)",
+        "last": "At the bottom of the last page",
+        "all": "At the bottom of every page"
+      },
+      "SIGNATURES_HINT": "Signatures reserve space at the bottom of every page (about 25 mm): fewer lines fit per page.",
+      "PAGE_FOOTER_NOTE": "This line is separate from the Footer block: it shows on every page, and the Footer block once at the end."
+    },
     "NO_PDF": "This server cannot generate PDFs yet: the customer will use Print. wkhtmltopdf must be installed.",
     "VARIABLES": "You can use: {list}",
     "ALIGN": {
@@ -3199,7 +3265,13 @@
       "left": "Left",
       "center": "Center",
       "right": "Right",
-      "justify": "Justify"
+      "justify": "Justify",
+      "SIGNATURES": {
+        "spread": "Apart, on each side (seller left, customer right)",
+        "left": "Together, on the left",
+        "center": "Together, centered",
+        "right": "Together, on the right"
+      }
     },
     "BRAND": {
       "TITLE": "Brand",
@@ -3237,11 +3309,13 @@
       "HINT": "Turn on the ones you want and order them with the arrows. Click the name for its options.",
       "header": {
         "TITLE": "Header",
-        "HINT": "Logo, company data, folio, date, validity and seller. Choose which company data shows.",
+        "HINT": "Logo, company data, folio, date, validity, payment terms and seller. Choose which company data shows.",
         "OVERRIDE": "Change data only in this format (empty = company data)",
         "SHOW_NAME": "Show the company name (turn off if your logo or banner already includes it)",
         "SELLER": "Salesperson (next to the number)",
-        "SELLER_HINT": "The phone is the one set for the user in Settings › Agents."
+        "SELLER_HINT": "The phone is the one set for the user in Settings › Agents.",
+        "QUOTE": "Quote details (under the number and date)",
+        "QUOTE_HINT": "The payment term is the one chosen in the quote (Catalogs › Sales conditions); if it has none, it is not shown."
       },
       "client": {
         "TITLE": "Customer",
@@ -3291,7 +3365,7 @@
       },
       "terms": {
         "TITLE": "Terms",
-        "HINT": "This format's default terms; if the quote has its own, those show.",
+        "HINT": "If you write terms here, these win: in the quote the general condition and the free text are locked. Empty: each quote chooses its own (Catalogs › Sales conditions).",
         "PLACEHOLDER": "Payment terms, delivery time, warranty…"
       },
       "bank": {
@@ -3322,6 +3396,10 @@
       "website": "Website",
       "LOGO": "Company logo",
       "SAVE": "Save company data"
+    },
+    "QUOTE_FIELDS": {
+      "valid_until": "Valid until",
+      "payment_term": "Payment terms"
     },
     "SELLER": {
       "name": "Name",
@@ -3475,6 +3553,77 @@
       "FREE": "Use «{text}» without catalog"
     }
   },
+  "SALES_CONDITIONS": {
+    "TITLE": "Sales conditions",
+    "DESCRIPTION": "The conditions chosen in quotes.",
+    "TABS": {
+      "PAYMENT": "Payment terms",
+      "GENERAL": "General conditions"
+    }
+  },
+  "PAYMENT_TERMS": {
+    "TITLE": "Payment terms",
+    "SUBTITLE": "The ones chosen in quotes and for each client: «Cash», «Net 30»… A new quote takes the client's or, if it has none, the default.",
+    "NEW": "New payment term",
+    "EDIT": "Edit payment term",
+    "NAME": "Name",
+    "NAME_PLACEHOLDER": "Net 30",
+    "QUOTES": "Quotes",
+    "CLIENTS": "Clients",
+    "DEFAULT": "Default",
+    "INACTIVE": "inactive",
+    "MAKE_DEFAULT": "Make default",
+    "IS_DEFAULT": "Default (used by quotes for clients without their own)",
+    "ACTIVE": "Active (offered in quotes and clients)",
+    "ACTIVATE": "Activate",
+    "DEACTIVATE": "Deactivate",
+    "REMOVE": "Delete",
+    "REMOVE_CONFIRM": "Delete «{name}»?",
+    "RENAME_HINT": "If you rename it, drafts take the new name; quotes already sent keep the one the client saw.",
+    "PRESETS": "Common ones",
+    "PRESETS_HINT": "Add them with one click; you can rename or deactivate them later.",
+    "ADD_PICKED": "Add selected",
+    "ADD_ALL": "Add all",
+    "EMPTY": "There are no payment terms yet.",
+    "HINT": "Terms used by quotes or clients cannot be deleted: deactivate them so they are no longer offered.",
+    "LOADING": "Loading…",
+    "LOAD_ERROR": "Could not load the payment terms.",
+    "SAVED": "Saved",
+    "SAVE_ERROR": "Could not save.",
+    "CANCEL": "Cancel",
+    "SAVE": "Save"
+  },
+  "GENERAL_CONDITIONS": {
+    "FULLSCREEN": "Full screen",
+    "EXIT_FULLSCREEN": "Exit full screen",
+    "DISCARD_CONFIRM": "You have unsaved changes. Discard them?",
+    "LENGTH": "{n} of 20,000 characters",
+    "TITLE": "General conditions",
+    "SUBTITLE": "Terms texts (warranty, delivery, payment…) chosen in the quote. The content is printed; the title only identifies it.",
+    "NEW": "New general condition",
+    "EDIT": "Edit general condition",
+    "NAME": "Title",
+    "NAME_PLACEHOLDER": "Warranty and delivery",
+    "NAME_HINT": "Only to identify it in the list; it is not printed.",
+    "CONTENT": "Content",
+    "VARIABLES": "You can use: {list}",
+    "QUOTES": "Quotes",
+    "INACTIVE": "inactive",
+    "ACTIVE": "Active (offered in quotes)",
+    "ACTIVATE": "Activate",
+    "DEACTIVATE": "Deactivate",
+    "REMOVE": "Delete",
+    "REMOVE_CONFIRM": "Delete «{name}»?",
+    "EDIT_HINT": "If you change the content, drafts take the new one; quotes already sent keep the one the client saw.",
+    "EMPTY": "There are no general conditions yet.",
+    "HINT": "Conditions used by quotes cannot be deleted: deactivate them so they are no longer offered.",
+    "LOADING": "Loading…",
+    "LOAD_ERROR": "Could not load the general conditions.",
+    "SAVED": "Saved",
+    "SAVE_ERROR": "Could not save.",
+    "CANCEL": "Cancel",
+    "SAVE": "Save"
+  },
   "QUOTES": {
     "TITLE": "Quotes",
     "NEW": "Quote",
@@ -3550,6 +3699,8 @@
       "TAX_TOTAL": "Taxes",
       "FORMAT": "Format",
       "FORMAT_DEFAULT": "Default ({name})",
+      "PAYMENT_TERM": "Payment terms",
+      "PAYMENT_TERM_NONE": "No payment terms",
       "WITHHOLDINGS": "Withholdings",
       "WITHHOLDING_ADD": "+ Add withholding",
       "WITHHOLDING_REMOVE": "Remove withholding",
@@ -3557,6 +3708,13 @@
       "APPLY_WITHHOLDINGS": "Apply withholdings",
       "APPLY_WITHHOLDINGS_HINT": "Only for company customers: checked automatically when the organization RFC has 12 characters.",
       "TOTAL": "Total",
+      "GENERAL_CONDITION": "General condition",
+      "GENERAL_CONDITION_NONE": "No general condition",
+      "TERMS_EXTRA": "Additional terms (after the general condition)",
+      "TERMS_LOCK": {
+        "FORMAT_TERMS": "This format has its own terms: those are printed. What you have here is kept, but not printed.",
+        "BLOCK_OFF": "This format has the Terms block turned off: no terms are printed. What you have here is kept, but not printed."
+      },
       "TERMS": "Terms",
       "TERMS_PLACEHOLDER": "Payment terms, delivery time, warranty…",
       "NOTES": "Internal notes",
