@@ -165,13 +165,13 @@
     },
     "CATALOGS": {
       "TITLE": "Catálogos",
-      "DESCRIPTION": "Valores que se eligen en las organizaciones. Lo que ya se usa no se borra: se desactiva.",
+      "DESCRIPTION": "Valores que se eligen en organizaciones, artículos y cotizaciones. Lo que ya se usa no se borra: se desactiva.",
       "READ_ONLY": "Solo el Administrador puede cambiarlos.",
       "ADD": "Agregar {item}",
       "EDIT": "Editar {item}",
       "EMPTY": "Este catálogo está vacío",
       "SAVED": "Guardado",
-      "CONFIRM_DELETE": "Se eliminará «{name}» de {catalog}. Si ya lo usa alguna organización, mejor desactívalo.",
+      "CONFIRM_DELETE": "Se eliminará «{name}» de {catalog}. Si ya está en uso no se podrá eliminar: mejor desactívalo.",
       "NAMES": {
         "CUSTOMER_TYPE": "Tipos de cliente",
         "RATING": "Calificaciones",
@@ -191,7 +191,8 @@
         "TAXES": "Impuestos",
         "QUOTE_SERIES": "Series de folio",
         "QUOTE_SETTINGS": "Parámetros",
-        "WAREHOUSES": "Almacenes"
+        "WAREHOUSES": "Almacenes",
+        "CHARACTERISTICS": "Características"
       },
       "COLUMNS": {
         "NAME": "Nombre",
@@ -243,7 +244,8 @@
         "TAXES": "impuesto",
         "QUOTE_SERIES": "serie de folio",
         "QUOTE_SETTINGS": "parámetro",
-        "WAREHOUSES": "almacén"
+        "WAREHOUSES": "almacén",
+        "CHARACTERISTICS": "característica"
       },
       "ISO_PLACEHOLDER": "USD",
       "COUNTRY": "País",
@@ -271,7 +273,16 @@
       "SHORT_NAME": "Nombre abreviado",
       "IS_MAIN": "Principal (se propone en las cotizaciones)",
       "MAIN_HINT": "Siempre hay un almacén principal: para cambiarlo, marca otro como principal. El principal no se desactiva ni se elimina.",
-      "CONFIRM_DELETE_WAREHOUSE": "Se eliminará «{name}» de Almacenes. Si ya lo usa alguna cotización, mejor desactívalo."
+      "CONFIRM_DELETE_WAREHOUSE": "Se eliminará «{name}» de Almacenes. Si ya lo usa alguna cotización, mejor desactívalo.",
+      "VALUES": "Valores",
+      "VALUES_HINT": "Nombre (hasta 20) y clave opcional (hasta 3); ninguno se repite en la característica. Se guardan en este orden: usa las flechas para acomodarlos.",
+      "VALUE_NAME": "Nombre",
+      "VALUE_CODE": "Clave",
+      "ADD_VALUE": "Agregar valor",
+      "NO_VALUES": "Sin valores",
+      "MOVE_UP": "Subir",
+      "MOVE_DOWN": "Bajar",
+      "CONFIRM_DELETE_CHARACTERISTIC": "Se eliminará «{name}» con sus valores. No se puede si algún artículo la usa."
     },
     "ARTICLES": {
       "TITLE": "Artículos",
@@ -328,7 +339,9 @@
       "UNIT_WEIGHT": "Peso unitario",
       "NOTES": "Notas",
       "IMAGE": "Imagen",
-      "IS_KIT": "Juego (kit)"
+      "IS_KIT": "Juego (kit)",
+      "USES_CHARACTERISTICS": "Usa características",
+      "CHARACTERISTIC": "Característica {n}"
     },
     "ARTICLE_FORM": {
       "NEW_TITLE": "Nuevo artículo",
@@ -369,7 +382,10 @@
       "COMPONENT_UNITS_EDITABLE": "Permite cambiar unidades",
       "UNKIT_TITLE": "Dejar de ser kit",
       "CONFIRM_UNKIT": "Se quitarán sus {count} componentes al guardar.",
-      "UNKIT_CONFIRM": "Quitar componentes"
+      "UNKIT_CONFIRM": "Quitar componentes",
+      "CHARACTERISTICS_HINT": "Hasta 3. Solo en artículos almacenables que no son kit.",
+      "CHARACTERISTICS_LOCKED": "No se pueden cambiar: el artículo ya está en cotizaciones.",
+      "NO_CHARACTERISTICS": "No hay características: dalas de alta en Catálogos → Características."
     },
     "SUSPENSION": {
       "INACTIVE_ON": "Fecha de baja",

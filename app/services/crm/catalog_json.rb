@@ -14,6 +14,11 @@ module Crm::CatalogJson
     item.slice(:id, :name, :short_name, :is_default, :active, :erp_id)
   end
 
+  # K0.3 — con sus valores (se capturan dentro de la característica).
+  def characteristic(item)
+    item.slice(:id, :name, :erp_id).merge(values: item.values.map { |value| value.slice(:id, :name, :code, :position, :erp_id) })
+  end
+
   def payment_term(item)
     item.slice(:id, :name, :early_payment_days, :is_default, :active).merge(
       early_payment_discount_percent: item.early_payment_discount_percent.to_f, credit_days: item.credit_days,

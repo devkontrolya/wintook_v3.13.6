@@ -79,6 +79,8 @@ es:
         components: Componentes
         is_kit: Juego (kit)
         suspension_reason: Motivo
+        uses_characteristics: Usa características
+        characteristic1_id: Característica
       crm_article/prices:
         price_list: Lista de precios
         price: Precio
@@ -106,6 +108,16 @@ es:
       crm_warehouse:
         name: Nombre
         short_name: Nombre abreviado
+      # CrmZeus K0.3
+      crm_characteristic:
+        name: Nombre
+        values: Valores
+      crm_characteristic/values:
+        name: Nombre del valor
+        code: Clave del valor
+      crm_characteristic_value:
+        name: Nombre
+        code: Clave
       crm_tax:
         name: Nombre
         tax_type: Tipo

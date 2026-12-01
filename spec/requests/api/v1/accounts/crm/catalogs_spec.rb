@@ -90,6 +90,31 @@ RSpec.describe 'CrmZeus Catalogs API' do
     expect(response).to have_http_status(:ok)
   end
 
+  it 'características (K0.3): con sus valores; no se borra la que usa un artículo' do
+    post "#{base}/characteristics", params: { characteristic: { name: 'Color', values_attributes: [{ name: 'Rojo', code: 'R' }] } },
+                                    headers: admin.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:created)
+    color = response.parsed_body['item']
+    expect(color['values']).to contain_exactly(include('name' => 'Rojo', 'code' => 'R'))
+
+    red = color['values'].first
+    patch "#{base}/characteristics/#{color['id']}",
+          params: { characteristic: { values_attributes: [{ id: red['id'], _destroy: true }, { name: 'Azul' }] } },
+          headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body['item']['values'].pluck('name')).to eq(['Azul'])
+
+    post "#{base}/characteristics", params: { characteristic: { name: 'Color' } }, headers: agent.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:forbidden)
+
+    get "#{base}/catalogs", headers: agent.create_new_auth_token, as: :json
+    expect(response.parsed_body['characteristics'].pluck('name')).to eq(['Color'])
+
+    account.crm_articles.create!(name: 'Playera', uses_characteristics: true, characteristic1_id: color['id'])
+    delete "#{base}/characteristics/#{color['id']}", headers: admin.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response.parsed_body['message']).to include('Lo usa 1 artículo')
+  end
+
   it 'busca ciudades por las primeras letras y las da de alta al vuelo' do
     get "#{base}/catalogs", headers: agent.create_new_auth_token, as: :json
     coahuila = response.parsed_body['countries'].first['states'].find { |s| s['abbreviation'] == 'COA' }

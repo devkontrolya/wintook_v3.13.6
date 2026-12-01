@@ -165,13 +165,13 @@
     },
     "CATALOGS": {
       "TITLE": "Catalogs",
-      "DESCRIPTION": "Values picked in organizations. Values in use are not deleted: deactivate them.",
+      "DESCRIPTION": "Values picked in organizations, articles and quotes. Values in use are not deleted: deactivate them.",
       "READ_ONLY": "Only the Administrator can change them.",
       "ADD": "Add {item}",
       "EDIT": "Edit {item}",
       "EMPTY": "This catalog is empty",
       "SAVED": "Saved",
-      "CONFIRM_DELETE": "«{name}» will be deleted from {catalog}. If an organization already uses it, deactivate it instead.",
+      "CONFIRM_DELETE": "«{name}» will be deleted from {catalog}. If it is already in use it cannot be deleted: deactivate it instead.",
       "NAMES": {
         "CUSTOMER_TYPE": "Customer types",
         "RATING": "Ratings",
@@ -191,7 +191,8 @@
         "TAXES": "Taxes",
         "QUOTE_SERIES": "Folio series",
         "QUOTE_SETTINGS": "Settings",
-        "WAREHOUSES": "Warehouses"
+        "WAREHOUSES": "Warehouses",
+        "CHARACTERISTICS": "Characteristics"
       },
       "COLUMNS": {
         "NAME": "Name",
@@ -243,7 +244,8 @@
         "TAXES": "tax",
         "QUOTE_SERIES": "folio series",
         "QUOTE_SETTINGS": "setting",
-        "WAREHOUSES": "warehouse"
+        "WAREHOUSES": "warehouse",
+        "CHARACTERISTICS": "characteristic"
       },
       "ISO_PLACEHOLDER": "USD",
       "COUNTRY": "Country",
@@ -271,7 +273,16 @@
       "SHORT_NAME": "Short name",
       "IS_MAIN": "Main (proposed in quotes)",
       "MAIN_HINT": "There is always one main warehouse: to change it, mark another one as main. The main warehouse cannot be deactivated or deleted.",
-      "CONFIRM_DELETE_WAREHOUSE": "«{name}» will be deleted from Warehouses. If a quote already uses it, deactivate it instead."
+      "CONFIRM_DELETE_WAREHOUSE": "«{name}» will be deleted from Warehouses. If a quote already uses it, deactivate it instead.",
+      "VALUES": "Values",
+      "VALUES_HINT": "Name (up to 20) and optional code (up to 3); neither can repeat within the characteristic. They are saved in this order: use the arrows to arrange them.",
+      "VALUE_NAME": "Name",
+      "VALUE_CODE": "Code",
+      "ADD_VALUE": "Add value",
+      "NO_VALUES": "No values",
+      "MOVE_UP": "Move up",
+      "MOVE_DOWN": "Move down",
+      "CONFIRM_DELETE_CHARACTERISTIC": "«{name}» will be deleted with its values. Not allowed if an article uses it."
     },
     "ARTICLES": {
       "TITLE": "Articles",
@@ -328,7 +339,9 @@
       "UNIT_WEIGHT": "Unit weight",
       "NOTES": "Notes",
       "IMAGE": "Image",
-      "IS_KIT": "Kit"
+      "IS_KIT": "Kit",
+      "USES_CHARACTERISTICS": "Uses characteristics",
+      "CHARACTERISTIC": "Characteristic {n}"
     },
     "ARTICLE_FORM": {
       "NEW_TITLE": "New article",
@@ -369,7 +382,10 @@
       "COMPONENT_UNITS_EDITABLE": "Units can be changed",
       "UNKIT_TITLE": "Stop being a kit",
       "CONFIRM_UNKIT": "Its {count} components will be removed on save.",
-      "UNKIT_CONFIRM": "Remove components"
+      "UNKIT_CONFIRM": "Remove components",
+      "CHARACTERISTICS_HINT": "Up to 3. Only for stockable items that are not kits.",
+      "CHARACTERISTICS_LOCKED": "They cannot be changed: the item is already in quotes.",
+      "NO_CHARACTERISTICS": "There are no characteristics: add them in Catalogs → Characteristics."
     },
     "SUSPENSION": {
       "INACTIVE_ON": "Deactivation date",

@@ -3,8 +3,8 @@
   solo los consultan): tipo de cliente, calificación, giro, origen, zona, cobrador,
   vendedores (con su agente de Wintook), condiciones de pago (con plazos), monedas,
   países y estados (por país); y los de artículos: listas de precios, grupos de líneas,
-  líneas, unidades (con clave SAT), impuestos y almacenes (K0.1: el principal es
-  siempre uno y es el que propone la cotización). Lo que ya se usa no se borra: se
+  líneas, unidades (con clave SAT), impuestos, almacenes (K0.1: el principal es
+  siempre uno y es el que propone la cotización) y características con sus valores (K0.3). Lo que ya se usa no se borra: se
   desactiva; un país o estado cuyas ciudades usa una dirección no se puede borrar.
 -->
 <script>
@@ -62,6 +62,15 @@ const CATALOGS = [
     key: 'warehouse',
     group: 'articles',
   },
+  // K0.3 — sin «activo» ni «predeterminado» (como master2); los valores se capturan dentro.
+  {
+    id: 'characteristics',
+    resource: 'characteristics',
+    key: 'characteristic',
+    hasActive: false,
+    hasDefault: false,
+    group: 'articles',
+  },
   {
     id: 'countries',
     resource: 'countries',
@@ -90,6 +99,7 @@ const NAME_MAX = {
   units: 20,
   taxes: 30,
   warehouses: 50,
+  characteristics: 60,
 };
 
 // Rails borra un plazo existente con `_destroy` (accepts_nested_attributes_for).
@@ -144,6 +154,7 @@ const BLANKS = {
     is_default: false,
     active: true,
   }),
+  characteristics: () => ({ name: '', values: [] }),
   warehouses: () => ({
     name: '',
     short_name: '',
@@ -215,6 +226,7 @@ export default {
         countries: 'CONFIRM_DELETE_COUNTRY',
         states: 'CONFIRM_DELETE_STATE',
         warehouses: 'CONFIRM_DELETE_WAREHOUSE',
+        characteristics: 'CONFIRM_DELETE_CHARACTERISTIC',
       };
       return this.$t(
         `CRM_ZEUS.CATALOGS.${keys[this.resource] || 'CONFIRM_DELETE'}`,
@@ -315,6 +327,12 @@ export default {
       }
       if (this.resource === 'units') return item.sat_key || '';
       if (this.isWarehouses) return item.short_name || '';
+      if (this.resource === 'characteristics') {
+        return (
+          item.values.map(value => value.name).join(' · ') ||
+          this.$t('CRM_ZEUS.CATALOGS.NO_VALUES')
+        );
+      }
       if (this.resource === 'taxes') {
         return `${this.$t(
           `CRM_ZEUS.TAX_TYPE.${item.tax_type.toUpperCase()}`
@@ -342,6 +360,7 @@ export default {
         ...BLANKS[this.resource](),
         ...item,
         installments: (item.installments || []).map(i => ({ ...i })),
+        values: (item.values || []).map(value => ({ ...value })),
       };
       if (this.resource === 'sellers') this.form.user_id = item.user_id || '';
       if (this.isWarehouses) this.form.wasMain = item.is_default;
@@ -357,10 +376,35 @@ export default {
       if (item.id) this.$set(item, DESTROY, true);
       else this.form.installments.splice(index, 1);
     },
+    addValue() {
+      this.form.values.push({ name: '', code: '' });
+    },
+    // Orden de captura (decisión 2026-12-01): se mueve entre los que no se van a quitar.
+    moveValue(index, step) {
+      const list = this.form.values;
+      let target = index + step;
+      while (list[target] && list[target][DESTROY]) target += step;
+      if (target < 0 || target >= list.length) return;
+      const [item] = list.splice(index, 1);
+      list.splice(target, 0, item);
+    },
+    canMoveValue(index, step) {
+      const others =
+        step < 0
+          ? this.form.values.slice(0, index)
+          : this.form.values.slice(index + 1);
+      return others.some(item => !item[DESTROY]);
+    },
+    removeValue(index) {
+      const item = this.form.values[index];
+      if (item.id) this.$set(item, DESTROY, true);
+      else this.form.values.splice(index, 1);
+    },
     payload() {
       const {
         id,
         installments,
+        values,
         credit_days: _,
         user_name: __,
         states: ___,
@@ -377,6 +421,14 @@ export default {
       if (this.resource === 'sellers') data.user_id = data.user_id || null;
       if (this.resource === 'currencies') {
         data.fixed_exchange_rate = data.fixed_exchange_rate || null;
+      }
+      if (this.resource === 'characteristics') {
+        let position = 0;
+        data.values_attributes = values.map(({ erp_id: _e, ...value }) => {
+          if (value[DESTROY]) return value;
+          position += 1;
+          return { ...value, position: position - 1 };
+        });
       }
       if (this.resource === 'payment_terms') {
         data.installments_attributes = installments.map((item, position) => ({
@@ -624,6 +676,80 @@ export default {
               required
             />
           </label>
+
+          <template v-if="resource === 'characteristics'">
+            <p
+              class="mt-2 mb-1 text-sm font-medium text-slate-800 dark:text-slate-100"
+            >
+              {{ $t('CRM_ZEUS.CATALOGS.VALUES') }}
+            </p>
+            <p class="mt-0 mb-2 text-xs text-slate-500">
+              {{ $t('CRM_ZEUS.CATALOGS.VALUES_HINT') }}
+            </p>
+            <template v-for="(item, index) in form.values">
+              <div
+                v-if="!item._destroy"
+                :key="item.id || `new-${index}`"
+                class="flex items-center gap-2 mb-2"
+              >
+                <input
+                  v-model="item.name"
+                  type="text"
+                  maxlength="20"
+                  required
+                  :placeholder="$t('CRM_ZEUS.CATALOGS.VALUE_NAME')"
+                  class="!mb-0 flex-1"
+                />
+                <input
+                  v-model="item.code"
+                  type="text"
+                  maxlength="3"
+                  :placeholder="$t('CRM_ZEUS.CATALOGS.VALUE_CODE')"
+                  class="!mb-0 !w-24"
+                />
+                <woot-button
+                  type="button"
+                  size="tiny"
+                  variant="clear"
+                  color-scheme="secondary"
+                  icon="chevron-up"
+                  :disabled="!canMoveValue(index, -1)"
+                  :title="$t('CRM_ZEUS.CATALOGS.MOVE_UP')"
+                  @click="moveValue(index, -1)"
+                />
+                <woot-button
+                  type="button"
+                  size="tiny"
+                  variant="clear"
+                  color-scheme="secondary"
+                  icon="chevron-down"
+                  :disabled="!canMoveValue(index, 1)"
+                  :title="$t('CRM_ZEUS.CATALOGS.MOVE_DOWN')"
+                  @click="moveValue(index, 1)"
+                />
+                <woot-button
+                  type="button"
+                  size="tiny"
+                  variant="clear"
+                  color-scheme="alert"
+                  icon="dismiss"
+                  @click="removeValue(index)"
+                />
+              </div>
+            </template>
+            <div>
+              <woot-button
+                type="button"
+                size="small"
+                variant="smooth"
+                color-scheme="secondary"
+                icon="add"
+                @click="addValue"
+              >
+                {{ $t('CRM_ZEUS.CATALOGS.ADD_VALUE') }}
+              </woot-button>
+            </div>
+          </template>
 
           <label v-if="resource === 'units'">
             {{ $t('CRM_ZEUS.CATALOGS.SAT_UNIT_KEY') }}

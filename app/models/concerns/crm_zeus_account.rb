@@ -20,6 +20,7 @@ module CrmZeusAccount
     # Antes que los artículos: un artículo que es componente de un kit no se deja borrar.
     has_many :crm_article_components, dependent: :delete_all # CrmZeus A3
     has_many :crm_articles, dependent: :destroy # CrmZeus A0
+    has_many :crm_characteristics, dependent: :destroy # CrmZeus K0.3 (después de los artículos, que la apuntan)
     has_many :crm_article_lines, dependent: :destroy # CrmZeus A0
     has_many :crm_units, dependent: :destroy # CrmZeus A0
     has_many :crm_taxes, dependent: :destroy # CrmZeus A0
