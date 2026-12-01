@@ -58,6 +58,9 @@
         </div>
       <% end %>
     <% else %>
+      <% if doc.signatures_in_region? %>
+        <div data-when="<%= doc.page_signatures == 'all' ? 'always' : 'last' %>"><%= render 'quotes/signatures', doc: doc, in_region: true %></div>
+      <% end %>
       <% footer_text = doc.text('footer') %>
       <% if %w[all last].include?(doc.page_footer) && footer_text.present? %>
         <div data-when="<%= doc.page_footer == 'all' ? 'always' : 'last' %>" class="q-footer" style="text-align: <%= doc.align('footer') %>;">

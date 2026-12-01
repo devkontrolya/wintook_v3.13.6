@@ -32,7 +32,7 @@
 #            labels: { columna => nombre propio } (vacío = el de siempre)
 #   totals   IVA desglosado, retenciones una por una, total con letra · labels: { renglón => nombre propio }
 #   signatures  firma del vendedor y del cliente
-#   pages    hojas del PDF: header/footer (PAGE_HEADERS/PAGE_FOOTERS), page_numbers, repeat_table_header,
+#   pages    hojas del PDF: header/footer/signatures (PAGE_HEADERS/PAGE_FOOTERS/PAGE_SIGNATURES), page_numbers, repeat_table_header,
 #            header_height, reduced_fields, page_footer_fields y page_footer_text (con variables)
 # Los datos de la empresa salen de case_settings.company_profile (Quotes::Company). Lo que no esté en settings
 # toma el valor de DEFAULTS (config).
@@ -60,6 +60,8 @@ class QuoteFormat < ApplicationRecord
   REDUCED_FIELDS = %w[logo company folio client date].freeze
   PAGE_FOOTER_FIELDS = %w[contact folio].freeze
   HEADER_HEIGHTS = %w[auto 25 40 60 80].freeze # mm; auto = calculado con el logo y las líneas
+  # signatures: in_place (donde esté el bloque Firmas) · last (al pie de la última hoja) · all (al pie de cada hoja)
+  PAGE_SIGNATURES = %w[in_place last all].freeze
   # Columnas calculadas de las partidas (Quotes::Formula): cuántas y cómo se muestra el resultado.
   CUSTOM_COLUMNS_MAX = 5
   CUSTOM_FORMATS = %w[money number percent].freeze
@@ -67,7 +69,12 @@ class QuoteFormat < ApplicationRecord
   LOGO_SIZES = %w[small medium large third half two_thirds full].freeze
   ALIGNS = %w[left center right justify].freeze
   # Los bloques de texto que se pueden alinear, con su alineación de fábrica (en blocks: { key, on, align }).
-  ALIGNABLE = { 'client' => 'left', 'intro' => 'left', 'terms' => 'left', 'bank' => 'left', 'footer' => 'center' }.freeze
+  ALIGNABLE = { 'client' => 'left', 'intro' => 'left', 'terms' => 'left', 'bank' => 'left', 'footer' => 'center',
+                'signatures' => 'spread' }.freeze
+  # Firmas: spread = separadas a los lados (vendedor a la izquierda, cliente a la derecha, como siempre); left/center/
+  # right = juntas, una al lado de la otra, en ese lado.
+  SIGNATURE_ALIGNS = %w[spread left center right].freeze
+  def self.aligns_for(key) = key == 'signatures' ? SIGNATURE_ALIGNS : ALIGNS
 
   DEFAULTS = {
     'brand' => { 'color' => '#4f46e5', 'font' => 'Inter', 'paper' => 'letter', 'logo_position' => 'left', 'logo_size' => 'medium' },
@@ -82,7 +89,8 @@ class QuoteFormat < ApplicationRecord
     'bank' => { 'text' => '' },
     'signatures' => { 'seller' => false, 'client' => true },
     'footer' => { 'text' => '' },
-    'pages' => { 'header' => 'first', 'footer' => 'end', 'page_numbers' => true, 'repeat_table_header' => true,
+    'pages' => { 'header' => 'first', 'footer' => 'end', 'signatures' => 'in_place', 'page_numbers' => true,
+                 'repeat_table_header' => true,
                  'header_height' => 'auto', 'reduced_fields' => %w[logo company folio], 'page_footer_fields' => %w[contact],
                  'page_footer_text' => '' }
   }.freeze

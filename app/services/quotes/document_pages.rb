@@ -6,21 +6,26 @@
 #   header  first: solo en la 1ª (en el documento) · all: el bloque Encabezado arriba de cada hoja ·
 #           reduced: completo en la 1ª y uno reducido (reduced_fields) de la 2ª en adelante
 #   footer  end: al final del documento · last: al pie de la última hoja · all: al pie de cada hoja ·
-#           page_and_end: pie de página (page_footer_text/fields) en cada hoja y el del documento al final
+#           page_and_end: un renglón corto (page_footer_text/fields) en cada hoja y el bloque Pie al final
+#   signatures  in_place: donde esté el bloque Firmas · last: al pie de la última hoja · all: al pie de cada hoja
 module Quotes::DocumentPages
   MARGIN_TOP = 14 # mm, sin encabezado por hoja (como siempre)
   MARGIN_BOTTOM = 16
   LINE_MM = 5 # una línea de texto chico en el pie, con su espacio
+  SIGNATURES_MM = 24 # las líneas de firma con nombre y empresa
+  SIGNATURE_IMAGE_MM = 16 # la imagen de la firma del cliente (56 px)
   PX_TO_MM = 0.265 # wkhtmltopdf a 96 dpi
 
   def paged? = @paged ? true : false
   def pages = config['pages']
   def page_header = paged? ? pages['header'] : 'first'
   def page_footer = paged? ? pages['footer'] : 'end'
+  def page_signatures = paged? ? pages['signatures'] : 'in_place'
   def page_numbers? = paged? && pages['page_numbers'] ? true : false
   def repeat_table_header? = pages['repeat_table_header'] ? true : false
   def header_region? = %w[all reduced].include?(page_header)
-  def footer_region? = page_footer != 'end' || page_numbers?
+  def footer_region? = page_footer != 'end' || page_numbers? || signatures_in_region?
+  def signatures_in_region? = page_signatures != 'in_place' && signatures?
   def reduced_field?(key) = pages['reduced_fields'].include?(key)
   def page_footer_field?(key) = pages['page_footer_fields'].include?(key)
   def page_footer_text = fill(pages['page_footer_text'])
@@ -28,8 +33,14 @@ module Quotes::DocumentPages
 
   # Lo que ya no va en el cuerpo del documento porque sale arriba o abajo de las hojas.
   def in_page_regions
-    [('header' if page_header == 'all'), ('footer' if %w[all last].include?(page_footer))].compact
+    [('header' if page_header == 'all'), ('footer' if %w[all last].include?(page_footer)),
+     ('signatures' if page_signatures != 'in_place')].compact
   end
+
+  # Las firmas que salen (bloque prendido y con alguna: la del vendedor si tiene vendedor, la del cliente).
+  def signatures? = @format.block_on?('signatures') && (seller_signature? || client_signature?)
+  def seller_signature? = option?('signatures', 'seller') && @quote.assignee.present?
+  def client_signature? = option?('signatures', 'client')
 
   # El espacio que se aparta arriba y abajo de cada hoja (wkhtmltopdf lo necesita fijo, igual en todas).
   def margin_top_mm
@@ -43,10 +54,16 @@ module Quotes::DocumentPages
   def margin_bottom_mm
     return MARGIN_BOTTOM unless footer_region?
 
-    [MARGIN_BOTTOM, 8 + (footer_lines * LINE_MM)].max
+    [MARGIN_BOTTOM, 8 + (footer_lines * LINE_MM) + signatures_mm].max
   end
 
   private
+
+  def signatures_mm
+    return 0 unless signatures_in_region?
+
+    SIGNATURES_MM + (client_signature? && @quote.accepted_signature.present? ? SIGNATURE_IMAGE_MM : 0)
+  end
 
   def footer_lines
     lines = page_numbers? ? 1 : 0

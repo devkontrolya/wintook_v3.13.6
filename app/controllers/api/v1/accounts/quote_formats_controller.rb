@@ -135,10 +135,11 @@ class Api::V1::Accounts::QuoteFormatsController < Api::V1::Accounts::BaseControl
                               .merge('logo_url' => logo_url(setting.company_logo), 'logo_px' => logo_px(setting.company_logo)),
       account_name: Current.account.name, can_edit: writable?, pdf: Quotes::Pdf.available?, pdf_paged: Quotes::Pdf.paged?,
       variables: Quotes::Document::VARIABLES, fonts: QuoteFormat::FONTS, blocks: QuoteFormat::BLOCKS,
-      aligns: QuoteFormat::ALIGNS, alignable: QuoteFormat::ALIGNABLE,
+      aligns: QuoteFormat::ALIGNS, alignable: QuoteFormat::ALIGNABLE, signature_aligns: QuoteFormat::SIGNATURE_ALIGNS,
       formula: { variables: Quotes::Formula::VARIABLES, functions: Quotes::Formula::FUNCTIONS.keys,
                  formats: QuoteFormat::CUSTOM_FORMATS, max: QuoteFormat::CUSTOM_COLUMNS_MAX },
-      pages: { headers: QuoteFormat::PAGE_HEADERS, footers: QuoteFormat::PAGE_FOOTERS, reduced_fields: QuoteFormat::REDUCED_FIELDS,
+      pages: { headers: QuoteFormat::PAGE_HEADERS, footers: QuoteFormat::PAGE_FOOTERS, signatures: QuoteFormat::PAGE_SIGNATURES,
+               reduced_fields: QuoteFormat::REDUCED_FIELDS,
                page_footer_fields: QuoteFormat::PAGE_FOOTER_FIELDS, header_heights: QuoteFormat::HEADER_HEIGHTS },
       defaults: QuoteFormat::DEFAULTS, default_labels: default_labels }
   end

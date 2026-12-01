@@ -108,6 +108,7 @@ export default {
         (this.data && this.data.pages) || {
           headers: [],
           footers: [],
+          signatures: [],
           reduced_fields: [],
           page_footer_fields: [],
           header_heights: [],
@@ -351,6 +352,17 @@ export default {
       block.on = !block.on;
       this.touch();
     },
+    // Firmas: separadas a los lados o juntas a la izquierda, al centro o a la derecha.
+    alignsFor(block) {
+      return block.key === 'signatures'
+        ? (this.data && this.data.signature_aligns) || []
+        : this.aligns;
+    },
+    alignLabel(block, align) {
+      return block.key === 'signatures'
+        ? this.t(`ALIGN.SIGNATURES.${align}`)
+        : this.t(`ALIGN.${align}`);
+    },
     alignOf(block) {
       return block.align || this.alignable[block.key] || 'left';
     },
@@ -374,6 +386,8 @@ export default {
     },
     // Cuatro rayas como las de un procesador de texto.
     alignIcon(align) {
+      // Separadas: dos rayas cortas, una en cada orilla.
+      if (align === 'spread') return 'M2 6H6M10 6H14M2 10H6M10 10H14';
       const lines = {
         left: [2, 12, 2, 9, 2, 12, 2, 7],
         center: [2, 14, 4, 12, 2, 14, 5, 11],
@@ -779,9 +793,9 @@ export default {
                       role="group"
                     >
                       <button
-                        v-for="align in aligns"
+                        v-for="align in alignsFor(block)"
                         :key="align"
-                        v-tooltip="t(`ALIGN.${align}`)"
+                        v-tooltip="alignLabel(block, align)"
                         type="button"
                         class="px-2 py-1"
                         :class="
@@ -789,7 +803,7 @@ export default {
                             ? 'bg-woot-50 text-woot-700 dark:bg-woot-800 dark:text-woot-100'
                             : 'text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800'
                         "
-                        :aria-label="t(`ALIGN.${align}`)"
+                        :aria-label="alignLabel(block, align)"
                         :aria-pressed="alignOf(block) === align"
                         @click="setAlign(block, align)"
                       >
@@ -1253,6 +1267,7 @@ export default {
                 </select>
               </label>
               <template v-if="settings.pages.footer === 'page_and_end'">
+                <p class="fmt-hint">{{ t('PAGES.PAGE_FOOTER_NOTE') }}</p>
                 <textarea
                   :value="settings.pages.page_footer_text"
                   rows="2"
@@ -1284,6 +1299,30 @@ export default {
                   </label>
                 </div>
               </template>
+              <label class="block">
+                <span class="fmt-label">{{ t('PAGES.SIGNATURES') }}</span>
+                <select
+                  :value="settings.pages.signatures"
+                  class="!mb-0 text-sm"
+                  @change="
+                    setOption('pages', 'signatures', $event.target.value)
+                  "
+                >
+                  <option
+                    v-for="mode in pageOptions.signatures"
+                    :key="mode"
+                    :value="mode"
+                  >
+                    {{ t(`PAGES.SIGNATURES_MODES.${mode}`) }}
+                  </option>
+                </select>
+              </label>
+              <p
+                v-if="settings.pages.signatures !== 'in_place'"
+                class="fmt-hint"
+              >
+                {{ t('PAGES.SIGNATURES_HINT') }}
+              </p>
               <label
                 v-for="key in ['page_numbers', 'repeat_table_header']"
                 :key="key"

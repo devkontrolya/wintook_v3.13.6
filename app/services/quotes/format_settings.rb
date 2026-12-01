@@ -34,10 +34,10 @@ module Quotes::FormatSettings
     raw.filter_map { |b| block(b) if b.is_a?(Hash) && QuoteFormat::BLOCKS.include?(b['key']) }.uniq { |b| b['key'] }
   end
 
-  # La alineación solo en los bloques de texto (QuoteFormat::ALIGNABLE) y con un valor conocido.
+  # La alineación solo en los bloques que la tienen (QuoteFormat::ALIGNABLE) y con un valor conocido para ese bloque.
   def block(raw)
     block = { 'key' => raw['key'], 'on' => BOOL.cast(raw['on']) || false }
-    block['align'] = raw['align'] if QuoteFormat::ALIGNABLE.key?(raw['key']) && QuoteFormat::ALIGNS.include?(raw['align'])
+    block['align'] = raw['align'] if QuoteFormat::ALIGNABLE.key?(raw['key']) && QuoteFormat.aligns_for(raw['key']).include?(raw['align'])
     block
   end
 

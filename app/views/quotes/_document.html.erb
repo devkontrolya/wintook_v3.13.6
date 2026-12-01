@@ -114,37 +114,7 @@
         </div>
       <% end %>
     <% when 'signatures' %>
-      <% seller = doc.option?('signatures', 'seller') && doc.quote.assignee %>
-      <% client_sign = doc.option?('signatures', 'client') %>
-      <% if seller || client_sign %>
-        <div class="q-block" style="margin-top: 36px;">
-          <table>
-            <tr>
-              <td style="width: 45%; vertical-align: bottom;">
-                <% if seller %>
-                  <div class="q-sign"><%= doc.quote.assignee.name %><br /><span class="q-small q-muted"><%= doc.company['legal_name'] %></span></div>
-                <% end %>
-              </td>
-              <td style="width: 10%;"></td>
-              <td style="width: 45%; vertical-align: bottom;">
-                <% if client_sign %>
-                  <div style="text-align: center;">
-                    <% if doc.quote.accepted_signature.present? %>
-                      <img src="<%= doc.quote.accepted_signature %>" alt="" style="height: 56px;" />
-                    <% end %>
-                  </div>
-                  <div class="q-sign">
-                    <%= doc.quote.accepted_by_name.presence || t('quote_formats.client_signature') %>
-                    <% if doc.quote.won? && doc.quote.decided_at %>
-                      <br /><span class="q-small q-muted"><%= t('quote_formats.accepted_on', date: doc.quote.decided_at.strftime('%d/%m/%Y')) %></span>
-                    <% end %>
-                  </div>
-                <% end %>
-              </td>
-            </tr>
-          </table>
-        </div>
-      <% end %>
+      <%= render 'quotes/signatures', doc: doc %>
     <% when 'footer' %>
       <% text = doc.text('footer') %>
       <% if text.present? %><div class="q-block q-footer" style="text-align: <%= doc.align('footer') %>;"><p class="q-pre"><%= text %></p></div><% end %>

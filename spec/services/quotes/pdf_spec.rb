@@ -72,4 +72,48 @@ RSpec.describe Quotes::Pdf do
     expect(html).to include('.qdoc .q-items thead { display: table-row-group; }')
     expect(described_class.new(quote, format: format_with({})).html).not_to include('table-row-group')
   end
+
+  describe 'firmas' do
+    def signatures_html(align, seller: true, client: true)
+      format = account.quote_formats.new(name: 'Firmas', settings: {
+                                           blocks: [{ key: 'signatures', on: true, align: align }],
+                                           signatures: { seller: seller, client: client }
+                                         })
+      ApplicationController.render(partial: 'quotes/signatures', locals: { doc: Quotes::Document.new(quote, format: format) })
+    end
+
+    def widths(html) = html.scan(/<td style="width: ([\d.]+)%/).flatten.map(&:to_f)
+
+    it 'a los lados como siempre (45 · 10 · 45) o juntas a la izquierda, al centro o a la derecha' do
+      expect(widths(signatures_html('spread'))).to eq([45, 10, 45])
+      expect(widths(signatures_html('left'))).to eq([40, 6, 40, 14])
+      expect(widths(signatures_html('center'))).to eq([7, 40, 6, 40, 7])
+      expect(widths(signatures_html('right'))).to eq([14, 40, 6, 40])
+      expect(widths(signatures_html('center', seller: false))).to eq([27.5, 45, 27.5])
+      expect(widths(signatures_html('right', seller: false))).to eq([55, 45])
+    end
+
+    it 'la alineación de cada bloque solo acepta sus opciones (justificado no es de firmas, a los lados no es de textos)' do
+      format = account.quote_formats.new(name: 'x', settings: { blocks: [{ key: 'signatures', on: true, align: 'justify' },
+                                                                         { key: 'terms', on: true, align: 'spread' }] })
+      format.valid?
+      expect(format.block_align('signatures')).to eq('spread')
+      expect(format.block_align('terms')).to eq('left')
+    end
+
+    it 'al pie de la última o de cada hoja: salen del cuerpo, van abajo y apartan su espacio' do
+      allow(described_class).to receive(:paged?).and_return(true)
+      Dir.mktmpdir do |dir|
+        { 'last' => 'last', 'all' => 'always' }.each do |mode, rule|
+          pdf, command = command_for(format_with(signatures: mode, page_numbers: false), dir)
+          expect(pdf.document.blocks).not_to include('signatures')
+          expect(File.read("#{dir}/footer.html")).to include("data-when=\"#{rule}\"", 'q-sign')
+          expect(command[command.index('--margin-bottom') + 1].to_i).to be >= 24
+        end
+        pdf, command = command_for(format_with(signatures: 'in_place', page_numbers: false), dir)
+        expect(pdf.document.blocks).to include('signatures')
+        expect(command).not_to include('--footer-html')
+      end
+    end
+  end
 end

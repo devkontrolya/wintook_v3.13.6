@@ -9,6 +9,7 @@ module Quotes::PageSettings
     return nil unless raw.is_a?(Hash)
 
     { 'header' => choice(raw['header'], QuoteFormat::PAGE_HEADERS), 'footer' => choice(raw['footer'], QuoteFormat::PAGE_FOOTERS),
+      'signatures' => choice(raw['signatures'], QuoteFormat::PAGE_SIGNATURES),
       'page_numbers' => flag(raw['page_numbers']), 'repeat_table_header' => flag(raw['repeat_table_header']),
       'header_height' => choice(raw['header_height'].to_s, QuoteFormat::HEADER_HEIGHTS),
       'reduced_fields' => Quotes::FormatSettings.pick(raw['reduced_fields'], QuoteFormat::REDUCED_FIELDS),

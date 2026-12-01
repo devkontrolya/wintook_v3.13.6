@@ -3229,7 +3229,7 @@
         "end": "Al final del documento",
         "last": "Al pie de la última hoja",
         "all": "El mismo en todas las hojas",
-        "page_and_end": "Pie de página en todas y el del documento al final"
+        "page_and_end": "Un renglón corto en cada hoja y el bloque Pie al final"
       },
       "PAGE_FOOTER_PLACEHOLDER": "Texto del pie de página, p. ej. Cotización {folio} para {cliente}",
       "PAGE_FOOTER_FIELDS": {
@@ -3240,7 +3240,15 @@
       "REPEAT_TABLE_HEADER": "Repetir los títulos de la tabla en cada hoja",
       "VIEW_PDF": "Ver PDF",
       "VIEW_PDF_HINT": "Abre el PDF por hojas de lo que tienes en pantalla, sin guardar",
-      "PDF_ERROR": "No se pudo generar el PDF."
+      "PDF_ERROR": "No se pudo generar el PDF.",
+      "SIGNATURES": "Firmas",
+      "SIGNATURES_MODES": {
+        "in_place": "En su lugar (donde esté el bloque Firmas)",
+        "last": "Al pie de la última hoja",
+        "all": "Al pie de cada hoja"
+      },
+      "SIGNATURES_HINT": "Las firmas apartan espacio abajo de todas las hojas (unos 25 mm): caben menos partidas por hoja.",
+      "PAGE_FOOTER_NOTE": "Este renglón es aparte del bloque Pie: sale en cada hoja, y el bloque Pie una vez al final."
     },
     "NO_PDF": "Este servidor todavía no genera PDF: el cliente usará «Imprimir». Hay que instalar wkhtmltopdf.",
     "VARIABLES": "Puedes usar: {list}",
@@ -3249,7 +3257,13 @@
       "left": "A la izquierda",
       "center": "Al centro",
       "right": "A la derecha",
-      "justify": "Justificado"
+      "justify": "Justificado",
+      "SIGNATURES": {
+        "spread": "Separadas, a los lados (vendedor a la izquierda, cliente a la derecha)",
+        "left": "Juntas, a la izquierda",
+        "center": "Juntas, al centro",
+        "right": "Juntas, a la derecha"
+      }
     },
     "BRAND": {
       "TITLE": "Marca",

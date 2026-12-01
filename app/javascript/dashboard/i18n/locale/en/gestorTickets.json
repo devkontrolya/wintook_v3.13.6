@@ -3218,7 +3218,7 @@
         "end": "At the end of the document",
         "last": "At the bottom of the last page",
         "all": "The same on every page",
-        "page_and_end": "Page footer on every page and the document footer at the end"
+        "page_and_end": "A short line on every page and the Footer block at the end"
       },
       "PAGE_FOOTER_PLACEHOLDER": "Page footer text, e.g. Quote {folio} for {cliente}",
       "PAGE_FOOTER_FIELDS": {
@@ -3229,7 +3229,15 @@
       "REPEAT_TABLE_HEADER": "Repeat the table headings on each page",
       "VIEW_PDF": "View PDF",
       "VIEW_PDF_HINT": "Opens the paged PDF of what you have on screen, unsaved",
-      "PDF_ERROR": "The PDF could not be generated."
+      "PDF_ERROR": "The PDF could not be generated.",
+      "SIGNATURES": "Signatures",
+      "SIGNATURES_MODES": {
+        "in_place": "In place (where the Signatures block is)",
+        "last": "At the bottom of the last page",
+        "all": "At the bottom of every page"
+      },
+      "SIGNATURES_HINT": "Signatures reserve space at the bottom of every page (about 25 mm): fewer lines fit per page.",
+      "PAGE_FOOTER_NOTE": "This line is separate from the Footer block: it shows on every page, and the Footer block once at the end."
     },
     "NO_PDF": "This server cannot generate PDFs yet: the customer will use Print. wkhtmltopdf must be installed.",
     "VARIABLES": "You can use: {list}",
@@ -3238,7 +3246,13 @@
       "left": "Left",
       "center": "Center",
       "right": "Right",
-      "justify": "Justify"
+      "justify": "Justify",
+      "SIGNATURES": {
+        "spread": "Apart, on each side (seller left, customer right)",
+        "left": "Together, on the left",
+        "center": "Together, centered",
+        "right": "Together, on the right"
+      }
     },
     "BRAND": {
       "TITLE": "Brand",
