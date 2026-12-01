@@ -49,6 +49,33 @@ RSpec.describe 'CrmZeus Catalogs API' do
     expect(zone.reload).to have_attributes(kind: 'zone', active: false)
   end
 
+  # Si solo los usa una cotización, borrarlos la dejaba sin vendedor, condición, moneda, impuesto o lista (nullify).
+  it 'no borra vendedor, condición de pago, moneda, impuesto ni lista de precios que usa una cotización' do
+    Crm::DefaultCatalogs.ensure!(account)
+    account.crm_quote_series.create!(user: agent, series: 'lau', last_number: 1)
+    seller = account.crm_sellers.create!(name: 'Laura', user: agent)
+    credit = account.crm_payment_terms.create!(name: '30 días', installments_attributes: [{ days: 30, percent: 100 }])
+    dollar = account.crm_currencies.create!(name: 'Dólar', iso_code: 'USD', fixed_exchange_rate: 18)
+    tax = account.crm_taxes.create!(name: 'IVA 8%', tax_type: :vat, percent: 8)
+    list = account.crm_lookups.create!(kind: :price_list, name: 'Mayoreo')
+    organization = account.crm_organizations.create!(legal_name: 'Aceros SA', trade_name: 'Aceros', organization_type: :customer,
+                                                     cfdi_use: 'G03')
+    quote = account.crm_quotes.new(organization: organization, created_by: agent, seller: seller, payment_term: credit, currency: dollar,
+                                   valid_until: 15.days.from_now.to_date, delivery_date: 7.days.from_now.to_date).fill_from_organization
+    quote.items.build(description: 'Tornillo', quantity: 1, unit_price: 10, price_list: list, tax_ids: [tax.id])
+    quote.save!
+
+    { 'sellers' => seller, 'payment_terms' => credit, 'currencies' => dollar, 'taxes' => tax, 'lookups' => list }.each do |resource, record|
+      delete "#{base}/#{resource}/#{record.id}", headers: admin.create_new_auth_token, as: :json
+      expect(response).to have_http_status(:unprocessable_entity), resource
+      expect(response.parsed_body['message']).to start_with('Lo usa 1 cotización'), resource
+    end
+
+    account.crm_organizations.create!(legal_name: 'Otra SA', trade_name: 'Otra', seller: seller)
+    delete "#{base}/sellers/#{seller.id}", headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body['message']).to eq('Lo usan 1 organización y 1 cotización; desactívalo en lugar de borrarlo')
+  end
+
   it 'condiciones de pago con plazos' do
     post "#{base}/payment_terms",
          params: { payment_term: { name: '3 pagos', installments_attributes: [{ days: 0, percent: 30 }, { days: 15, percent: 35 },
