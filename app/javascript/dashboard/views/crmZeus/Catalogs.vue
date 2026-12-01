@@ -91,6 +91,13 @@ const CATALOGS = [
   { id: 'quote_settings', panel: 'QuoteSettingsPanel', group: 'quotes' },
 ];
 const GROUPS = ['organizations', 'articles', 'quotes', 'locations'];
+// Ícono de cada sección de la lista de la izquierda.
+const GROUP_ICONS = {
+  organizations: 'building-bank',
+  articles: 'tag',
+  quotes: 'document',
+  locations: 'location',
+};
 // Largo máximo del nombre por catálogo (el de la base); el resto, 100.
 const NAME_MAX = {
   countries: 50,
@@ -215,6 +222,7 @@ export default {
     groupedCatalogs() {
       return GROUPS.map(group => ({
         group,
+        icon: GROUP_ICONS[group],
         items: this.catalogs.filter(catalog => catalog.group === group),
       }));
     },
@@ -506,18 +514,25 @@ export default {
     </header>
 
     <div class="flex flex-1 min-h-0 gap-4 px-6 pb-4">
-      <nav class="flex flex-col flex-shrink-0 w-52 gap-0.5 overflow-auto">
-        <div v-for="section in groupedCatalogs" :key="section.group">
+      <nav class="flex flex-col flex-shrink-0 w-56 overflow-auto">
+        <!-- Cada grupo con título marcado y sus opciones con sangría. -->
+        <div
+          v-for="(section, index) in groupedCatalogs"
+          :key="section.group"
+          class="pb-2"
+          :class="{ 'mt-3': index > 0 }"
+        >
           <p
-            class="px-3 pt-3 pb-1 m-0 text-xs font-medium tracking-wide uppercase text-slate-400"
+            class="flex items-center gap-2 px-2 pb-1 m-0 text-sm font-semibold text-slate-800 dark:text-slate-100"
           >
+            <fluent-icon :icon="section.icon" size="16" class="text-woot-500" />
             {{ $t(`CRM_ZEUS.CATALOGS.GROUPS.${section.group.toUpperCase()}`) }}
           </p>
           <button
             v-for="catalog in section.items"
             :key="catalog.id"
             type="button"
-            class="w-full px-3 py-2 text-sm text-left rounded-md"
+            class="w-full py-1.5 pl-8 pr-3 text-sm text-left rounded-md"
             :class="
               current.id === catalog.id
                 ? 'bg-woot-50 text-woot-700 font-medium dark:bg-woot-800/30'
