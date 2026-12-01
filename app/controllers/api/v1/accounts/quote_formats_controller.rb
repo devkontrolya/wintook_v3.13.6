@@ -4,6 +4,8 @@
 #   POST   /quote_formats                     (quote_format: name, is_default, settings)
 #   PATCH  /quote_formats/:id                 DELETE /quote_formats/:id (sus cotizaciones usan el de por omisión)
 #   POST   /quote_formats/:id/duplicate       (name?, settings?) copia con su logo; sin nombre, «… (copia)»
+#   POST   /quote_formats/:id/export          (settings?, name?, logo, company) → el .json para llevarlo a otra cuenta
+#   POST   /quote_formats/import              (file) crea un formato nuevo con ese .json (Quotes::FormatTransfer)
 #   POST   /quote_formats/:id/logo            (logo) · DELETE /quote_formats/:id/logo   el logo propio del formato
 #   PATCH  /quote_formats/company             (company: legal_name, tax_id, address, phone, email, website)
 #   POST   /quote_formats/company_logo        (logo) · DELETE /quote_formats/company_logo
@@ -15,7 +17,7 @@
 class Api::V1::Accounts::QuoteFormatsController < Api::V1::Accounts::BaseController
   before_action :check_read_access
   before_action :check_write_access, except: %i[index preview pdf_preview]
-  before_action :set_format, only: %i[update destroy duplicate logo remove_logo]
+  before_action :set_format, only: %i[update destroy duplicate export logo remove_logo]
 
   def index
     QuoteFormat.ensure_for!(Current.account)
@@ -48,6 +50,23 @@ class Api::V1::Accounts::QuoteFormatsController < Api::V1::Accounts::BaseControl
 
     copy.logo.attach(@format.logo.blob) if @format.logo.attached?
     render json: payload, status: :created
+  end
+
+  # Lo que está en pantalla (aunque no se haya guardado), con su logo guardado si se pide.
+  def export
+    data = Quotes::FormatTransfer.export(@format, settings: params[:settings].presence&.to_unsafe_h, name: params[:name],
+                                                  logo: flag(:logo, true), company: flag(:company, false))
+    send_data JSON.pretty_generate(data), filename: Quotes::FormatTransfer.filename(data), type: 'application/json'
+  end
+
+  def import
+    file = params[:file]
+    return render_error(I18n.t('quote_formats.import.invalid')) unless file.respond_to?(:read)
+
+    format = Quotes::FormatTransfer.import!(Current.account, file.read(Quotes::FormatTransfer::FILE_MAX + 1))
+    render json: payload.merge(imported_id: format.id), status: :created
+  rescue Quotes::FormatTransfer::Error => e
+    render_error(e.message)
   end
 
   def logo
@@ -107,6 +126,8 @@ class Api::V1::Accounts::QuoteFormatsController < Api::V1::Accounts::BaseControl
     format.settings = Quotes::FormatSettings.clean(params.fetch(:settings, {}).to_unsafe_h) if params.key?(:settings)
     format
   end
+
+  def flag(key, default) = params.key?(key) ? ActiveModel::Type::Boolean.new.cast(params[key]) : default
 
   def copy_name = (params[:name].to_s.squish.presence || "#{@format.name} (#{I18n.t('quote_formats.copy')})").first(80)
 

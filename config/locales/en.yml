@@ -439,6 +439,11 @@ en:
       logo: 'The logo must be a PNG, JPG or WEBP up to 2 MB.'
       not_found: 'Format not found'
       formula: 'Column «%{label}» has an error in its formula: %{error}'
+    import:
+      invalid: 'The file is not an exported quote format.'
+      too_big: 'The file is larger than 4 MB.'
+      default_name: 'Imported format'
+      suffix: 'imported'
     quote_fields:
       valid_until: 'Valid until'
       payment_term: 'Payment terms'

@@ -49,6 +49,8 @@ export default {
       company: {},
       companyDirty: false,
       dirty: false,
+      // Exportar: las opciones de la ventanita (null = cerrada).
+      exportOptions: null,
       openBlock: null,
       previewHtml: '',
       // El error de cada columna calculada con fórmula, en orden (los manda la vista previa; null = bien).
@@ -245,6 +247,51 @@ export default {
       } finally {
         this.pdfLoading = false;
       }
+    },
+    // Exportar / importar el diseño a otra cuenta (Quotes::FormatTransfer).
+    hasOwnCompany() {
+      const own = (this.settings.header && this.settings.header.company) || {};
+      return Object.values(own).some(value => value);
+    },
+    openExport() {
+      this.exportOptions = { logo: true, company: false };
+    },
+    async exportFormat() {
+      this.saving = true;
+      try {
+        const response = await QuoteFormatsAPI.exportFormat(this.selectedId, {
+          settings: this.settings,
+          name: this.name,
+          ...this.exportOptions,
+        });
+        const header = response.headers['content-disposition'] || '';
+        const match = header.match(/filename="?([^";]+)"?/);
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(
+          new Blob([response.data], { type: 'application/json' })
+        );
+        link.download = match ? match[1] : 'formato.json';
+        link.click();
+        URL.revokeObjectURL(link.href);
+        this.exportOptions = null;
+        useAlert(this.t('TRANSFER.EXPORTED'));
+      } catch {
+        useAlert(this.t('ERROR'));
+      } finally {
+        this.saving = false;
+      }
+    },
+    async importFormat(event) {
+      const file = event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      // eslint-disable-next-line no-alert
+      if (this.dirty && !window.confirm(this.t('DISCARD'))) return;
+      const data = await this.request(
+        () => QuoteFormatsAPI.importFormat(file),
+        'TRANSFER.IMPORTED'
+      );
+      if (data) this.apply(data, data.imported_id);
     },
     async request(call, message = 'SAVED') {
       this.saving = true;
@@ -565,6 +612,30 @@ export default {
           >
             {{ t('DUPLICATE') }}
           </woot-button>
+          <woot-button
+            size="small"
+            variant="smooth"
+            color-scheme="secondary"
+            icon="arrow-download"
+            :disabled="saving"
+            :title="t('TRANSFER.EXPORT_HINT')"
+            @click="openExport"
+          >
+            {{ t('TRANSFER.EXPORT') }}
+          </woot-button>
+          <label
+            class="mb-0 cursor-pointer button smooth secondary small"
+            :title="t('TRANSFER.IMPORT_HINT')"
+          >
+            {{ t('TRANSFER.IMPORT') }}
+            <input
+              type="file"
+              accept=".json,application/json"
+              class="hidden"
+              :disabled="saving"
+              @change="importFormat"
+            />
+          </label>
           <woot-button
             v-if="formats.length > 1"
             size="small"
@@ -1468,6 +1539,70 @@ export default {
         </p>
       </div>
     </div>
+    <woot-modal
+      :show="!!exportOptions"
+      :on-close="() => (exportOptions = null)"
+    >
+      <div v-if="exportOptions" class="flex flex-col gap-3 p-6">
+        <h3 class="m-0 text-lg font-semibold">
+          {{ t('TRANSFER.EXPORT_TITLE', { name }) }}
+        </h3>
+        <p class="m-0 text-sm text-slate-600 dark:text-slate-300">
+          {{ t('TRANSFER.EXPORT_INTRO') }}
+        </p>
+        <label
+          class="flex items-start gap-2 text-sm"
+          :class="{ 'opacity-50': !(selected && selected.logo_url) }"
+        >
+          <input
+            v-model="exportOptions.logo"
+            type="checkbox"
+            class="mt-1"
+            :disabled="!(selected && selected.logo_url)"
+          />
+          <span>
+            {{ t('TRANSFER.WITH_LOGO') }}
+            <span class="block text-xs text-slate-500">{{
+              selected && selected.logo_url
+                ? t('TRANSFER.WITH_LOGO_HINT')
+                : t('TRANSFER.NO_OWN_LOGO')
+            }}</span>
+          </span>
+        </label>
+        <label
+          class="flex items-start gap-2 text-sm"
+          :class="{ 'opacity-50': !hasOwnCompany() }"
+        >
+          <input
+            v-model="exportOptions.company"
+            type="checkbox"
+            class="mt-1"
+            :disabled="!hasOwnCompany()"
+          />
+          <span>
+            {{ t('TRANSFER.WITH_COMPANY') }}
+            <span class="block text-xs text-slate-500">{{
+              hasOwnCompany()
+                ? t('TRANSFER.WITH_COMPANY_HINT')
+                : t('TRANSFER.NO_OWN_COMPANY')
+            }}</span>
+          </span>
+        </label>
+        <div class="flex justify-end gap-2">
+          <woot-button variant="clear" @click="exportOptions = null">
+            {{ t('TRANSFER.CANCEL') }}
+          </woot-button>
+          <woot-button
+            icon="arrow-download"
+            :is-loading="saving"
+            :disabled="saving"
+            @click="exportFormat"
+          >
+            {{ t('TRANSFER.DOWNLOAD') }}
+          </woot-button>
+        </div>
+      </div>
+    </woot-modal>
   </div>
 </template>
 

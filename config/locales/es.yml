@@ -424,6 +424,11 @@ es:
       logo: 'El logo debe ser PNG, JPG o WEBP de hasta 2 MB.'
       not_found: 'Formato no encontrado'
       formula: 'La columna «%{label}» tiene un error en su fórmula: %{error}'
+    import:
+      invalid: 'El archivo no es un formato de cotización exportado.'
+      too_big: 'El archivo pesa más de 4 MB.'
+      default_name: 'Formato importado'
+      suffix: 'importado'
     quote_fields:
       valid_until: 'Vigente hasta'
       payment_term: 'Condición de pago'

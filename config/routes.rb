@@ -165,9 +165,11 @@ Rails.application.routes.draw do
               delete :company_logo, action: :remove_company_logo
               post :preview
               post :pdf_preview
+              post :import # (file) el .json que bajó «Exportar» (en esta u otra cuenta)
             end
             member do
               post :duplicate
+              post :export # (settings, name, logo, company) → el .json del formato
               post :logo
               delete :logo, action: :remove_logo
             end
