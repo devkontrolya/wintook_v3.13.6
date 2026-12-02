@@ -559,7 +559,20 @@
       "SHOW_ARTICLE_NOTES": "Poner las notas del artículo en la partida",
       "SHOW_ARTICLE_NOTES_HINT": "Al elegir el artículo, las notas de la partida se reemplazan por las suyas. Si está apagado quedan vacías; el botón «Notas del artículo» las agrega cuando se necesiten.",
       "SHOW_KIT_COMPONENTS": "Mostrar los componentes de los kits en la cotización que ve el cliente",
-      "SHOW_KIT_COMPONENTS_HINT": "En la página de la cotización (Imprimir / PDF y el enlace que se le manda) cada kit lista sus componentes debajo, sin precio. Si está apagado solo se ve el kit."
+      "SHOW_KIT_COMPONENTS_HINT": "En la página de la cotización (Imprimir / PDF y el enlace que se le manda) cada kit lista sus componentes debajo, sin precio. Si está apagado solo se ve el kit.",
+      "ERP_TITLE": "Sincronización con el ERP",
+      "ERP_CONNECTION": "Conexión ERP de la que se sincroniza",
+      "ERP_NONE": "— Sin sincronización —",
+      "ERP_INACTIVE": "(inactiva)",
+      "ERP_CONNECTION_HINT": "El tipo de ERP (Contpaq, MyBusiness POS, Microsip o SAE) sale de la conexión. Cada registro sincronizado queda ligado a la base de esa conexión: no la cambies por la de otra empresa.",
+      "ERP_NO_CONNECTIONS": "No hay conexiones de Contpaq, MyBusiness POS, Microsip o SAE. Dalas de alta en Bases de conocimiento → Conexión ERP.",
+      "QUOTES_TITLE": "Cotizaciones",
+      "ERP_TYPES": {
+        "CONTPAQ": "CONTPAQi",
+        "MYBUSINESS": "MyBusiness POS",
+        "MICROSIP": "Microsip",
+        "SAE": "Aspel SAE"
+      }
     }
   }
 }

@@ -36,7 +36,8 @@ class ExternalDbConnection < ApplicationRecord
 
   enum engine: { firebird: 0, mssql: 1 }
   # Tipo de ERP → determina la librería de consultas a sembrar (F6).
-  enum erp_type: { generic: 0, sae: 1, microsip: 2, contpaq: 3 }, _prefix: :erp
+  enum erp_type: { generic: 0, sae: 1, microsip: 2, contpaq: 3, mybusiness: 4 }, _prefix: :erp # 4: CrmZeus S0
+  has_many :crm_settings, dependent: :nullify # CrmZeus S0: la que usa CrmZeus para sincronizar
 
   validates :name, presence: true, uniqueness: { scope: :account_id }
   validates :engine, presence: true

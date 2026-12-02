@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
+ActiveRecord::Schema[7.0].define(version: 2026_12_02_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1710,13 +1710,6 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
     t.bigint "unit_id"
     t.string "status", limit: 1, default: "A", null: false
     t.boolean "is_stockable", default: true, null: false
-    t.boolean "is_kit", default: false, null: false
-    t.date "suspended_on"
-    t.string "suspension_reason", limit: 250
-    t.boolean "uses_characteristics", default: false, null: false
-    t.bigint "characteristic1_id"
-    t.bigint "characteristic2_id"
-    t.bigint "characteristic3_id"
     t.string "purchase_unit", limit: 20
     t.decimal "purchase_unit_content", precision: 18, scale: 5, default: "1.0", null: false
     t.decimal "unit_weight", precision: 18, scale: 5, default: "0.0", null: false
@@ -1726,13 +1719,23 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
     t.bigint "updated_by_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "is_kit", default: false, null: false
+    t.date "suspended_on"
+    t.string "suspension_reason", limit: 250
+    t.boolean "uses_characteristics", default: false, null: false
+    t.bigint "characteristic1_id"
+    t.bigint "characteristic2_id"
+    t.bigint "characteristic3_id"
+    t.string "erp_id"
+    t.datetime "erp_synced_at"
+    t.index "account_id, lower((key)::text)", name: "index_crm_articles_unique_key", unique: true, where: "(key IS NOT NULL)"
+    t.index ["account_id", "catalog_status"], name: "index_crm_articles_on_account_id_and_catalog_status"
+    t.index ["account_id", "erp_id"], name: "index_crm_articles_on_erp_id", unique: true, where: "(erp_id IS NOT NULL)"
+    t.index ["account_id", "normalized_name"], name: "index_crm_articles_unique_name", unique: true
+    t.index ["account_id"], name: "index_crm_articles_on_account_id"
     t.index ["characteristic1_id"], name: "index_crm_articles_on_characteristic1_id"
     t.index ["characteristic2_id"], name: "index_crm_articles_on_characteristic2_id"
     t.index ["characteristic3_id"], name: "index_crm_articles_on_characteristic3_id"
-    t.index "account_id, lower((key)::text)", name: "index_crm_articles_unique_key", unique: true, where: "(key IS NOT NULL)"
-    t.index ["account_id", "catalog_status"], name: "index_crm_articles_on_account_id_and_catalog_status"
-    t.index ["account_id", "normalized_name"], name: "index_crm_articles_unique_name", unique: true
-    t.index ["account_id"], name: "index_crm_articles_on_account_id"
     t.index ["created_by_id"], name: "index_crm_articles_on_created_by_id"
     t.index ["line_id"], name: "index_crm_articles_on_line_id"
     t.index ["unit_id"], name: "index_crm_articles_on_unit_id"
@@ -1799,7 +1802,10 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
     t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "erp_id"
+    t.datetime "erp_synced_at"
     t.index "account_id, lower((name)::text)", name: "index_crm_currencies_unique_name", unique: true
+    t.index ["account_id", "erp_id"], name: "index_crm_currencies_on_erp_id", unique: true, where: "(erp_id IS NOT NULL)"
     t.index ["account_id"], name: "index_crm_currencies_on_account_id"
   end
 
@@ -1812,7 +1818,10 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
     t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "erp_id"
+    t.datetime "erp_synced_at"
     t.index "account_id, kind, lower((name)::text)", name: "index_crm_lookups_unique_name", unique: true
+    t.index ["account_id", "kind", "erp_id"], name: "index_crm_lookups_on_erp_id", unique: true, where: "(erp_id IS NOT NULL)"
     t.index ["account_id"], name: "index_crm_lookups_on_account_id"
   end
 
@@ -1837,6 +1846,9 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
     t.boolean "for_billing", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "erp_id"
+    t.datetime "erp_synced_at"
+    t.index ["account_id", "erp_id"], name: "index_crm_organization_addresses_on_erp_id", unique: true, where: "(erp_id IS NOT NULL)"
     t.index ["account_id"], name: "index_crm_organization_addresses_on_account_id"
     t.index ["city_id"], name: "index_crm_organization_addresses_on_city_id"
     t.index ["organization_id"], name: "index_crm_organization_addresses_on_organization_id"
@@ -1889,9 +1901,12 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
     t.bigint "updated_by_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "erp_id"
+    t.datetime "erp_synced_at"
     t.index "account_id, lower((key)::text)", name: "index_crm_organizations_unique_key", unique: true, where: "(key IS NOT NULL)"
     t.index "account_id, lower((legal_name)::text)", name: "index_crm_organizations_unique_legal_name", unique: true
     t.index "account_id, lower((trade_name)::text)", name: "index_crm_organizations_unique_trade_name", unique: true
+    t.index ["account_id", "erp_id"], name: "index_crm_organizations_on_erp_id", unique: true, where: "(erp_id IS NOT NULL)"
     t.index ["account_id", "organization_type"], name: "index_crm_organizations_on_account_id_and_organization_type"
     t.index ["account_id"], name: "index_crm_organizations_on_account_id"
     t.index ["collector_id"], name: "index_crm_organizations_on_collector_id"
@@ -2083,7 +2098,10 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
     t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "erp_id"
+    t.datetime "erp_synced_at"
     t.index "account_id, lower((name)::text)", name: "index_crm_sellers_unique_name", unique: true
+    t.index ["account_id", "erp_id"], name: "index_crm_sellers_on_erp_id", unique: true, where: "(erp_id IS NOT NULL)"
     t.index ["account_id", "user_id"], name: "index_crm_sellers_unique_user", unique: true, where: "(user_id IS NOT NULL)"
     t.index ["account_id"], name: "index_crm_sellers_on_account_id"
     t.index ["user_id"], name: "index_crm_sellers_on_user_id"
@@ -2092,11 +2110,13 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
   create_table "crm_settings", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.boolean "require_delivery_date", default: false, null: false
-    t.boolean "show_article_notes", default: true, null: false
-    t.boolean "show_kit_components", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "show_article_notes", default: true, null: false
+    t.boolean "show_kit_components", default: false, null: false
+    t.bigint "external_db_connection_id"
     t.index ["account_id"], name: "index_crm_settings_on_account_id", unique: true
+    t.index ["external_db_connection_id"], name: "index_crm_settings_on_external_db_connection_id"
   end
 
   create_table "crm_states", force: :cascade do |t|
@@ -3915,6 +3935,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_01_100000) do
   add_foreign_key "crm_sellers", "accounts"
   add_foreign_key "crm_sellers", "users", on_delete: :nullify
   add_foreign_key "crm_settings", "accounts"
+  add_foreign_key "crm_settings", "external_db_connections", on_delete: :nullify
   add_foreign_key "crm_states", "accounts"
   add_foreign_key "crm_states", "crm_countries", column: "country_id", on_delete: :cascade
   add_foreign_key "crm_taxes", "accounts"

@@ -2,6 +2,8 @@
   CrmZeus Q3.1 — parámetros de las cotizaciones de la cuenta (preferencias de la
   empresa en CRMZeus), dentro de Catálogos. Cada casilla se guarda al cambiarla.
   Solo el Administrador las cambia; los demás las ven deshabilitadas.
+  S0: arriba, la «Conexión ERP» de la que CrmZeus sincroniza (Contpaq, MyBusiness POS,
+  Microsip o SAE); el tipo de ERP sale de la conexión.
 -->
 <script>
 import { useAlert } from 'dashboard/composables';
@@ -24,16 +26,22 @@ export default {
     isAdmin: { type: Boolean, default: false },
   },
   data() {
-    return { settings: null, saving: false, keys: KEYS };
+    return { settings: null, connections: [], saving: false, keys: KEYS };
   },
   mounted() {
     this.fetch();
   },
   methods: {
+    erpLabel(connection) {
+      return this.$t(
+        `CRM_ZEUS.QUOTE_SETTINGS.ERP_TYPES.${connection.erp_type.toUpperCase()}`
+      );
+    },
     async fetch() {
       try {
         const { data } = await CrmCatalogs.settings();
         this.settings = data.settings;
+        this.connections = data.erp_connections;
       } catch (error) {
         useAlert(errorMessage(error, this.$t('CRM_ZEUS.ERROR')));
       }
@@ -45,6 +53,7 @@ export default {
       try {
         const { data } = await CrmCatalogs.updateSettings({ [key]: value });
         this.settings = data.settings;
+        this.connections = data.erp_connections;
         useAlert(this.$t('CRM_ZEUS.CATALOGS.SAVED'));
       } catch (error) {
         this.settings[key] = previous;
@@ -59,11 +68,57 @@ export default {
 
 <template>
   <div>
-    <p class="max-w-xl m-0 mb-4 text-sm text-slate-600 dark:text-slate-300">
-      {{ $t('CRM_ZEUS.QUOTE_SETTINGS.DESCRIPTION') }}
-    </p>
     <Spinner v-if="!settings" />
-    <div v-else class="flex flex-col gap-4">
+    <template v-else>
+      <h3
+        class="m-0 mb-1 text-sm font-semibold text-slate-800 dark:text-slate-100"
+      >
+        {{ $t('CRM_ZEUS.QUOTE_SETTINGS.ERP_TITLE') }}
+      </h3>
+      <label class="block max-w-xl mb-6 text-sm">
+        {{ $t('CRM_ZEUS.QUOTE_SETTINGS.ERP_CONNECTION') }}
+        <select
+          :value="settings.external_db_connection_id || ''"
+          :disabled="!isAdmin || saving"
+          @change="
+            toggle('external_db_connection_id', $event.target.value || null)
+          "
+        >
+          <option value="">{{ $t('CRM_ZEUS.QUOTE_SETTINGS.ERP_NONE') }}</option>
+          <option
+            v-for="connection in connections"
+            :key="connection.id"
+            :value="connection.id"
+          >
+            {{ connection.name }} · {{ erpLabel(connection) }}
+            {{
+              connection.active
+                ? ''
+                : $t('CRM_ZEUS.QUOTE_SETTINGS.ERP_INACTIVE')
+            }}
+          </option>
+        </select>
+        <span class="block text-xs text-slate-500">
+          {{
+            $t(
+              connections.length
+                ? 'CRM_ZEUS.QUOTE_SETTINGS.ERP_CONNECTION_HINT'
+                : 'CRM_ZEUS.QUOTE_SETTINGS.ERP_NO_CONNECTIONS'
+            )
+          }}
+        </span>
+      </label>
+
+      <h3
+        class="m-0 mb-1 text-sm font-semibold text-slate-800 dark:text-slate-100"
+      >
+        {{ $t('CRM_ZEUS.QUOTE_SETTINGS.QUOTES_TITLE') }}
+      </h3>
+      <p class="max-w-xl m-0 mb-4 text-sm text-slate-600 dark:text-slate-300">
+        {{ $t('CRM_ZEUS.QUOTE_SETTINGS.DESCRIPTION') }}
+      </p>
+    </template>
+    <div v-if="settings" class="flex flex-col gap-4">
       <label
         v-for="key in keys"
         :key="key"

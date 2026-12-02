@@ -32,7 +32,7 @@ export default {
       tdsVersion: '7.0',
       tdsPlaceholder: '7.0',
       seedingId: null,
-      erpTypes: ['generic', 'sae', 'microsip', 'contpaq'],
+      erpTypes: ['generic', 'sae', 'microsip', 'contpaq', 'mybusiness'],
       deletePopup: false,
       deleteTarget: null,
     };

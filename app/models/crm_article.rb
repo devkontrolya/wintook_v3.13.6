@@ -5,6 +5,7 @@
 #  id                    :bigint           not null, primary key
 #  catalog_status        :integer          default("uncatalogued"), not null
 #  cataloged_at          :datetime
+#  erp_synced_at         :datetime
 #  is_kit                :boolean          default(FALSE), not null
 #  is_stockable          :boolean          default(TRUE), not null
 #  key                   :string(20)
@@ -25,6 +26,7 @@
 #  characteristic2_id    :bigint
 #  characteristic3_id    :bigint
 #  created_by_id         :bigint
+#  erp_id                :string
 #  line_id               :bigint
 #  unit_id               :bigint
 #  updated_by_id         :bigint
@@ -37,6 +39,7 @@
 #  index_crm_articles_on_characteristic2_id             (characteristic2_id)
 #  index_crm_articles_on_characteristic3_id             (characteristic3_id)
 #  index_crm_articles_on_created_by_id                  (created_by_id)
+#  index_crm_articles_on_erp_id                         (account_id,erp_id) UNIQUE WHERE (erp_id IS NOT NULL)
 #  index_crm_articles_on_line_id                        (line_id)
 #  index_crm_articles_on_unit_id                        (unit_id)
 #  index_crm_articles_on_updated_by_id                  (updated_by_id)

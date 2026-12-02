@@ -19,12 +19,16 @@ export default {
           sae: 'Aspel SAE',
           microsip: 'Microsip',
           contpaq: 'CONTPAQi',
+          mybusiness: 'MyBusiness POS',
           generic: 'Genérico',
         }[this.connection.erp_type] || 'Genérico'
       );
     },
     isSeedable() {
-      return this.connection.erp_type && this.connection.erp_type !== 'generic';
+      // MyBusiness POS (CrmZeus S0) aún no tiene librería de consultas.
+      return !['generic', 'mybusiness', undefined, null, ''].includes(
+        this.connection.erp_type
+      );
     },
   },
 };

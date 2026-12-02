@@ -559,7 +559,20 @@
       "SHOW_ARTICLE_NOTES": "Fill the line notes with the article notes",
       "SHOW_ARTICLE_NOTES_HINT": "When an article is picked, the line notes are replaced with its notes. If off, they stay empty; the «Article notes» button adds them when needed.",
       "SHOW_KIT_COMPONENTS": "Show kit components on the quote the customer sees",
-      "SHOW_KIT_COMPONENTS_HINT": "On the quote page (Print / PDF and the link sent to the customer) each kit lists its components underneath, without prices. When off, only the kit shows."
+      "SHOW_KIT_COMPONENTS_HINT": "On the quote page (Print / PDF and the link sent to the customer) each kit lists its components underneath, without prices. When off, only the kit shows.",
+      "ERP_TITLE": "ERP synchronization",
+      "ERP_CONNECTION": "ERP connection to sync from",
+      "ERP_NONE": "— No synchronization —",
+      "ERP_INACTIVE": "(inactive)",
+      "ERP_CONNECTION_HINT": "The ERP type (Contpaq, MyBusiness POS, Microsip or SAE) comes from the connection. Every synced record is linked to that connection's database: do not switch it to another company's.",
+      "ERP_NO_CONNECTIONS": "There are no Contpaq, MyBusiness POS, Microsip or SAE connections. Add one in Knowledge bases → ERP connection.",
+      "QUOTES_TITLE": "Quotes",
+      "ERP_TYPES": {
+        "CONTPAQ": "CONTPAQi",
+        "MYBUSINESS": "MyBusiness POS",
+        "MICROSIP": "Microsip",
+        "SAE": "Aspel SAE"
+      }
     }
   }
 }

@@ -6,6 +6,7 @@
 #  consignee_name  :string(100)      not null
 #  contact_name    :string(100)
 #  email           :string
+#  erp_synced_at   :datetime
 #  exterior_number :string(10)
 #  for_billing     :boolean          default(FALSE), not null
 #  interior_number :string(10)
@@ -21,6 +22,7 @@
 #  updated_at      :datetime         not null
 #  account_id      :bigint           not null
 #  city_id         :bigint
+#  erp_id          :string
 #  organization_id :bigint           not null
 #  tax_id          :string(18)
 #
@@ -28,6 +30,7 @@
 #
 #  index_crm_organization_addresses_on_account_id       (account_id)
 #  index_crm_organization_addresses_on_city_id          (city_id)
+#  index_crm_organization_addresses_on_erp_id           (account_id,erp_id) UNIQUE WHERE (erp_id IS NOT NULL)
 #  index_crm_organization_addresses_on_organization_id  (organization_id)
 #  index_crm_organization_addresses_one_billing         (organization_id) UNIQUE WHERE for_billing
 #  index_crm_organization_addresses_one_primary         (organization_id) UNIQUE WHERE is_primary
