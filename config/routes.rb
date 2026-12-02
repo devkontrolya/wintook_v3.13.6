@@ -231,7 +231,9 @@ Rails.application.routes.draw do
             resources :article_lines, only: [:index, :create, :update, :destroy]
             resources :units, only: [:index, :create, :update, :destroy]
             resources :taxes, only: [:index, :create, :update, :destroy]
-            resources :cities, only: [:index, :create]
+            resources :warehouses, only: [:index, :create, :update, :destroy] # CrmZeus K0.1
+            resources :characteristics, only: [:index, :create, :update, :destroy] # CrmZeus K0.3
+            resources :cities, only: [:index, :create, :update, :destroy]
             # CrmZeus Q1 — cotizaciones y series de folio por agente
             resources :quotes, only: [:index, :new, :show, :create, :update] do
               post :calculate, on: :collection
@@ -243,6 +245,10 @@ Rails.application.routes.draw do
             resources :quote_series, only: [:index, :create, :update, :destroy]
             # CrmZeus Q3.1 — parámetros de la cuenta
             resource :settings, only: [:show, :update]
+            # CrmZeus S1 — sincronización desde el ERP
+            get 'sync/catalogs', to: 'sync#catalogs'
+            put 'sync/catalogs/:section', to: 'sync#write_catalog'
+            post 'sync/unlink', to: 'sync#unlink'
           end
           # Productos y servicios › Parámetros: categorías, impuestos y unidades
           get 'catalog_parameters', to: 'catalog_parameters#index'
