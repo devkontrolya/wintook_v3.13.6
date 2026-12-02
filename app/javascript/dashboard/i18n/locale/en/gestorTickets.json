@@ -3366,6 +3366,8 @@
         "date": "Date",
         "payment_term": "Payment terms"
       },
+      "HEADER_BLOCK_OFF": "The Header block is off: it does not appear on any page.",
+      "FOOTER_BLOCK_OFF": "The Footer block is off: it does not appear on any page (the page number does, if checked).",
       "HEADER_HEIGHT": "Header height on each page",
       "HEIGHT_AUTO": "Automatic (from the logo and data)",
       "HEIGHT_MM": "{mm} mm",
@@ -3511,6 +3513,24 @@
         "PLACEHOLDER": "Bank: …\nAccount: …\nCLABE: …"
       },
       "signatures": {
+        "CLIENT_NAME": "Main name",
+        "CLIENT_NAMES": {
+          "acceptance": "«Signature of acceptance» (as always)",
+          "contact": "Contact name",
+          "organization": "Client name (company)",
+          "both": "Contact and company (two lines)"
+        },
+        "LINES": "Below the line",
+        "FIELDS": {
+          "seller": { "name": "Name", "phone": "Mobile", "email": "Email", "company": "Company" },
+          "client": { "tax_id": "Tax ID", "phone": "Phone", "email": "Email" }
+        },
+        "TEXT_PLACEHOLDER": {
+          "seller": "Custom text (up to 3 lines), e.g. Sales executive",
+          "client": "Custom text (up to 3 lines), e.g. Name, signature and stamp of the legal representative"
+        },
+        "TEXT_HINT": "You can use: {list}",
+        "ACCEPTED_HINT": "If the client accepts online, their signature and the name they typed appear (instead of the main name), with the date below. The seller's mobile is the one in Settings › Agents.",
         "TITLE": "Signatures",
         "HINT": "Seller signature line and customer acceptance (with their signature if accepted online).",
         "seller": "Seller signature",

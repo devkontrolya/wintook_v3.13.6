@@ -3377,6 +3377,8 @@
         "date": "Fecha",
         "payment_term": "Condición de pago"
       },
+      "HEADER_BLOCK_OFF": "El bloque Encabezado está apagado: no sale en ninguna hoja.",
+      "FOOTER_BLOCK_OFF": "El bloque Pie está apagado: no sale en ninguna hoja (el número de hoja sí, si está marcado).",
       "HEADER_HEIGHT": "Alto del encabezado en cada hoja",
       "HEIGHT_AUTO": "Automático (según el logo y los datos)",
       "HEIGHT_MM": "{mm} mm",
@@ -3522,6 +3524,24 @@
         "PLACEHOLDER": "Banco: …\nCuenta: …\nCLABE: …"
       },
       "signatures": {
+        "CLIENT_NAME": "Nombre principal",
+        "CLIENT_NAMES": {
+          "acceptance": "«Firma de aceptación» (como siempre)",
+          "contact": "Nombre del contacto",
+          "organization": "Nombre del cliente (empresa)",
+          "both": "Contacto y empresa (dos renglones)"
+        },
+        "LINES": "Debajo de la línea",
+        "FIELDS": {
+          "seller": { "name": "Nombre", "phone": "Celular", "email": "Correo", "company": "Empresa" },
+          "client": { "tax_id": "RFC", "phone": "Teléfono", "email": "Correo" }
+        },
+        "TEXT_PLACEHOLDER": {
+          "seller": "Texto personalizado (hasta 3 renglones), p. ej. Ejecutivo de ventas",
+          "client": "Texto personalizado (hasta 3 renglones), p. ej. Nombre, firma y sello del representante legal"
+        },
+        "TEXT_HINT": "Puedes usar: {list}",
+        "ACCEPTED_HINT": "Si el cliente acepta en línea, sale su firma y el nombre que escribió (en lugar del nombre principal), y abajo la fecha. El celular del vendedor es el de Ajustes › Agentes.",
         "TITLE": "Firmas",
         "HINT": "Línea de firma del vendedor y de aceptación del cliente (con su firma si la aceptó en línea).",
         "seller": "Firma del vendedor",
