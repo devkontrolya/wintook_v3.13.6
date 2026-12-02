@@ -32,6 +32,19 @@ export default {
     this.fetch();
   },
   methods: {
+    // S1 — con registros ya ligados, cambiar la conexión se confirma: si es otra empresa,
+    // la sincronización se detiene hasta «Desligar todo».
+    async changeConnection(event) {
+      const value = event.target.value || null;
+      if (this.settings.erp_linked_count) {
+        const ok = await this.$refs.connectionDialog.showConfirmation();
+        if (!ok) {
+          event.target.value = this.settings.external_db_connection_id || '';
+          return;
+        }
+      }
+      this.toggle('external_db_connection_id', value);
+    },
     erpLabel(connection) {
       return this.$t(
         `CRM_ZEUS.QUOTE_SETTINGS.ERP_TYPES.${connection.erp_type.toUpperCase()}`
@@ -80,9 +93,7 @@ export default {
         <select
           :value="settings.external_db_connection_id || ''"
           :disabled="!isAdmin || saving"
-          @change="
-            toggle('external_db_connection_id', $event.target.value || null)
-          "
+          @change="changeConnection($event)"
         >
           <option value="">{{ $t('CRM_ZEUS.QUOTE_SETTINGS.ERP_NONE') }}</option>
           <option
@@ -139,5 +150,16 @@ export default {
         </span>
       </label>
     </div>
+    <woot-confirm-modal
+      ref="connectionDialog"
+      :title="$t('CRM_ZEUS.QUOTE_SETTINGS.ERP_CHANGE_TITLE')"
+      :description="
+        $t('CRM_ZEUS.QUOTE_SETTINGS.ERP_CHANGE_CONFIRM', {
+          count: settings ? settings.erp_linked_count : 0,
+        })
+      "
+      :confirm-label="$t('CRM_ZEUS.QUOTE_SETTINGS.ERP_CHANGE_OK')"
+      :cancel-label="$t('CRM_ZEUS.CANCEL')"
+    />
   </div>
 </template>

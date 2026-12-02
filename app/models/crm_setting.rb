@@ -3,6 +3,7 @@
 # Table name: crm_settings
 #
 #  id                        :bigint           not null, primary key
+#  erp_fingerprint           :jsonb
 #  require_delivery_date     :boolean          default(FALSE), not null
 #  show_article_notes        :boolean          default(TRUE), not null
 #  show_kit_components       :boolean          default(FALSE), not null
@@ -39,8 +40,9 @@ class CrmSetting < ApplicationRecord
   end
 
   def as_crm_json
-    slice(:require_delivery_date, :show_article_notes, :show_kit_components, :external_db_connection_id)
-      .merge(erp_connection: self.class.connection_json(external_db_connection))
+    slice(:require_delivery_date, :show_article_notes, :show_kit_components, :external_db_connection_id, :erp_fingerprint)
+      .merge(erp_connection: self.class.connection_json(external_db_connection),
+             erp_linked_count: Crm::Sync::Links.new(account).count) # S1: para avisar al cambiar la conexión
   end
 
   def self.connection_json(connection)

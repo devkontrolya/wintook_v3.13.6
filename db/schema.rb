@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_12_02_100000) do
+ActiveRecord::Schema[7.0].define(version: 2026_12_02_100100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -2115,6 +2115,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_02_100000) do
     t.boolean "show_article_notes", default: true, null: false
     t.boolean "show_kit_components", default: false, null: false
     t.bigint "external_db_connection_id"
+    t.jsonb "erp_fingerprint"
     t.index ["account_id"], name: "index_crm_settings_on_account_id", unique: true
     t.index ["external_db_connection_id"], name: "index_crm_settings_on_external_db_connection_id"
   end

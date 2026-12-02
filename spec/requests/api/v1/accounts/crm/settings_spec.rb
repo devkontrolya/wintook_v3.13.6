@@ -14,7 +14,7 @@ RSpec.describe 'CrmZeus Settings API' do
 
     expect(response).to have_http_status(:ok)
     defaults = { 'require_delivery_date' => false, 'show_article_notes' => true, 'show_kit_components' => false,
-                 'external_db_connection_id' => nil, 'erp_connection' => nil }
+                 'external_db_connection_id' => nil, 'erp_connection' => nil, 'erp_fingerprint' => nil, 'erp_linked_count' => 0 }
     expect(response.parsed_body['settings']).to eq(defaults)
     expect(CrmSetting.where(account: account)).not_to exist
   end
@@ -24,7 +24,7 @@ RSpec.describe 'CrmZeus Settings API' do
                headers: admin.create_new_auth_token, as: :json
 
     expected = { 'require_delivery_date' => true, 'show_article_notes' => false, 'show_kit_components' => true,
-                 'external_db_connection_id' => nil, 'erp_connection' => nil }
+                 'external_db_connection_id' => nil, 'erp_connection' => nil, 'erp_fingerprint' => nil, 'erp_linked_count' => 0 }
     expect(response.parsed_body['settings']).to eq(expected)
     get "/api/v1/accounts/#{account.id}/crm/catalogs", headers: agent.create_new_auth_token, as: :json
     expect(response.parsed_body['settings']).to eq(expected)

@@ -214,6 +214,10 @@ Rails.application.routes.draw do
             resources :quote_series, only: [:index, :create, :update, :destroy]
             # CrmZeus Q3.1 — parámetros de la cuenta
             resource :settings, only: [:show, :update]
+            # CrmZeus S1 — sincronización desde el ERP
+            get 'sync/catalogs', to: 'sync#catalogs'
+            put 'sync/catalogs/:section', to: 'sync#write_catalog'
+            post 'sync/unlink', to: 'sync#unlink'
           end
           # Productos y servicios › Parámetros: categorías, impuestos y unidades
           get 'catalog_parameters', to: 'catalog_parameters#index'

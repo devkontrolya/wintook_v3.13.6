@@ -14,15 +14,8 @@ export default {
   emits: ['test', 'queries', 'seed', 'edit', 'delete'],
   computed: {
     erpTypeLabel() {
-      return (
-        {
-          sae: 'Aspel SAE',
-          microsip: 'Microsip',
-          contpaq: 'CONTPAQi',
-          mybusiness: 'MyBusiness POS',
-          generic: 'Genérico',
-        }[this.connection.erp_type] || 'Genérico'
-      );
+      const type = (this.connection.erp_type || 'generic').toUpperCase();
+      return this.$t(`ERP.TYPES.${type}`);
     },
     isSeedable() {
       // MyBusiness POS (CrmZeus S0) aún no tiene librería de consultas.

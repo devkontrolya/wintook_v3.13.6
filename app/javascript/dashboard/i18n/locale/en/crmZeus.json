@@ -192,7 +192,8 @@
         "QUOTE_SERIES": "Folio series",
         "QUOTE_SETTINGS": "Settings",
         "WAREHOUSES": "Warehouses",
-        "CHARACTERISTICS": "Characteristics"
+        "CHARACTERISTICS": "Characteristics",
+        "ERP_SYNC": "Synchronization"
       },
       "COLUMNS": {
         "NAME": "Name",
@@ -245,7 +246,8 @@
         "QUOTE_SERIES": "folio series",
         "QUOTE_SETTINGS": "setting",
         "WAREHOUSES": "warehouse",
-        "CHARACTERISTICS": "characteristic"
+        "CHARACTERISTICS": "characteristic",
+        "ERP_SYNC": "synchronization"
       },
       "ISO_PLACEHOLDER": "USD",
       "COUNTRY": "Country",
@@ -261,7 +263,8 @@
         "ORGANIZATIONS": "Organizations",
         "ARTICLES": "Articles",
         "LOCATIONS": "Locations",
-        "QUOTES": "Quotes"
+        "QUOTES": "Quotes",
+        "ERP": "ERP"
       },
       "LINE_KEY": "Key",
       "LINE_GROUP": "Line group",
@@ -572,6 +575,40 @@
         "MYBUSINESS": "MyBusiness POS",
         "MICROSIP": "Microsip",
         "SAE": "Aspel SAE"
+      },
+      "ERP_CHANGE_TITLE": "Change the ERP connection",
+      "ERP_CHANGE_OK": "Change",
+      "ERP_CHANGE_CONFIRM": "There are already {count} records linked to the ERP. If the new connection is the same company (e.g. the server changed), nothing changes. If it is another company, synchronization will stop until you use «Unlink all»."
+    },
+    "SYNC": {
+      "DESCRIPTION": "Brings catalogs, articles and customers from the ERP set in Parameters. The ERP wins: existing Wintook records are updated and linked to the ERP record.",
+      "ADMIN_ONLY": "Only the Administrator can synchronize.",
+      "TABS": {
+        "CATALOGS": "Catalogs",
+        "ARTICLES": "Articles",
+        "CUSTOMERS": "Customers"
+      },
+      "SOON": "coming soon",
+      "RUN": "Synchronize",
+      "READY": "Press Synchronize to start…",
+      "FETCHING": "Getting data from the ERP…",
+      "SYNCING": "Synchronizing {section}…",
+      "FINISHED": "Done: {ok} synchronized, {errors} with errors.",
+      "SYNCED": "Synchronized",
+      "NO_DATA": "No data to synchronize.",
+      "COMPANY": "Company: {name} · RFC {rfc}",
+      "UNLINK": "Unlink all",
+      "UNLINK_CONFIRM": "The ERP link will be removed from every record (data is kept) and the synced company will be forgotten. The next synchronization will link again, by name, with the company of the current connection.",
+      "UNLINKED": "ERP links removed. You can now synchronize with the new company.",
+      "SECTIONS": {
+        "PRICE_LISTS": "Price lists",
+        "WAREHOUSES": "Warehouses",
+        "SELLERS": "Sellers",
+        "CURRENCIES": "Currencies",
+        "CUSTOMER_TYPES": "Customer types",
+        "RATINGS": "Ratings",
+        "CHARACTERISTICS": "Characteristics",
+        "CHARACTERISTIC_VALUES": "Characteristic values"
       }
     }
   }

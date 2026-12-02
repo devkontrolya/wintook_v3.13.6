@@ -14,6 +14,7 @@ import CrmCatalogs from 'dashboard/api/crmCatalogs';
 import Spinner from 'shared/components/Spinner.vue';
 import QuoteSeriesPanel from './QuoteSeriesPanel.vue';
 import QuoteSettingsPanel from './QuoteSettingsPanel.vue';
+import SyncPanel from './SyncPanel.vue';
 import {
   ARTICLE_LOOKUP_KINDS,
   LOOKUP_KINDS,
@@ -89,14 +90,17 @@ const CATALOGS = [
   // CrmZeus Q2/Q3.1 — pantallas propias (`panel` = componente), no el ABC genérico.
   { id: 'quote_series', panel: 'QuoteSeriesPanel', group: 'quotes' },
   { id: 'quote_settings', panel: 'QuoteSettingsPanel', group: 'quotes' },
+  // CrmZeus S1 — sincronización desde el ERP (como syncUM de master2).
+  { id: 'erp_sync', panel: 'SyncPanel', group: 'erp' },
 ];
-const GROUPS = ['organizations', 'articles', 'quotes', 'locations'];
+const GROUPS = ['organizations', 'articles', 'quotes', 'locations', 'erp'];
 // Ícono de cada sección de la lista de la izquierda.
 const GROUP_ICONS = {
   organizations: 'building-bank',
   articles: 'tag',
   quotes: 'document',
   locations: 'location',
+  erp: 'arrow-clockwise',
 };
 // Largo máximo del nombre por catálogo (el de la base); el resto, 100.
 const NAME_MAX = {
@@ -172,7 +176,7 @@ const BLANKS = {
 
 export default {
   name: 'CrmZeusCatalogs',
-  components: { Spinner, QuoteSeriesPanel, QuoteSettingsPanel },
+  components: { Spinner, QuoteSeriesPanel, QuoteSettingsPanel, SyncPanel },
   data() {
     return {
       catalogs: CATALOGS,
