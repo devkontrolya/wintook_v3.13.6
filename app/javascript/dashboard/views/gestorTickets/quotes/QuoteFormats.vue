@@ -8,6 +8,7 @@
 import { useAlert } from 'dashboard/composables';
 import QuoteFormatsAPI from 'dashboard/api/quoteFormats';
 import Spinner from 'shared/components/Spinner.vue';
+import VariableChips from './VariableChips.vue';
 
 const clone = value => JSON.parse(JSON.stringify(value || {}));
 const COMPANY_FIELDS = [
@@ -42,7 +43,7 @@ const LOGO_WIDTHS = { third: 800, half: 1200, two_thirds: 1600, full: 2000 };
 
 export default {
   name: 'QuoteFormats',
-  components: { Spinner },
+  components: { Spinner, VariableChips },
   data() {
     return {
       loading: true,
@@ -96,10 +97,8 @@ export default {
     fonts() {
       return (this.data && this.data.fonts) || [];
     },
-    variables() {
-      return ((this.data && this.data.variables) || [])
-        .map(v => `{{${v}}}`)
-        .join(' ');
+    variableNames() {
+      return (this.data && this.data.variables) || [];
     },
     blocks() {
       return (this.settings && this.settings.blocks) || [];
@@ -1337,6 +1336,7 @@ export default {
                           </label>
                         </div>
                         <textarea
+                          :id="`fmt-sign-${key}`"
                           :value="settings.signatures[`${key}_text`]"
                           rows="2"
                           class="!mb-0 text-sm"
@@ -1347,13 +1347,10 @@ export default {
                             setSignatureText(`${key}_text`, $event.target.value)
                           "
                         />
-                        <span class="fmt-hint">
-                          {{
-                            t('BLOCKS.signatures.TEXT_HINT', {
-                              list: variables,
-                            })
-                          }}
-                        </span>
+                        <VariableChips
+                          :variables="variableNames"
+                          :target="`fmt-sign-${key}`"
+                        />
                       </template>
                     </div>
                     <span class="fmt-hint">
@@ -1362,6 +1359,7 @@ export default {
                   </template>
                   <template v-if="textBlocks.includes(block.key)">
                     <textarea
+                      :id="`fmt-text-${block.key}`"
                       :value="settings[block.key].text"
                       rows="4"
                       maxlength="20000"
@@ -1369,9 +1367,10 @@ export default {
                       :placeholder="t(`BLOCKS.${block.key}.PLACEHOLDER`)"
                       @input="setOption(block.key, 'text', $event.target.value)"
                     />
-                    <span class="fmt-hint">
-                      {{ t('VARIABLES', { list: variables }) }}
-                    </span>
+                    <VariableChips
+                      :variables="variableNames"
+                      :target="`fmt-text-${block.key}`"
+                    />
                   </template>
                 </div>
               </div>
@@ -1477,6 +1476,7 @@ export default {
               <template v-if="settings.pages.footer === 'page_and_end'">
                 <p class="fmt-hint">{{ t('PAGES.PAGE_FOOTER_NOTE') }}</p>
                 <textarea
+                  id="fmt-page-footer-text"
                   :value="settings.pages.page_footer_text"
                   rows="2"
                   maxlength="300"
@@ -1490,6 +1490,10 @@ export default {
                   @input="
                     setOption('pages', 'page_footer_text', $event.target.value)
                   "
+                />
+                <VariableChips
+                  :variables="variableNames"
+                  target="fmt-page-footer-text"
                 />
                 <div class="flex flex-wrap gap-x-3 gap-y-1">
                   <label
