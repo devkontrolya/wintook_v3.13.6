@@ -643,13 +643,9 @@ export default {
         )
       );
     },
+    // La organización del caso (el campo «Empresa» del contacto ya no se usa).
     headerOrganization() {
-      return this.ticket?.organization_name || this.contactDisplayCompany;
-    },
-    contactDisplayCompany() {
-      const c = this.contactRecord;
-      if (c && c.id) return c.additional_attributes?.company_name || '';
-      return this.ticket?.contact_company || '';
+      return this.ticket?.organization_name || '';
     },
     // @tickets_cases 2G
     isClosed() {

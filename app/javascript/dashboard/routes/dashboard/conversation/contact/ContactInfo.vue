@@ -257,17 +257,8 @@ export default {
     additionalAttributes() {
       return this.contact.additional_attributes || {};
     },
-    // Empresa · ubicación, en una línea bajo el nombre (antes eran dos renglones).
-    subtitle() {
-      return [
-        this.additionalAttributes.company_name,
-        this.location || this.additionalAttributes.location,
-      ]
-        .filter(Boolean)
-        .join(' · ');
-    },
     // Panel de la conversación: bajo el nombre va su organización (enlace) o, sin ella,
-    // «Convertirlo en prospecto»; la empresa escrita a mano ya no se repite ahí.
+    // «Convertirlo en prospecto»; el campo «Empresa» del contacto ya no se usa.
     panelLocation() {
       return this.location || this.additionalAttributes.location || '';
     },
@@ -820,12 +811,6 @@ export default {
           >
             {{ crmContact.name || contact.name }}
           </h2>
-          <span
-            v-if="additionalAttributes.company_name"
-            class="text-sm text-slate-600 dark:text-slate-300"
-          >
-            · {{ additionalAttributes.company_name }}
-          </span>
         </div>
         <div class="flex flex-wrap items-center gap-x-8 gap-y-1.5">
           <ContactInfoRow

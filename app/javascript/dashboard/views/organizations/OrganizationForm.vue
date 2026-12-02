@@ -217,20 +217,16 @@ export default {
         // Sin domicilio que mostrar.
       }
     },
-    // Su empresa escrita → Empresa; sin ella → Público en general con su nombre.
+    // Desde el contacto: Público en general con su nombre y teléfono; si es una empresa se cambia el tipo
+    // y el nombre (el campo «Empresa» del contacto ya no se usa).
     fromContact() {
       const form = this.blank();
       if (!this.contact) return form;
-      const company = (
-        (this.contact.additional_attributes || {}).company_name || ''
-      ).trim();
-      const domain = (this.contact.email || '').split('@')[1] || '';
       return {
         ...form,
-        name: company || this.contact.name || '',
-        kind: company ? 'company' : 'general_public',
-        email_domain: company ? domain : '',
-        phone_number: company ? '' : this.contact.phone_number || '',
+        name: this.contact.name || '',
+        kind: 'general_public',
+        phone_number: this.contact.phone_number || '',
       };
     },
     payload() {

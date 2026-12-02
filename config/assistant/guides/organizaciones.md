@@ -69,7 +69,7 @@ Una organización es la empresa (o el público en general) detrás de tus contac
 
 ### Agrupar los contactos que ya tenías
 1. En Clientes › Organizaciones pulsa «Agrupar contactos existentes».
-2. Propone organizaciones para los contactos sin organización: «Por la empresa escrita en el contacto», «Por el dominio de su correo» o «Cliente sin empresa (tiene contrato u oportunidad ganada)» (como Público en general). Si la organización «ya existe», se ligan a ella.
+2. Propone organizaciones para los contactos sin organización: «Por el dominio de su correo» o «Cliente sin empresa (tiene contrato u oportunidad ganada)» (como Público en general). Si la organización «ya existe», se ligan a ella.
 3. Quita o corrige lo que no quieras y pulsa «Aplicar». Nada cambia antes. Si no hay nada que proponer, te lo dice.
 
 ### Importar desde CSV

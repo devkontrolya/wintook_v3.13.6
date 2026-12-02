@@ -281,7 +281,7 @@ RSpec.describe 'Motor2 campaigns API' do
   describe 'correo profesional: bandeja limpia, dominio y calentamiento' do
     def quarantined(campaign)
       account.contacts.create!(name: 'Fría', email: 'fria@ejemplo.com', list_quarantine: true,
-                               additional_attributes: { 'company_name' => 'Grúas del Norte' }).tap do |c|
+                               additional_attributes: { 'list_company' => 'Grúas del Norte' }).tap do |c|
         campaign.update!(status: 'running', scheduled_for: 1.minute.ago)
         TrackingCampaigns::Enroll.new(campaign, c, source: 'batch', agent: admin).call
       end
