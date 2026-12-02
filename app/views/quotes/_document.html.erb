@@ -39,14 +39,14 @@
                   <% case key
                      when 'image' %><td><% if row[:image] %><img class="q-thumb" src="<%= row[:image] %>" alt="" /><% end %></td>
                   <% when 'sku' %><td class="q-muted"><%= row[:sku] %></td>
-                  <% when 'description' %><td><%= item.description %></td>
+                  <% when 'description' %><td><%= item.description %><% if item.components.present? %><div class="q-muted" style="font-size: 0.85em;"><% item.components.each do |part| %><div>· <%= number_with_precision(part['quantity'], precision: 2, strip_insignificant_zeros: true) %> <%= part['unit'] %> <%= part['name'] %></div><% end %></div><% end %></td>
                   <% when 'category' %><td class="q-muted"><%= row[:category] %></td>
                   <% when 'quantity' %><td class="q-right"><%= number_with_precision(item.quantity, precision: 2, strip_insignificant_zeros: true) %></td>
                   <% when 'unit' %><td><%= item.unit %></td>
                   <% when 'price' %><td class="q-right"><%= doc.money(row[:unit_price]) %></td>
                   <% when 'amount' %><td class="q-right"><%= doc.money(row[:gross]) %></td>
                   <% when 'discount' %><td class="q-right"><%= item.discount_percent.positive? ? "#{number_with_precision(item.discount_percent, precision: 2, strip_insignificant_zeros: true)}%" : '—' %></td>
-                  <% when 'tax' %><td class="q-right"><%= "#{number_with_precision(item.tax_percent, precision: 2, strip_insignificant_zeros: true)}%" %></td>
+                  <% when 'tax' %><td class="q-right"><%= "#{number_with_precision(item.all_tax_percent, precision: 2, strip_insignificant_zeros: true)}%" %></td>
                   <% when 'total' %><td class="q-right"><%= doc.money(row[:amount]) %></td>
                   <% else %><td class="q-right"><%= row[:custom][key] %></td>
                   <% end %>

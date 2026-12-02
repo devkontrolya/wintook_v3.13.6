@@ -126,6 +126,8 @@ Rails.application.routes.draw do
               get :template
               post :import
             end
+            # Migración CRM Zeus F2 — domicilio y consignatarios de la organización
+            resources :addresses, only: [:index, :create, :update, :destroy], controller: 'organization_addresses'
           end
           # Plan-Contratos R1 — servicios recurrentes del cliente
           resources :contract_types, only: [:index, :create, :update]
@@ -257,6 +259,7 @@ Rails.application.routes.draw do
             member do
               post :image
               delete :image, action: :remove_image
+              post :catalog, action: :mark_catalogued # Migración CRM Zeus: «por catalogar» → catalogado
             end
           end
           resources :agent_bots, only: [:index, :create, :show, :update, :destroy] do

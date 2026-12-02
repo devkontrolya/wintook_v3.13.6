@@ -138,12 +138,20 @@ class Quotes::Document
 
   private
 
-  # «IVA 16 %» => 160.00 (agrupado por porcentaje).
+  # «IVA 16 %» => 160.00 (agrupado por porcentaje) y cada impuesto adicional por su nombre («IEPS 8 %» => 80.00).
   def tax_lines(items)
-    items.group_by { |i| i.tax_percent.to_d }.filter_map do |percent, group|
-      amount = group.sum(&:tax_amount)
-      ["IVA #{percent.to_s('F').delete_suffix('.0')} %", amount.round(2)] if amount.positive?
+    sums = Hash.new(0)
+    items.each do |item|
+      extras = extra_tax_amounts(item)
+      sums["IVA #{item.tax_percent.to_d.to_s('F').delete_suffix('.0')} %"] += item.tax_amount - extras.sum(&:last)
+      extras.each { |name, amount| sums[name] += amount }
     end
+    sums.filter_map { |name, amount| [name, amount.round(2)] if amount.positive? }
+  end
+
+  # [[«IEPS 8 %», 80.0]] — los impuestos adicionales de la partida (Migración CRM Zeus).
+  def extra_tax_amounts(item)
+    Array(item.extra_taxes).map { |tax| [tax['name'], (item.net_amount * tax['percent'].to_d / 100).round(2)] }
   end
 
   def withholding_lines(items)
@@ -156,7 +164,7 @@ class Quotes::Document
 
   def row(item)
     with_tax = prices_with_tax?
-    factor = with_tax ? 1 + (item.tax_percent.to_d / 100) : 1
+    factor = with_tax ? 1 + (item.all_tax_percent / 100) : 1
     catalog = item.catalog_item
     unit_price = (item.unit_price.to_d * factor).round(2)
     { item: item, sku: catalog&.sku, category: catalog&.category, image: (image_src(catalog&.image, thumb: true) if column?('image')),

@@ -57,7 +57,16 @@
       "OWNER": "Responsable",
       "PROSPECT_SINCE": "Prospecto desde",
       "CUSTOMER_SINCE": "Cliente desde",
-      "NOTES": "Notas"
+      "NOTES": "Notas",
+      "LEGAL_NAME": "Razón social",
+      "KEY": "Clave",
+      "STATUS": "Estatus",
+      "CUSTOMER_TYPE": "Tipo de cliente",
+      "RATING": "Calificación",
+      "ZONE": "Zona",
+      "COLLECTOR": "Cobrador",
+      "CREDIT_LIMIT": "Límite de crédito",
+      "EMAIL": "Correo"
     },
     "EVENTS": {
       "STAGE": "Pasó de {from} a {to}",
@@ -69,6 +78,15 @@
       "NOWHERE": "ninguna organización"
     },
     "FORM": {
+      "TABS": {
+        "general": "General",
+        "address": "Domicilio",
+        "admin": "Administración",
+        "notes": "Notas"
+      },
+      "TRADE_NAME": "Nombre comercial",
+      "SELLER": "Vendedor (responsable)",
+      "ADDRESS_HINT": "El domicilio principal. Las demás direcciones (consignatarios) se agregan en la ficha, pestaña «Domicilios».",
       "NEW_TITLE": "Nueva organización",
       "EDIT_TITLE": "Editar organización",
       "FROM_CONTACT_TITLE": "Convertir a {name} en prospecto",
@@ -239,10 +257,23 @@
       "history": "Bitácora"
     },
     "DETAIL_GROUPS": {
+      "addresses": "Domicilios",
       "sales": "Ventas",
       "service": "Servicio",
       "compliance": "Obligaciones",
       "history": "Bitácora"
-    }
+    },
+    "ADDRESSES": {
+      "HINT": "El domicilio principal y las demás direcciones (consignatarios). Solo una es para facturar.",
+      "ADD_HOME": "Agregar domicilio",
+      "ADD_CONSIGNEE": "Agregar consignatario",
+      "LOADING": "Cargando domicilios…",
+      "EMPTY": "Sin domicilios todavía.",
+      "HOME": "Domicilio",
+      "CONSIGNEE": "Consignatario",
+      "BILLING": "Para facturar",
+      "FOR_BILLING": "Esta dirección es para facturar"
+    },
+    "CATALOGS_TITLE": "Catálogos de organizaciones"
   }
 }

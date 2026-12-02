@@ -6,7 +6,11 @@
 class Api::V1::Accounts::Crm::CitiesController < Api::V1::Accounts::Crm::BaseController
   LIMIT = 30
 
-  before_action :check_sales_write_access, only: %i[create]
+  # Migración CRM Zeus F3: también desde los domicilios de la organización de Clientes.
+  skip_before_action :check_sales_access
+  before_action -> { render_access_denied unless access_grant.allowed?(:sales) || access_grant.allowed?(:clients) }
+  before_action -> { render_access_denied unless access_grant.writable?(:sales) || access_grant.writable?(:clients) },
+                only: %i[create]
 
   def index
     scope = cities.includes(state: :country).order(:name).limit(LIMIT)

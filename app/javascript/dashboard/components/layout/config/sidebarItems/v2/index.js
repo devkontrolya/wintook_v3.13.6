@@ -179,25 +179,49 @@ const caseSettingsItems = (accountId, names, labels = {}) =>
 
 // Catálogos, en el orden que pidió el usuario (2026-11-28). Cada quien ve solo los que su
 // permiso deja abrir (Secondary filtra por ruta).
-const CATALOG_ORDER = [
-  'gestorTickets_catalog',
-  'sales_conditions',
-  'labels_list',
-  'attributes_list',
-  'whatsapp_templates_index',
-  'follow_up_presets',
-  'canned_list',
-  'gestorTickets_close_reasons',
-  'gestorTickets_task_outcomes',
-  'gestorTickets_classification',
-  'gestorTickets_sla',
-  'contract_types',
-  'gestorTickets_types',
-  'workshop_equipment_types',
-  'obligation_types',
-  'route_fleet',
-  'sales_routes',
+// 2026-12-02: en 4 grupos plegables por para qué se usan (Ventas · Casos y servicio ·
+// Comunicación · Datos generales). Un grupo sin opciones visibles no sale.
+const CATALOG_GROUPS = [
+  {
+    key: 'sales',
+    icon: 'briefcase',
+    label: 'CATALOG_GROUP_SALES',
+    items: [
+      'gestorTickets_catalog',
+      'sales_conditions',
+      'organization_catalogs',
+      'contract_types',
+      'route_fleet',
+    ],
+  },
+  {
+    key: 'service',
+    icon: 'content-settings',
+    label: 'CATALOG_GROUP_SERVICE',
+    items: [
+      'gestorTickets_types',
+      'gestorTickets_classification',
+      'gestorTickets_sla',
+      'gestorTickets_close_reasons',
+      'gestorTickets_task_outcomes',
+      'workshop_equipment_types',
+      'obligation_types',
+    ],
+  },
+  {
+    key: 'communication',
+    icon: 'chat-multiple',
+    label: 'CATALOG_GROUP_COMMUNICATION',
+    items: ['whatsapp_templates_index', 'canned_list', 'follow_up_presets'],
+  },
+  {
+    key: 'data',
+    icon: 'tag',
+    label: 'CATALOG_GROUP_DATA',
+    items: ['labels_list', 'attributes_list'],
+  },
 ];
+const CATALOG_ORDER = CATALOG_GROUPS.flatMap(group => group.items);
 const byCatalogOrder = (a, b) =>
   CATALOG_ORDER.indexOf(a.toStateName) - CATALOG_ORDER.indexOf(b.toStateName);
 
@@ -219,6 +243,13 @@ const catalogItems = accountId => {
       featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
       toState: url('tickets/sales-conditions'),
       toStateName: 'sales_conditions',
+    },
+    // Migración CRM Zeus F3 — listas de la organización, monedas y ubicaciones.
+    {
+      icon: 'building-bank',
+      label: 'ORGANIZATION_CATALOGS',
+      toState: url('tickets/organization-catalogs'),
+      toStateName: 'organization_catalogs',
     },
     ...caseSettingsItems(accountId, [CLOSE_REASONS, TASK_OUTCOMES]),
     ...caseSettingsItems(accountId, SERVICE_CATALOGS, {
@@ -267,6 +298,28 @@ const catalogItems = accountId => {
     },
   ];
   return items.sort(byCatalogOrder);
+};
+
+// Los catálogos en sus grupos. Cada opción conserva su permiso, capacidad y flag:
+// Secondary las filtra una por una (`childrenByAccess`) y quita el grupo que queda vacío.
+const catalogGroups = accountId => {
+  const items = catalogItems(accountId);
+  return CATALOG_GROUPS.map(group => ({
+    icon: group.icon,
+    label: group.label,
+    hasSubMenu: true,
+    collapsible: true,
+    childrenByAccess: true,
+    toState: `catalog_group_${group.key}`,
+    toStateName: group.items[0],
+    children: items
+      .filter(item => group.items.includes(item.toStateName))
+      .map(item => ({
+        ...item,
+        id: `catalog-${item.toStateName}`,
+        translate: true,
+      })),
+  }));
 };
 
 // Una sola opción por área para sus casos: adentro se elige la forma de ver
@@ -360,8 +413,8 @@ export const primaryMenuV2 = (accountId, route) => {
       key: 'crmzeus',
       label: 'CRM_ZEUS',
       hidden: true,
-      toState: url('crm-zeus/organizations'),
-      toStateName: 'crmzeus_organizations',
+      toState: url('crm-zeus/articles'),
+      toStateName: 'crmzeus_articles',
     },
     {
       icon: 'book-contacts',
@@ -841,6 +894,7 @@ const catalogos = accountId => ({
     'gestorTickets_type_detail',
     'gestorTickets_catalog',
     'sales_conditions',
+    'organization_catalogs',
     'workshop_equipment_types',
     'contract_types',
     'obligation_types',
@@ -848,7 +902,7 @@ const catalogos = accountId => ({
     'route_fleet',
     'sales_routes',
   ],
-  menuItems: catalogItems(accountId),
+  menuItems: catalogGroups(accountId),
 });
 
 // Una sola opción de Tareas (Mi día | Mías | Que se repiten | No asignadas | Todas van
@@ -1112,13 +1166,8 @@ const crmZeus = accountId => ({
     'crmzeus_quote_edit',
     'crmzeus_catalogs',
   ],
+  // Organizaciones viejas ocultas: ya viven en Clientes › Organizaciones.
   menuItems: [
-    {
-      icon: 'briefcase',
-      label: 'CRM_ZEUS_ORGANIZATIONS',
-      toState: frontendURL(`accounts/${accountId}/crm-zeus/organizations`),
-      toStateName: 'crmzeus_organizations',
-    },
     {
       icon: 'tag',
       label: 'CRM_ZEUS_ARTICLES',

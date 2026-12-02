@@ -2,7 +2,7 @@
 key: cotizaciones
 title: Cotizaciones
 areas: [sales]
-keywords: [cotizacion, cotizaciones, retomar cotizacion, cotizar, nueva cotizacion, partida, partidas, producto, descuento, iva, impuesto, vigencia, vigente hasta, retencion, retenciones, retencion de iva, retencion de isr, persona moral, formato, formatos, diseño de cotizacion, logo, plantilla de cotizacion, pdf de la cotizacion, datos de la empresa, razon social, total con letra, datos bancarios, enviar cotizacion, enlace, copiar enlace, ver como cliente, pdf, firma, aceptar, rechazar, nueva version, borrar borrador, reabrir cotizacion, enviada, vencida, ganada, perdida, pospuesta, cancelada, reemplazada, trabajo adicional, condiciones, notas internas, monto en juego, cotizar con dali, pedirle a dali una cotizacion, cobro por hitos, hitos, anticipo, finiquito, avance, pago por partes, esquema de cobro, esquema de pago, 50 50, cobrar ahora, pago del anticipo]
+keywords: [lista de precios, mayoreo, kit, kits, desglose, componentes, por catalogar, dar de alta en el catalogo, ieps, impuestos adicionales, cotizacion, cotizaciones, retomar cotizacion, cotizar, nueva cotizacion, partida, partidas, producto, descuento, iva, impuesto, vigencia, vigente hasta, retencion, retenciones, retencion de iva, retencion de isr, persona moral, formato, formatos, diseño de cotizacion, logo, plantilla de cotizacion, pdf de la cotizacion, datos de la empresa, razon social, total con letra, datos bancarios, enviar cotizacion, enlace, copiar enlace, ver como cliente, pdf, firma, aceptar, rechazar, nueva version, borrar borrador, reabrir cotizacion, enviada, vencida, ganada, perdida, pospuesta, cancelada, reemplazada, trabajo adicional, condiciones, notas internas, monto en juego, cotizar con dali, pedirle a dali una cotizacion, cobro por hitos, hitos, anticipo, finiquito, avance, pago por partes, esquema de cobro, esquema de pago, 50 50, cobrar ahora, pago del anticipo]
 pages: [quotes, quote_formats, opportunities, case, contact, catalog, commercial_settings]
 sources:
   - app/javascript/dashboard/views/gestorTickets/quotes/*.vue
@@ -11,6 +11,7 @@ sources:
   - app/views/public/quotes/show.html.erb
   - app/controllers/api/v1/accounts/quotes_controller.rb
   - app/services/quotes/*.rb
+  - app/models/quote_item.rb
   - app/models/quote.rb
   - app/models/quote_format.rb
   - app/views/quotes/_document.html.erb
@@ -19,7 +20,7 @@ sources:
   - app/services/quotes/milestone_receivable.rb
   - app/controllers/api/v1/accounts/quote_milestones_controller.rb
   - app/views/public/quotes/_milestones.html.erb
-reviewed: 2026-11-29
+reviewed: 2026-12-02
 ---
 ## Para qué sirve
 Una cotización es la propuesta con precios que le mandas al cliente. Puede ir sola o ligada a una oportunidad; el cliente la ve por un enlace, la acepta o la rechaza, y su resultado se refleja en la oportunidad.
@@ -35,10 +36,13 @@ Una cotización es la propuesta con precios que le mandas al cliente. Puede ir s
 1. En Ventas › Cotizaciones pulsa «Cotización». También sirve «+ Cotización» en la oportunidad o en la ficha del contacto (llega con el cliente puesto); en un caso de servicio el botón es «Cotizar trabajo adicional».
 2. En Cliente elige la «Organización (opcional)» y el Contacto. Luego el Responsable, «Vigente hasta» y la Moneda (código de 3 letras, como MXN). Si no pones vigencia, queda a 15 días; si dejas el responsable en «—», quedas tú; si no pones moneda, toma la del primer producto o la de tu empresa.
 3. En Oportunidad elige una abierta del cliente, «— Sin oportunidad —» o «+ Crear oportunidad nueva». Si tu empresa pide que toda cotización tenga oportunidad, no sale «— Sin oportunidad —».
-4. Agrega partidas: escribe en «Buscar en el catálogo…» y elige el producto, o usa «Usar «…» sin catálogo» para un concepto libre.
-5. En cada partida ajusta Concepto, Cant., Unidad, Precio, Desc. % e Imp. (se elige de la lista de impuestos y llega con el del producto). El Importe y los totales (Subtotal, Descuento, Impuestos, Retenciones, Total) se calculan solos. La ✕ quita una partida.
-6. Si quieres, escribe Condiciones (las ve el cliente: forma de pago, tiempo de entrega, garantía…) y Notas internas (solo tu equipo).
-7. Pulsa «Guardar». Nace como Borrador y recibe su folio (COT-0001). Sin cliente sale «Elige el cliente» y sin partidas «Agrega al menos una partida».
+4. Si tu empresa tiene listas de precios, elige la «Lista de precios» (o «Precio de venta (sin lista)»): las partidas del catálogo toman el precio de esa lista, y si la cambias después se vuelven a poner con el de la nueva.
+5. Agrega partidas: escribe en «Buscar en el catálogo…» y elige el producto (no salen los que tienen las ventas suspendidas o están de baja), o usa «Usar «…» sin catálogo» para un concepto libre. En el concepto libre puedes marcar «Dar de alta en el catálogo (por catalogar)»: al guardar se crea el producto para que alguien lo revise (guía catalogo_productos).
+   - Un kit llega como una sola partida con su precio y, debajo, «Incluye:» con sus componentes (sin precio) multiplicados por la cantidad. Si el kit lo permite, ahí mismo cambias las unidades de un componente o lo cambias por otro con «Cambiar».
+   - Si el producto tiene impuestos adicionales (IEPS…), salen debajo del «Imp.» como «+ IEPS 8 %» y se suman al importe.
+6. En cada partida ajusta Concepto, Cant., Unidad, Precio, Desc. % e Imp. (se elige de la lista de impuestos y llega con el del producto). El Importe y los totales (Subtotal, Descuento, Impuestos, Retenciones, Total) se calculan solos. La ✕ quita una partida.
+7. Si quieres, escribe Condiciones (las ve el cliente: forma de pago, tiempo de entrega, garantía…) y Notas internas (solo tu equipo).
+8. Pulsa «Guardar». Nace como Borrador y recibe su folio (COT-0001). Sin cliente sale «Elige el cliente» y sin partidas «Agrega al menos una partida».
 
 ### Pedírsela a Dali
 1. En la caja «Pregúntale a …» escribe qué y a quién, por ejemplo «cotízale a Mario 3 mantenimientos de minisplit y una instalación de 3500».

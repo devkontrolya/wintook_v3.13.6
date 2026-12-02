@@ -2,43 +2,64 @@
 #
 # Table name: catalog_items
 #
-#  id                   :bigint           not null, primary key
-#  active               :boolean          default(TRUE), not null
-#  category             :string
-#  cost                 :decimal(14, 2)
-#  currency             :string(3)        default("MXN"), not null
-#  description          :text
-#  duration_minutes     :integer
-#  kind                 :integer          default("product"), not null
-#  name                 :string           not null
-#  price                :decimal(14, 2)   default(0.0), not null
-#  price_includes_tax   :boolean          default(FALSE), not null
-#  sat_code             :string
-#  sku                  :string
-#  unit                 :string
-#  withholding_rate_ids :bigint           default([]), not null, is an Array
-#  created_at           :datetime         not null
-#  updated_at           :datetime         not null
-#  account_id           :bigint           not null
-#  catalog_category_id  :bigint
-#  catalog_unit_id      :bigint
-#  tax_rate_id          :bigint
+#  id                    :bigint           not null, primary key
+#  active                :boolean          default(TRUE), not null
+#  catalog_status        :integer          default("catalogued"), not null
+#  cataloged_at          :datetime
+#  category              :string
+#  cost                  :decimal(14, 2)
+#  currency              :string(3)        default("MXN"), not null
+#  description           :text
+#  duration_minutes      :integer
+#  extra_tax_rate_ids    :bigint           default([]), not null, is an Array
+#  is_kit                :boolean          default(FALSE), not null
+#  is_stockable          :boolean          default(TRUE), not null
+#  kind                  :integer          default("product"), not null
+#  name                  :string           not null
+#  notes                 :text
+#  price                 :decimal(14, 2)   default(0.0), not null
+#  price_includes_tax    :boolean          default(FALSE), not null
+#  purchase_unit         :string(20)
+#  purchase_unit_content :decimal(18, 5)   default(1.0), not null
+#  sat_code              :string
+#  sku                   :string
+#  status                :string(1)        default("active"), not null
+#  suspended_on          :date
+#  suspension_reason     :string(250)
+#  unit                  :string
+#  unit_weight           :decimal(18, 5)   default(0.0), not null
+#  withholding_rate_ids  :bigint           default([]), not null, is an Array
+#  created_at            :datetime         not null
+#  updated_at            :datetime         not null
+#  account_id            :bigint           not null
+#  catalog_category_id   :bigint
+#  catalog_unit_id       :bigint
+#  created_by_id         :bigint
+#  currency_id           :bigint
+#  tax_rate_id           :bigint
+#  updated_by_id         :bigint
 #
 # Indexes
 #
 #  index_catalog_items_on_account_id                      (account_id)
 #  index_catalog_items_on_account_id_and_active_and_kind  (account_id,active,kind)
+#  index_catalog_items_on_account_id_and_catalog_status   (account_id,catalog_status)
 #  index_catalog_items_on_account_id_and_sku              (account_id,sku) UNIQUE WHERE (sku IS NOT NULL)
 #  index_catalog_items_on_catalog_category_id             (catalog_category_id)
 #  index_catalog_items_on_catalog_unit_id                 (catalog_unit_id)
+#  index_catalog_items_on_currency_id                     (currency_id)
 #  index_catalog_items_on_tax_rate_id                     (tax_rate_id)
+#  index_catalog_items_unique_name                        (account_id, lower((name)::text)) UNIQUE
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (catalog_category_id => catalog_categories.id)
 #  fk_rails_...  (catalog_unit_id => catalog_units.id)
+#  fk_rails_...  (created_by_id => users.id) ON DELETE => nullify
+#  fk_rails_...  (currency_id => crm_currencies.id) ON DELETE => nullify
 #  fk_rails_...  (tax_rate_id => tax_rates.id)
+#  fk_rails_...  (updated_by_id => users.id) ON DELETE => nullify
 #
 
 # Plan-Catalogo-Cotizaciones C1 — un producto, servicio o refacción del catálogo
@@ -60,6 +81,7 @@ class CatalogItem < ApplicationRecord
 
   before_validation :normalize
   include CatalogItemParameters
+  include CatalogItemZeus # Migración CRM Zeus: estatus, por catalogar, kits, listas de precios, impuestos adicionales
   after_update :update_contract_prices, if: -> { saved_change_to_price? || saved_change_to_currency? }
 
   validates :name, presence: true, length: { maximum: 200 }

@@ -2,13 +2,22 @@
   Catálogos › Condiciones de pago: «Contado», «Crédito 30 días»… Se eligen en la cotización y en el cliente (sus
   cotizaciones nuevas la toman); una puede ser la predeterminada de la cuenta. Las comunes se agregan con un clic.
   Una que ya se usa no se borra: se desactiva. La cambia quien edita el catálogo (Ventas en «Todo»).
+  Migración CRM Zeus F3: también pronto pago (% y días) y parcialidades (% a N días, suman 100 %), como en CRM Zeus.
 -->
 <script>
 import { useAlert } from 'dashboard/composables';
 import PaymentTermsAPI from 'dashboard/api/paymentTerms';
 
 const T = 'PAYMENT_TERMS';
-const blank = () => ({ id: null, name: '', active: true, is_default: false });
+const blank = () => ({
+  id: null,
+  name: '',
+  active: true,
+  is_default: false,
+  early_payment_discount_percent: 0,
+  early_payment_days: 0,
+  installments: [],
+});
 
 export default {
   name: 'PaymentTerms',
@@ -72,7 +81,40 @@ export default {
       return this.run(() => PaymentTermsAPI.addPresets(names));
     },
     edit(term) {
-      this.form = term ? { ...term } : blank();
+      this.form = term
+        ? {
+            ...blank(),
+            ...term,
+            installments: (term.installments || []).map(i => ({ ...i })),
+            removed: [],
+          }
+        : { ...blank(), removed: [] };
+    },
+    addInstallment() {
+      const used = this.form.installments.reduce(
+        (sum, i) => sum + Number(i.percent || 0),
+        0
+      );
+      this.form.installments.push({
+        id: null,
+        days: 0,
+        percent: Math.max(100 - used, 0),
+      });
+    },
+    removeInstallment(index) {
+      const [item] = this.form.installments.splice(index, 1);
+      if (item.id) this.form.removed.push(item.id);
+    },
+    installmentsTotal() {
+      return this.form.installments.reduce(
+        (sum, i) => sum + Number(i.percent || 0),
+        0
+      );
+    },
+    installmentsText(term) {
+      return (term.installments || [])
+        .map(i => this.t('INSTALLMENT', { percent: i.percent, days: i.days }))
+        .join(' · ');
     },
     async save() {
       const { id, name, active, is_default: isDefault } = this.form;
@@ -80,6 +122,21 @@ export default {
         name,
         active: active || isDefault,
         is_default: isDefault,
+        early_payment_discount_percent:
+          Number(this.form.early_payment_discount_percent) || 0,
+        early_payment_days: Number(this.form.early_payment_days) || 0,
+        installments_attributes: [
+          ...this.form.installments.map((i, position) => ({
+            id: i.id || undefined,
+            days: Number(i.days) || 0,
+            percent: Number(i.percent) || 0,
+            position,
+          })),
+          ...this.form.removed.map(removedId => ({
+            id: removedId,
+            _destroy: true,
+          })),
+        ],
       };
       const ok = await this.run(() =>
         id ? PaymentTermsAPI.change(id, payload) : PaymentTermsAPI.add(payload)
@@ -200,6 +257,23 @@ export default {
               <span v-if="!term.active" class="ml-1 text-xs text-slate-500">
                 · {{ t('INACTIVE') }}
               </span>
+              <span
+                v-if="term.installments && term.installments.length"
+                class="block text-xs font-normal text-slate-500"
+              >
+                {{ installmentsText(term) }}
+              </span>
+              <span
+                v-if="term.early_payment_discount_percent"
+                class="block text-xs font-normal text-slate-500"
+              >
+                {{
+                  t('EARLY_PAYMENT_TEXT', {
+                    percent: term.early_payment_discount_percent,
+                    days: term.early_payment_days,
+                  })
+                }}
+              </span>
             </td>
             <td class="tabular-nums">{{ term.quotes }}</td>
             <td class="tabular-nums">{{ term.clients }}</td>
@@ -265,6 +339,75 @@ export default {
         <p v-if="form.id" class="m-0 text-xs text-slate-500">
           {{ t('RENAME_HINT') }}
         </p>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="text-sm">
+            {{ t('EARLY_PAYMENT_PERCENT') }}
+            <input
+              v-model.number="form.early_payment_discount_percent"
+              type="number"
+              min="0"
+              max="100"
+              step="0.01"
+            />
+          </label>
+          <label class="text-sm">
+            {{ t('EARLY_PAYMENT_DAYS') }}
+            <input
+              v-model.number="form.early_payment_days"
+              type="number"
+              min="0"
+            />
+          </label>
+        </div>
+        <div class="flex flex-col gap-1" data-test="payment-term-installments">
+          <span class="text-sm font-medium">{{ t('INSTALLMENTS') }}</span>
+          <p class="m-0 text-xs text-slate-500">
+            {{ t('INSTALLMENTS_HINT') }}
+          </p>
+          <div
+            v-for="(item, index) in form.installments"
+            :key="index"
+            class="flex items-center gap-2 text-sm"
+          >
+            <input
+              v-model.number="item.percent"
+              type="number"
+              min="0"
+              max="100"
+              step="0.01"
+              class="!mb-0 !w-24"
+            />
+            {{ t('PERCENT_AT') }}
+            <input
+              v-model.number="item.days"
+              type="number"
+              min="0"
+              class="!mb-0 !w-20"
+            />
+            {{ t('DAYS') }}
+            <woot-button
+              size="tiny"
+              variant="clear"
+              color-scheme="alert"
+              icon="delete"
+              @click="removeInstallment(index)"
+            />
+          </div>
+          <div class="flex items-center gap-3">
+            <woot-button size="tiny" variant="smooth" @click="addInstallment">
+              {{ t('ADD_INSTALLMENT') }}
+            </woot-button>
+            <span
+              v-if="form.installments.length"
+              class="text-xs"
+              :class="
+                installmentsTotal() === 100 ? 'text-green-600' : 'text-red-600'
+              "
+            >
+              {{ t('INSTALLMENTS_TOTAL', { total: installmentsTotal() }) }}
+            </span>
+          </div>
+        </div>
         <label class="flex items-center gap-2 text-sm">
           <input v-model="form.is_default" type="checkbox" />
           {{ t('IS_DEFAULT') }}
@@ -282,7 +425,11 @@ export default {
             {{ t('CANCEL') }}
           </woot-button>
           <woot-button
-            :disabled="!form.name.trim() || saving"
+            :disabled="
+              !form.name.trim() ||
+              saving ||
+              (form.installments.length > 0 && installmentsTotal() !== 100)
+            "
             :is-loading="saving"
             @click="save"
           >

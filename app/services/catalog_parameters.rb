@@ -11,6 +11,7 @@ module CatalogParameters
   module_function
 
   def ensure!(account)
+    CatalogCurrencies.ensure!(account) # Migración CRM Zeus: la moneda del producto sale del catálogo de monedas
     return if account.tax_rates.exists?
 
     account.with_lock do

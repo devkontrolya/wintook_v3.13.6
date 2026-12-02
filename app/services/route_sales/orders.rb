@@ -42,7 +42,7 @@ module RouteSales::Orders
     price = item[:unit_price].present? ? item[:unit_price].to_d : catalog.price
     { catalog_item_id: catalog.id, description: catalog.name, kind: catalog.kind, unit: catalog.unit, quantity: quantity,
       unit_price: price, tax_percent: catalog.quote_tax_percent.to_f, tax_rate_id: catalog.effective_tax_rate&.id,
-      withholdings: catalog.quote_withholdings }
+      withholdings: catalog.quote_withholdings, extra_taxes: catalog.quote_extra_taxes }
   end
 
   # Si se levantó con un precio distinto al de hoy en el catálogo (sin señal, cambió mientras), se anota.

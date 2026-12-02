@@ -12,7 +12,7 @@ class Organizations::CsvImport
             'público en general' => :general_public, 'publico en general' => :general_public,
             'general_public' => :general_public }.freeze
   STAGES = { 'prospecto' => :prospect, 'prospect' => :prospect, 'cliente' => :customer, 'customer' => :customer }.freeze
-  FIELDS = { 'rfc' => :tax_id, 'giro' => :industry, 'sitio_web' => :website, 'dominio_correo' => :email_domain,
+  FIELDS = { 'rfc' => :tax_id, 'giro' => :industry_name, 'sitio_web' => :website, 'dominio_correo' => :email_domain,
              'telefono' => :phone_number, 'direccion' => :address, 'notas' => :notes }.freeze
 
   # Por RFC o por nombre (sin distinguir mayúsculas); nil si no hay.

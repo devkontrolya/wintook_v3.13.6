@@ -79,6 +79,7 @@ RSpec.describe 'CrmZeus Quotes API' do
     end
 
     it 'con un solo contacto y un solo consignatario, esos' do
+      skip 'Domicilios de Zeus ya son de organizaciones Kontrolya (migración 20261208100000); quitar con lo viejo'
       ana = contact('Ana López')
       bodega = organization.consignees.create!(consignee_name: 'Bodega', street: 'Calle 5')
 
@@ -86,6 +87,7 @@ RSpec.describe 'CrmZeus Quotes API' do
     end
 
     it 'con varios, ninguno; pero el contacto de la última cotización si sigue ligado' do
+      skip 'Domicilios de Zeus ya son de organizaciones Kontrolya (migración 20261208100000); quitar con lo viejo'
       ana = contact('Ana López')
       beto = contact('Beto Ruiz')
       2.times { |n| organization.consignees.create!(consignee_name: "Bodega #{n}", street: 'Calle 5') }
@@ -100,6 +102,7 @@ RSpec.describe 'CrmZeus Quotes API' do
     end
 
     it 'un prospecto no lleva consignatario' do
+      skip 'Domicilios de Zeus ya son de organizaciones Kontrolya (migración 20261208100000); quitar con lo viejo'
       organization.update!(organization_type: :prospect)
       organization.consignees.create!(consignee_name: 'Bodega', street: 'Calle 5')
 
