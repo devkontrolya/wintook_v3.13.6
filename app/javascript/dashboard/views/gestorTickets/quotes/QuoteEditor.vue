@@ -56,6 +56,7 @@ export default {
       showMore: false,
       prompt: null,
       taxes: [], // Productos y servicios › Parámetros: trasladados y retenciones
+      currencies: [], // Catálogos › Organizaciones › Monedas (con clave ISO)
       priceLists: [], // Migración CRM Zeus: las listas de precios
       formats: [], // Cotizaciones › Formatos
       paymentTerms: [], // Catálogos › Condiciones de pago
@@ -167,6 +168,21 @@ export default {
     },
     defaultTax() {
       return (this.caseSettings && this.caseSettings.default_tax_percent) || 0;
+    },
+    // La moneda: las activas del catálogo (con clave) y la que ya trae la cotización aunque no esté ahí.
+    currencyOptions() {
+      const list = this.currencies.filter(c => c.iso_code && c.active);
+      const code = (this.form.currency || '').toUpperCase();
+      if (!code || list.some(c => c.iso_code === code)) return list;
+      return [...list, { id: `iso-${code}`, iso_code: code, name: '' }];
+    },
+    defaultCurrencyCode() {
+      const row = this.currencies.find(c => c.is_default && c.iso_code);
+      return (
+        (row && row.iso_code) ||
+        (this.caseSettings && this.caseSettings.default_currency) ||
+        'MXN'
+      );
     },
     transferTaxes() {
       return this.taxes.filter(tax => tax.kind !== 'withholding');
@@ -302,6 +318,7 @@ export default {
         const { data } = await CatalogItemsAPI.parameters();
         this.taxes = data.taxes || [];
         this.priceLists = data.price_lists || [];
+        this.currencies = data.currencies || [];
       } catch {
         this.taxes = []; // sin lista: «Imp. %» se escribe a mano
       }
@@ -1002,7 +1019,34 @@ export default {
         </label>
         <label>
           {{ $t('QUOTES.EDITOR.CURRENCY') }}
+          <select
+            v-if="currencies.length"
+            v-model="form.currency"
+            class="!mb-0"
+            :disabled="!editable"
+          >
+            <option value="">
+              {{
+                $t('QUOTES.EDITOR.CURRENCY_DEFAULT', {
+                  code: defaultCurrencyCode,
+                })
+              }}
+            </option>
+            <option
+              v-for="option in currencyOptions"
+              :key="option.id"
+              :value="option.iso_code"
+            >
+              {{
+                option.name
+                  ? `${option.iso_code} · ${option.name}`
+                  : option.iso_code
+              }}
+            </option>
+          </select>
+          <!-- Sin monedas en el catálogo: la clave a mano, como antes -->
           <input
+            v-else
             v-model="form.currency"
             type="text"
             maxlength="3"

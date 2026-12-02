@@ -3410,6 +3410,30 @@
     },
     "NO_PDF": "Este servidor todavía no genera PDF: el cliente usará «Imprimir». Hay que instalar wkhtmltopdf.",
     "VARIABLES": "Puedes usar: {list}",
+    "VARIABLES_INSERT": "Insertar un dato (clic; se pone donde está el cursor):",
+    "VARIABLE_GROUPS": {
+      "CLIENT": "Cliente",
+      "QUOTE": "Cotización",
+      "AMOUNTS": "Importes",
+      "SELLER": "Vendedor",
+      "COMPANY": "Empresa",
+      "OTHER": "Otros"
+    },
+    "VARIABLE_HINTS": {
+      "cliente": "Nombre del contacto",
+      "empresa_cliente": "Empresa del cliente",
+      "folio": "Folio, p. ej. COT-0010",
+      "vigencia": "Vigente hasta, p. ej. 15/12/2026",
+      "condicion_pago": "Condición de pago, p. ej. Crédito 30 días",
+      "total": "Total con IVA (y menos retenciones), p. ej. $1,953.33 MXN",
+      "total_letra": "Total con letra, p. ej. MIL NOVECIENTOS CINCUENTA Y TRES PESOS 33/100 M.N.",
+      "moneda": "Clave de la moneda, p. ej. MXN",
+      "moneda_nombre": "Nombre de la moneda (Catálogos › Organizaciones › Monedas), p. ej. Peso mexicano",
+      "vendedor": "Nombre del vendedor",
+      "vendedor_telefono": "Celular del vendedor (Ajustes › Agentes)",
+      "vendedor_correo": "Correo del vendedor",
+      "empresa": "Razón social de tu empresa"
+    },
     "ALIGN": {
       "TITLE": "Alineación",
       "left": "A la izquierda",
@@ -3915,6 +3939,7 @@
       "CONTACT_SEARCH": "Buscar cliente por nombre, teléfono o correo",
       "ASSIGNEE": "Responsable",
       "CURRENCY": "Moneda",
+      "CURRENCY_DEFAULT": "Por omisión ({code})",
       "VALID_UNTIL": "Vigente hasta",
       "OPPORTUNITY": "Oportunidad",
       "ORIGIN": "Sale de",
