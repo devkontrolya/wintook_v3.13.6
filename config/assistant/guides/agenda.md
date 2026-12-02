@@ -15,13 +15,13 @@ sources:
   - app/controllers/api/v1/accounts/task_histories_controller.rb
   - app/javascript/dashboard/components/agenda/ParticipantsPicker.vue
   - app/services/cases/meetings/participants.rb
-reviewed: 2026-11-23
+reviewed: 2026-12-02
 ---
 ## Para qué sirve
 La Agenda junta todo lo que tienes que hacer: tareas (con fecha, sin hora) y tareas agendadas (con hora: llamadas, reuniones, visitas), y lo que ya se hizo, con su reporte.
 
 ## Dónde está
-- Agenda › Tareas: pestañas Mi día, Mías, No asignadas y Todas. Abre en Mi día. Mi día también está en Inicio › Mi resumen. Arriba a la derecha, el botón «Nueva tarea».
+- Agenda › Tareas: pestañas Mi día, Mías, Que se repiten, No asignadas y Todas. Abre en Mi día. «Que se repiten» lista las tareas fijas (guía [[tareas_que_se_repiten]]). Mi día también está en Inicio › Mi resumen. Arriba a la derecha, el botón «Nueva tarea».
 - Agenda › Calendario (si tu empresa lo tiene): ver la guía del calendario.
 - Agenda › Reportes: pestañas Reportes y Llegadas.
 - Agenda › Mis visitas: la pantalla para celular de quien sale a visitas.
@@ -137,16 +137,16 @@ Los reportes (cierre, avance y actividad) salen en la actividad del caso como re
 
 ## Dudas frecuentes
 - ¿Cómo agendo una tarea? Agendar es ponerle día y hora para que entre al calendario. Hay tres caminos: (1) una nueva: «Nueva tarea» en Agenda › Tareas (o «Tarea» en la barra de arriba) y llena «Fecha programada» y «Hora (opcional)»; con hora queda agendada; (2) una que ya existe y tiene caso: en el caso, menú de la tarea › «Agendar tarea» (día y hora; se puede repetir o hacer «Serie»); (3) una que ya existe sin caso: «Pasar a la agenda» (eliges día, hora y lugar). También se lo puedes pedir a Dali: «agéndame llamar a Mario el jueves a las 10».
-- ¿Una tarea fija que se vuelva a crear cada semana o cada mes? Marca «Se repite» al crearla; se ven en Agenda › Tareas que se repiten (guía [[tareas_que_se_repiten]]).
+- ¿Una tarea fija que se vuelva a crear cada semana o cada mes? Marca «Se repite» al crearla; se ven en Agenda › Tareas, pestaña «Que se repiten» (guía [[tareas_que_se_repiten]]).
 - ¿Por qué el vencimiento de una tarea no tiene hora? Una tarea sin agendar no entra al calendario: su vencimiento es solo el día y vence al final de ese día. Si necesitas una hora exacta (cita, llamada, visita), es una tarea agendada: usa «Agendar tarea» o «Pasar a la agenda».
 - ¿Es obligatorio el tiempo dedicado? Por omisión sí. El administrador lo cambia en Catálogos › Resultados de tareas («Exigir el tiempo dedicado en los reportes»); ahí también da de alta los resultados.
 - ¿Cómo marco si el tiempo se cobra? Con la capacidad «Horas cobrables» sale «¿Cómo se cobra este tiempo?» (póliza, cobrable o interno). Detalle en la guía [[horas_cobrables]].
 - Si concluyes varias tareas a la vez, el tiempo se reparte por igual entre ellas.
-- ¿Cómo se decide el orden de Mi día? Por los pesos de Ajustes › Puntaje de tareas (administrador).
+- ¿Cómo se decide el orden de Mi día? Por los pesos de Ajustes › Reglas de uso › «Puntaje de tareas» (administrador).
 - Una visita entra a Mis visitas del técnico y a Servicio › Agendar visitas.
 
 ## Quién puede
 - Con Agenda en «Todo» ves todas las pestañas y los reportes de todos.
 - Con Agenda en «Todo» puedes ver el Mi día de otra persona («Día de:»).
 - Con «Solo lo suyo» no hay pestaña Todas ni «Día de:», «No asignadas» solo si tu rol puede tomar lo que no tiene dueño, y en Reportes ves solo los tuyos.
-- Puntaje de tareas y Resultados de tareas: solo el Administrador.
+- Reglas de uso (con el Puntaje de tareas) y Resultados de tareas: solo el Administrador.

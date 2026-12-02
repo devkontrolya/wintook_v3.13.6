@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_12_06_100000) do
+ActiveRecord::Schema[7.0].define(version: 2026_12_07_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -764,6 +764,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_06_100000) do
     t.jsonb "organization_rules", default: {"customer_on_won"=>true, "customer_on_contract"=>true, "prospect_on_quote_sent"=>false, "prospect_on_opportunity"=>true, "customer_on_quote_accepted"=>false}, null: false
     t.jsonb "company_profile", default: {}, null: false
     t.jsonb "client_portal", default: {}, null: false
+    t.jsonb "usage_rules", default: {}, null: false
     t.index ["account_id"], name: "index_case_settings_on_account_id", unique: true
   end
 

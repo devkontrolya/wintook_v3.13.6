@@ -1,5 +1,5 @@
 <!--
-  Agenda › Tareas que se repiten. Las que tengo (las que programé o me tocan) o, con
+  Agenda › Tareas › pestaña «Que se repiten» (antes opción propia del menú). Las que tengo (las que programé o me tocan) o, con
   Agenda en «Todo», las de todo el equipo: cada cuánto, la próxima, cómo va (a tiempo,
   tarde, no hechas) y pausar, reanudar, editar o terminar.
 -->
@@ -13,6 +13,10 @@ import RecurrenceEditModal from './RecurrenceEditModal.vue';
 export default {
   name: 'RecurringTasks',
   components: { QuickTaskModal, RecurrenceEditModal },
+  props: {
+    // Dentro de la pestaña de Tareas: sin título (ya está arriba).
+    embedded: { type: Boolean, default: false },
+  },
   data() {
     return {
       rows: [],
@@ -109,14 +113,26 @@ export default {
       class="flex flex-col flex-shrink-0 gap-2 px-6 py-4 bg-white border-b dark:bg-slate-900 border-slate-50 dark:border-slate-800/50"
     >
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <h1 class="m-0 text-xl font-bold text-slate-800 dark:text-slate-100">
+        <h1
+          v-if="!embedded"
+          class="m-0 text-xl font-bold text-slate-800 dark:text-slate-100"
+        >
           {{ $t('RECURRING_TASKS.TITLE') }}
         </h1>
+        <p
+          v-else
+          class="max-w-3xl m-0 text-sm text-slate-500 dark:text-slate-400"
+        >
+          {{ $t('RECURRING_TASKS.SUBTITLE') }}
+        </p>
         <woot-button size="small" icon="add" @click="creating = true">
           {{ $t('RECURRING_TASKS.NEW') }}
         </woot-button>
       </div>
-      <p class="max-w-3xl m-0 text-sm text-slate-500 dark:text-slate-400">
+      <p
+        v-if="!embedded"
+        class="max-w-3xl m-0 text-sm text-slate-500 dark:text-slate-400"
+      >
         {{ $t('RECURRING_TASKS.SUBTITLE') }}
       </p>
       <div v-if="seeAll" class="flex gap-1">

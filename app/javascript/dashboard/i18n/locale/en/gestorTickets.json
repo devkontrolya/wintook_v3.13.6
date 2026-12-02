@@ -810,6 +810,7 @@
         "TOAST_COMPLETED": "Task completed: {task} · case {folio}",
         "TABS": {
           "mine": "Mine",
+          "recurring": "Recurring",
           "unassigned": "Unassigned",
           "all": "All",
           "my_day": "My day"
@@ -2591,7 +2592,9 @@
         "ticket_kind": "Kind",
         "assignee_id": "Owner",
         "billable": "Billable",
-        "date": "Date"
+        "date": "Date",
+        "internal_use": "Internal use",
+        "commitment": "Commitment"
       },
       "RESULT": "Outcome",
       "STATUS_LABEL": "Status",
@@ -2626,6 +2629,12 @@
         "yes": "Yes",
         "no": "No"
       },
+      "INTERNAL_USE": {
+        "any": "With and without internal use",
+        "exclude": "Without internal use",
+        "only": "Internal use only"
+      },
+      "COMMITMENT": { "no": "Not committed" },
       "BOARD_CLOSED_HINT": "Only affects the final columns (closed, won, cancelled…): open cases are always shown.",
       "VISIT_OVERDUE_ALERT": "Overdue visits ({count})",
       "CLOSE_OVERDUE_ALERT": "Overdue close ({count})",
@@ -2813,6 +2822,113 @@
           "HOURS": "Hours (actual / budget)",
           "FINISHED": "Finished",
           "ON_TIME": "On time"
+        }
+      }
+    },
+    "USAGE_RULES": {
+      "PAGE_TITLE": "Usage rules",
+      "TABS": {
+        "reglas": "Rules to audit",
+        "puntaje": "Task scoring"
+      },
+      "INTRO": "What is checked for each user to know if they work in order. Turn on the ones your team must follow and adjust their tolerance. Everyone sees how they are doing in My summary; supervisors and administrators see the whole team.",
+      "LOADING": "Loading rules...",
+      "SAVE": "Save",
+      "RESTORE": "Restore",
+      "SAVED": "Usage rules saved.",
+      "SAVE_ERROR": "Could not save the rules.",
+      "AREAS": {
+        "cases": "Cases",
+        "sales": "Sales",
+        "agenda": "Agenda and tasks",
+        "conversations": "Conversations"
+      },
+      "TOLERANCE": {
+        "days": "Grace days",
+        "hours": "Grace hours",
+        "times": "Times"
+      },
+      "AUDIT": {
+        "LOADING": "Checking the rules…",
+        "ERROR": "Could not load compliance.",
+        "NO_RULES": "No usage rules are on.",
+        "CONFIGURE": "Configure rules",
+        "BACK": "See the whole team",
+        "YOUR_SCORE": "Your compliance",
+        "SCORE_OF": "{name}'s compliance",
+        "TO_FIX": "{n} things to fix",
+        "ALL_GOOD": "All in order",
+        "NOTHING_TO_CHECK": "Nothing to check",
+        "FIX": "Fix {n}",
+        "OK": "In order",
+        "NOT_VISIBLE": "Your role cannot see this rule for another person.",
+        "SOON": "This rule is not checked yet; coming soon.",
+        "TEAM_TITLE": "How the team is doing",
+        "ALL_TEAMS": "All teams",
+        "ONLY_FAILING": "Only those failing",
+        "PEOPLE_FAILING": "{n} person(s) failing",
+        "TEAM_OK": "The whole team complies",
+        "ME": "you",
+        "RULES_FAILING": "Failing {n} rule(s)",
+        "NOBODY_FAILING": "Nobody is failing. 🎉",
+        "FIX_HINT": "Open it and complete it, move it or add what is missing.",
+        "NOTHING": "Nothing pending anymore.",
+        "TOLERANCE": {
+          "days": "{n} grace day(s)",
+          "hours": "{n} grace hour(s)",
+          "times": "From {n} times"
+        }
+      },
+      "RULES": {
+        "next_step": {
+          "NAME": "Open cases with a next step",
+          "DESC": "Every open case must have a pending task or a scheduled task.",
+          "SHORT": "no next step"
+        },
+        "follow_up_agent": {
+          "NAME": "Opportunities with a follow-up agent",
+          "DESC": "Every open opportunity must have AI follow-up active.",
+          "SHORT": "no agent"
+        },
+        "close_date": {
+          "NAME": "Expected close up to date",
+          "DESC": "The expected close date must not be past: move it, win it or lose it.",
+          "SHORT": "close overdue"
+        },
+        "overdue_tasks": {
+          "NAME": "No overdue tasks",
+          "DESC": "Pending tasks past their date are completed or rescheduled.",
+          "SHORT": "overdue tasks"
+        },
+        "unreported_meetings": {
+          "NAME": "Scheduled tasks reported or moved",
+          "DESC": "A scheduled task that already happened must have its closing report or be moved.",
+          "SHORT": "unreported scheduled"
+        },
+        "stale_opportunities": {
+          "NAME": "No stale opportunities",
+          "DESC": "No activity (note, task, message or stage change) for more than the given days.",
+          "SHORT": "stale"
+        },
+        "complete_opportunity": {
+          "NAME": "Complete opportunity",
+          "DESC": "Every open opportunity must have an amount and an expected close date.",
+          "SHORT": "incomplete"
+        },
+        "quote_follow_up": {
+          "NAME": "Quote with follow-up",
+          "DESC": "After sending a quote there must be contact with the client within the given days.",
+          "SHORT": "quotes without follow-up"
+        },
+        "unanswered_conversations": {
+          "NAME": "Conversations answered",
+          "DESC": "No assigned conversation left unanswered for more than the given hours.",
+          "SHORT": "unanswered"
+        },
+        "postponed_tasks": {
+          "NAME": "Tasks not postponed too often",
+          "DESC": "A task postponed the given number of times or more must be reviewed.",
+          "SHORT": "postponed too often"
         }
       }
     },
@@ -3122,6 +3238,7 @@
       "TAB_SUMMARY": "Summary",
       "TAB_MY_DAY": "My day",
       "TAB_NOTIFICATIONS": "Notifications",
+      "TAB_RULES": "Usage rules",
       "SEE_ALL": "See all",
       "MY_DAY": "Most urgent in My day",
       "MY_DAY_EMPTY": "No pending tasks. Nice!",

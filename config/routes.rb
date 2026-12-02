@@ -912,6 +912,9 @@ Rails.application.routes.draw do
           resources :case_sla_policies, only: [:index, :create, :update, :destroy] # @tickets_cases 2I
           resources :case_portals, only: [:index, :create, :update, :destroy] # @tickets_cases — User Portal
           resource  :case_setting, only: [:show, :update] # @tickets_cases — modo simple/ITIL
+          # Reglas de uso (N-REGLAS) — Mi resumen › Reglas de uso: cumplimiento y lo que hay que corregir.
+          get 'usage_rules_audit', to: 'usage_rules_audits#show'
+          get 'usage_rules_audit/items', to: 'usage_rules_audits#items'
           resources :case_outcome_reasons, only: [:index, :create, :update, :destroy] # Plan-Clase-Comercial F3
           resource  :case_folio_config, only: [:show, :update], controller: 'case_folio_configs'
           resource  :case_ai_config, only: [:show, :update], controller: 'case_ai_configs' # @tickets_cases 3A

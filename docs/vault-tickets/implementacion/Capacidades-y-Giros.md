@@ -60,6 +60,7 @@ Estado: **✅ hecho** (en develop o en rama) · **🟡 parcial** (existe una par
 | N-CONOC | Base de conocimiento y Centro de ayuda | ✅ |
 | N-ACAD | Academia (Mi capacitación) | ✅ |
 | N-REP | Reportes y dashboards | ✅ |
+| N-REGLAS | Reglas de uso del equipo: el admin elige qué se audita (siguiente paso, agente de seguimiento, cierre al día, tareas vencidas, agendadas sin reportar…) y su tolerancia en Ajustes › Reglas de uso; cada quien ve cómo va en Mi resumen y supervisor/admin ven a todo el equipo | ✅ (2026-12-02; faltan estancadas, cotización con seguimiento y pospuestas de más) |
 | N-VOCAB | Vocabulario por giro (palabras clave con singular, plural y género) | ⬜ |
 | N-GIRO | Recetas de giro: elegir giro, vista previa, aplicar sin pisar | ⬜ (en pausa, se sigue pensando) |
 

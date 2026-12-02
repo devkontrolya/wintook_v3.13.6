@@ -5,7 +5,7 @@ areas: [sales, service]
 keywords: [caso, casos, folio, crear caso, nuevo caso, caso interno, ligar a un cliente, quitar de interno, ticket, responsable, equipo, vencimiento, vence, cambiar estado, cerrar caso, cancelar caso, reabrir, tareas pendientes, conversaciones del caso, ligar conversacion, agregar conversacion, nota, agendar, lista, tablero, dashboard, varios casos, tomar, siguiente paso, sin siguiente paso, agente, robot, sin agente, con agente, seguimiento ia, quien atiende, editar caso, copiar folio, filtros, vistas guardadas, guardar vista, buscar caso, mias, no asignadas, mostrar cerrados, casos relacionados, vincular caso, documentar cierre, escalar, sla vencido, categoria, servicio afectado, prioridad]
 pages: [cases, service_cases, opportunities, case, case_types, case_folio, case_module_settings]
 sources: [app/javascript/dashboard/views/gestorTickets/Index.vue, app/javascript/dashboard/views/gestorTickets/Kanban.vue, app/javascript/dashboard/views/gestorTickets/TicketDetail.vue, app/javascript/dashboard/views/gestorTickets/CaseTicketInternalModal.vue, app/javascript/dashboard/views/gestorTickets/AssignClientModal.vue, app/javascript/dashboard/views/gestorTickets/CaseRelations.vue, app/javascript/dashboard/views/gestorTickets/CaseClassSwitcher.vue, app/javascript/dashboard/views/gestorTickets/filters/*.vue, app/javascript/dashboard/views/gestorTickets/activity/*.vue, app/javascript/dashboard/views/gestorTickets/stage/*.vue, app/javascript/dashboard/views/gestorTickets/conversation/LinkConversationModal.vue, app/javascript/dashboard/helper/caseFilters.js, app/controllers/api/v1/accounts/case_tickets_controller.rb]
-reviewed: 2026-11-14
+reviewed: 2026-12-02
 ---
 ## Para qué sirve
 Un caso es un trabajo con un cliente que empieza y termina: una oportunidad de venta (Ventas) o un caso de servicio, como un ticket de soporte, una orden de trabajo o un proyecto (Servicio). Cada caso junta su folio, su etapa, el responsable, las tareas, las conversaciones y todo lo que ha pasado. Lo propio de las oportunidades (monto, Ganada, Perdida, Posponer) está en la guía de oportunidades.
@@ -35,7 +35,7 @@ Un caso es un trabajo con un cliente que empieza y termina: una oportunidad de v
 ### Buscar y filtrar en la lista o el tablero
 1. Escribe en «Buscar por folio, título o contacto…».
 2. Elige el tipo de caso y, en la Lista, el estado (en Ventas, el resultado: En curso, Ganadas, Perdidas, Pospuestas, Canceladas o Todas).
-3. «Filtros» abre los filtros finos: «¿Qué fecha?» y «¿Cuándo?» (Vencidas, Hoy, Esta semana, Este mes, Últimos 30 días, Personalizado…), Prioridad y, según la clase, Origen, Servicio, Categoría, Naturaleza, Facturable o Responsable (este solo en «Todas»). «Limpiar» los quita.
+3. «Filtros» abre los filtros finos: «¿Qué fecha?» y «¿Cuándo?» (Vencidas, Hoy, Esta semana, Este mes, Últimos 30 días, Personalizado…), Prioridad y, según la clase, Origen, Servicio, Categoría, Naturaleza, Facturable, Compromiso («Sin compromiso», en Ventas), Uso interno («Sin uso interno» o «Solo uso interno»: los casos de tu propia empresa) o Responsable (este solo en «Todas»). «Limpiar» los quita.
 4. El botón rojo filtra lo vencido: «SLA vencido» en Soporte, «Visitas vencidas» en Órdenes, «Cierre vencido» en Ventas y «Atrasados» en Proyectos.
 5. En el Tablero, «Mostrar cerrados:» (o «Mostrar cerradas:») dice cuántos cerrados se ven: No mostrar, Últimos 7, 30 o 90 días, o Todo el historial. Los abiertos siempre se ven.
 6. En la Lista puedes ordenar con los encabezados de columna y elegir cuántos ver en «Por página».

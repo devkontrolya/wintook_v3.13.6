@@ -851,8 +851,8 @@ const catalogos = accountId => ({
   menuItems: catalogItems(accountId),
 });
 
-// Una sola opción de Tareas (Mi día | Mías | No asignadas | Todas van adentro) que
-// abre en Mi día; el calendario; reportes y llegadas; y la ruta de campo.
+// Una sola opción de Tareas (Mi día | Mías | Que se repiten | No asignadas | Todas van
+// adentro) que abre en Mi día; el calendario; reportes y llegadas; y la ruta de campo.
 const agenda = accountId => ({
   parentNav: 'agenda',
   routes: [
@@ -875,14 +875,6 @@ const agenda = accountId => ({
       featureFlag: FEATURE_FLAGS.GOOGLE_CALENDAR,
       toState: frontendURL(`accounts/${accountId}/google-calendar`),
       toStateName: 'google_calendar',
-    },
-    // Tareas fijas que se vuelven a crear cada cierto tiempo.
-    {
-      icon: 'arrow-clockwise',
-      label: 'RECURRING_TASKS',
-      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
-      toState: frontendURL(`accounts/${accountId}/tickets/recurring-tasks`),
-      toStateName: 'gestorTickets_recurring_tasks',
     },
     // Reportes de cierre y llegadas, en dos pestañas.
     {

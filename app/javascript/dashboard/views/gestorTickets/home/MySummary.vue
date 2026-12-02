@@ -16,17 +16,19 @@ import { formatDay } from 'dashboard/helper/caseCommercial';
 import MyDayNotices from '../tasks/MyDayNotices.vue';
 import Tasks from '../Tasks.vue';
 import NotificationsView from 'dashboard/routes/dashboard/notifications/components/NotificationsView.vue';
+import UsageRulesAudit from './usageRules/UsageRulesAudit.vue';
 import AcademyAPI from 'dashboard/api/academy'; // «Mi capacitación»: su avance en el botón
 
 // Pestañas de Mi resumen, en orden. Va en la dirección (?tab=…).
-const TABS = ['summary', 'my_day', 'notifications'];
+// «rules» = Reglas de uso (N-REGLAS): cómo voy, o el equipo si mi rol lo deja ver.
+const TABS = ['summary', 'my_day', 'notifications', 'rules'];
 
 const T = 'CASE_TICKETS.HOME';
 const TOP_TASKS = 5;
 
 export default {
   name: 'MySummary',
-  components: { MyDayNotices, Tasks, NotificationsView },
+  components: { MyDayNotices, Tasks, NotificationsView, UsageRulesAudit },
   data() {
     return {
       academy: null, // { done, total }
@@ -299,11 +301,15 @@ export default {
           :count="unreadNotifications"
           :show-badge="unreadNotifications > 0"
         />
+        <woot-tabs-item :index="3" :name="t('TAB_RULES')" :show-badge="false" />
       </woot-tabs>
     </div>
 
     <!-- Mi día: la misma pantalla de Agenda › Tareas › Mi día. -->
     <Tasks v-if="tab === 'my_day'" embedded class="!h-auto flex-1 min-h-0" />
+
+    <!-- Reglas de uso: cómo voy con las reglas (o el equipo, según mi rol). -->
+    <UsageRulesAudit v-else-if="tab === 'rules'" />
 
     <!-- Notificaciones: la misma página de siempre (/notifications). -->
     <NotificationsView

@@ -775,6 +775,7 @@
         "TOAST_COMPLETED": "Tarea completada: {task} · caso {folio}",
         "TABS": {
           "mine": "Mías",
+          "recurring": "Que se repiten",
           "unassigned": "No asignadas",
           "all": "Todas",
           "my_day": "Mi día"
@@ -2602,7 +2603,9 @@
         "ticket_kind": "Naturaleza",
         "assignee_id": "Responsable",
         "billable": "Facturable",
-        "date": "Fecha"
+        "date": "Fecha",
+        "internal_use": "Uso interno",
+        "commitment": "Compromiso"
       },
       "RESULT": "Resultado",
       "STATUS_LABEL": "Estado",
@@ -2637,6 +2640,12 @@
         "yes": "Sí",
         "no": "No"
       },
+      "INTERNAL_USE": {
+        "any": "Con y sin uso interno",
+        "exclude": "Sin uso interno",
+        "only": "Solo uso interno"
+      },
+      "COMMITMENT": { "no": "Sin compromiso" },
       "BOARD_CLOSED_HINT": "Solo afecta a las columnas finales (cerrados, ganadas, canceladas…): los casos abiertos siempre se ven.",
       "VISIT_OVERDUE_ALERT": "Visitas vencidas ({count})",
       "CLOSE_OVERDUE_ALERT": "Cierre vencido ({count})",
@@ -2824,6 +2833,113 @@
           "HOURS": "Horas (real / presup.)",
           "FINISHED": "Terminados",
           "ON_TIME": "A tiempo"
+        }
+      }
+    },
+    "USAGE_RULES": {
+      "PAGE_TITLE": "Reglas de uso",
+      "TABS": {
+        "reglas": "Reglas a auditar",
+        "puntaje": "Puntaje de tareas"
+      },
+      "INTRO": "Lo que se revisa a cada usuario para saber si trabaja con orden. Prende las que tu equipo debe cumplir y ajusta su tolerancia. Cada quien ve cómo va en Mi resumen; supervisores y administradores ven a todo el equipo.",
+      "LOADING": "Cargando las reglas...",
+      "SAVE": "Guardar",
+      "RESTORE": "Restaurar",
+      "SAVED": "Reglas de uso guardadas.",
+      "SAVE_ERROR": "No se pudieron guardar las reglas.",
+      "AREAS": {
+        "cases": "Casos",
+        "sales": "Ventas",
+        "agenda": "Agenda y tareas",
+        "conversations": "Conversaciones"
+      },
+      "TOLERANCE": {
+        "days": "Días de gracia",
+        "hours": "Horas de gracia",
+        "times": "Veces"
+      },
+      "AUDIT": {
+        "LOADING": "Revisando las reglas…",
+        "ERROR": "No se pudo cargar el cumplimiento.",
+        "NO_RULES": "No hay reglas de uso prendidas.",
+        "CONFIGURE": "Configurar reglas",
+        "BACK": "Ver a todo el equipo",
+        "YOUR_SCORE": "Tu cumplimiento",
+        "SCORE_OF": "Cumplimiento de {name}",
+        "TO_FIX": "{n} cosas por corregir",
+        "ALL_GOOD": "Todo en orden",
+        "NOTHING_TO_CHECK": "Nada que revisar",
+        "FIX": "Corregir {n}",
+        "OK": "En orden",
+        "NOT_VISIBLE": "Tu rol no deja ver esta regla de otra persona.",
+        "SOON": "Esta regla todavía no se revisa; pronto.",
+        "TEAM_TITLE": "Cómo va el equipo",
+        "ALL_TEAMS": "Todos los equipos",
+        "ONLY_FAILING": "Solo los que incumplen",
+        "PEOPLE_FAILING": "{n} persona(s) incumplen",
+        "TEAM_OK": "Todo el equipo cumple",
+        "ME": "tú",
+        "RULES_FAILING": "Incumple {n} regla(s)",
+        "NOBODY_FAILING": "Nadie incumple. 🎉",
+        "FIX_HINT": "Ábrelo y complétalo, muévelo o agrégale lo que falta.",
+        "NOTHING": "Ya no hay nada pendiente.",
+        "TOLERANCE": {
+          "days": "{n} día(s) de gracia",
+          "hours": "{n} hora(s) de gracia",
+          "times": "Desde {n} veces"
+        }
+      },
+      "RULES": {
+        "next_step": {
+          "NAME": "Casos abiertos con siguiente paso",
+          "DESC": "Todo caso abierto debe tener una tarea pendiente o una tarea agendada.",
+          "SHORT": "sin siguiente paso"
+        },
+        "follow_up_agent": {
+          "NAME": "Oportunidades con agente de seguimiento",
+          "DESC": "Toda oportunidad abierta debe tener Seguimiento IA activo.",
+          "SHORT": "sin agente"
+        },
+        "close_date": {
+          "NAME": "Cierre estimado al día",
+          "DESC": "La fecha de cierre estimada no debe haber pasado: se mueve, se gana o se pierde.",
+          "SHORT": "cierre vencido"
+        },
+        "overdue_tasks": {
+          "NAME": "Sin tareas vencidas",
+          "DESC": "Las tareas pendientes con fecha pasada se completan o se cambian de fecha.",
+          "SHORT": "tareas vencidas"
+        },
+        "unreported_meetings": {
+          "NAME": "Agendadas reportadas o movidas",
+          "DESC": "Una tarea agendada que ya pasó debe tener su reporte de cierre o moverse.",
+          "SHORT": "agendadas sin reportar"
+        },
+        "stale_opportunities": {
+          "NAME": "Oportunidades sin estancarse",
+          "DESC": "Sin movimiento (nota, tarea, mensaje o cambio de etapa) por más de los días indicados.",
+          "SHORT": "estancadas"
+        },
+        "complete_opportunity": {
+          "NAME": "Oportunidad completa",
+          "DESC": "Toda oportunidad abierta debe tener monto y fecha de cierre estimada.",
+          "SHORT": "incompletas"
+        },
+        "quote_follow_up": {
+          "NAME": "Cotización con seguimiento",
+          "DESC": "Después de enviar una cotización debe haber contacto con el cliente antes de los días indicados.",
+          "SHORT": "cotizaciones sin seguimiento"
+        },
+        "unanswered_conversations": {
+          "NAME": "Conversaciones respondidas",
+          "DESC": "Ninguna conversación asignada sin contestar por más de las horas indicadas.",
+          "SHORT": "sin responder"
+        },
+        "postponed_tasks": {
+          "NAME": "Tareas sin posponer de más",
+          "DESC": "Una tarea pospuesta las veces indicadas o más se debe revisar.",
+          "SHORT": "pospuestas de más"
         }
       }
     },
@@ -3133,6 +3249,7 @@
       "TAB_SUMMARY": "Resumen",
       "TAB_MY_DAY": "Mi día",
       "TAB_NOTIFICATIONS": "Notificaciones",
+      "TAB_RULES": "Reglas de uso",
       "SEE_ALL": "Ver todo",
       "MY_DAY": "Lo más urgente de Mi día",
       "MY_DAY_EMPTY": "No tienes tareas pendientes. ¡Bien!",
