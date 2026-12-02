@@ -688,7 +688,13 @@ Rails.application.routes.draw do
             # @tickets_cases — ligar (o crear) la conversación de un caso que no tiene
             resource :case_conversation, only: [:create], path: 'conversation'
             # Plan Actividad del caso — conversaciones ligadas (principal y adicionales) y la actividad
-            resources :case_conversations, only: [:index, :destroy], path: 'conversations'
+            resources :case_conversations, only: [:index, :destroy], path: 'conversations' do
+              get :move_targets, on: :collection # casos del mismo contacto a los que se puede mover
+              member do
+                post :move    # { target_case_id } — pasa la conversación a otro caso
+                post :primary # la adicional pasa a ser la principal
+              end
+            end
             resource :case_activity, only: [:show], path: 'activity'
             # @tickets_cases 2E — relaciones entre tickets
             resources :case_ticket_relations, only: [:index, :create, :destroy], path: 'relations'

@@ -22,6 +22,7 @@ export const routes = [
   ].map(([path, name]) => ({
     path: frontendURL(`accounts/:accountId/crm-zeus/${path}`),
     name,
+    meta: AGENT,
     redirect: to => ({
       name: 'organizations_list',
       params: { accountId: to.params.accountId },

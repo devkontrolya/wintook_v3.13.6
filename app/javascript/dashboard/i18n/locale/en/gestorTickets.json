@@ -3148,6 +3148,23 @@
       "PRIMARY": "main",
       "UNLINK": "Remove from case",
       "UNLINK_CONFIRM": "Remove conversation #{id} from the case? The conversation is not deleted.",
+      "MOVE": "Move to another case…",
+      "MAKE_PRIMARY": "Make main",
+      "MAKE_PRIMARY_CONFIRM": "Make conversation #{id} the main one? It is the one you reply to and the one that reopens the case; the current main one becomes additional.",
+      "PRIMARY_DONE": "Conversation #{id} is now the main one",
+      "MOVED": "Conversation #{id} moved to case {folio}",
+      "MOVE_MODAL": {
+        "TITLE": "Move conversation #{id}",
+        "SUBTITLE": "It goes to another case of the same contact. If that case has no main conversation, it becomes the main one; otherwise, additional.",
+        "PRIMARY_NOTE": "It is the main one of this case: the oldest additional one is promoted, or the case is left without a main one.",
+        "SEARCH": "Search by folio or title",
+        "LOADING": "Looking for cases…",
+        "EMPTY": "The contact has no other open cases",
+        "HAS_PRIMARY": "becomes additional",
+        "NO_PRIMARY": "becomes main",
+        "MOVE": "Move here",
+        "CANCEL": "Cancel"
+      },
       "ADD_CONVERSATION": "Add",
       "UNLINKED": "The contact has {n} unlinked conversation(s)",
       "FILTERS": {
@@ -3183,6 +3200,9 @@
       "EVENT": "Conversation #{id} · {inbox}",
       "EVENT_CREATED": "New conversation #{id} · {inbox}",
       "EVENT_EXTRA": "Additional conversation #{id} · {inbox}",
+      "EVENT_MOVED_TO": "Conversation #{id} · {inbox} · moved to case {folio}",
+      "EVENT_MOVED_FROM": "Conversation #{id} · {inbox} · comes from case {folio}",
+      "EVENT_PRIMARY": "Main conversation now: #{id} · {inbox}",
       "LINK_MODAL": {
         "TITLE_EXTRA": "Add conversation · {folio}",
         "SUBTITLE_EXTRA": "It is added to the case conversations (e.g. the email). The main one doesn't change.",

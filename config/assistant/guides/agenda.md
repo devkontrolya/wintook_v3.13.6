@@ -68,6 +68,8 @@ La Agenda junta todo lo que tienes que hacer: tareas (con fecha, sin hora) y tar
 2. Escribe «Qué se hizo», el Tiempo dedicado, el Resultado y, si quieres, evidencia (hasta 5 archivos).
 3. Pulsa «Concluir». El reporte queda en Agenda › Reportes, en la ficha del cliente y, si tiene caso, en su actividad; el tiempo suma a las horas del caso.
 4. El tiempo que te propone es lo estimado de la tarea menos lo que ya reportaste en sus avances.
+5. También puedes concluirla desde «Editar»: elige el estado «Concluida» y guarda; el formulario se cierra y aparece el reporte de cierre. Si cierras el reporte sin mandarlo, el formulario regresa con lo que escribiste.
+6. Si el reporte se mandó pero la tarea no se pudo concluir (por ejemplo, se cayó la conexión), vuelve a pulsar «Completar»: ya no te pide el reporte, usa el que mandaste. Si lo vuelves a llenar, se reemplaza el anterior; nunca quedan dos.
 
 ### Reportar avance de una tarea (sin completarla)
 Para lo que hiciste en una tarea que sigue pendiente (una llamada, una parte del trabajo).
@@ -117,7 +119,7 @@ Son dos cosas distintas:
 
 ### Participantes de una tarea agendada
 Solo las agendadas (con hora) llevan participantes: otros del equipo que van además del responsable.
-1. Al agendar (en «Tarea» con hora, en «Agendar tarea» del caso o en el calendario) toca los nombres en «Participantes». Si alguno ya tiene algo a esa hora (en Kontrolya o en su Google Calendar), te lo avisa; puedes agendar igual.
+1. Al agendar (en «Tarea» con hora, en «Agendar tarea» del caso o en el calendario) toca los nombres en «Participantes». Si alguno ya tiene algo a esa hora (en Kontrolya o en su Google Calendar), te lo avisa; puedes agendar igual. En el calendario están en la pestaña «Participantes» › «Del equipo»; también puedes escribir su nombre en el buscador «Agregar del equipo o invitados». Para una junta del equipo sin cliente, marca «Interno, sin cliente» (detalle en [[calendario_google]]).
 2. Cada participante la ve en su Agenda, su Mi día y Mis visitas con la etiqueta «Participas», y le llega aviso cuando lo agregan o quitan, si cambia la hora, si se cancela y media hora antes de empezar. Si tiene Google Calendar conectado, le llega también como invitación.
 3. Solo el responsable la edita, marca «Voy en camino» y «Llegué» y la concluye con el reporte.
 4. Si no puedes ir, pulsa «No puedo ir» (en Mi día o al abrirla en el calendario) y escribe por qué: le llega al responsable y en el formulario sale «no puede ir».
