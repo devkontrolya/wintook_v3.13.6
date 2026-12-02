@@ -9,6 +9,7 @@ sources:
   - app/javascript/dashboard/views/organizations/*.js
   - app/javascript/dashboard/routes/dashboard/contacts/components/ContactOrganization.vue
   - app/javascript/dashboard/routes/dashboard/contacts/components/ChangeOrganizationModal.vue
+  - app/javascript/dashboard/routes/dashboard/conversation/contact/ContactInfo.vue
   - app/javascript/dashboard/i18n/locale/es/organizations.json
   - app/controllers/api/v1/accounts/organizations_controller.rb
   - app/models/organization.rb
@@ -48,6 +49,7 @@ Una organización es la empresa (o el público en general) detrás de tus contac
 1. Abre la ficha del contacto. En «Organización» dice «Sin organización: es un contacto.».
 2. Pulsa «Convertir en prospecto»: se llena con la empresa que tiene escrita (o con su nombre, como Público en general). Revisa y guarda.
 3. Si la empresa ya existe, usa «Ligar a una organización existente» y búscala.
+4. Desde una conversación: en el panel del contacto, bajo su nombre, sale el botón «Convertirlo en prospecto» si aún no tiene organización (abre la misma ventana). Ya ligado, ahí sale el nombre de su organización; al pulsarlo abre su página.
 
 ### Cambiar la etapa
 1. En la página de la organización pulsa «Marcar como cliente» o «Regresar a prospecto».

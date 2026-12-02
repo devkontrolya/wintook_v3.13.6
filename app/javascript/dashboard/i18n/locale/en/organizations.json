@@ -117,6 +117,7 @@
       "TITLE": "Organization",
       "NONE": "No organization: it is a contact.",
       "CONVERT": "Turn into prospect",
+      "CONVERT_SHORT": "Make it a prospect",
       "LINK_EXISTING": "Link to an existing organization",
       "SEARCH": "Search organization",
       "UNLINK": "Remove from the organization",
