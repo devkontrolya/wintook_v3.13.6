@@ -432,6 +432,13 @@ export default {
       </div>
     </div>
 
+    <!-- Guardada con «Prueba real»: la prueba es otra campaña aparte; esta sigue sin lanzar (por eso no hay Pausar). -->
+    <p
+      v-if="campaign.status === 'saved' && campaign.has_test_run"
+      class="p-3 mb-3 text-sm rounded-md text-amber-800 bg-amber-50 dark:bg-amber-900/20"
+    >
+      {{ t('NOT_LAUNCHED_TEST') }}
+    </p>
     <p v-if="loading" class="text-sm text-slate-500">{{ t('LOADING') }}</p>
     <template v-else-if="data">
       <p

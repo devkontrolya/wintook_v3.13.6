@@ -176,6 +176,7 @@ export default {
       askUnassigned: false, // ¿guardar sin responsable?
       unassignedOk: false,
       editingTask: null,
+      reportFromForm: false, // el reporte de cierre se pidió desde el formulario
       viewing: false,
       isSaving: false,
       form: {
@@ -1219,9 +1220,11 @@ export default {
         this.$emitter.emit('newToastMessage', {
           message: this.$t('CASE_TICKETS.TASKS.COMPLETE_ERROR'),
         });
+        return false; // el reporte ya está mandado: al reintentar no se vuelve a pedir
       } finally {
         this.completingId = null;
       }
+      return true;
     },
     // Sin responsable: confirmar antes de guardar. Solo al quedarse sin nadie (si ya no
     // tenía, no vuelve a preguntar) y nunca en las del cliente (esas las hace el cliente).
@@ -1241,19 +1244,26 @@ export default {
     },
     async submitForm(reported = false) {
       const title = this.form.title.trim();
-      if (!title || this.isSaving || !this.editingTask) return;
+      if (!title || this.isSaving || !this.editingTask) return false;
       // Concluirla desde el formulario también pide el reporte.
+      // La confirmación de «sin responsable» vive dentro del formulario: va antes
+      // del reporte, que se pide con el formulario ya cerrado.
+      if (this.needsAssigneeConfirm(this.editingTask.assignee_id, true)) {
+        this.askUnassigned = true;
+        return false;
+      }
       const { status, id, report_required: required } = this.editingTask;
       const concludes = this.form.status === 'done' && status !== 'done';
       if (concludes && required !== false && !reported) {
-        this.askReport({ type: 'task', id, title }, () =>
-          this.submitForm(true)
-        );
-        return;
-      }
-      if (this.needsAssigneeConfirm(this.editingTask.assignee_id, true)) {
-        this.askUnassigned = true;
-        return;
+        // Se cierra el formulario para que el reporte quede a la vista; editingTask y
+        // form se quedan para guardar al mandarlo. Si se cancela, vuelve a abrirse.
+        this.showModal = false;
+        this.reportFromForm = true;
+        this.askReport({ type: 'task', id, title }, () => {
+          this.reportFromForm = false;
+          return this.submitForm(true);
+        });
+        return false;
       }
       const payload = {
         title,
@@ -1278,9 +1288,19 @@ export default {
         this.$emitter.emit('newToastMessage', {
           message: this.$t('CASE_TICKETS.TASKS.INBOX.SAVE_ERROR'),
         });
+        // Concluir tras el reporte: el formulario estaba cerrado; vuelve con lo escrito.
+        if (reported) this.showModal = true;
+        return false; // el reporte ya está mandado: al reintentar no se vuelve a pedir
       } finally {
         this.isSaving = false;
       }
+      return true;
+    },
+    // Cerrar el reporte sin mandarlo: si venía del formulario, el formulario regresa.
+    closeReport() {
+      this.cancelReport();
+      if (this.reportFromForm && this.editingTask) this.showModal = true;
+      this.reportFromForm = false;
     },
     // ── Borrado ────────────────────────────────────────────────────
     remove(task) {
@@ -1422,11 +1442,6 @@ export default {
         </woot-button>
       </div>
       <QuickTaskModal :show="showQuickTask" @close="showQuickTask = false" />
-      <TaskReportModal
-        :item="reportItem"
-        @close="cancelReport"
-        @reported="onReported"
-      />
       <TaskHistoryModal
         v-if="historyTaskId"
         show
@@ -2133,6 +2148,13 @@ export default {
       :error="scheduleError"
       @close="scheduleTarget = null"
       @submit="submitSchedule"
+    />
+    <!-- Al final: con el mismo z-index gana el último del DOM; así el reporte de
+         cierre queda encima de cualquier otro modal (como en TicketTasks.vue). -->
+    <TaskReportModal
+      :item="reportItem"
+      @close="closeReport"
+      @reported="onReported"
     />
   </div>
 </template>

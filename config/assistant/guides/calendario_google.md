@@ -2,14 +2,14 @@
 key: calendario_google
 title: Calendario y Google Calendar
 areas: [agenda]
-keywords: [calendario, google, google calendar, conectar google, conectar calendario, reconectar, desconectar, sincronizar, evento, eventos, tarea agendada, todo el dia, meet, invitados, disponibilidad, enviar mi agenda, mis calendarios, borde punteado, evento sin tarea, interno, semana, mes, proximos eventos, crear calendario, editar calendario, zona horaria, color, pasar a tarea, sin google]
+keywords: [calendario, google, google calendar, conectar google, conectar calendario, reconectar, desconectar, sincronizar, evento, eventos, tarea agendada, todo el dia, meet, invitados, disponibilidad, enviar mi agenda, mis calendarios, borde punteado, evento sin tarea, interno, semana, mes, proximos eventos, crear calendario, editar calendario, zona horaria, color, pasar a tarea, sin google, interno sin cliente, junta interna, del equipo, compañeros, calendario de otro, ver calendario de otro, descripcion, ligas]
 pages: [calendar, agenda, my_day, tasks]
 sources:
   - app/javascript/dashboard/routes/dashboard/settings/googleCalendar/*.vue
   - app/javascript/dashboard/components/GoogleCalendar/*.vue
   - app/controllers/api/v1/accounts/agenda_items_controller.rb
   - app/controllers/api/v1/accounts/google_calendar/*.rb
-reviewed: 2026-11-14
+reviewed: 2026-12-02
 ---
 ## Para qué sirve
 Agenda › Calendario muestra tus tareas agendadas (las que tienen hora) en una vista de semana, mes o agenda. Si conectas tu cuenta de Google, también ves tus eventos de Google y lo que agendes aquí aparece allá.
@@ -34,21 +34,24 @@ Cada persona conecta su propia cuenta de Google.
 2. Elige el contacto o la organización y, si quieres, uno de sus casos abiertos en «Caso (opcional)».
 3. Si tienes varios calendarios de Google donde puedes escribir, elige el «Calendario» («Principal» es el tuyo).
 4. Escribe el «Título», «Inicio» y «Fin».
-5. Opcional: «Descripción», «Es una visita al cliente» con su «Dirección de la visita» (vacía = la del caso o la organización), e «Invitados» (escribe un correo y da Enter).
-6. Pulsa «Crear tarea agendada». Si falta el cliente te dice «Elige el contacto o un caso, o márcalo como interno.».
+5. Opcional: «Descripción» (caja de varios renglones), «Es una visita al cliente» con su «Dirección de la visita» (vacía = la del caso o la organización).
+6. En la pestaña «Participantes»: palomea en «Del equipo» a tus compañeros que van, o escribe su nombre en el buscador «Agregar del equipo o invitados» (se agregan como participantes, no como correo). Ahí mismo agregas «Invitados» de fuera: un contacto o un correo (escribe y da Enter; varios separados por comas).
+7. Pulsa «Crear tarea agendada». Si falta el cliente te dice «Elige el contacto, la organización o un caso, o márcalo como «Interno, sin cliente».».
 
-### Un evento interno (solo en Google)
-Con Google conectado, marca «Interno, sin cliente (solo en Google)»: no pide cliente, se crea solo en tu Google Calendar y no queda como tarea. Solo en un evento interno sale «Todo el día».
+### Una junta interna (sin cliente)
+Marca «Interno, sin cliente»: no pide contacto y se crea como tarea agendada normal, con tus compañeros como participantes (pestaña «Participantes» › «Del equipo»). Les llega el aviso, la ven en su Agenda y en «Mi día», y va a tu Google Calendar si lo conectaste. Funciona aunque no tengas Google.
+Con Google conectado, al marcar «Interno» sale también «Todo el día»: ese evento sí se queda solo en Google (lo de todo el día no lleva hora y no es tarea).
 
 ### Abrir o cambiar una tarea agendada
 1. Haz clic en ella en el calendario. Arriba ves su Contacto, Organización y la liga «Abrir caso».
-2. Cambia título, inicio, fin o descripción y pulsa «Guardar cambios».
+2. Cambia título, inicio, fin o descripción y pulsa «Guardar cambios». Si solo participas (otro es el responsable), la descripción se ve de solo lectura y sus ligas se abren con un clic.
+Al pasar el mouse sobre un evento del calendario se asoma su descripción.
 3. «Pasar a tarea (sin hora)» la quita de la agenda y de Google y la deja como tarea con fecha límite ese día (puedes «Avisarle al cliente que se quita la cita»). Solo sale si sigue agendada y no han marcado «voy en camino».
 
 ### Convertir un evento de Google en tarea agendada
 1. Los eventos de Google que no tienen tarea en la plataforma salen con borde punteado.
 2. Haz clic en el evento. Dice «Este evento aún no tiene tarea agendada».
-3. Elige el contacto (y su caso, si aplica) para crearla, o marca «Interno, sin cliente (solo en Google)» si no es de un cliente.
+3. Elige el contacto (y su caso, si aplica) para crearla, o marca «Interno, sin cliente (solo en Google)» si no es de un cliente: así solo se guarda el cambio en Google y no se crea tarea.
 4. Guarda. El evento sigue siendo el mismo en Google; sus fechas no cambian y a sus invitados no se les avisa.
 
 ### Mover una cita
@@ -65,6 +68,7 @@ Arrastra el evento a otro horario en el calendario. Si es una tarea agendada, el
 ## Dudas frecuentes
 - ¿Puedo ver otro calendario? Sí: en «Mis calendarios», «Agregar otro calendario» tiene «Crear nuevo» (nombre, descripción, zona horaria y color; se crea en tu Google) y «Suscribir existente» (el correo o ID de un calendario compartido contigo). Con la casilla de cada calendario lo muestras u ocultas; el lápiz abre «Editar calendario».
 - «Próximos eventos» lista lo que viene, marcado «Hoy» o «Mañana».
+- ¿Puedo ver el calendario de un compañero? Sí: en «Compañeros» (a la derecha) palomea su nombre. Ves lo que te compartió en Google y, si tu rol ve la Agenda de todos (lo mismo que «Día de:»), también sus tareas agendadas de Kontrolya, donde es responsable o participante, aunque no tenga Google («Solo Kontrolya»). Lo que ya está en Google no se repite. Al abrir uno ves cuándo, lugar, cliente y descripción (con ligas). Si tu rol ve solo lo tuyo en Agenda, solo ves lo que te compartieron en Google y para eso necesitas tu Google conectado.
 - «Disponibilidad del equipo» muestra quién está libre u ocupado (solo de quienes conectaron su calendario).
 - «Enviar mi agenda» (con Google conectado) manda tus próximas citas («Hoy», «3 días» o «7 días») a los «Contactos» que elijas por el «Canal de envío»; antes ves la «Vista previa del mensaje».
 - Si agregas invitados, Google les manda la invitación.

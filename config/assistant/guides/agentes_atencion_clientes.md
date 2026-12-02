@@ -6,7 +6,7 @@ category: Agentes IA
 keywords: [saldo de la poliza, cuantas horas me quedan, horas incluidas, atencion a clientes, taller, ya esta mi carro, como va mi equipo, agendar entrada al taller, kilometraje, garantia, recoger mi equipo, objetivo, que quieres que logre, meta, invitar a agendar, objetivo logrado, objetivo pendiente, citas de servicio, estetica, salon de belleza, consultorio, duracion del servicio, con quien, agendar cita, clientes, soporte, comercial, administrativo, areas, que atiende, ejemplos si y no, probar la matriz, levantar caso, folio, severidad, visita tecnica, factura, rfc, canalizar, no es cliente, varias cosas a la vez, resuelto, escalar, fuentes relacionadas, servicio por omision, etiquetas, reglas por area, horario por area]
 pages: [ready_agents, ai_agents]
 sources: [app/javascript/dashboard/views/readyAgents/CustomersAgentModal.vue, app/services/motor2/functions/customers.rb, app/services/motor2/functions/customer_workshop.rb, app/services/motor2/skills/workshop.rb, app/services/motor2/skills/policy_balance.rb]
-reviewed: 2026-11-29
+reviewed: 2026-12-02
 ---
 ## Para qué sirve
 El agente que atiende a tus clientes: da soporte técnico, cotiza, agenda citas, resuelve temas administrativos y, si tienes el taller activo, les dice cómo va su equipo en el taller. Contesta con tus fuentes (en Soporte, con la solución exacta y sus ligas) y, si hace falta, levanta su caso o lo pasa a tu equipo. Por dentro entiende si lo que pide es Soporte, Comercial, Administrativo, Taller u otra área.
@@ -16,6 +16,7 @@ Agentes IA › Agentes listos: «Editar» en el agente (o crea uno nuevo). Lo co
 
 ## Cómo se hace
 ### Atención a clientes
+- Junto a cada plantilla de WhatsApp (en Seguimiento, el aviso de la cita y Cotizaciones) está el ojo: al darle clic ves cómo se ve la plantilla en el teléfono antes de elegirla.
 - Pasos del asistente (pestañas arriba): El agente · Tu empresa · Qué atiende (una pestaña por área: Soporte · Comercial · Administrativo · Otra, con punto verde si está prendida; abajo «Probar la matriz») · Qué sabe · Cómo platica (con tus Indicaciones abajo) · Seguimiento (pestañas: Si deja de contestar · Plazo del equipo y citas) · Cotizaciones (cotiza solo con el área Comercial prendida) · Imágenes y archivos.
 - Qué atiende: prende las áreas que atiendes: Soporte, Comercial, Administrativo, Taller (solo si tienes el taller activo) y, si quieres, «Otra área» con su nombre y lo que atiende. Cada área trae ejemplos de «sí es de esta área» y «no es de esta área» (ya vienen llenos, por ejemplo «No puedo enviar una cotización a pedido» es Soporte y no Comercial); cámbialos o agrega los tuyos. El agente decide por lo que el cliente quiere lograr, no por una palabra suelta. En cada área eliges a quién se lo pasa (persona o equipo); si no eliges, va al de «Cómo platica».
 - Soporte: primero busca en tus fuentes y contesta solo con lo que dicen:

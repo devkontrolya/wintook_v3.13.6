@@ -1240,7 +1240,8 @@
         "welcome": "With the welcome",
         "booking": "When the appointment is booked",
         "tickets": "When a case is opened",
-        "touch": "On touch {n}"
+        "touch": "On touch {n}",
+        "first": "From the first send"
       },
       "ADD": "Upload images or files",
       "UPLOADING": "Uploading…",
@@ -1249,7 +1250,13 @@
       "LIMITS": "At most 2 per message and never repeats one unless asked. WhatsApp accepts JPG or PNG images up to 5 MB, video up to 16 MB and PDF up to 100 MB. On a touch it only goes out if the 24 h window is open.",
       "IMAGE_TYPE": "«{name}»: the image must be JPG or PNG.",
       "TOO_BIG": "«{name}» is bigger than WhatsApp accepts.",
-      "UPLOAD_ERROR": "Could not upload the file."
+      "UPLOAD_ERROR": "Could not upload the file.",
+      "REMOVE_CONFIRM": "Remove “{name}”? The agent will no longer be able to send it.",
+      "REMOVE_ERROR": "Could not remove the file; try again."
+    },
+    "TEMPLATE_EYE": {
+      "SHOW": "See how the template looks",
+      "HIDE": "Close"
     },
     "AGENT_VOICE": {
       "TITLE": "How this agent talks",

@@ -222,7 +222,10 @@ export default {
           width: 170,
           renderBodyCell: ({ row }) =>
             row.status === 'saved' ? (
-              <div onClick={e => e.stopPropagation()}>
+              <div
+                class="flex flex-col items-start gap-1"
+                onClick={e => e.stopPropagation()}
+              >
                 <woot-button
                   size="small"
                   icon="send"
@@ -231,6 +234,11 @@ export default {
                 >
                   {this.$t('TRACKING_CAMPAIGNS_VIEW.LAUNCH')}
                 </woot-button>
+                {row.has_test_run && (
+                  <span class="text-[11px] leading-tight text-amber-700 dark:text-amber-400 whitespace-normal">
+                    {this.$t('TRACKING_CAMPAIGNS_VIEW.NOT_LAUNCHED_TEST')}
+                  </span>
+                )}
               </div>
             ) : (
               <span
@@ -250,7 +258,7 @@ export default {
           key: 'actions',
           title: this.$t('TRACKING_CAMPAIGNS_VIEW.COL.ACTIONS'),
           align: 'left',
-          width: 150,
+          width: 230,
           renderBodyCell: ({ row }) => (
             <div
               class="flex items-center gap-1.5 whitespace-nowrap"
@@ -306,7 +314,9 @@ export default {
                 icon="copy"
                 title={this.$t('TRACKING_CAMPAIGNS_VIEW.DUPLICATE')}
                 onClick={() => this.openDuplicate(row)}
-              />
+              >
+                {this.$t('TRACKING_CAMPAIGNS_VIEW.DUPLICATE')}
+              </woot-button>
               <woot-button
                 variant="smooth"
                 color-scheme="alert"

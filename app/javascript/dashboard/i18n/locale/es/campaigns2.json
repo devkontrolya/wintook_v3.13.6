@@ -226,7 +226,9 @@
         "questions": "Las preguntas",
         "last_call": "Antes de que termine",
         "appointment": "Antes de su cita"
-      }
+      },
+      "TOUCHES_FROM_AGENT": "Los toques y su ritmo vienen de tu agente «{name}»; puedes cambiarlos.",
+      "TOUCHES_FROM_CAMPAIGN": "Los toques y su ritmo vienen de tu última campaña («{name}»); puedes cambiarlos."
     },
     "EMAIL": {
       "SUBJECT": "Asunto",
@@ -273,7 +275,9 @@
       "CLICKED": "Si ya dio clic en una liga y no ha contestado (opcional)",
       "CLICKED_PLACEHOLDER": "Hola {{contacto}}, vi que abriste el registro. ¿Pudiste terminarlo?",
       "CLICKED_HINT": "Sale en lugar del de arriba a quien ya dio clic. Vacío: el de arriba (o, si también está vacío, la IA le pregunta si pudo).",
-      "FIRST": "Primer correo"
+      "FIRST": "Primer correo",
+      "TEST_TO": "Enviar prueba a:",
+      "TEST_TO_INVALID": "Escribe un correo válido."
     },
     "WHEN": {
       "START": "Empieza",
@@ -308,7 +312,8 @@
       "HOURS_ON": "Solo en horario de atención (sin horario en la bandeja: de 9 a 19 h, lunes a viernes)",
       "HOURS_OFF": "A cualquier hora",
       "ONE_A_DAY": "Nunca más de un mensaje de campañas al día por contacto",
-      "PACE_NONE": "Solo el primer mensaje; si no contesta, no se le vuelve a escribir"
+      "PACE_NONE": "Solo el primer mensaje; si no contesta, no se le vuelve a escribir",
+      "HTTP_ERROR": "error {status} del servidor"
     },
     "PREVIEW": {
       "TITLE": "Así le llega",
@@ -501,7 +506,8 @@
           "daily_cap": "Tope del día · sale {until}",
           "hours": "Fuera de horario · sale {until}"
         }
-      }
+      },
+      "NOT_LAUNCHED_TEST": "Aún no se ha lanzado; la prueba real es aparte. Por eso no hay «Pausar»: lánzala desde «Editar › Revisar y lanzar»."
     },
     "LIST": {
       "HINT": "Para una audiencia que no te conoce. La lista se limpia antes de crear nada: sin correo o mal escrito, repetidos, de rol (info@, ventas@…), que se dieron de baja o rebotaron antes y dominios que no reciben correo. Si el correo ya es de un contacto tuyo, se usa ese. Los nuevos quedan en cuarentena: no salen en Contactos hasta que contestan o dan clic; los que nunca contestan se borran solos.",
@@ -611,7 +617,7 @@
       "RUNNING": "Prueba en curso desde las {at} · un recordatorio cada {n} min",
       "FINISHED": "Prueba de las {at} terminada",
       "REFRESH": "Actualizar",
-      "STOP": "Terminar prueba",
+      "STOP": "Terminar solo la prueba",
       "OPEN": "Abrir conversación",
       "NEXT": "siguiente a las {at}",
       "SKIPPED": "No entró: {reason}",
@@ -633,7 +639,8 @@
         "hours": "esperando horario",
         "daily_cap": "esperando: llegó al tope del día",
         "frequency": "esperando: otra campaña le escribió hoy"
-      }
+      },
+      "STOP_HINT": "Termina solo la prueba real (cancela sus mensajes que falten). La campaña sigue Guardada; no se cancela."
     },
     "FILES": {
       "TITLE": "Imágenes y archivos de esta campaña",
@@ -646,15 +653,18 @@
         "confirm": "Al confirmar el evento (también con la palabra clave)",
         "confirm_offer": "Al agendar la cita o decir que ya compró (también con la palabra clave)",
         "confirm_reactivate": "Al agendar la cita o decir que ya compró (también con la palabra clave)",
-        "confirm_renew": "Al decir que ya pagó o renovó (también con la palabra clave)"
+        "confirm_renew": "Al decir que ya pagó o renovó (también con la palabra clave)",
+        "first": "Desde el primer envío (va con el primer mensaje; en WhatsApp solo si no sale como plantilla)"
       },
       "ADD": "+ Subir imágenes o archivos",
       "UPLOADING": "Subiendo…",
       "REMOVE": "Quitar",
-      "LIMITS": "Hasta 10. WhatsApp acepta JPG o PNG hasta 5 MB, video hasta 16 MB y PDF hasta 100 MB. El primer mensaje y los recordatorios no llevan archivos: en WhatsApp salen como plantilla (si quieres imagen, ponla en el encabezado de la plantilla). Las de «cuando muestre interés» salen una sola vez, en cuanto muestra interés (pide la información, le interesa, pide cotización o la liga); en correo van adjuntas al primer correo.",
+      "LIMITS": "Hasta 10. WhatsApp acepta JPG o PNG hasta 5 MB, video hasta 16 MB y PDF hasta 100 MB. El primer mensaje y los recordatorios solo llevan los de «Desde el primer envío» (en correo, adjuntos al primer correo); en WhatsApp salen como plantilla (si quieres imagen, ponla en el encabezado de la plantilla). Las de «cuando muestre interés» salen una sola vez, en cuanto muestra interés (pide la información, le interesa, pide cotización o la liga); en correo van adjuntas al primer correo.",
       "IMAGE_TYPE": "«{name}»: la imagen debe ser JPG o PNG.",
       "UPLOAD_ERROR": "No se pudo subir el archivo.",
-      "UPDATE_ERROR": "No se pudo guardar el cambio."
+      "UPDATE_ERROR": "No se pudo guardar el cambio.",
+      "REMOVE_CONFIRM": "¿Quitar «{name}» de esta campaña? Ya no se mandará.",
+      "REMOVE_ERROR": "No se pudo quitar el archivo; intenta de nuevo."
     },
     "ATTEND": {
       "HINT": "Así contesta a los que responden. Viene con lo de tu última campaña (la primera vez, con la voz de tu empresa y todas tus fuentes); cambia solo lo que esta campaña necesite distinto.",
@@ -1178,7 +1188,9 @@
         "email": "Arma el correo con asunto, asunto B y sus bloques (texto y botón con la liga de la campaña). La firma se agrega sola.",
         "touch": "Un recordatorio corto con otro ángulo."
       },
-      "SUBJECT_B": "· B: {subject}"
+      "SUBJECT_B": "· B: {subject}",
+      "NO_CAMPAIGN": "Primero guarda la campaña para que Dali pueda leerla.",
+      "ERROR_STATUS": "Dali no pudo redactarlo (error {status} del servidor); intenta de nuevo."
     },
     "MESSAGE_CHOICE": {
       "LEGEND": "Si escribió en las últimas 24 horas",

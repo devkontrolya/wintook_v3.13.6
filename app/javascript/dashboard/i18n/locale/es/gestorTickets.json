@@ -3159,6 +3159,23 @@
       "PRIMARY": "principal",
       "UNLINK": "Quitar del caso",
       "UNLINK_CONFIRM": "¿Quitar la conversación #{id} del caso? La conversación no se borra.",
+      "MOVE": "Mover a otro caso…",
+      "MAKE_PRIMARY": "Hacer principal",
+      "MAKE_PRIMARY_CONFIRM": "¿Hacer principal la conversación #{id}? Es a la que se responde y la que reabre el caso; la principal de ahora queda como adicional.",
+      "PRIMARY_DONE": "La conversación #{id} ahora es la principal",
+      "MOVED": "Conversación #{id} movida al caso {folio}",
+      "MOVE_MODAL": {
+        "TITLE": "Mover la conversación #{id}",
+        "SUBTITLE": "Pasa a otro caso del mismo contacto. Si el otro caso no tiene principal, queda como principal; si no, como adicional.",
+        "PRIMARY_NOTE": "Es la principal de este caso: sube la adicional más antigua o el caso se queda sin principal.",
+        "SEARCH": "Buscar por folio o título",
+        "LOADING": "Buscando casos…",
+        "EMPTY": "El contacto no tiene otros casos abiertos",
+        "HAS_PRIMARY": "queda como adicional",
+        "NO_PRIMARY": "queda como principal",
+        "MOVE": "Mover aquí",
+        "CANCEL": "Cancelar"
+      },
       "ADD_CONVERSATION": "Agregar",
       "UNLINKED": "El contacto tiene {n} conversación(es) sin ligar",
       "FILTERS": {
@@ -3194,6 +3211,9 @@
       "EVENT": "Conversación #{id} · {inbox}",
       "EVENT_CREATED": "Conversación nueva #{id} · {inbox}",
       "EVENT_EXTRA": "Conversación adicional #{id} · {inbox}",
+      "EVENT_MOVED_TO": "Conversación #{id} · {inbox} · se movió al caso {folio}",
+      "EVENT_MOVED_FROM": "Conversación #{id} · {inbox} · viene del caso {folio}",
+      "EVENT_PRIMARY": "Conversación principal ahora: #{id} · {inbox}",
       "LINK_MODAL": {
         "TITLE_EXTRA": "Agregar conversación · {folio}",
         "SUBTITLE_EXTRA": "Se suma a las del caso (por ejemplo, el correo). La principal no cambia.",
