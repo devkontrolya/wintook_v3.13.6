@@ -26,9 +26,25 @@ RSpec.describe 'Capacidad apagada' do
     expect(response).to have_http_status(:ok)
   end
 
-  it 'Agendar rutas (trabajo en campo) se apaga' do
+  it 'Agendar visitas (trabajo en campo) se apaga, pero «Mis visitas» sigue con las visitas del vendedor' do
     turn_off('field')
     get "#{base}/field_dispatch", headers: headers, as: :json
+    expect(response).to have_http_status(:forbidden)
+
+    contact = create(:contact, account: account)
+    work_order = CaseType.create!(account: account, name: 'Servicio', color: '#0d9488', case_class: :work_order)
+    order = CaseTicket.create!(account: account, title: 'Servicio', contact: contact, case_type: work_order, assignee: admin)
+    at = Time.zone.now.change(hour: 10)
+    CaseMeeting.create!(account: account, contact: contact, title: 'Visita a cliente', starts_at: at, ends_at: at + 1.hour,
+                        organizer: admin, is_visit: true)
+    CaseMeeting.create!(account: account, case_ticket: order, title: 'Visita OT', starts_at: at, ends_at: at + 1.hour, organizer: admin)
+    get "#{base}/field_visits", params: { day: Time.zone.today.to_s }, headers: headers, as: :json
+    expect(response).to have_http_status(:ok)
+    expect(response.parsed_body['visits'].pluck('kind')).not_to include('order')
+    expect(response.parsed_body['visits'].size).to eq(1)
+    expect(response.parsed_body['orders']).to be(false)
+
+    get "#{base}/field_visits/history", headers: headers, as: :json
     expect(response).to have_http_status(:forbidden)
   end
 

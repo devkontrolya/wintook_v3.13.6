@@ -34,11 +34,19 @@ modules:
         kind: setup
         level: required
         title: Pon el nombre y el logo de tu empresa
-        text: En Ajustes › Configuración de cuenta revisa el nombre de la empresa y sube su logo; sale en el menú.
+        text: En Ajustes › Tu empresa revisa el nombre de la empresa (pestaña Datos) y sube su logo (pestaña Marca); sale en el menú.
         page: account_settings
         check: company
         confirm: Así está bien
         hint: Todavía no hay logo de la empresa.
+      - key: sector
+        kind: setup
+        level: required
+        title: Elige a qué se dedica tu empresa
+        text: En Ajustes › Tu empresa › «A qué se dedica» elige tu giro. Una cuenta nueva trae solo lo incluido para todos; al elegirlo se prende lo que más te sirve (taller, obligaciones, venta en ruta…) y después puedes prender más en Capacidades.
+        page: business_sector
+        check: sector
+        hint: Todavía no eliges a qué se dedica tu empresa.
       - key: whatsapp
         kind: setup
         level: required

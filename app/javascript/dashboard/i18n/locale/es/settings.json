@@ -302,7 +302,7 @@
     "CAMPAIGNS_SMS": "SMS",
     "CAMPAIGNS_DASHBOARD": "Dashboard",
     "SITE_ANALYSIS": "Análisis de sitio",
-    "TASK_SCORING": "Puntaje de tareas",
+    "TASK_SCORING": "Reglas de uso",
     "QUOTE_FORMATS": "Formatos de cotización",
     "CATALOGS": "Catálogos",
     "CATALOG_PRODUCTS": "Productos y servicios",
@@ -400,13 +400,21 @@
     "OBLIGATIONS": "Obligaciones",
     "CLIENT_PAYMENTS": "Pagos de clientes",
     "PROFITABILITY": "Rentabilidad",
+    "TRAVEL_EXPENSES": "Control de viáticos",
+    "ROUTE_SALES": "Venta en ruta",
+    "ROUTE_TODAY": "Ruta de hoy",
+    "ROUTE_ORDERS": "Pedidos",
+    "DELIVERY_RUNS": "Repartos",
+    "ROUTE_FLEET": "Rutas y flotilla",
+    "SALES_ROUTES": "Rutas",
+    "ROUTE_SALES_REPORT": "Venta en ruta",
     "CONVERSATION_ANALYSIS": "Análisis de conversaciones",
     "ORGANIZATIONS": "Organizaciones",
     "EVENTS": "Eventos",
     "CLIENTS_DASHBOARD": "Dashboard de clientes",
     "CATALOG": "Catálogo",
-    "FIELD_ROUTE": "Mi ruta en campo",
-    "DISPATCH": "Agendar rutas",
+    "FIELD_ROUTE": "Mis visitas",
+    "DISPATCH": "Agendar visitas",
     "QUOTES": "Cotizaciones",
     "AGENT_BOTS": "Bots",
     "AUDIT_LOGS": "Registros de Auditoría",
@@ -509,7 +517,7 @@
     "SHOW_MENU": "Mostrar el menú",
     "HIDE_MENU": "Ocultar el menú",
     "DEMO_KITS": "Demostraciones",
-    "EQUIPMENT_TYPES": "Tipos de taller",
+    "EQUIPMENT_TYPES": "Taller tipos equipo",
     "WORKSHOP_RECEPTION": "Recibir equipo",
     "BUSINESS_PROFILE": "Tu empresa",
     "CASE_RATINGS": "Calificaciones"
@@ -647,16 +655,20 @@
   },
   "BUSINESS_PROFILE": {
     "HEADER": "Tu empresa",
-    "INTRO": "A qué se dedica tu empresa, qué partes de Kontrolya usas y cómo habla con tus clientes. Lo que apagues solo se oculta: no se borra nada.",
+    "INTRO": "Todo de tu empresa en un lugar: sus datos y su marca, a qué se dedica, qué partes de Kontrolya usas, cómo habla con tus clientes y su asistente. Lo que apagues solo se oculta: no se borra nada.",
     "LOADING": "Cargando…",
     "SAVED": "Guardado.",
     "SAVE_ERROR": "No se pudo guardar.",
     "LOAD_ERROR": "No se pudo cargar.",
     "CANCEL": "Cancelar",
     "TABS": {
+      "datos": "Datos",
+      "marca": "Marca",
       "sector": "A qué se dedica",
       "capacidades": "Capacidades",
-      "voz": "Cómo habla tu empresa"
+      "voz": "Cómo habla tu empresa",
+      "interno": "Uso interno",
+      "asistente": "Asistente"
     },
     "SECTOR": {
       "TITLE": "¿A qué se dedica tu empresa?",
@@ -674,9 +686,10 @@
       "NEW": "Se suma",
       "BASE": "Siempre prendida en este sector",
       "KEEPS": "Lo que ya tienes prendido se queda. Si algo no lo usas, apágalo en «Capacidades».",
-      "PENDING": "Por confirmar",
+      "PENDING": "Todavía no eliges a qué se dedica tu empresa. Por ahora tienes solo lo incluido para todos; al elegir tu giro se prende lo que más te sirve (y puedes prender más en Capacidades).",
       "CHOOSE": "Elegir este sector",
-      "NOT_SAVED": "No se cambió el sector: falta dar clic en «Elegir este sector»."
+      "NOT_SAVED": "No se cambió el sector: falta dar clic en «Elegir este sector».",
+      "PENDING_BUTTON": "Elegir a qué se dedica"
     },
     "OFF": {
       "TITLE": "Esta parte está apagada",
@@ -684,6 +697,11 @@
       "GENERIC": "Esta parte de Kontrolya está apagada para tu empresa. No se borró nada.",
       "TURN_ON": "Prenderla en Tu empresa",
       "ASK_ADMIN": "Pídele a un administrador que la prenda en Ajustes › Tu empresa › Capacidades."
+    },
+    "INTERNAL": {
+      "TITLE": "¿Cuáles organizaciones son tu empresa?",
+      "HINT": "Tu empresa, sus sucursales o áreas. Quedan fuera de ventas, cobranza, campañas y embudo, los agentes de IA no tratan a sus contactos como clientes y, con «Taller de uso interno», sus equipos se atienden sin avisos al cliente ni cotización. En Clientes se ven con la etiqueta «Uso interno».",
+      "EMPTY": "Aún no marcas ninguna. Búscala arriba (primero dala de alta en Clientes › Organizaciones)."
     },
     "CAPS": {
       "GENERAL": "Incluidas para todos",
@@ -696,7 +714,9 @@
       "HINT": "Tu sector: {sector}. Al prender una se prenden también las que necesita; apagar solo oculta, no borra nada.",
       "CUSTOM": "Personaliza tu cuenta",
       "CUSTOM_HINT": "Palomeadas las que tienes prendidas. Marca o desmarca las que quieras; las de tu sector vienen marcadas.",
-      "FROM_SECTOR": "De tu sector"
+      "FROM_SECTOR": "De tu sector",
+      "BETA": "Beta",
+      "BETA_HINT": "Es nueva: ya se puede usar y la seguimos afinando con lo que nos digas."
     }
   }
 }

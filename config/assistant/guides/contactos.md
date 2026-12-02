@@ -16,7 +16,7 @@ sources:
   - app/controllers/api/v1/accounts/actions/contact_merges_controller.rb
   - app/actions/contact_merge_action.rb
   - app/policies/contact_policy.rb
-reviewed: 2026-11-14
+reviewed: 2026-12-01
 ---
 ## Para qué sirve
 Un contacto es una persona con quien habla tu empresa. Su ficha junta sus datos, su organización, sus conversaciones, casos, cotizaciones, tareas, equipos, contratos, eventos y notas.
@@ -50,7 +50,7 @@ Un contacto es una persona con quien habla tu empresa. Su ficha junta sus datos,
 1. Arriba: correo, teléfono, «Responsable fijo», «Etiquetas» (con «Agregar») y los botones «Mensaje» (conversación nueva con el cliente), «Nueva nota privada» (conversación interna, el cliente no la ve) y «Editar». En «⋯» están «Fusionar contacto» y «Eliminar contacto».
 2. Si el cliente pidió no ser contactado sale el aviso «Pidió no ser contactado» (con «Quitar» para volver a contactarlo); si su correo rebotó sale «Su correo rebotó» (se quita al corregir el correo).
 3. A la izquierda: «Delegar seguimiento» (un agente IA le da seguimiento por ti), «Portal del cliente» (su enlace; si tiene organización es el de la organización), su «Organización» y sus «Datos»: Empresa, Ubicación, Alta, Último contacto, Descripción y los atributos personalizados.
-4. Pestañas: Resumen, Conversaciones, Casos, Cotizaciones, Tareas, Equipos, Contratos, Eventos y Notas. Casos, Cotizaciones, Tareas y Equipos solo salen si tu empresa usa casos.
+4. Pestañas por área, como el menú: «Resumen», «Conversaciones», «Ventas» (con sus partes Cotizaciones, Contratos y Eventos), «Servicio» (Casos, Equipos y Tareas) y «Notas». Cotizaciones, Casos, Equipos y Tareas solo salen si tu empresa usa casos (sin ellos no sale «Servicio»). Lo elegido queda en la dirección, así que una liga puede abrir directo una parte.
 5. El Resumen muestra «Conversaciones abiertas», «Casos abiertos», «Oportunidades en curso», la «Próxima tarea» y la «Actividad reciente».
 6. Para crear algo para el contacto usa su pestaña: «Nuevo caso» (en Casos, con «Ver también los cerrados»), «+ Cotización», «Nuevo equipo» y «Nuevo mantenimiento» (en Equipos) o «Nuevo contrato». En Tareas eliges «Pendientes» o «Todas».
 7. En Notas escribe en «Agregar una nota» y pulsa «Agregar» (o Shift + Enter). Cada nota tiene «Editar nota» y «Eliminar nota».

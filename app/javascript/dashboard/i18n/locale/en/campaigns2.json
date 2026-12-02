@@ -391,6 +391,7 @@
         "already_enrolled": "Skipped: already enrolled",
         "active_tracking": "Skipped: already talking to an agent",
         "not_contactable": "Skipped: no phone or email",
+        "internal_use": "Skipped: from your company (internal use)",
         "outside_window": "Skipped: outside the window",
         "daily_cap": "Skipped: daily cap",
         "opted_out": "Skipped: unsubscribed",

@@ -52,6 +52,7 @@ class Organization < ApplicationRecord
   belongs_to :payment_term, optional: true
   has_many :contacts, dependent: :nullify
   has_many :events, class_name: 'OrganizationEvent', dependent: :destroy
+  has_many :client_deadlines, dependent: :destroy # Vencimientos del cliente (e.firma, CSD…)
 
   enum stage: { prospect: 0, customer: 1 }
   enum kind: { company: 0, general_public: 1 }
@@ -64,6 +65,17 @@ class Organization < ApplicationRecord
   validate -> { errors.add(:payment_term_id, 'no es de la cuenta') if payment_term && payment_term.account_id != account_id }
 
   scope :ordered, -> { order(:name) }
+  # «Uso interno»: la propia empresa (sucursales, áreas). Se marca en Ajustes › Tu empresa › Uso interno.
+  scope :internal_use, -> { where(internal_use: true) }
+  scope :external, -> { where(internal_use: false) }
+
+  # Ajustes › Tu empresa › Uso interno: deja marcadas exactamente esas (de la cuenta) y desmarca las demás.
+  def self.set_internal_use!(account, ids)
+    ids = account.organizations.where(id: Array(ids).map(&:to_i)).pluck(:id)
+    account.organizations.where(internal_use: true).where.not(id: ids).update_all(internal_use: false) # rubocop:disable Rails/SkipsModelValidations
+    account.organizations.where(id: ids).update_all(internal_use: true) # rubocop:disable Rails/SkipsModelValidations
+    account.reload
+  end
 
   def self.search(term)
     return all if term.blank?

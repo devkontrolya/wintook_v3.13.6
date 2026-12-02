@@ -35,7 +35,8 @@ class AccessRole < ApplicationRecord
     'campaigns' => %w[none view all], 'ai_agents' => %w[none view all], 'reports' => %w[none view all],
     'settings' => %w[none]
   ).freeze
-  ACTIONS = %w[reassign take_unassigned delete export see_amounts].freeze
+  # capture_expenses: registra viáticos a nombre de otros (capturista) · approve_expenses: aprueba, reembolsa y da anticipos
+  ACTIONS = %w[reassign take_unassigned delete export see_amounts capture_expenses approve_expenses].freeze
   KEYS = %w[supervisor seller technician viewer].freeze
   DEFAULT_KEY = 'supervisor'.freeze
 
@@ -43,7 +44,8 @@ class AccessRole < ApplicationRecord
     'supervisor' => {
       areas: { conversations: 'all', agenda: 'all', sales: 'all', service: 'all', clients: 'all',
                campaigns: 'view', ai_agents: 'view', reports: 'all', settings: 'none' },
-      actions: { reassign: true, take_unassigned: true, delete: false, export: true, see_amounts: true }
+      actions: { reassign: true, take_unassigned: true, delete: false, export: true, see_amounts: true,
+                 capture_expenses: true, approve_expenses: true }
     },
     'seller' => {
       areas: { conversations: 'own', agenda: 'own', sales: 'own', service: 'none', clients: 'own',

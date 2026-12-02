@@ -483,6 +483,7 @@ Rails.application.routes.draw do
               get :promises
               get :claims
               post 'claims/:id/review', action: :review_claim
+              post 'receivables/:id/pay', action: :pay
             end
           end
           # Campaña con Vendedor IA (Motor 2.0): pantalla nueva; pausar/reanudar son los de tracking_campaigns
@@ -797,6 +798,45 @@ Rails.application.routes.draw do
           end
           # Ajustes › Tu empresa: sector y capacidades (Plan-Organizador-Sectores)
           resource :business_profile, only: [:show, :update]
+          # Venta en ruta y reparto (capacidad :route_sales)
+          resource :fleet, only: [], controller: 'fleet' do
+            get '/', action: :index
+            post :trucks, action: :create_truck
+            patch 'trucks/:id', action: :update_truck
+            post 'assets/:id/delivery', action: :set_delivery
+            post :drivers, action: :create_driver
+            post 'drivers/:id/reset_link', action: :reset_link
+          end
+          resources :sales_routes, only: [:index, :create, :update, :destroy]
+          resource :route_day, only: [:show], controller: 'route_day' do
+            post :visits, action: :add_visit
+            post 'visits/:id/no_sale', action: :no_sale
+            post :orders, action: :order
+            get :catalog
+          end
+          resources :route_orders, only: [:index] do
+            post :cancel, on: :member
+          end
+          resources :delivery_runs, only: [:index, :create, :show] do
+            member do
+              patch 'stops/:stop_id', action: :update_stop
+              post :send_link
+              post :settle
+            end
+          end
+          resource :route_sales_report, only: [:show]
+          # Ventas › Control de viáticos (capacidad :travel_expenses)
+          resources :travel_expenses, only: [:index, :create, :update, :destroy] do
+            collection do
+              post :review
+              post :reimburse
+              get :people
+              get :balances
+              get :report
+              post :advances
+              post 'advances/:id/settle', action: :settle, as: :settle_advance
+            end
+          end
           # Plan-Organizador-Sectores F2 — calendario de obligaciones y documentos que manda el cliente
           resources :obligations, only: [:update] do
             collection do
@@ -825,6 +865,8 @@ Rails.application.routes.draw do
               post :return, action: :return_payment
             end
           end
+          # Vencimientos del cliente (e.firma, CSD…): va con Obligaciones
+          resources :client_deadlines, only: [:index, :create, :update, :destroy]
           resources :profitability, only: [:index] do
             patch :settings, on: :collection
           end
@@ -870,6 +912,9 @@ Rails.application.routes.draw do
           resources :case_sla_policies, only: [:index, :create, :update, :destroy] # @tickets_cases 2I
           resources :case_portals, only: [:index, :create, :update, :destroy] # @tickets_cases — User Portal
           resource  :case_setting, only: [:show, :update] # @tickets_cases — modo simple/ITIL
+          # Reglas de uso (N-REGLAS) — Mi resumen › Reglas de uso: cumplimiento y lo que hay que corregir.
+          get 'usage_rules_audit', to: 'usage_rules_audits#show'
+          get 'usage_rules_audit/items', to: 'usage_rules_audits#items'
           resources :case_outcome_reasons, only: [:index, :create, :update, :destroy] # Plan-Clase-Comercial F3
           resource  :case_folio_config, only: [:show, :update], controller: 'case_folio_configs'
           resource  :case_ai_config, only: [:show, :update], controller: 'case_ai_configs' # @tickets_cases 3A
@@ -1505,6 +1550,14 @@ Rails.application.routes.draw do
   post 'cliente/:token/pagos/:payment_id', to: 'public/client_portals#payment', as: :public_client_portal_payment # Plan-Organizador-Sectores F2
   post 'servicio/:token/visita',     to: 'public/service_portals#visit', as: :public_service_portal_visit
   post 'servicio/:token/calificar',  to: 'public/service_portals#rate',  as: :public_service_portal_rate
+  # Venta en ruta: la liga del chofer (sin usuario) para marcar entregas y cobros
+  # La liga fija del chofer: funciona sin señal (guarda su reparto en el celular y manda lo marcado después)
+  get  'chofer/sw.js',             to: 'public/drivers#service_worker', as: :public_driver_sw
+  get  'chofer/:token',            to: 'public/drivers#show',  as: :public_driver
+  get  'chofer/:token/datos',      to: 'public/drivers#data',  as: :public_driver_data
+  post 'chofer/:token/enviar',     to: 'public/drivers#sync',  as: :public_driver_sync
+  get  'reparto/:token', to: 'public/delivery_runs#show', as: :public_delivery_run
+  post 'reparto/:token/entregas/:stop_id', to: 'public/delivery_runs#update', as: :public_delivery_run_stop
   get  'tecnico/:token',             to: 'public/external_visits#show',   as: :public_external_visit
   post 'tecnico/:token/llegue',      to: 'public/external_visits#arrive', as: :public_external_visit_arrive
   post 'tecnico/:token/nota',        to: 'public/external_visits#log',    as: :public_external_visit_log

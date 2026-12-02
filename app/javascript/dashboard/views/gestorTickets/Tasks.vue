@@ -30,6 +30,7 @@ import TaskHistoryModal from 'dashboard/views/gestorTickets/tasks/TaskHistoryMod
 import caseAiWriter from 'dashboard/mixins/caseAiWriter';
 import { LocalStorage } from 'shared/helpers/localStorage';
 import MyDay from './tasks/MyDay.vue';
+import RecurringTasks from './recurring/RecurringTasks.vue';
 import { formatDay } from 'dashboard/helper/caseCommercial';
 import {
   allowedAssigneeTabs,
@@ -53,6 +54,15 @@ const QUICK_FILTERS = [
   { key: 'mine', label: 'MINE' },
   { key: 'unassigned', label: 'UNASSIGNED' },
   { key: 'all', label: 'ALL' },
+];
+
+// Pestañas de la pantalla: las de arriba más «Que se repiten» (la lista de tareas
+// fijas, sin filtros de tareas) después de «Mías».
+const RECURRING_TAB = 'recurring';
+const TABS = [
+  ...QUICK_FILTERS.slice(0, 2),
+  { key: RECURRING_TAB, label: 'RECURRING' },
+  ...QUICK_FILTERS.slice(2),
 ];
 
 const PRIORITY_DOT = {
@@ -117,6 +127,7 @@ export default {
     WootDropdownItem,
     WootDropdownDivider,
     MyDay,
+    RecurringTasks,
     QuickTaskModal,
     CancelItemModal,
     ScheduleTaskModal,
@@ -228,9 +239,9 @@ export default {
       const allowed = allowedAssigneeTabs(
         access,
         'agenda',
-        QUICK_FILTERS.map(f => f.key)
+        TABS.map(f => f.key)
       );
-      return QUICK_FILTERS.filter(f => allowed.includes(f.key));
+      return TABS.filter(f => allowed.includes(f.key));
     },
     activeQuickTabIndex() {
       const i = this.quickFilters.findIndex(f => f.key === this.quickFilter);
@@ -257,6 +268,9 @@ export default {
     // Plan-Bandeja-Prioridad F1 — «Mi día»: mis pendientes en orden sugerido.
     isMyDay() {
       return this.quickFilter === 'my_day';
+    },
+    isRecurring() {
+      return this.quickFilter === RECURRING_TAB;
     },
     // Administrador / Supervisor (Agenda en «todo»): puede ver el día de otro.
     canSeeOthersDay() {
@@ -616,7 +630,8 @@ export default {
           field: 'id',
           key: 'actions',
           title: '',
-          width: 48,
+          // 56: el botón ⋮ (32) + el relleno de la celda; con 48 se cortaba.
+          width: 56,
           fixed: 'right',
           align: 'center',
           renderBodyCell: ({ row }) =>
@@ -777,6 +792,8 @@ export default {
       return p;
     },
     async fetch() {
+      // «Que se repiten» trae su propia lista.
+      if (this.isRecurring) return;
       await this.$store.dispatch(
         'caseTickets/fetchMyTasks',
         this.buildParams()
@@ -1419,22 +1436,51 @@ export default {
         @action="onHistoryAction"
       />
 
-      <woot-tabs
-        v-if="!embedded"
-        :index="activeQuickTabIndex"
-        @change="onQuickTabChange"
+      <!-- Pestañas a la izquierda y el buscador a la derecha, en un renglón. -->
+      <div
+        class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2"
+        :class="{ 'justify-end': embedded }"
       >
-        <woot-tabs-item
-          v-for="(f, i) in quickFilters"
-          :key="f.key"
-          :index="i"
-          :name="quickTabLabel(f.key)"
-          :show-badge="false"
-        />
-      </woot-tabs>
+        <woot-tabs
+          v-if="!embedded"
+          class="min-w-0"
+          :index="activeQuickTabIndex"
+          @change="onQuickTabChange"
+        >
+          <woot-tabs-item
+            v-for="(f, i) in quickFilters"
+            :key="f.key"
+            :index="i"
+            :name="quickTabLabel(f.key)"
+            :show-badge="false"
+          />
+        </woot-tabs>
+        <div v-if="!isRecurring" class="relative w-full mb-1 sm:w-72">
+          <fluent-icon
+            icon="search"
+            size="16"
+            class="absolute -translate-y-1/2 left-3 top-1/2 text-slate-400 dark:text-slate-500"
+          />
+          <input
+            v-model="filters.q"
+            type="text"
+            class="w-full pl-9 pr-9 !mb-0 text-sm"
+            :placeholder="$t('CASE_TICKETS.TASKS.INBOX.SEARCH_PLACEHOLDER')"
+            @input="onSearchInput"
+          />
+          <button
+            v-if="filters.q"
+            type="button"
+            class="absolute -translate-y-1/2 right-3 top-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+            @click="clearSearch"
+          >
+            <fluent-icon icon="dismiss" size="14" />
+          </button>
+        </div>
+      </div>
 
-      <!-- Dos columnas 70/30: izquierda "Actualizar" + desplegables, derecha búsqueda. -->
-      <div class="grid items-start grid-cols-1 gap-2 lg:grid-cols-[7fr_3fr]">
+      <!-- Filtros a todo lo ancho (el buscador subió al renglón de las pestañas). -->
+      <div v-if="!isRecurring">
         <div class="flex flex-wrap items-center gap-2">
           <!-- «Día de»: Administrador/Supervisor ven el «Mi día» de otra persona. -->
           <label
@@ -1444,7 +1490,7 @@ export default {
             {{ $t('CASE_TICKETS.TASKS.MY_DAY.DAY_OF') }}
             <select
               v-model="myDayUserId"
-              class="!mb-0 text-sm w-44"
+              class="!mb-0 text-sm w-40"
               data-test="my-day-user"
               @change="onFilterChange"
             >
@@ -1463,7 +1509,7 @@ export default {
           <select
             v-if="!isMyDay"
             v-model="filters.status"
-            class="!mb-0 text-sm w-36"
+            class="!mb-0 text-sm w-40"
             @change="onFilterChange"
           >
             <option value="pending">
@@ -1479,7 +1525,7 @@ export default {
           <select
             v-if="!isMyDay"
             v-model="filters.item_type"
-            class="!mb-0 text-sm w-36"
+            class="!mb-0 text-sm w-40"
             @change="onFilterChange"
           >
             <option value="">
@@ -1524,7 +1570,7 @@ export default {
           <select
             v-if="!isMyDay"
             v-model="filters.due"
-            class="!mb-0 text-sm w-36"
+            class="!mb-0 text-sm w-40"
             @change="onFilterChange"
           >
             <option value="">
@@ -1580,35 +1626,14 @@ export default {
             @click="refresh"
           />
         </div>
-
-        <div class="relative">
-          <fluent-icon
-            icon="search"
-            size="16"
-            class="absolute -translate-y-1/2 left-3 top-1/2 text-slate-400 dark:text-slate-500"
-          />
-          <input
-            v-model="filters.q"
-            type="text"
-            class="w-full pl-9 pr-9 !mb-0 text-sm"
-            :placeholder="$t('CASE_TICKETS.TASKS.INBOX.SEARCH_PLACEHOLDER')"
-            @input="onSearchInput"
-          />
-          <button
-            v-if="filters.q"
-            type="button"
-            class="absolute -translate-y-1/2 right-3 top-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-            @click="clearSearch"
-          >
-            <fluent-icon icon="dismiss" size="14" />
-          </button>
-        </div>
       </div>
     </div>
 
+    <!-- «Que se repiten»: la lista de tareas fijas, con su botón y Mías/Todas. -->
+    <RecurringTasks v-if="isRecurring" embedded />
     <!-- Loading inicial -->
     <div
-      v-if="isFetching && !tasks.length"
+      v-else-if="isFetching && !tasks.length"
       class="flex items-center justify-center flex-1 text-slate-400"
     >
       {{ $t('CASE_TICKETS.LIST.LOADING') }}

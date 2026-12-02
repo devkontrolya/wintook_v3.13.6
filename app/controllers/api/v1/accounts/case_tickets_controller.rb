@@ -115,6 +115,7 @@ class Api::V1::Accounts::CaseTicketsController < Api::V1::Accounts::BaseControll
     tickets = apply_closed_range(tickets)
     tickets = Cases::NextSteps.without_next_step(tickets) if params[:next_step] == 'none' # «Sin siguiente paso»
     tickets = apply_agent_filter(tickets) # «Con agente» / «Sin agente»
+    tickets = apply_internal_use_filter(tickets) # «Sin uso interno» / «Solo uso interno»
     tickets = apply_sort(tickets)
 
     per_page = [[params.fetch(:per_page, PER_PAGE_DEFAULT).to_i, 1].max, PER_PAGE_MAX].min
@@ -1488,6 +1489,19 @@ class Api::V1::Accounts::CaseTicketsController < Api::V1::Accounts::BaseControll
     apply_committed_filter(tickets)
   end
 
+  # internal_use=exclude → sin las organizaciones de «uso interno» (como las cuenta el
+  # Resumen del negocio); internal_use=only → solo esas.
+  def apply_internal_use_filter(tickets)
+    return tickets unless %w[exclude only].include?(params[:internal_use].to_s)
+
+    ids = Current.account.internal_org_ids
+    return tickets.where(case_tickets: { organization_id: ids }) if params[:internal_use] == 'only'
+    return tickets if ids.empty?
+
+    # Los casos sin organización se quedan (NOT IN solo deja fuera NULL).
+    tickets.where('case_tickets.organization_id IS NULL OR case_tickets.organization_id NOT IN (?)', ids)
+  end
+
   # committed=true → solo comprometidas por el cliente; false → sin compromiso.
   def apply_committed_filter(tickets)
     return tickets if params[:committed].blank?
@@ -1508,7 +1522,7 @@ class Api::V1::Accounts::CaseTicketsController < Api::V1::Accounts::BaseControll
   # Casos abiertos de la cuenta que encienden el aviso de su clase (mismo criterio
   # que el filtro que aplica el aviso en Lista y Tablero).
   def class_alert_scope(klass)
-    tickets = account_case_tickets.where(status: CaseTicket::PENDING_STATUSES)
+    tickets = apply_internal_use_filter(account_case_tickets.where(status: CaseTicket::PENDING_STATUSES))
     case klass.to_s
     when 'work_order'
       late = CaseMeeting.active.where(starts_at: ...Time.current).select(:case_ticket_id)

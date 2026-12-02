@@ -19,7 +19,7 @@ sources:
   - app/builders/v2/reports/cases/business_summary_builder.rb
   - app/policies/report_policy.rb
   - app/models/case_setting.rb
-reviewed: 2026-11-30
+reviewed: 2026-12-02
 ---
 ## Para qué sirve
 Informes junta en un solo menú la foto del negocio, los dashboards de cada área y el detalle de cómo se atienden las conversaciones.
@@ -56,7 +56,7 @@ Al pulsar Informes en el menú principal se abre En vivo. Los dashboards de vent
 ### Usar el Resumen del negocio
 1. Entra a Informes › Resumen del negocio (o Inicio › Mi negocio).
 2. Arriba a la derecha elige el «Período»: «Este mes» (el que sale primero), «Mes pasado», «Este trimestre», «Trimestre pasado», «Este año», «Año pasado» o «Personalizado» («Desde» y «Hasta»). Debajo del título dice el rango y «comparado con» el período anterior; cada cifra trae su flecha contra ese período.
-3. «Lo que necesita tu atención»: promesas de pago vencidas, conversaciones sin atender, casos de soporte con SLA vencido, visitas vencidas sin realizar, proyectos atrasados y oportunidades con el cierre estimado vencido. «Ver» te lleva a la lista. Si no hay nada dice «Nada urgente: todo al día.».
+3. «Lo que necesita tu atención»: promesas de pago vencidas, conversaciones sin atender, casos de soporte con SLA vencido, visitas vencidas sin realizar, proyectos atrasados y oportunidades con el cierre estimado vencido. «Ver» te lleva a la lista con el mismo número: los casos abren con el filtro «Sin uso interno» (lo de tu propia empresa no cuenta aquí; quítalo para verlo), el cierre vencido además con «Sin compromiso» (las comprometidas van en promesas) y las conversaciones en la pestaña «Todas». Si no hay nada dice «Nada urgente: todo al día.».
 4. «Explícame la semana»: Dali te cuenta cómo va el negocio en tres partes, «Va bien», «Preocupa» y «Hoy haría», solo con las cifras de la pantalla. «Volver a explicar» lo rehace.
 5. Bloques por área, solo de las clases de caso que usa tu empresa: «Ventas · ¿cuánto vendimos y cuánto entra?» (Vendido, Tasa de cierre, Entra esta semana, Entra este mes, En juego), «Soporte · ¿estamos atendiendo bien?» (Casos abiertos, SLA vencido, Primera respuesta, Satisfacción), «Órdenes de trabajo · ¿cumplimos en campo?» (Órdenes abiertas, Visitas vencidas, Terminadas a tiempo, Esperando conformidad) y «Proyectos · ¿van a tiempo?» (Proyectos abiertos, Atrasados, En riesgo, Sobre presupuesto). «Ver los números →» abre el dashboard de esa área.
 6. «Conversaciones · ¿cómo estamos atendiendo por chat?» (si la cuenta tiene bandejas): Conversaciones nuevas, Sin atender ahora, Primera respuesta, Tiempo de resolución, Satisfacción, «Por canal» y «¿De qué hablan? (etiquetas más usadas)».

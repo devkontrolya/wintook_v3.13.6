@@ -10,14 +10,14 @@ sources:
   - app/javascript/dashboard/views/gestorTickets/tasks/QuickTaskModal.vue
   - app/services/task_recurrences/*.rb
   - app/controllers/api/v1/accounts/task_recurrences_controller.rb
-reviewed: 2026-11-23
+reviewed: 2026-12-02
 ---
 ## Para qué sirve
 Para un seguimiento fijo que hace una persona (no un agente IA): una tarea que das de alta una vez y que Kontrolya vuelve a crear sola cada cierto tiempo. Cada vez sale en el Mi día del responsable como cualquier tarea y se concluye con su reporte de cierre, así queda evidencia de cada seguimiento.
 
 ## Dónde está
 - Para crearla: «Tarea» (barra de arriba), «Nueva tarea» en Agenda o «Nueva tarea» dentro de un caso, marcando «Se repite».
-- Para verlas todas: Agenda › Tareas que se repiten.
+- Para verlas todas: Agenda › Tareas, pestaña «Que se repiten» (entre «Mías» y «No asignadas»).
 
 ## Cómo se hace
 ### Crear una tarea que se repite
@@ -38,7 +38,7 @@ En el caso, pestaña de tareas › «Nueva tarea»: llena la tarea como siempre 
 - Si la anterior sigue pendiente, no se le amontona otra: en fecha fija cuenta como «no hecha» y le llega el aviso «No se hizo …» al responsable y a quien la programó; la siguiente sale cuando la concluya y llegue su fecha.
 
 ### Ver, pausar, editar o terminar
-En Agenda › Tareas que se repiten ves cada una con su responsable, cada cuánto, la próxima fecha y el cumplimiento: cuántas se hicieron a tiempo, tarde y cuántas no se hicieron.
+En Agenda › Tareas, pestaña «Que se repiten», ves cada una con su responsable, cada cuánto, la próxima fecha y el cumplimiento: cuántas se hicieron a tiempo, tarde y cuántas no se hicieron.
 - «Editar»: cambia título, responsable, hora, cuándo empieza, cada cuánto o cuándo termina; la próxima fecha se recalcula.
 - «Pausar»: deja de crearse hasta que pulses «Reanudar».
 - «Terminar»: ya no se vuelve a crear; las tareas que ya creó se quedan.

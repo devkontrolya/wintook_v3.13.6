@@ -13,7 +13,7 @@ sources:
   - app/controllers/api/v1/accounts/organizations_controller.rb
   - app/models/organization.rb
   - app/services/organizations/*.rb
-reviewed: 2026-11-14
+reviewed: 2026-12-01
 ---
 ## Para qué sirve
 Una organización es la empresa (o el público en general) detrás de tus contactos. Tiene etapa, Prospecto o Cliente, y tipo: «Empresa» (se le factura, con RFC) o «Público en general» (sin factura). Cada contacto pertenece a una sola organización; sin ella es solo un contacto.
@@ -21,7 +21,7 @@ Una organización es la empresa (o el público en general) detrás de tus contac
 ## Dónde está
 - Clientes › Organizaciones: pestañas Prospectos (abre aquí), Clientes y Todas, con cuántas hay en cada una; el buscador «Buscar por nombre, RFC o dominio» y el filtro «Empresas y público en general» / Empresa / Público en general.
 - Columnas de la lista: «Nombre» (con el tipo y el giro), «Etapa», «RFC», «Contactos» (cuántos tiene) y «Responsable». Salen 50 por página; pulsa una para abrirla.
-- La página de cada organización: «Datos» (RFC, Giro, Sitio web, Dominio de correo, Teléfono, Dirección, Responsable, «Prospecto desde», «Cliente desde» y Notas; solo salen los que tienen algo), su «Portal del cliente», sus «Contactos», sus Oportunidades, Casos, Cotizaciones, Contratos y Equipos (de todos sus contactos), sus «Tareas» y la «Bitácora» (cambios de etapa y contactos que llegaron o se fueron).
+- La página de cada organización: a la izquierda «Datos» (RFC, Giro, Sitio web, Dominio de correo, Teléfono, Dirección, Responsable, «Prospecto desde», «Cliente desde» y Notas; solo salen los que tienen algo) y su «Portal del cliente»; a la derecha 5 pestañas por área, cada una con sus partes: «Contactos (N)» (abre aquí); «Ventas» (Oportunidades, Cotizaciones, Contratos); «Servicio» (Casos, Equipos, Tareas); «Obligaciones» (Obligaciones y documentos, Pagos del cliente, Vencimientos; solo con su capacidad) y «Bitácora» (cambios de etapa y contactos que llegaron o se fueron). Lo elegido queda en la dirección, así que una liga puede abrir directo una parte.
 - En la ficha del contacto, el bloque «Organización».
 
 ## Cómo se hace
@@ -67,8 +67,12 @@ Una organización es la empresa (o el público en general) detrás de tus contac
 2. Columnas: id, nombre, tipo (empresa o publico_en_general), etapa (prospecto o cliente), rfc, giro, sitio_web, dominio_correo, telefono, direccion, responsable (su correo), notas y contactos (correos o teléfonos separados por «;»).
 3. Si ya existe (por id, RFC o nombre) se actualiza. Al terminar te dice cuántas nuevas y cuántas actualizadas, y la primera fila con error.
 
+### Uso interno
+- Las organizaciones que son tu empresa (sucursales, áreas) llevan la etiqueta «Uso interno» en la lista, en su ficha y en sus casos. Se marcan en Ajustes › Tu empresa › «Uso interno» (no aquí). Ver [[tu_empresa]].
+
 ### Obligaciones y documentos del cliente
-- Con las capacidades «Calendario de obligaciones» o «Documentos del cliente» prendidas, la ficha muestra «Obligaciones y documentos»: qué obligaciones se le atienden (con su responsable) y qué documentos nos manda cada mes o una vez. Detalle en la guía [[obligaciones]].
+- Con las capacidades «Obligaciones, pagos del cliente y vencimientos» o «Pedir documentos al cliente» prendidas, la ficha muestra «Obligaciones y documentos»: qué obligaciones se le atienden (con su responsable) y qué documentos nos manda cada mes o una vez. Detalle en la guía [[obligaciones]].
+- En «Obligaciones › Vencimientos»: su e.firma, su CSD y lo que se le vence (poder notarial, licencia…), con avisos antes de que venza. Detalle en la guía [[obligaciones]].
 - Con «Pagos del cliente» prendida, la ficha muestra «Pagos del cliente»: lo que tiene que pagar (con su fecha límite y su línea de captura o archivo), que el cliente paga en su portal subiendo su comprobante. Detalle en la guía [[pagos_clientes]].
 
 ## Dudas frecuentes

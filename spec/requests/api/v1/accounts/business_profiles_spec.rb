@@ -53,6 +53,17 @@ RSpec.describe 'Business profile API' do
     expect(caps['billable_hours']['on']).to be(false)
   end
 
+  it 'Uso interno: marca exactamente las organizaciones elegidas' do
+    own = account.organizations.create!(name: 'Mi empresa')
+    branch = account.organizations.create!(name: 'Sucursal Norte')
+    client = account.organizations.create!(name: 'Cliente SA')
+    patch url, params: { internal_org_ids: [own.id, branch.id] }, headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body['internal_orgs'].pluck('name')).to eq(['Mi empresa', 'Sucursal Norte'])
+    patch url, params: { internal_org_ids: [own.id] }, headers: admin.create_new_auth_token, as: :json
+    expect([own, branch, client].map { |o| o.reload.internal_use }).to eq([true, false, false])
+    expect(account.reload.internal_org_ids).to eq([own.id])
+  end
+
   it 'las generales no se apagan' do
     patch url, params: { capabilities: { collections: false } }, headers: admin.create_new_auth_token, as: :json
     expect(caps['collections']['on']).to be(true)

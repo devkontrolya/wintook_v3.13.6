@@ -89,7 +89,10 @@ const CATALOG_CASE_SETTINGS = [
 const SALES_ROUTES = [
   'collections', // Cobranza
   'billable_hours', // Horas por cobrar (F1.3)
-  'client_payments', // Pagos de clientes (F2; es cobranza: va en Ventas)
+  'travel_expenses', // Control de viáticos
+  'route_today', // Venta en ruta
+  'route_orders',
+  'delivery_runs',
   'gestorTickets_quotes',
   'gestorTickets_quote_new',
   'gestorTickets_quote',
@@ -106,6 +109,8 @@ const AI_TOOLS = [
 const AI_TOOL_ROUTES = [...AI_TOOLS, 'macros_new', 'macros_edit'];
 // En Ajustes «Agentes IA» (plantillas) solo redirigía a la lista de Agentes IA.
 const DUPLICATED_SETTINGS = ['tracking_templates_list'];
+// «Configuración de cuenta» vive dentro de Tu empresa (pestañas Datos, Marca y Asistente; 2026-12-01).
+const MERGED_SETTINGS = ['general_settings_index'];
 // Todo lo que sale de Ajustes (opciones y rutas).
 const MOVED_SETTINGS = [
   ...CATALOG_SETTINGS,
@@ -190,6 +195,8 @@ const CATALOG_ORDER = [
   'gestorTickets_types',
   'workshop_equipment_types',
   'obligation_types',
+  'route_fleet',
+  'sales_routes',
 ];
 const byCatalogOrder = (a, b) =>
   CATALOG_ORDER.indexOf(a.toStateName) - CATALOG_ORDER.indexOf(b.toStateName);
@@ -226,6 +233,14 @@ const catalogItems = accountId => {
       featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
       toState: url('tickets/equipment-types'),
       toStateName: 'workshop_equipment_types',
+    },
+    // Venta en ruta y reparto: una sola opción con pestañas Rutas · Camiones · Choferes.
+    {
+      icon: 'location',
+      label: 'ROUTE_FLEET',
+      capability: 'route_sales',
+      toState: url('route-sales/fleet'),
+      toStateName: 'route_fleet',
     },
     // Las recetas del Seguimiento IA (antes pestaña de «Cómo habla tu empresa»).
     {
@@ -523,6 +538,29 @@ const ventas = accountId => {
         toStateName: 'gestorTickets_quotes',
         activeRoutes: ['gestorTickets_quote_new', 'gestorTickets_quote'],
       },
+      // Venta en ruta y reparto (2026-12-01): una opción que se abre con la ruta del vendedor, los pedidos y los
+      // repartos con liquidación (en el orden del día: se levanta, se surte, se entrega).
+      {
+        icon: 'location',
+        label: 'ROUTE_SALES',
+        capability: 'route_sales',
+        hasSubMenu: true,
+        collapsible: true,
+        toState: 'route_sales_group',
+        toStateName: 'route_today',
+        children: [
+          ['route_today', 'ROUTE_TODAY', 'route-day', 'location'],
+          ['route_orders', 'ROUTE_ORDERS', 'route-orders', 'receipt'],
+          ['delivery_runs', 'DELIVERY_RUNS', 'delivery-runs', 'send'],
+        ].map(([name, label, path, icon]) => ({
+          id: `route-sales-${name}`,
+          label,
+          icon,
+          translate: true,
+          toState: frontendURL(`accounts/${accountId}/${path}`),
+          toStateName: name,
+        })),
+      },
       // Cobranza: la cartera (Excel o sistema administrativo) y su agente
       {
         icon: 'building-bank',
@@ -531,13 +569,13 @@ const ventas = accountId => {
         toState: frontendURL(`accounts/${accountId}/collections`),
         toStateName: 'collections',
       },
-      // Plan-Organizador-Sectores F2 — pagos que deben hacer los clientes y sus comprobantes (cobranza).
+      // Control de viáticos (2026-12-01): gastos de vendedores y choferes, anticipos, reembolsos y reportes.
       {
-        icon: 'receipt',
-        label: 'CLIENT_PAYMENTS',
-        capability: 'client_payments',
-        toState: frontendURL(`accounts/${accountId}/tickets/client-payments`),
-        toStateName: 'client_payments',
+        icon: 'briefcase',
+        label: 'TRAVEL_EXPENSES',
+        capability: 'travel_expenses',
+        toState: frontendURL(`accounts/${accountId}/travel-expenses`),
+        toStateName: 'travel_expenses',
       },
       // Plan-Organizador-Sectores F1.3 — lo cobrable del mes por cliente.
       {
@@ -657,6 +695,7 @@ const informes = (accountId, route) => {
       'case_ratings',
       'profitability',
       'conversation_analysis',
+      'route_sales_report',
     ],
     menuItems: [
       byName('business_summary_reports'),
@@ -677,6 +716,14 @@ const informes = (accountId, route) => {
         visibleGetter: 'caseTickets/getCanViewBusinessSummary',
         toState: frontendURL(`accounts/${accountId}/conversation-analysis`),
         toStateName: 'conversation_analysis',
+      },
+      // Venta en ruta: efectividad por vendedor y repartos por chofer.
+      {
+        icon: 'location',
+        label: 'ROUTE_SALES_REPORT',
+        capability: 'route_sales',
+        toState: frontendURL(`accounts/${accountId}/route-sales-report`),
+        toStateName: 'route_sales_report',
       },
       // Plan-Organizador-Sectores F1.5 — lo que calificaron los clientes al cerrar sus casos.
       {
@@ -749,6 +796,7 @@ const clientes = accountId => {
       'organization_detail',
       'contracts_list',
       'obligations_board',
+      'client_payments', // Pagos del cliente: pestaña de Obligaciones
     ],
     // Primero las organizaciones (prospectos y clientes), luego sus contactos.
     menuItems: [
@@ -773,7 +821,7 @@ const clientes = accountId => {
         toState: frontendURL(`accounts/${accountId}/contracts`),
         toStateName: 'contracts_list',
       },
-      // Plan-Organizador-Sectores F2 — obligaciones del mes por cliente y documentos que mandan.
+      // Plan-Organizador-Sectores F2 — obligaciones del mes por cliente, documentos que mandan y pagos del cliente.
       {
         icon: 'document-list-clock',
         label: 'OBLIGATIONS',
@@ -797,12 +845,14 @@ const catalogos = accountId => ({
     'contract_types',
     'obligation_types',
     'follow_up_presets',
+    'route_fleet',
+    'sales_routes',
   ],
   menuItems: catalogItems(accountId),
 });
 
-// Una sola opción de Tareas (Mi día | Mías | No asignadas | Todas van adentro) que
-// abre en Mi día; el calendario; reportes y llegadas; y la ruta de campo.
+// Una sola opción de Tareas (Mi día | Mías | Que se repiten | No asignadas | Todas van
+// adentro) que abre en Mi día; el calendario; reportes y llegadas; y la ruta de campo.
 const agenda = accountId => ({
   parentNav: 'agenda',
   routes: [
@@ -826,14 +876,6 @@ const agenda = accountId => ({
       toState: frontendURL(`accounts/${accountId}/google-calendar`),
       toStateName: 'google_calendar',
     },
-    // Tareas fijas que se vuelven a crear cada cierto tiempo.
-    {
-      icon: 'arrow-clockwise',
-      label: 'RECURRING_TASKS',
-      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
-      toState: frontendURL(`accounts/${accountId}/tickets/recurring-tasks`),
-      toStateName: 'gestorTickets_recurring_tasks',
-    },
     // Reportes de cierre y llegadas, en dos pestañas.
     {
       icon: 'clipboard',
@@ -842,11 +884,11 @@ const agenda = accountId => ({
       toState: frontendURL(`accounts/${accountId}/tickets/task-reports`),
       toStateName: 'gestorTickets_task_reports',
     },
-    // Plan-Trabajo-Campo R2 — portal del técnico (abre la pantalla para celular).
+    // Plan-Trabajo-Campo R2 — «Mis visitas» (pantalla para celular): de todos los que tienen Agenda. Sin «Trabajo en
+    // campo» solo las visitas a clientes de la agenda (vendedores); con ella, además las órdenes de los técnicos.
     {
       icon: 'location',
       label: 'FIELD_ROUTE',
-      capability: 'field',
       featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
       toState: frontendURL(`accounts/${accountId}/campo`),
       toStateName: 'field_route',
@@ -1000,11 +1042,14 @@ const ajustes = accountId => {
         label: 'BUSINESS_PROFILE',
         toState: frontendURL(`accounts/${accountId}/settings/business`),
         toStateName: 'business_profile',
+        activeRoutes: MERGED_SETTINGS,
         meta: { permissions: ['administrator'] },
       },
       ...afterInboxes(
         base.menuItems.filter(
-          item => !MOVED_SETTINGS.includes(item.toStateName)
+          item =>
+            !MOVED_SETTINGS.includes(item.toStateName) &&
+            !MERGED_SETTINGS.includes(item.toStateName)
         ),
         contactFunnelsItem(accountId)
       ),

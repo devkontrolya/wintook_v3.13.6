@@ -20,7 +20,7 @@ En el menú Campañas, en este orden:
 - Campañas › SMS (título «Campañas SMS»): mensajes por SMS.
 - Campañas › Dashboard (es el mismo que Informes › Dashboard de campañas): cifras de todos los seguimientos.
 - Campañas › Eventos: la lista de eventos; al pulsar uno se abre su página.
-- En la ficha del contacto, la pestaña «Eventos» muestra en cuáles está.
+- En la ficha del contacto, pestaña «Ventas» › «Eventos», se ve en cuáles está.
 
 ## Cómo se hace
 «Agregar campaña» crea una campaña con Vendedor IA (Motor 2.0): primero eliges el tipo.

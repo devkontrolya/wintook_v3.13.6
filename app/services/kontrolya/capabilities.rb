@@ -13,6 +13,8 @@ class Kontrolya::Capabilities
   CATALOG = YAML.safe_load(Rails.root.join('config/kontrolya/capabilities.yml').read).freeze
   SECTORS = YAML.safe_load(Rails.root.join('config/kontrolya/sectors.yml').read).freeze
   DEFAULT_SECTOR = 'general'
+  # Una cuenta nueva arranca aquí: solo lo incluido para todos, hasta que elija su sector (las de antes: General).
+  STARTER_SECTOR = 'starter'
   TURNED_ON = %w[base optional].freeze
   KEY = 'kontrolya'
 
@@ -20,8 +22,10 @@ class Kontrolya::Capabilities
 
   def self.general?(key) = CATALOG.dig(key.to_s, 'general') == true
 
-  # Las que se prenden y apagan (las del sector).
-  def self.switchable_keys = keys.reject { |key| general?(key) }
+  # Las que se prenden y apagan (las del sector). Las que son parte de otra van con ella.
+  def self.switchable_keys = keys.reject { |key| general?(key) || part_of(key) }
+
+  def self.part_of(key) = CATALOG.dig(key.to_s, 'part_of')
 
   def initialize(account)
     @account = account
@@ -36,6 +40,9 @@ class Kontrolya::Capabilities
 
   def sector = SECTORS[sector_key]
 
+  # Todavía no elige a qué se dedica (cuenta nueva).
+  def sector_pending? = sector_key == STARTER_SECTOR
+
   def overrides = saved['capabilities'].to_h
 
   # Prendida: existe, su bandera está activa, sus dependencias están prendidas y la empresa o el sector la prenden.
@@ -43,7 +50,8 @@ class Kontrolya::Capabilities
     key = key.to_s
     return @memo[key] if @memo.key?(key)
 
-    @memo[key] = available?(key, seen) && chosen?(key)
+    parent = self.class.part_of(key)
+    @memo[key] = available?(key, seen) && (parent ? on?(parent, seen + [key]) : chosen?(key))
   end
 
   def enabled = self.class.keys.select { |key| on?(key) }
@@ -79,8 +87,8 @@ class Kontrolya::Capabilities
 
   # Para Ajustes › Tu empresa y el súper administrador.
   def as_json(*)
-    { sector: sector_key, sectors: visible_sectors, sector_request: saved['sector_request'],
-      capabilities: CATALOG.map { |key, cap| capability_row(key, cap) } }
+    { sector: sector_key, sector_pending: sector_pending?, sectors: visible_sectors, sector_request: saved['sector_request'],
+      capabilities: CATALOG.reject { |_key, cap| cap['part_of'] }.map { |key, cap| capability_row(key, cap) } }
   end
 
   def summary
@@ -109,7 +117,7 @@ class Kontrolya::Capabilities
 
   def capability_row(key, cap)
     { key: key, code: Array(cap['code']).join(', '), name: cap['name'], about: cap['about'], depends: Array(cap['depends']),
-      role: role(key), on: on?(key), source: source(key), locked: !flag_on?(cap) }
+      role: role(key), on: on?(key), source: source(key), locked: !flag_on?(cap), beta: cap['beta'] == true }
   end
 
   def visible_sectors

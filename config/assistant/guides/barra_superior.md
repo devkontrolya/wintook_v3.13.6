@@ -17,7 +17,7 @@ reviewed: 2026-11-14
 La barra de arriba está en todas las pantallas. Desde ahí le preguntas al asistente, buscas cualquier cliente o caso y haces lo más común (crear una tarea, reportar algo que hiciste o dar de alta un contacto) sin cambiar de pantalla.
 
 ## Dónde está
-Arriba de todo. A la izquierda la caja «Pregúntale a …» (con el nombre del asistente de tu empresa) y a la derecha los botones Buscar, Tarea, Reportar actividad, Nuevo contacto y el «?» de ayuda. En pantallas angostas los botones solo muestran su ícono; al pasar el mouse sale su nombre. En Mi ruta en campo no aparece esta barra.
+Arriba de todo. A la izquierda la caja «Pregúntale a …» (con el nombre del asistente de tu empresa) y a la derecha los botones Buscar, Tarea, Reportar actividad, Nuevo contacto y el «?» de ayuda. En pantallas angostas los botones solo muestran su ícono; al pasar el mouse sale su nombre. En Mis visitas no aparece esta barra.
 
 ## Cómo se hace
 ### Preguntarle al asistente

@@ -230,7 +230,7 @@ class Api::V1::Accounts::OrganizationsController < Api::V1::Accounts::BaseContro
   def organization_json(organization, detail: false)
     json = organization.slice(:id, :name, :stage, :kind, :tax_id, :website, :email_domain, :industry, :phone_number,
                               :address, :owner_id, :custom_attributes, :notes, :hourly_rate, :payment_term_id, :became_prospect_at,
-                              :became_customer_at, :created_at)
+                              :became_customer_at, :created_at, :internal_use)
     json[:owner] = organization.owner&.slice(:id, :name)
     json[:contacts_count] = @contact_counts ? @contact_counts[organization.id].to_i : organization.contacts.count
     return json unless detail

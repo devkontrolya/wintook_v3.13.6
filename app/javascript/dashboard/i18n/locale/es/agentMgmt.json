@@ -175,7 +175,9 @@
       "TAKE_UNASSIGNED": "Tomar lo que no tiene dueño (ve «No asignadas»)",
       "DELETE": "Borrar",
       "EXPORT": "Exportar",
-      "SEE_AMOUNTS": "Ver montos"
+      "SEE_AMOUNTS": "Ver montos",
+      "CAPTURE_EXPENSES": "Capturar viáticos a nombre de otros",
+      "APPROVE_EXPENSES": "Aprobar y reembolsar viáticos"
     }
   }
 }

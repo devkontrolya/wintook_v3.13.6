@@ -7,7 +7,13 @@ const mountForm = props =>
     propsData: { show: true, ...props },
     mocks: {
       $t: x => x,
-      $store: { getters: { 'agents/getAgents': [] }, dispatch: vi.fn() },
+      $store: {
+        getters: {
+          'agents/getAgents': [],
+          'accounts/hasCapability': () => true,
+        },
+        dispatch: vi.fn(),
+      },
     },
     stubs: { WootModal: true, WootModalHeader: true, WootSubmitButton: true },
   });

@@ -115,6 +115,8 @@
       },
       "TEMPLATE": "Template",
       "create_quote": "New quote",
+      "route_order": "Order (route sales)",
+      "no_sale": "Did not buy",
       "send_quote": "Send quote",
       "QUANTITY": "Quantity",
       "UNIT_PRICE": "Price before tax",
@@ -368,7 +370,7 @@
         "INSTALL_HINT": "Once inside: on Android, menu › “Install app”; on iPhone, Share › “Add to Home Screen”.",
         "ERROR": "Couldn't generate the code. Try again."
       },
-      "MY_ROUTE": "My route",
+      "MY_ROUTE": "My visits",
       "NOTICES": {
         "BELL": "Notices ({count} unread)",
         "EMPTY": "You have no new notices.",

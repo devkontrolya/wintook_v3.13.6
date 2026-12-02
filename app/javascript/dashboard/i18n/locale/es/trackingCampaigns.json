@@ -337,6 +337,7 @@
         "already_enrolled": "ya inscrito",
         "active_tracking": "ya tiene un Agente IA activo",
         "not_contactable": "el canal no lo puede contactar",
+        "internal_use": "es de tu empresa (uso interno)",
         "outside_window": "fuera de la ventana",
         "daily_cap": "tope del día",
         "opted_out": "pidió no ser contactado",

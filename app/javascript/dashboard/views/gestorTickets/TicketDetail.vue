@@ -3,6 +3,7 @@
   Vista de detalle de un CaseTicket — timeline + acciones. Tailwind + dark mode.
 -->
 <script>
+import InternalUseTag from '../organizations/InternalUseTag.vue';
 import { mapGetters } from 'vuex';
 import JourneyView from './JourneyView.vue';
 import CaseActivity from './activity/CaseActivity.vue'; // Plan Actividad del caso
@@ -75,6 +76,7 @@ const TAB_ALIASES = {
 export default {
   name: 'TicketDetail',
   components: {
+    InternalUseTag,
     ClientPortalLinkCard,
     CaseConversationActions,
     StageAdvanceBanner,
@@ -631,6 +633,16 @@ export default {
       return this.ticket?.contact_name || '';
     },
     // Organización del caso (Plan-Organizaciones); si no tiene, la empresa del contacto.
+    // «Uso interno»: la organización del caso es la propia empresa.
+    internalOrg() {
+      return (
+        !!this.ticket?.organization_id &&
+        this.$store.getters['accounts/isInternalOrg'](
+          this.accountId,
+          this.ticket.organization_id
+        )
+      );
+    },
     headerOrganization() {
       return this.ticket?.organization_name || this.contactDisplayCompany;
     },
@@ -2448,6 +2460,7 @@ export default {
               >{{ contactDisplayName }}
             </span>
           </button>
+          <InternalUseTag v-if="internalOrg" class="self-center" />
           <span
             v-else-if="ticket.is_internal"
             class="text-lg font-semibold text-slate-800 dark:text-slate-100"

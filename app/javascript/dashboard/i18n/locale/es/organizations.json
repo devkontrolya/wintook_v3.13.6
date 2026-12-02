@@ -1,5 +1,6 @@
 {
   "ORGANIZATIONS": {
+    "INTERNAL_USE": "Uso interno",
     "TITLE": "Organizaciones",
     "DESCRIPTION": "Los prospectos y clientes, empresas o público en general, con sus contactos.",
     "NEW": "Nueva organización",
@@ -224,6 +225,24 @@
         "case_tasks": "tareas: {count}",
         "case_meetings": "tareas agendadas: {count}"
       }
+    },
+    "DETAIL_TABS": {
+      "opportunities": "Oportunidades",
+      "cases": "Casos",
+      "quotes": "Cotizaciones",
+      "contracts": "Contratos",
+      "assets": "Equipos",
+      "tasks": "Tareas",
+      "obligations": "Obligaciones y documentos",
+      "payments": "Pagos del cliente",
+      "deadlines": "Vencimientos",
+      "history": "Bitácora"
+    },
+    "DETAIL_GROUPS": {
+      "sales": "Ventas",
+      "service": "Servicio",
+      "compliance": "Obligaciones",
+      "history": "Bitácora"
     }
   }
 }
