@@ -32,7 +32,9 @@
 #            precios con IVA · custom_columns: columnas calculadas [{ key, label, formula, format, decimals }] ·
 #            labels: { columna => nombre propio } (vacío = el de siempre)
 #   totals   IVA desglosado, retenciones una por una, total con letra · labels: { renglón => nombre propio }
-#   signatures  firma del vendedor y del cliente
+#   signatures  firma del vendedor y del cliente (seller/client) y qué dice cada una bajo la línea: seller_fields
+#            (nombre, celular, correo, empresa), client_name (Firma de aceptación, contacto, empresa del cliente o
+#            ambos), client_fields (RFC, teléfono, correo) y seller_text/client_text (hasta 3 renglones, con variables)
 #   pages    hojas del PDF: header/footer/signatures (PAGE_HEADERS/PAGE_FOOTERS/PAGE_SIGNATURES), page_numbers, repeat_table_header,
 #            header_height, reduced_fields, page_footer_fields y page_footer_text (con variables)
 # Los datos de la empresa salen de case_settings.company_profile (Quotes::Company). Lo que no esté en settings
@@ -78,6 +80,12 @@ class QuoteFormat < ApplicationRecord
   # right = juntas, una al lado de la otra, en ese lado.
   SIGNATURE_ALIGNS = %w[spread left center right].freeze
   def self.aligns_for(key) = key == 'signatures' ? SIGNATURE_ALIGNS : ALIGNS
+  # Lo que dice cada firma bajo la línea (Quotes::DocumentSignatures). Por omisión, como siempre.
+  SELLER_SIGNATURE_FIELDS = %w[name phone email company].freeze
+  CLIENT_SIGNATURE_NAMES = %w[acceptance contact organization both].freeze
+  CLIENT_SIGNATURE_FIELDS = %w[tax_id phone email].freeze
+  SIGNATURE_TEXT_LINES = 3
+  SIGNATURE_LINE_MAX = 120
 
   DEFAULTS = {
     'brand' => { 'color' => '#4f46e5', 'font' => 'Inter', 'paper' => 'letter', 'logo_position' => 'left', 'logo_size' => 'medium' },
@@ -90,7 +98,8 @@ class QuoteFormat < ApplicationRecord
     'totals' => { 'tax_breakdown' => true, 'withholdings' => true, 'amount_in_words' => false },
     'terms' => { 'text' => '' },
     'bank' => { 'text' => '' },
-    'signatures' => { 'seller' => false, 'client' => true },
+    'signatures' => { 'seller' => false, 'client' => true, 'seller_fields' => %w[name company], 'seller_text' => '',
+                      'client_name' => 'acceptance', 'client_fields' => [], 'client_text' => '' },
     'footer' => { 'text' => '' },
     'pages' => { 'header' => 'first', 'footer' => 'end', 'signatures' => 'in_place', 'page_numbers' => true,
                  'repeat_table_header' => true,

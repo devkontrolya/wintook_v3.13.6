@@ -10,6 +10,7 @@
 class Quotes::Document
   include Quotes::DocumentColumns
   include Quotes::DocumentPages
+  include Quotes::DocumentSignatures
 
   VARIABLES = %w[cliente empresa_cliente folio vendedor vendedor_telefono vendedor_correo vigencia condicion_pago empresa].freeze
   LOGO_SIZES = { 'small' => 40, 'medium' => 64, 'large' => 96 }.freeze
