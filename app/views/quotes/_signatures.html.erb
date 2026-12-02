@@ -11,15 +11,17 @@
   <% lines_html = lambda do |lines|
        safe_join(lines.map { |text, main| main ? h(text) : tag.span(text, class: 'q-small q-muted') }, tag.br)
      end %>
+  <%# Las líneas de firma a la misma altura: se alinean arriba y, si el cliente ya firmó en línea, el vendedor aparta
+      el mismo alto que su imagen. %>
+  <% signed = client_sign && doc.quote.accepted_signature.present? %>
   <% seller_html = capture do %>
+    <% if signed %><div style="height: 56px;"></div><% end %>
     <div class="q-sign"><%= lines_html.call(doc.seller_signature_lines) %></div>
   <% end if seller %>
   <% client_html = capture do %>
-    <div style="text-align: center;">
-      <% if doc.quote.accepted_signature.present? %>
-        <img src="<%= doc.quote.accepted_signature %>" alt="" style="height: 56px;" />
-      <% end %>
-    </div>
+    <% if signed %>
+      <div style="text-align: center;"><img src="<%= doc.quote.accepted_signature %>" alt="" style="height: 56px;" /></div>
+    <% end %>
     <div class="q-sign"><%= lines_html.call(doc.client_signature_lines) %></div>
   <% end if client_sign %>
   <% align = doc.align('signatures') %>
@@ -27,9 +29,9 @@
     <table>
       <tr>
         <% if align == 'spread' %>
-          <td style="width: 45%; vertical-align: bottom;"><%= seller_html %></td>
+          <td style="width: 45%; vertical-align: top;"><%= seller_html %></td>
           <td style="width: 10%;"></td>
-          <td style="width: 45%; vertical-align: bottom;"><%= client_html %></td>
+          <td style="width: 45%; vertical-align: top;"><%= client_html %></td>
         <% else %>
           <% signs = [seller_html, client_html].compact %>
           <% width = signs.size == 2 ? 40 : 45 %>
@@ -38,7 +40,7 @@
           <% if left_gap.positive? %><td style="width: <%= left_gap %>%;"></td><% end %>
           <% signs.each_with_index do |html, index| %>
             <% if index.positive? %><td style="width: 6%;"></td><% end %>
-            <td style="width: <%= width %>%; vertical-align: bottom;"><%= html %></td>
+            <td style="width: <%= width %>%; vertical-align: top;"><%= html %></td>
           <% end %>
           <% right_gap = 100 - used - left_gap %>
           <% if right_gap.positive? %><td style="width: <%= right_gap %>%;"></td><% end %>
