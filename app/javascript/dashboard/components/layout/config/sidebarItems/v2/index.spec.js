@@ -185,24 +185,39 @@ describe('Menú v2', () => {
   it('Catálogos: las listas que se usan en todo el sistema', () => {
     const catalogos = menuFor(route('labels_list'));
     expect(catalogos.parentNav).toBe('catalogos');
-    expect(catalogos.menuItems.map(i => i.label)).toEqual([
-      'CATALOG_PRODUCTS',
-      'SALES_CONDITIONS',
-      'LABELS',
-      'CUSTOM_ATTRIBUTES',
-      'WHATSAPP_TEMPLATES',
-      'FOLLOW_UP_PRESETS',
-      'CANNED_RESPONSES',
-      'TICKET_CLOSE_REASONS',
-      'TICKET_TASK_OUTCOMES',
-      'CATALOG_CLASSIFICATIONS',
-      'CATALOG_SLA_POLICIES',
-      'CONTRACT_TYPES',
-      'TICKET_TYPES',
-      'EQUIPMENT_TYPES',
-      'OBLIGATION_TYPES',
-      'ROUTE_FLEET',
+    // En 4 grupos plegables; cada opción se filtra por permiso/capacidad en Secondary.
+    const grupos = catalogos.menuItems;
+    expect(grupos.every(g => g.collapsible && g.childrenByAccess)).toBe(true);
+    expect(grupos.map(g => [g.label, g.children.map(c => c.label)])).toEqual([
+      [
+        'CATALOG_GROUP_SALES',
+        [
+          'CATALOG_PRODUCTS',
+          'SALES_CONDITIONS',
+          'ORGANIZATION_CATALOGS',
+          'CONTRACT_TYPES',
+          'ROUTE_FLEET',
+        ],
+      ],
+      [
+        'CATALOG_GROUP_SERVICE',
+        [
+          'TICKET_TYPES',
+          'CATALOG_CLASSIFICATIONS',
+          'CATALOG_SLA_POLICIES',
+          'TICKET_CLOSE_REASONS',
+          'TICKET_TASK_OUTCOMES',
+          'EQUIPMENT_TYPES',
+          'OBLIGATION_TYPES',
+        ],
+      ],
+      [
+        'CATALOG_GROUP_COMMUNICATION',
+        ['WHATSAPP_TEMPLATES', 'CANNED_RESPONSES', 'FOLLOW_UP_PRESETS'],
+      ],
+      ['CATALOG_GROUP_DATA', ['LABELS', 'CUSTOM_ATTRIBUTES']],
     ]);
+    const opciones = grupos.flatMap(g => g.children);
     [
       'labels_list',
       'attributes_list',
@@ -254,7 +269,7 @@ describe('Menú v2', () => {
     );
     expect(primary.toStateName).toBe('gestorTickets_catalog');
     expect(primary.alternatives.map(a => a.toStateName)).toEqual(
-      catalogos.menuItems.slice(1).map(i => i.toStateName)
+      opciones.slice(1).map(i => i.toStateName)
     );
   });
 

@@ -74,11 +74,12 @@ export default {
       },
       // CrmZeus — su botón está oculto; Ctrl+L equivale a darle clic. El acceso
       // lo sigue cuidando el área de Ventas (areaRedirect en routeHelpers).
+      // Abre en Artículos: las organizaciones viejas de Zeus están ocultas.
       'Control+KeyL': {
         allowOnFocusedInput: true,
         action: e => {
           e.preventDefault(); // que el navegador no mande el foco a la barra de direcciones
-          navigateToRoute('crmzeus_organizations');
+          navigateToRoute('crmzeus_articles');
         },
       },
     };

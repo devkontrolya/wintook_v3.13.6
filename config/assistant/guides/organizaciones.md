@@ -2,8 +2,8 @@
 key: organizaciones
 title: Organizaciones, prospectos y clientes
 areas: [clients]
-keywords: [organizacion, portal del cliente, eliminar organizacion, responsable de la organizacion, al enviar una cotizacion, al aceptarse una cotizacion, organizaciones, empresa, prospecto, prospectos, cliente, marcar como cliente, regresar a prospecto, publico en general, rfc, razon social, convertir en prospecto, ligar contacto, quitar de la organizacion, cambiar de organizacion, sustituto, agrupar contactos, importar organizaciones, csv, prospectos y clientes automaticos, bitacora, etapa, tarifa por hora, tarifa del cliente]
-pages: [organizations, organization, contact, commercial_settings, clients_dashboard]
+keywords: [organizacion, portal del cliente, eliminar organizacion, responsable de la organizacion, al enviar una cotizacion, al aceptarse una cotizacion, organizaciones, empresa, prospecto, prospectos, cliente, marcar como cliente, regresar a prospecto, publico en general, rfc, razon social, convertir en prospecto, ligar contacto, quitar de la organizacion, cambiar de organizacion, sustituto, agrupar contactos, importar organizaciones, csv, prospectos y clientes automaticos, bitacora, etapa, tarifa por hora, tarifa del cliente, clave, nombre comercial, uso cfdi, forma de pago sat, correo de facturacion, limite de credito, moneda, estatus, suspendida, morosa, baja, tipo de cliente, calificacion, zona, origen, cobrador, vendedor, respetar vendedor, domicilio, domicilios, consignatario, consignatarios, para facturar, catalogos de organizaciones]
+pages: [organizations, organization, contact, commercial_settings, clients_dashboard, organization_catalogs]
 sources:
   - app/javascript/dashboard/views/organizations/*.vue
   - app/javascript/dashboard/views/organizations/*.js
@@ -13,7 +13,8 @@ sources:
   - app/controllers/api/v1/accounts/organizations_controller.rb
   - app/models/organization.rb
   - app/services/organizations/*.rb
-reviewed: 2026-12-01
+  - app/controllers/api/v1/accounts/organization_addresses_controller.rb
+reviewed: 2026-12-02
 ---
 ## Para qué sirve
 Una organización es la empresa (o el público en general) detrás de tus contactos. Tiene etapa, Prospecto o Cliente, y tipo: «Empresa» (se le factura, con RFC) o «Público en general» (sin factura). Cada contacto pertenece a una sola organización; sin ella es solo un contacto.
@@ -21,16 +22,23 @@ Una organización es la empresa (o el público en general) detrás de tus contac
 ## Dónde está
 - Clientes › Organizaciones: pestañas Prospectos (abre aquí), Clientes y Todas, con cuántas hay en cada una; el buscador «Buscar por nombre, RFC o dominio» y el filtro «Empresas y público en general» / Empresa / Público en general.
 - Columnas de la lista: «Nombre» (con el tipo y el giro), «Etapa», «RFC», «Contactos» (cuántos tiene) y «Responsable». Salen 50 por página; pulsa una para abrirla.
-- La página de cada organización: a la izquierda «Datos» (RFC, Giro, Sitio web, Dominio de correo, Teléfono, Dirección, Responsable, «Prospecto desde», «Cliente desde» y Notas; solo salen los que tienen algo) y su «Portal del cliente»; a la derecha 5 pestañas por área, cada una con sus partes: «Contactos (N)» (abre aquí); «Ventas» (Oportunidades, Cotizaciones, Contratos); «Servicio» (Casos, Equipos, Tareas); «Obligaciones» (Obligaciones y documentos, Pagos del cliente, Vencimientos; solo con su capacidad) y «Bitácora» (cambios de etapa y contactos que llegaron o se fueron). Lo elegido queda en la dirección, así que una liga puede abrir directo una parte.
+- La página de cada organización: a la izquierda «Datos» (Razón social, Clave, RFC, Estatus si no está activa, Giro, Tipo de cliente, Calificación, Zona, Cobrador, Límite de crédito, Correo, Sitio web, Dominio de correo, Teléfono, Dirección (el domicilio principal), Responsable, «Prospecto desde», «Cliente desde» y Notas; solo salen los que tienen algo) y su «Portal del cliente»; a la derecha 6 pestañas por área, cada una con sus partes: «Contactos (N)» (abre aquí); «Domicilios» (el domicilio y los consignatarios); «Ventas» (Oportunidades, Cotizaciones, Contratos); «Servicio» (Casos, Equipos, Tareas); «Obligaciones» (Obligaciones y documentos, Pagos del cliente, Vencimientos; solo con su capacidad) y «Bitácora» (cambios de etapa y contactos que llegaron o se fueron). Lo elegido queda en la dirección, así que una liga puede abrir directo una parte.
 - En la ficha del contacto, el bloque «Organización».
+- Las listas de la organización (Tipo de cliente, Calificación, Giro, Origen, Zona, Cobrador), las monedas y los países y estados: Catálogos › Organizaciones (las cambia el Administrador).
 
 ## Cómo se hace
 ### Crear una organización
 1. En Clientes › Organizaciones pulsa «Nueva organización».
 2. Elige el «Tipo»: Empresa o Público en general.
-3. Escribe el «Nombre o razón social» (en Público en general dice «Nombre»; es obligatorio) y elige la «Etapa» (Prospecto o Cliente). La etapa solo se elige al crearla; después se cambia con los botones de la página.
-4. Si es Empresa: «RFC» (opcional, se puede completar al facturar), «Giro», «Sitio web» y «Dominio de correo» (ej. empresa.com).
-5. «Teléfono», «Responsable» (o «Sin responsable»), «Dirección» y «Notas». Pulsa «Guardar».
+3. Pestaña «General»: el «Nombre comercial» (en Público en general dice «Nombre»; es obligatorio y no se puede repetir entre empresas), la «Clave» (opcional, única), la «Razón social» (si es Empresa) y la «Etapa» (Prospecto o Cliente; solo al crearla, después se cambia con los botones de la página). Elige Tipo de cliente, Calificación, Giro, Origen y Zona, el «Vendedor (responsable)» y si se debe «Respetar vendedor en las ventas»; «Teléfono», «Correo», «Sitio web» y «Dominio de correo» (ej. empresa.com).
+4. Pestaña «Domicilio»: calle, números, colonia, población, referencia, ciudad (búscala o agrégala si no existe) y código postal. Las demás direcciones (consignatarios) se agregan después en la página, pestaña «Domicilios».
+5. Pestaña «Administración»: «RFC» (opcional, se puede completar al facturar), «Condición de pago», «Cobrador», «Límite de crédito», «Moneda» y «Estatus» (Activo, Suspensión de crédito, Suspensión de ventas, Moroso o Baja; si no está activo pide fecha y causa). Si es Empresa, «Cobrar impuestos», «Retiene impuestos», «Uso CFDI», «Forma de pago SAT» y «Correo de envío» (para las facturas).
+6. Pestaña «Notas». Pulsa «Guardar».
+
+### Domicilio y consignatarios
+1. En la página de la organización abre la pestaña «Domicilios».
+2. «Agregar domicilio» (si aún no tiene) o «Agregar consignatario» para otra dirección; con el lápiz la editas.
+3. Marca «Esta dirección es para facturar» en la que se use para facturas: solo una lo es. El domicilio principal no se borra, solo se edita; los consignatarios sí.
 
 ### Editar o eliminar
 1. En la página de la organización pulsa «Editar», cambia lo que quieras y «Guardar».

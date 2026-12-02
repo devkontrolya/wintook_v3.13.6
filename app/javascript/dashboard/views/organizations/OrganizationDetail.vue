@@ -18,6 +18,7 @@ import ContactPicker from 'dashboard/views/gestorTickets/ContactPicker.vue';
 import OrganizationForm from './OrganizationForm.vue';
 import OrganizationActivity from './OrganizationActivity.vue';
 import ContactTasksTab from 'dashboard/routes/dashboard/contacts/components/ContactTasksTab.vue';
+import OrganizationAddresses from './OrganizationAddresses.vue'; // domicilio y consignatarios (CRM Zeus)
 import ClientPortalLinkCard from 'dashboard/components/clientPortal/ClientPortalLinkCard.vue'; // portal del cliente
 import ClientObligationsCard from 'dashboard/views/obligations/ClientObligationsCard.vue'; // Plan-Organizador-Sectores F2
 import ClientPaymentsCard from 'dashboard/views/clientPayments/ClientPaymentsCard.vue'; // F2 · Pagos del cliente
@@ -45,6 +46,7 @@ const ACTIVITY_TABS = [
 // Las pestañas por área y sus partes (sub-pestañas), en orden.
 const GROUPS = [
   { key: 'contacts', subs: [] },
+  { key: 'addresses', subs: [] }, // Migración CRM Zeus F3
   { key: 'sales', subs: ['opportunities', 'quotes', 'contracts'] },
   { key: 'service', subs: ['cases', 'assets', 'tasks'] },
   { key: 'compliance', subs: ['obligations', 'payments', 'deadlines'] },
@@ -67,6 +69,7 @@ export default {
     OrganizationActivity,
     ContactTasksTab,
     ClientPortalLinkCard,
+    OrganizationAddresses,
     ClientObligationsCard,
     ClientPaymentsCard,
     ClientDeadlinesPanel,
@@ -145,12 +148,40 @@ export default {
     rows() {
       const org = this.organization;
       return [
+        { key: 'LEGAL_NAME', value: org.legal_name },
+        { key: 'KEY', value: org.key },
         { key: 'TAX_ID', value: org.tax_id },
-        { key: 'INDUSTRY', value: org.industry },
+        {
+          key: 'STATUS',
+          value:
+            org.status && org.status !== 'active'
+              ? this.$t(`CRM_ZEUS.STATUS.${org.status.toUpperCase()}`)
+              : null,
+        },
+        { key: 'INDUSTRY', value: org.industry_name },
+        {
+          key: 'CUSTOMER_TYPE',
+          value: org.customer_type && org.customer_type.name,
+        },
+        { key: 'RATING', value: org.rating && org.rating.name },
+        { key: 'ZONE', value: org.zone && org.zone.name },
+        { key: 'COLLECTOR', value: org.collector && org.collector.name },
+        {
+          key: 'CREDIT_LIMIT',
+          value: Number(org.credit_limit)
+            ? Number(org.credit_limit).toLocaleString()
+            : null,
+        },
+        { key: 'EMAIL', value: org.email },
         { key: 'WEBSITE', value: org.website },
         { key: 'EMAIL_DOMAIN', value: org.email_domain },
         { key: 'PHONE', value: org.phone_number },
-        { key: 'ADDRESS', value: org.address },
+        {
+          key: 'ADDRESS',
+          value:
+            ((org.addresses || []).find(a => a.is_primary) || {})
+              .full_address || org.address,
+        },
         { key: 'OWNER', value: org.owner && org.owner.name },
         { key: 'PROSPECT_SINCE', value: formatDate(org.became_prospect_at) },
         { key: 'CUSTOMER_SINCE', value: formatDate(org.became_customer_at) },
@@ -456,6 +487,12 @@ export default {
                 </span>
               </button>
             </nav>
+            <!-- Domicilio y consignatarios (Migración CRM Zeus F3) -->
+            <OrganizationAddresses
+              v-if="activeTab === 'addresses'"
+              :organization-id="organizationId"
+              :can-edit="access.canEdit"
+            />
             <!-- Contactos ligados -->
             <section v-if="activeTab === 'contacts'">
               <p

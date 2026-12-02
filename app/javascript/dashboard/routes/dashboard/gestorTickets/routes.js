@@ -133,6 +133,14 @@ export const routes = [
     component: () =>
       import('../../../views/gestorTickets/catalog/SalesConditions.vue'),
   },
+  // Migración CRM Zeus F3 — Catálogos › Organizaciones (listas, monedas y ubicaciones).
+  {
+    path: frontendURL('accounts/:accountId/tickets/organization-catalogs'),
+    name: 'organization_catalogs',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/organizations/OrganizationCatalogs.vue'),
+  },
   {
     path: frontendURL('accounts/:accountId/tickets/obligation-types'),
     name: 'obligation_types',

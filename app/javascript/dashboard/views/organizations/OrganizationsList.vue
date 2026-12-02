@@ -296,8 +296,8 @@ export default {
               <InternalUseTag v-if="organization.internal_use" class="ml-1" />
               <span class="block text-xs text-slate-500">
                 {{ $t(`ORGANIZATIONS.KINDS.${organization.kind}`) }}
-                <template v-if="organization.industry">
-                  · {{ organization.industry }}
+                <template v-if="organization.industry_name">
+                  · {{ organization.industry_name }}
                 </template>
               </span>
             </td>

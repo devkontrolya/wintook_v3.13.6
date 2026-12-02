@@ -3,7 +3,7 @@ key: ajustes_catalogos
 title: Ajustes y catálogos
 areas: [settings]
 keywords: [ajustes, demostraciones, demo, armar una demo, kit de demo, importar demo, exportar demo, limpiar demo, configuracion, configuracion de cuenta, nombre de la cuenta, idioma, idioma del sitio, id de la cuenta, logo, marca, color de la empresa, nombre del asistente, modelo de openai, modelos de ia, que modelo usa, resolver automaticamente, facturacion, plan, licencias, catalogo, catalogos, etiquetas, crear etiqueta, atributos personalizados, campo extra, respuestas predefinidas, plantillas de whatsapp, productos y servicios, motivos de cierre, ganada, perdida, pospuesta, cancelada, resultados de tareas, tiempo dedicado, motivos de cancelacion, embudos de contactos, tipos de caso, clasificaciones, politicas sla, tipos de contrato, datos propios, puntaje de tareas, pesos, restaurar de fabrica, casos y etapas, folio]
-pages: [settings, demo_kits, catalog, account_settings, users, roles, teams, inboxes, integrations, billing, case_types, close_reasons, task_outcomes, labels, custom_attributes, canned_responses, whatsapp_templates, contact_funnels, contract_types, sla_policies, classifications, case_rules, task_scoring]
+pages: [settings, demo_kits, catalog, account_settings, users, roles, teams, inboxes, integrations, billing, case_types, close_reasons, task_outcomes, labels, custom_attributes, canned_responses, whatsapp_templates, contact_funnels, contract_types, sla_policies, classifications, case_rules, task_scoring, sales_conditions, organization_catalogs]
 sources: [app/javascript/dashboard/components/layout/config/sidebarItems/v2/index.js, app/javascript/dashboard/routes/dashboard/settings/account/*.vue, app/javascript/dashboard/routes/dashboard/settings/billing/**/*.vue, app/javascript/dashboard/routes/dashboard/settings/labels/*.vue, app/javascript/dashboard/routes/dashboard/settings/attributes/*.vue, app/javascript/dashboard/views/gestorTickets/OutcomeReasonsConfig.vue, app/javascript/dashboard/views/gestorTickets/commercial/OutcomeReasons.vue, app/javascript/dashboard/views/gestorTickets/TaskOutcomesConfig.vue, app/javascript/dashboard/views/gestorTickets/TaskPriorityConfig.vue, app/javascript/dashboard/views/contracts/ContractTypes.vue, app/javascript/dashboard/i18n/locale/es/generalSettings.json, app/javascript/dashboard/i18n/locale/es/labelsMgmt.json, app/javascript/dashboard/i18n/locale/es/attributesMgmt.json]
 reviewed: 2026-12-02
 ---
@@ -23,14 +23,25 @@ reviewed: 2026-12-02
 - «Casos y etapas» (se despliega): Reglas de automatización, Inteligencia Artificial, Parámetros de ventas, Resumen del negocio: acceso, Ajustes del módulo y Configuración de folio. Las reglas se explican en la guía reglas_automatizacion_casos.
 
 ### Catálogos
-- «Etiquetas» y «Atributos Personalizados»: para clasificar conversaciones y contactos, y los campos extra que quieras guardar.
-- «Respuestas Predefinidas» y «Plantillas de WhatsApp»: textos listos para contestar y las plantillas aprobadas para escribir por WhatsApp. Detalle en la guía respuestas_plantillas.
-- «Productos y servicios»: lo que vendes, con precio. Detalle en la guía catalogo_productos.
-- «Motivos de cierre»: por qué se gana, se pierde, se pospone o se cancela una oportunidad.
-- «Resultados de tareas»: las opciones del reporte de cierre de una tarea, si el tiempo dedicado es obligatorio y los «Motivos de cancelación».
-- «Embudos de contactos»: los embudos y sus columnas. Detalle en la guía embudo_contactos.
-- «Tipos de caso», «Clasificaciones» y «Políticas SLA»: cómo se arman los casos, sus campos, sus etapas y los tiempos de atención. Detalle en la guía tipos_caso.
-- «Tipos de contrato»: los servicios recurrentes que se contratan. Detalle en la guía contratos.
+El menú de Catálogos va en cuatro grupos que se abren y se cierran; al entrar a una lista se abre su grupo. Cada quien ve solo las listas que su permiso y las capacidades de la cuenta dejan abrir, y un grupo sin ninguna no sale.
+- Ventas:
+  - «Productos y servicios»: lo que vendes, con precio. Detalle en la guía catalogo_productos.
+  - «Condiciones de venta»: las condiciones de pago (con parcialidades) y las condiciones generales de las cotizaciones.
+  - «Organizaciones»: las listas de la organización (tipo de cliente, calificación, giro, origen, zona, cobrador), las monedas y las ubicaciones.
+  - «Tipos de contrato»: los servicios recurrentes que se contratan. Detalle en la guía contratos.
+  - «Rutas y flotilla» (solo con Venta en ruta): rutas, camiones y choferes.
+- Casos y servicio:
+  - «Tipos de caso», «Clasificaciones» y «Políticas SLA»: cómo se arman los casos, sus campos, sus etapas y los tiempos de atención. Detalle en la guía tipos_caso.
+  - «Motivos de cierre»: por qué se gana, se pierde, se pospone o se cancela una oportunidad o un caso.
+  - «Resultados de tareas»: las opciones del reporte de cierre de una tarea, si el tiempo dedicado es obligatorio y los «Motivos de cancelación».
+  - «Tipos de equipo» (solo con Taller) y «Tipos de obligación» (solo con Obligaciones).
+- Comunicación:
+  - «Plantillas de WhatsApp» y «Respuestas Predefinidas»: las plantillas aprobadas para escribir por WhatsApp y los textos listos para contestar. Detalle en la guía respuestas_plantillas.
+  - «Plantillas de seguimiento»: las recetas del Seguimiento IA.
+- Datos generales:
+  - «Etiquetas» y «Atributos Personalizados»: para clasificar conversaciones y contactos, y los campos extra que quieras guardar.
+
+Los embudos de contactos se configuran en Ajustes (guía embudo_contactos).
 
 ## Cómo se hace
 ### Cambiar el nombre o el idioma de la cuenta
@@ -84,6 +95,17 @@ Si un resultado tiene motivos activos, al marcar la oportunidad hay que elegir u
 2. Escribe el «Nombre», el «Color», «Se cobra cada» (número y «días», «semanas», «meses» o «años»), el «Plazo por omisión (meses)» (vacío = sin plazo) y si «Se renueva solo al terminar el plazo».
 3. En «Datos propios» pulsa «Agregar dato» para lo que pide este tipo (texto, número o fecha); hasta 20.
 4. Deja «Activo (se puede elegir en contratos nuevos)» y pulsa «Guardar». No se borran: se desactivan.
+
+### Condiciones de pago con parcialidades y pronto pago
+1. Entra a Catálogos › Condiciones de venta, pestaña de condiciones de pago, y pulsa «Nueva» o el lápiz de una.
+2. Además del nombre, puedes poner «Descuento por pronto pago (%)» y «Si paga dentro de (días)».
+3. En «Parcialidades» pulsa «Agregar parcialidad» y escribe el % y a cuántos días (por ejemplo 50 % a 0 días y 50 % a 30 días). Deben sumar 100 %; sin parcialidades es un solo pago.
+4. Pulsa «Guardar». En la lista se ven debajo del nombre.
+
+### Listas de organizaciones, monedas y ubicaciones
+1. Entra a Catálogos › Organizaciones (las cambia el Administrador; los demás solo las consultan).
+2. A la izquierda eliges la lista: Tipo de cliente, Calificación, Giro, Origen, Zona, Cobrador, Monedas, Países o Estados (por país). Las ciudades se agregan al capturar un domicilio.
+3. Agrega, edita, marca la predeterminada (se propone al crear una organización) o desactiva la que ya no uses (lo que ya se usa no se borra).
 
 ### Ajustar el puntaje de tareas
 1. Entra a Ajustes › Reglas de uso, pestaña «Puntaje de tareas».

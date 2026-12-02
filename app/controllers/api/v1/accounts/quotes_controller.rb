@@ -16,7 +16,8 @@
 class Api::V1::Accounts::QuotesController < Api::V1::Accounts::BaseController
   PER_PAGE = 25
   ITEM_FIELDS = [:catalog_item_id, :description, :kind, :unit, :quantity, :unit_price, :discount_percent, :tax_percent, :tax_rate_id,
-                 { withholdings: %i[id name percent] }].freeze
+                 { withholdings: %i[id name percent] }, { extra_taxes: %i[id name percent] },
+                 { components: %i[catalog_item_id name sku unit per_kit quantity replaceable units_editable] }].freeze
 
   before_action :check_access
   before_action :set_quote, except: %i[index create summary withholdings_default]
@@ -172,6 +173,8 @@ class Api::V1::Accounts::QuotesController < Api::V1::Accounts::BaseController
     Array(params[:items]).each_with_index do |raw, index|
       attrs = raw.permit(*ITEM_FIELDS).to_h
       attrs[:catalog_item_id] = Current.account.catalog_items.where(id: attrs[:catalog_item_id]).pick(:id)
+      # Migración CRM Zeus: la partida libre «Dar de alta en el catálogo» queda ligada a un producto por catalogar.
+      attrs[:catalog_item_id] ||= Quotes::CatalogExtras.uncatalogued_item(Current.account, attrs, current_user)&.id if raw[:add_to_catalog]
       quote.items.create!(attrs.merge(account: Current.account, position: index))
     end
   end
@@ -211,7 +214,7 @@ class Api::V1::Accounts::QuotesController < Api::V1::Accounts::BaseController
   def quote_params
     params.require(:quote).permit(:contact_id, :organization_id, :assignee_id, :opportunity_id, :origin_ticket_id, :currency,
                                   :valid_until, :terms, :notes, :apply_withholdings, :quote_format_id, :payment_term_id,
-                                  :general_condition_id)
+                                  :general_condition_id, :price_list_id)
   end
 
   def render_error(message)

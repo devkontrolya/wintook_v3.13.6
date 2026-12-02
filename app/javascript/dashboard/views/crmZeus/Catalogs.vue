@@ -141,10 +141,18 @@ const BLANKS = {
 export default {
   name: 'CrmZeusCatalogs',
   components: { Spinner, QuoteSeriesPanel, QuoteSettingsPanel },
+  props: {
+    // Migración CRM Zeus F3: solo estos catálogos (Catálogos › Organizaciones de Kontrolya) y su título.
+    only: { type: Array, default: null },
+    title: { type: String, default: '' },
+  },
   data() {
+    const catalogs = this.only
+      ? CATALOGS.filter(catalog => this.only.includes(catalog.id))
+      : CATALOGS;
     return {
-      catalogs: CATALOGS,
-      current: CATALOGS[0],
+      catalogs,
+      current: catalogs[0],
       items: [],
       loading: true,
       form: null,
@@ -179,7 +187,7 @@ export default {
       return GROUPS.map(group => ({
         group,
         items: this.catalogs.filter(catalog => catalog.group === group),
-      }));
+      })).filter(section => section.items.length);
     },
     nameMax() {
       return NAME_MAX[this.resource] || 100;
@@ -402,7 +410,7 @@ export default {
     >
       <div class="max-w-2xl">
         <h1 class="m-0 text-xl font-bold text-slate-800 dark:text-slate-100">
-          {{ $t('CRM_ZEUS.CATALOGS.TITLE') }}
+          {{ title || $t('CRM_ZEUS.CATALOGS.TITLE') }}
         </h1>
         <p class="m-0 text-sm text-slate-600 dark:text-slate-300">
           {{

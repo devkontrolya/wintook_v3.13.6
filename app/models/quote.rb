@@ -2,49 +2,55 @@
 #
 # Table name: quotes
 #
-#  id                 :bigint           not null, primary key
-#  accepted_by_name   :string
-#  accepted_signature :text
-#  apply_withholdings :boolean          default(FALSE), not null
-#  currency           :string(3)        default("MXN"), not null
-#  decided_at         :datetime
-#  discount_total     :decimal(14, 2)   default(0.0), not null
+#  id                     :bigint           not null, primary key
+#  accepted_by_name       :string
+#  accepted_signature     :text
+#  apply_withholdings     :boolean          default(FALSE), not null
+#  client_ref             :string
+#  currency               :string(3)        default("MXN"), not null
+#  decided_at             :datetime
+#  discount_total         :decimal(14, 2)   default(0.0), not null
 #  general_condition_text :text
-#  notes              :text
-#  number             :integer          not null
-#  outcome_note       :text
-#  payment_term_name  :string(60)
-#  postponed_until    :date
-#  public_token       :string           not null
-#  sent_at            :datetime
-#  status             :integer          default("draft"), not null
-#  subtotal           :decimal(14, 2)   default(0.0), not null
-#  tax_total          :decimal(14, 2)   default(0.0), not null
-#  terms              :text
-#  terms_legacy       :boolean          default(FALSE), not null
-#  total              :decimal(14, 2)   default(0.0), not null
-#  valid_until        :date
-#  version            :integer          default(1), not null
-#  viewed_at          :datetime
-#  withholding_total  :decimal(14, 2)   default(0.0), not null
-#  created_at         :datetime         not null
-#  updated_at         :datetime         not null
-#  account_id         :bigint           not null
-#  assignee_id        :bigint
-#  contact_id         :bigint           not null
-#  general_condition_id :bigint
-#  opportunity_id     :bigint
-#  organization_id    :bigint
-#  origin_ticket_id   :bigint
-#  outcome_reason_id  :bigint
-#  parent_quote_id    :bigint
-#  payment_term_id    :bigint
-#  quote_format_id    :bigint
+#  notes                  :text
+#  number                 :integer          not null
+#  order_status           :string
+#  outcome_note           :text
+#  payment_term_name      :string(60)
+#  postponed_until        :date
+#  public_token           :string           not null
+#  sent_at                :datetime
+#  status                 :integer          default("draft"), not null
+#  subtotal               :decimal(14, 2)   default(0.0), not null
+#  tax_total              :decimal(14, 2)   default(0.0), not null
+#  terms                  :text
+#  terms_legacy           :boolean          default(FALSE), not null
+#  total                  :decimal(14, 2)   default(0.0), not null
+#  valid_until            :date
+#  version                :integer          default(1), not null
+#  viewed_at              :datetime
+#  withholding_total      :decimal(14, 2)   default(0.0), not null
+#  created_at             :datetime         not null
+#  updated_at             :datetime         not null
+#  account_id             :bigint           not null
+#  assignee_id            :bigint
+#  contact_id             :bigint           not null
+#  general_condition_id   :bigint
+#  opportunity_id         :bigint
+#  organization_id        :bigint
+#  origin_ticket_id       :bigint
+#  outcome_reason_id      :bigint
+#  parent_quote_id        :bigint
+#  payment_term_id        :bigint
+#  price_list_id          :bigint
+#  quote_format_id        :bigint
+#  route_visit_id         :bigint
 #
 # Indexes
 #
 #  index_quotes_on_account_id                         (account_id)
+#  index_quotes_on_account_id_and_client_ref          (account_id,client_ref) UNIQUE WHERE (client_ref IS NOT NULL)
 #  index_quotes_on_account_id_and_number_and_version  (account_id,number,version) UNIQUE
+#  index_quotes_on_account_id_and_order_status        (account_id,order_status)
 #  index_quotes_on_account_id_and_status              (account_id,status)
 #  index_quotes_on_assignee_id                        (assignee_id)
 #  index_quotes_on_contact_id                         (contact_id)
@@ -55,6 +61,7 @@
 #  index_quotes_on_outcome_reason_id                  (outcome_reason_id)
 #  index_quotes_on_parent_quote_id                    (parent_quote_id)
 #  index_quotes_on_payment_term_id                    (payment_term_id)
+#  index_quotes_on_price_list_id                      (price_list_id)
 #  index_quotes_on_public_token                       (public_token) UNIQUE
 #  index_quotes_on_quote_format_id                    (quote_format_id)
 #
@@ -63,13 +70,14 @@
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (assignee_id => users.id) ON DELETE => nullify
 #  fk_rails_...  (contact_id => contacts.id)
+#  fk_rails_...  (general_condition_id => general_conditions.id) ON DELETE => nullify
 #  fk_rails_...  (opportunity_id => case_tickets.id) ON DELETE => nullify
 #  fk_rails_...  (organization_id => organizations.id) ON DELETE => nullify
 #  fk_rails_...  (origin_ticket_id => case_tickets.id) ON DELETE => nullify
 #  fk_rails_...  (outcome_reason_id => case_outcome_reasons.id) ON DELETE => nullify
 #  fk_rails_...  (parent_quote_id => quotes.id) ON DELETE => nullify
-#  fk_rails_...  (general_condition_id => general_conditions.id) ON DELETE => nullify
 #  fk_rails_...  (payment_term_id => payment_terms.id) ON DELETE => nullify
+#  fk_rails_...  (price_list_id => crm_lookups.id) ON DELETE => nullify
 #  fk_rails_...  (quote_format_id => quote_formats.id) ON DELETE => nullify
 #
 
@@ -105,6 +113,8 @@ class Quote < ApplicationRecord
   # Catálogos › Condiciones generales: la elegida y la copia de su contenido. terms_legacy: enviada o cerrada antes
   # de esto (sus condiciones escritas tapan las del formato, como antes; Quotes::Document#terms).
   belongs_to :general_condition, optional: true
+  # Migración CRM Zeus: la lista de precios de la cotización (crm_lookups kind price_list); sin ella, el precio base.
+  belongs_to :price_list, class_name: 'CrmLookup', optional: true
   has_many :items, -> { order(:position, :id) }, class_name: 'QuoteItem', dependent: :destroy, inverse_of: :quote
   # Plan-Organizador-Sectores F1.6 — cobro por hitos (anticipo, avances, finiquito).
   has_many :milestones, -> { order(:position, :id) }, class_name: 'QuoteMilestone', dependent: :destroy, inverse_of: :quote
@@ -115,6 +125,7 @@ class Quote < ApplicationRecord
 
   before_validation :assign_number, on: :create
   validate -> { errors.add(:quote_format, :invalid) if quote_format && quote_format.account_id != account_id }
+  validate -> { errors.add(:price_list, :invalid) if price_list && (!price_list.price_list? || price_list.account_id != account_id) }
   before_validation -> { self.currency = currency.to_s.upcase.presence || 'MXN' }
   before_save -> { self.payment_term_name = payment_term&.name }, if: :payment_term_id_changed?
   before_save -> { self.general_condition_text = general_condition&.body }, if: :general_condition_id_changed?

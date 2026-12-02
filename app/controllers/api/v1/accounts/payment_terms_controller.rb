@@ -55,11 +55,13 @@ class Api::V1::Accounts::PaymentTermsController < Api::V1::Accounts::BaseControl
   end
 
   def term_params
-    params.require(:payment_term).permit(:name, :active, :is_default)
+    # Migración CRM Zeus F2 — pronto pago y parcialidades (como las condiciones de pago de CRM Zeus).
+    params.require(:payment_term).permit(:name, :active, :is_default, :early_payment_discount_percent, :early_payment_days,
+                                         installments_attributes: %i[id days percent position _destroy])
   end
 
   def payload
-    terms = Current.account.payment_terms.ordered.to_a
+    terms = Current.account.payment_terms.includes(:installments).ordered.to_a
     names = terms.map { |term| term.name.downcase }
     { payment_terms: terms_json(terms), presets: PaymentTerm::PRESETS.reject { |name| names.include?(name.downcase) },
       can_edit: access_grant.catalog_writable? }
@@ -68,7 +70,12 @@ class Api::V1::Accounts::PaymentTermsController < Api::V1::Accounts::BaseControl
   def terms_json(terms)
     quotes = uses(Current.account.quotes)
     clients = uses(Current.account.organizations)
-    terms.map { |term| term.slice(:id, :name, :active, :is_default).merge(quotes: quotes[term.id].to_i, clients: clients[term.id].to_i) }
+    terms.map do |term|
+      term.slice(:id, :name, :active, :is_default, :early_payment_days)
+          .merge(early_payment_discount_percent: term.early_payment_discount_percent.to_f,
+                 installments: term.installments.map { |i| { id: i.id, days: i.days, percent: i.percent.to_f, position: i.position } },
+                 quotes: quotes[term.id].to_i, clients: clients[term.id].to_i)
+    end
   end
 
   # { payment_term_id => cuántos la usan }
