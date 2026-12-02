@@ -498,6 +498,16 @@ es:
       last: 'Debe quedar al menos un formato.'
       logo: 'El logo debe ser PNG, JPG o WEBP de hasta 2 MB.'
       not_found: 'Formato no encontrado'
+      formula: 'La columna «%{label}» tiene un error en su fórmula: %{error}'
+    import:
+      invalid: 'El archivo no es un formato de cotización exportado.'
+      too_big: 'El archivo pesa más de 4 MB.'
+      default_name: 'Formato importado'
+      suffix: 'importado'
+    quote_fields:
+      valid_until: 'Vigente hasta'
+      payment_term: 'Condición de pago'
+    page_of_html: 'Hoja %{page} de %{total}'
     default_name: 'Formato principal'
     client: 'Cliente'
     bank: 'Datos para pago'
@@ -521,7 +531,9 @@ es:
       phone: 'Tel.'
     columns:
       sku: 'Clave'
+      category: 'Categoría'
       unit: 'Unidad'
+      amount: 'Importe'
       tax: 'IVA'
       price_with_tax: 'Precio c/IVA'
   public_quotes:
@@ -558,7 +570,7 @@ es:
       quantity: 'Cantidad'
       price: 'Precio'
       discount: 'Desc.'
-      total: 'Importe'
+      total: 'Total'
     statuses:
       draft: 'Borrador'
       sent: 'Enviada'
@@ -585,6 +597,12 @@ es:
       opportunity_required: 'Tu empresa pide que toda cotización tenga oportunidad'
       no_sales_type: 'Crea primero un tipo de oportunidad en Ajustes › Casos y etapas'
       no_conversation: 'El cliente no tiene conversaciones; copia el enlace y envíaselo por otro medio'
+  general_conditions:
+    not_found: 'No se encontró la condición general.'
+    in_use: 'La usan cotizaciones: desactívala para que ya no se ofrezca.'
+  payment_terms:
+    not_found: 'No se encontró la condición de pago.'
+    in_use: 'La usan cotizaciones o clientes: desactívala para que ya no se ofrezca.'
   catalog_parameters:
     not_found: 'No se encontró en la lista.'
     in_use: 'Está en uso: desactívalo para que ya no se ofrezca.'

@@ -91,6 +91,7 @@
     "reports_csat": { "path": "reports/csat", "label": "Informes › Conversaciones › Satisfacción (CSAT)" },
 
     "catalog": { "path": "tickets/catalog", "label": "Catálogos › Productos y servicios" },
+    "sales_conditions": { "path": "tickets/sales-conditions", "label": "Catálogos › Condiciones de venta" },
     "contract_types": { "path": "contracts/types", "label": "Catálogos › Tipos de contrato" },
     "case_types": { "path": "tickets/types", "label": "Catálogos › Tipos de caso" },
     "classifications": { "path": "tickets/classification", "label": "Catálogos › Clasificaciones" },

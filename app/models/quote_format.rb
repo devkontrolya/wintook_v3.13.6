@@ -25,11 +25,16 @@
 #   brand    color, tipografía, hoja (carta/A4), logo (posición y tamaño: por alto o por ancho, hasta una banda)
 #   blocks   [{ key, on, align? }] en orden: header, client, intro, items, totals, terms, bank, signatures, footer
 #   header   qué datos de la empresa se ven (show_name: la razón social); company: los que cambian en este formato;
-#            seller_fields: qué datos del vendedor salen junto al folio (nombre, teléfono, correo)
+#            seller_fields: qué datos del vendedor salen junto al folio (nombre, teléfono, correo);
+#            quote_fields: los de la cotización bajo el folio y la fecha (vigencia, condición de pago)
 #   client   qué datos del cliente · intro/terms/bank/footer: textos (intro con variables {{cliente}}…)
-#   items    columnas (clave, foto, unidad, descuento, impuesto) y precios con IVA
-#   totals   IVA desglosado, retenciones una por una, total con letra
+#   items    order: todas las columnas en orden (ITEM_COLUMNS y las calculadas custom_N) · columns: las que se ven ·
+#            precios con IVA · custom_columns: columnas calculadas [{ key, label, formula, format, decimals }] ·
+#            labels: { columna => nombre propio } (vacío = el de siempre)
+#   totals   IVA desglosado, retenciones una por una, total con letra · labels: { renglón => nombre propio }
 #   signatures  firma del vendedor y del cliente
+#   pages    hojas del PDF: header/footer/signatures (PAGE_HEADERS/PAGE_FOOTERS/PAGE_SIGNATURES), page_numbers, repeat_table_header,
+#            header_height, reduced_fields, page_footer_fields y page_footer_text (con variables)
 # Los datos de la empresa salen de case_settings.company_profile (Quotes::Company). Lo que no esté en settings
 # toma el valor de DEFAULTS (config).
 class QuoteFormat < ApplicationRecord
@@ -38,18 +43,47 @@ class QuoteFormat < ApplicationRecord
   COMPANY_FIELDS = %w[legal_name tax_id address phone email website].freeze
   CLIENT_FIELDS = %w[name organization tax_id email phone].freeze
   SELLER_FIELDS = %w[name phone email].freeze # el teléfono: account_users.phone (Ajustes › Agentes)
-  ITEM_COLUMNS = %w[sku image unit discount tax].freeze
+  # Los datos de la cotización bajo el folio y la fecha (payment_term: Catálogos › Condiciones de pago).
+  QUOTE_FIELDS = %w[valid_until payment_term].freeze
+  # Las columnas de las partidas en su orden de fábrica; todas se pueden mover y ocultar (items.order / items.columns).
+  ITEM_COLUMNS = %w[image sku description category quantity unit price amount discount tax total].freeze
+  # Las que antes siempre salían: un formato sin items.order (de antes de poder ordenar) las muestra.
+  ALWAYS_SHOWN_BEFORE = %w[description quantity price total].freeze
+  # Los renglones del recuadro de totales que se pueden renombrar (totals.labels) y de dónde sale su nombre de fábrica.
+  TOTAL_LABELS = { 'subtotal' => 'public_quotes.subtotal', 'discount' => 'public_quotes.discount', 'tax' => 'public_quotes.tax',
+                   'withholdings' => 'quote_formats.withholdings', 'total' => 'public_quotes.total',
+                   'amount_in_words' => 'quote_formats.amount_in_words' }.freeze
+  LABEL_MAX = 40
+  # Hojas del PDF (pages): encabezado y pie por hoja, como en un reporteador (Quotes::Pdf con wkhtmltopdf parchado).
+  #   header: first (solo en la 1ª, como siempre) · all (el mismo en todas) · reduced (completo en la 1ª y uno reducido después)
+  #   footer: end (al final del documento) · last (al pie de la última hoja) · all (en todas) · page_and_end (pie de
+  #           página en todas y el pie del documento al final)
+  PAGE_HEADERS = %w[first all reduced].freeze
+  PAGE_FOOTERS = %w[end last all page_and_end].freeze
+  REDUCED_FIELDS = %w[logo company folio client date payment_term].freeze
+  PAGE_FOOTER_FIELDS = %w[contact folio].freeze
+  HEADER_HEIGHTS = %w[auto 25 40 60 80].freeze # mm; auto = calculado con el logo y las líneas
+  # signatures: in_place (donde esté el bloque Firmas) · last (al pie de la última hoja) · all (al pie de cada hoja)
+  PAGE_SIGNATURES = %w[in_place last all].freeze
+  # Columnas calculadas de las partidas (Quotes::Formula): cuántas y cómo se muestra el resultado.
+  CUSTOM_COLUMNS_MAX = 5
+  CUSTOM_FORMATS = %w[money number percent].freeze
   # Tamaño del logo: chico/mediano/grande por alto (40/64/96 px); los demás por ancho de la hoja (Quotes::Document).
   LOGO_SIZES = %w[small medium large third half two_thirds full].freeze
   ALIGNS = %w[left center right justify].freeze
   # Los bloques de texto que se pueden alinear, con su alineación de fábrica (en blocks: { key, on, align }).
-  ALIGNABLE = { 'client' => 'left', 'intro' => 'left', 'terms' => 'left', 'bank' => 'left', 'footer' => 'center' }.freeze
+  ALIGNABLE = { 'client' => 'left', 'intro' => 'left', 'terms' => 'left', 'bank' => 'left', 'footer' => 'center',
+                'signatures' => 'spread' }.freeze
+  # Firmas: spread = separadas a los lados (vendedor a la izquierda, cliente a la derecha, como siempre); left/center/
+  # right = juntas, una al lado de la otra, en ese lado.
+  SIGNATURE_ALIGNS = %w[spread left center right].freeze
+  def self.aligns_for(key) = key == 'signatures' ? SIGNATURE_ALIGNS : ALIGNS
 
   DEFAULTS = {
     'brand' => { 'color' => '#4f46e5', 'font' => 'Inter', 'paper' => 'letter', 'logo_position' => 'left', 'logo_size' => 'medium' },
     'blocks' => BLOCKS.map { |key| { 'key' => key, 'on' => %w[intro bank].exclude?(key) } },
     'header' => { 'fields' => %w[legal_name tax_id address phone email], 'show_name' => true, 'company' => {},
-                  'seller_fields' => %w[name] },
+                  'seller_fields' => %w[name], 'quote_fields' => %w[valid_until] },
     'client' => { 'fields' => %w[name organization email phone] },
     'intro' => { 'text' => '' },
     'items' => { 'columns' => %w[unit discount tax], 'prices_with_tax' => false },
@@ -57,7 +91,11 @@ class QuoteFormat < ApplicationRecord
     'terms' => { 'text' => '' },
     'bank' => { 'text' => '' },
     'signatures' => { 'seller' => false, 'client' => true },
-    'footer' => { 'text' => '' }
+    'footer' => { 'text' => '' },
+    'pages' => { 'header' => 'first', 'footer' => 'end', 'signatures' => 'in_place', 'page_numbers' => true,
+                 'repeat_table_header' => true,
+                 'header_height' => 'auto', 'reduced_fields' => %w[logo company folio], 'page_footer_fields' => %w[contact],
+                 'page_footer_text' => '' }
   }.freeze
 
   belongs_to :account
@@ -67,6 +105,7 @@ class QuoteFormat < ApplicationRecord
   before_validation :clean_settings
   validates :name, presence: true, length: { maximum: 80 }
   validate :logo_ok, if: -> { logo.attached? }
+  validate :formulas_ok
   after_save :single_default, if: :is_default?
 
   scope :ordered, -> { order(is_default: :desc, name: :asc) }
@@ -94,16 +133,34 @@ class QuoteFormat < ApplicationRecord
     @config ||= begin
       merged = DEFAULTS.deep_merge(settings.to_h.except('blocks'))
       merged['blocks'] = ordered_blocks
+      merged['items'] = ordered_items(merged['items'])
       merged
     end
   end
 
   def block_on?(key) = config['blocks'].any? { |b| b['key'] == key && b['on'] }
 
+  # Las columnas calculadas, con el error de su fórmula si está mal escrita (nil si está bien).
+  def custom_columns
+    Array(config.dig('items', 'custom_columns')).map { |column| column.merge('error' => Quotes::Formula.error(column['formula'])) }
+  end
+
   # left · center · right · justify (la guardada o la de fábrica del bloque).
   def block_align(key) = config['blocks'].find { |b| b['key'] == key }&.dig('align') || ALIGNABLE.fetch(key, 'left')
 
   private
+
+  # El orden con todas las columnas (las que falten, al final) y las visibles en ese orden. Sin orden guardado (los
+  # formatos de antes): el de fábrica, con las calculadas antes del Total y Concepto/Cantidad/Precio/Total a la vista.
+  def ordered_items(items)
+    items = items.merge('custom_columns' => Quotes::FormatSettings.with_keys(Array(items['custom_columns'])))
+    customs = items['custom_columns'].pluck('key')
+    keys = ITEM_COLUMNS + customs
+    saved = items['order']
+    order = saved ? (saved & keys) | keys : (ITEM_COLUMNS - ['total']) + customs + ['total']
+    visible = saved ? Array(items['columns']) : Array(items['columns']) + ALWAYS_SHOWN_BEFORE + customs
+    items.merge('order' => order, 'columns' => order & visible)
+  end
 
   def ordered_blocks
     return DEFAULTS['blocks'].map(&:dup) if settings.to_h['blocks'].blank?
@@ -120,6 +177,12 @@ class QuoteFormat < ApplicationRecord
 
   def single_default
     account.quote_formats.where.not(id: id).where(is_default: true).update_all(is_default: false) # rubocop:disable Rails/SkipsModelValidations
+  end
+
+  def formulas_ok
+    custom_columns.each do |column|
+      errors.add(:base, I18n.t('quote_formats.errors.formula', label: column['label'], error: column['error'])) if column['error']
+    end
   end
 
   def logo_ok

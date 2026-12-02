@@ -54,6 +54,8 @@ class Account < ApplicationRecord # rubocop:disable Metrics/ClassLength -- devel
   has_many :catalog_categories, dependent: :delete_all
   has_many :catalog_units, dependent: :delete_all
   has_many :tax_rates, dependent: :delete_all
+  has_many :payment_terms, dependent: :delete_all # Catálogos › Condiciones de pago
+  has_many :general_conditions, dependent: :delete_all # Catálogos › Condiciones generales
   has_many :quote_formats, dependent: :destroy # Cotizaciones › Formatos (con su logo)
   has_many :quotes, dependent: :destroy # Plan-Catalogo-Cotizaciones
   has_many :sales_budget_lines, dependent: :delete_all # Presupuesto de ventas
