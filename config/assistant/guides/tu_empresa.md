@@ -11,10 +11,12 @@ reviewed: 2026-12-01
 - Decirle a Kontrolya a qué se dedica tu empresa (su sector) para que prenda lo que más te sirve y oculte lo que no usas.
 - Prender o apagar cada parte de Kontrolya (las «capacidades»): taller, trabajo en campo, contratos, renovaciones, cobranza…
 - Ahí también está «Cómo habla tu empresa» (datos del negocio y voz de los agentes).
+- Y lo que antes era «Configuración de cuenta»: el nombre, el idioma, el dominio y correo de soporte, cuándo se resuelven solas las conversaciones, el ID de la cuenta, el logo y color de la marca, y el nombre del asistente.
 - Es del Administrador.
 
 ## Dónde está
-- Ajustes › «Tu empresa» ([[business_profile]]), con tres pestañas: «Cómo habla tu empresa» (la primera), «A qué se dedica» y «Capacidades».
+- Ajustes › «Tu empresa» ([[business_profile]]), con pestañas: «Datos» (la primera: nombre de la empresa, idioma, dominio, correo de soporte, «resolver automáticamente» después de N días, el ID de la cuenta y la versión; con su botón Guardar arriba a la derecha), «Marca» (logo y color), «A qué se dedica», «Capacidades», «Cómo habla tu empresa», «Uso interno» y «Asistente» (el nombre del asistente y los modelos de IA que usa cada parte).
+- «Configuración de cuenta» ya no sale en el menú: su liga lleva a «Datos».
 - Las plantillas de seguimiento están en Catálogos › «Plantillas de seguimiento» ([[follow_up_presets]]).
 - «Cómo habla tu empresa» también sigue en Agentes IA ([[company_voice]]).
 
@@ -46,9 +48,10 @@ reviewed: 2026-12-01
 - Apagar solo oculta: no se borra ningún dato. Al prenderla otra vez todo sigue ahí.
 - Algunas partes las activa Kontrolya (dice «Se activa con Kontrolya»), por ejemplo Proyectos.
 - Las cuentas de antes quedan en «General», con todo prendido como siempre.
+- Una cuenta nueva arranca solo con lo «Incluido para todos» (cotizaciones, agenda, cobranza, contratos, clientes, campañas, Dali…) para no llenarse de opciones. Arriba de Tu empresa sale «Todavía no eliges a qué se dedica tu empresa» con el botón «Elegir a qué se dedica»; al elegir el giro se prende lo suyo. También es un paso de Mi capacitación › Configura tu cuenta. Si quiere todo, puede elegir «General».
 
 ## Preguntas frecuentes
-- ¿Por qué ya no veo «Agendar rutas» o «Equipos»? Revisa en Capacidades si «Trabajo en campo» o «Equipos del cliente» están prendidos.
+- ¿Por qué ya no veo «Agendar visitas» o «Equipos»? Revisa en Capacidades si «Servicio en campo» o «Equipos del cliente» están prendidos.
 - ¿Cambiar de sector borra algo? No, solo cambia qué se ve.
 - Entré por una liga y dice «Esta parte está apagada»: esa capacidad está apagada en Ajustes › Tu empresa › Capacidades. El administrador la prende con «Prenderla en Tu empresa»; nada se borró.
 - ¿Por qué no puedo apagar Cobranza o Contratos? Son de las «Incluidas para todos»: van en cualquier sector.

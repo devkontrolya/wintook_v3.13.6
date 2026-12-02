@@ -159,11 +159,21 @@ class Account < ApplicationRecord # rubocop:disable Metrics/ClassLength -- devel
   enum status: { active: 0, suspended: 1 }
 
   before_validation :validate_limit_keys
+  before_create :start_with_included
   after_create_commit :notify_creation
   after_destroy :remove_account_sequences
 
   def agents
     users.where(account_users: { role: :agent })
+  end
+
+  # Plan-Organizador-Sectores (2026-12-02) — una cuenta nueva arranca solo con lo incluido para todos y elige su
+  # sector al configurarse (Ajustes › Tu empresa). Las de antes (sin nada guardado) siguen en General.
+  def start_with_included
+    attrs = custom_attributes.to_h
+    return if attrs.key?(Kontrolya::Capabilities::KEY)
+
+    self.custom_attributes = attrs.merge(Kontrolya::Capabilities::KEY => { 'sector' => Kontrolya::Capabilities::STARTER_SECTOR })
   end
 
   def administrators
@@ -203,7 +213,7 @@ class Account < ApplicationRecord # rubocop:disable Metrics/ClassLength -- devel
     }
   end
 
-  # feat/apariencia B1 — marca de la empresa (Ajustes › Configuración de cuenta).
+  # feat/apariencia B1 — marca de la empresa (Ajustes › Tu empresa › Marca).
   def brand_tint
     custom_attributes['brand_tint'].presence || 'default'
   end

@@ -12,25 +12,26 @@ Para distribuidoras: el vendedor visita a los clientes de su ruta del día y lev
 
 ## Dónde está
 Todo es la capacidad «Venta en ruta y reparto» (Ajustes › Tu empresa › Capacidades); al apagarla se ocultan todas sus opciones y no se borra nada.
-- Catálogos › «Flotilla» ([[route_fleet]]): camiones y choferes de tu empresa.
-- Catálogos › «Rutas» ([[sales_routes]]): cada ruta con su vendedor, días y clientes en orden.
-- Ventas › «Ruta de hoy» ([[route_today]]): el día del vendedor (también el botón «Ruta de hoy» en la app de Dali).
-- Ventas › «Pedidos» ([[route_orders]]) y Ventas › «Repartos» ([[delivery_runs]]).
+- Catálogos › «Rutas y flotilla» ([[route_fleet]]), en pestañas: «Rutas» ([[sales_routes]]: cada ruta con su vendedor, días y clientes en orden), «Camiones» y «Choferes» de tu empresa.
+- Ventas › «Venta en ruta»: se abre con sus tres opciones, en el orden del día:
+  - «Ruta de hoy» ([[route_today]]): el día del vendedor (también el botón «Ruta de hoy» en la app de Dali).
+  - «Pedidos» ([[route_orders]]): lo que se levantó, por surtir.
+  - «Repartos» ([[delivery_runs]]): armar el reparto, la liga del chofer y liquidar.
 - Informes › «Venta en ruta» ([[route_sales_report]]).
 
 ## Cómo se hace
-### Flotilla
-1. En Catálogos › Tipos de equipo, palomea «Vehículo de reparto» en el tipo de tus camiones.
-2. En Catálogos › Flotilla › «Choferes», «Agregar chofer» (nombre y WhatsApp). No es usuario: es un contacto de tu empresa (Ajustes › Tu empresa › Uso interno).
-3. En «Camiones», «Agregar camión» (tipo, placas, nombre y chofer habitual).
+### Rutas y flotilla (primero choferes y camiones, luego las rutas)
+1. Ten al menos un tipo de equipo (por ejemplo «Camión» o «Vehículo») en Catálogos › Taller tipos equipo.
+2. En Catálogos › Rutas y flotilla › pestaña «Choferes», «Agregar chofer» (nombre y WhatsApp de 10 dígitos; se acepta con espacios). No es usuario: es un contacto de tu empresa (Ajustes › Tu empresa › Uso interno). Si ese WhatsApp ya es de un contacto sin empresa, se vuelve chofer; si es de un cliente, avisa.
+3. En la pestaña «Camiones», «Agregar camión» (tipo, placas, nombre y chofer habitual): queda como equipo de tu empresa marcado de reparto. Si el equipo ya existe (por ejemplo, lo dio de alta el taller interno), «Usar un equipo que ya tengo». Solo los equipos de tu empresa (uso interno) pueden ser de reparto. «Quitar de reparto» no borra el equipo: sigue en el taller y en viáticos.
 4. Cada chofer tiene su **liga fija**: «Copiar su liga» y mándasela una vez; que la guarde en la pantalla de inicio de su celular. Si pierde el celular o deja de trabajar contigo, «Cambiar liga» (la anterior deja de servir).
 
 ### Rutas
-1. Catálogos › Rutas › «Nueva ruta»: nombre, vendedor y los días que se recorre.
+1. Catálogos › Rutas y flotilla › pestaña «Rutas» › «Nueva ruta»: nombre, vendedor y los días que se recorre.
 2. Busca y agrega a sus clientes; ordénalos con las flechas (es el orden de la visita).
 
 ### El vendedor: Ruta de hoy
-1. Ventas › Ruta de hoy (o el botón en la app de Dali): sus clientes del día en orden, con dirección (abre Maps) y teléfono.
+1. Ventas › Venta en ruta › Ruta de hoy (o el botón en la app de Dali): sus clientes del día en orden, con dirección (abre Maps) y teléfono.
 2. «Levantar pedido»: busca productos del catálogo, pon cantidades y «Guardar pedido» (con el precio e impuestos del catálogo).
    El pedido se guarda primero en el celular y se manda solo: con mala señal o sin señal a ratos sale «Sin señal · 3 por enviar» y se envía en cuanto regresa la señal (o con «Enviar ahora»). Mientras, se ve como «sin enviar» y sin folio; nunca se duplica. Se respeta el precio con el que se levantó; si cambió en el catálogo mientras, queda anotado en el pedido.
    Sin señal busca en el catálogo guardado en el celular y muestra el día que se guardó la última vez que hubo señal (hay que abrir Ruta de hoy al menos una vez con señal).
@@ -38,10 +39,10 @@ Todo es la capacidad «Venta en ruta y reparto» (Ajustes › Tu empresa › Cap
 4. Con Dali: «pedido para Abarrotes López: 10 cajas de agua y 5 de refresco» te muestra el pedido para confirmar; «López no compró, tenía producto» lo registra.
 
 ### Repartos
-1. Ventas › Repartos › «Armar reparto»: día, camión (pone a su chofer habitual), chofer y los pedidos por surtir. Esos pedidos pasan a «En reparto».
+1. Ventas › Venta en ruta › Repartos › «Armar reparto»: día, camión (pone a su chofer habitual), chofer y los pedidos por surtir. Esos pedidos pasan a «En reparto».
 2. El chofer abre su liga fija (la de siempre) y ve los repartos que le tocan; en cada entrega marca Entregado, Parcial o Devolución, quién recibió y el cobro (efectivo, transferencia o a crédito). «Mandar liga al chofer» le avisa por WhatsApp cuántas entregas tiene; si WhatsApp no deja (ventana de 24 h sin plantilla), «Copiar liga».
 3. **Sin señal:** al abrir la liga con señal (por ejemplo en el almacén) el reparto queda guardado en su celular; la liga abre aunque no haya señal, lo que marca se guarda y se manda solo al regresar la señal. En el reparto se ve «Último reporte del chofer: hace N min».
-4. Lo que queda a crédito pasa solo a Cobranza.
+4. Lo que queda a crédito pasa solo a Cobranza; cuando el cliente lo paga, se registra en Ventas › Cobranza › Clientes › «Registrar pago» ([[cobranza]]).
 5. De respaldo, quien arma el reparto o el capturista pueden «Marcar» una entrega.
 
 ### Liquidar
@@ -56,6 +57,6 @@ Todo es la capacidad «Venta en ruta y reparto» (Ajustes › Tu empresa › Cap
 - El vendedor ve su ruta y sus pedidos; quien ve todo Ventas (Supervisor, Administrador) ve todo, arma repartos y liquida.
 - Un pedido se cancela solo mientras está «Por surtir».
 - La liga del chofer muestra solo sus repartos abiertos; deja de servir con «Cambiar liga» o si se apaga la capacidad.
-- Los pedidos de ruta no salen en Ventas › Cotizaciones: van en Ventas › Pedidos.
+- Los pedidos de ruta no salen en Ventas › Cotizaciones: van en Ventas › Venta en ruta › Pedidos.
 - Sin señal no funciona Dali (necesita internet): se usa la pantalla Ruta de hoy. Ruta de hoy necesita haberse abierto antes con señal; la liga del chofer abre aunque no haya señal desde la mañana.
 - Aún no se lleva inventario en el camión (autoventa) ni lista de precios por cliente.

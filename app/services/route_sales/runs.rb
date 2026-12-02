@@ -77,7 +77,9 @@ module RouteSales::Runs
     receivable = quote.account.receivables.find_or_initialize_by(receivable_customer: customer, folio: quote.folio.to_s.first(60))
     receivable.assign_attributes(source: Quotes::MilestoneReceivable::SOURCE, issued_on: Date.current, due_on: Date.current + 30,
                                  total: owed, balance: owed, currency: quote.currency, status: 'open')
+    new_record = receivable.new_record?
     receivable.save!
+    ReceivableEvent.create!(account_id: receivable.account_id, receivable: receivable, kind: 'new', amount: owed) if new_record
   end
 
   def summary(run)

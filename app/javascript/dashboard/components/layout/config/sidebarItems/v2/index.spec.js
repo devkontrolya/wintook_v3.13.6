@@ -74,13 +74,18 @@ describe('Menú v2', () => {
       'OPPORTUNITIES',
       'CONTACT_FUNNEL',
       'QUOTES',
-      'ROUTE_TODAY',
-      'ROUTE_ORDERS',
-      'DELIVERY_RUNS',
+      'ROUTE_SALES',
       'COLLECTIONS',
-      'CLIENT_PAYMENTS',
       'TRAVEL_EXPENSES',
       'BILLABLE_HOURS',
+    ]);
+    // Venta en ruta se abre con sus tres opciones, en el orden del día.
+    const routeSales = ventas.menuItems.find(i => i.label === 'ROUTE_SALES');
+    expect(routeSales.capability).toBe('route_sales');
+    expect(routeSales.children.map(c => c.toStateName)).toEqual([
+      'route_today',
+      'route_orders',
+      'delivery_runs',
     ]);
     // Oportunidades abre el tablero la primera vez y se marca en las tres vistas.
     const opportunities = ventas.menuItems[0];
@@ -196,7 +201,6 @@ describe('Menú v2', () => {
       'EQUIPMENT_TYPES',
       'OBLIGATION_TYPES',
       'ROUTE_FLEET',
-      'SALES_ROUTES',
     ]);
     [
       'labels_list',
@@ -272,12 +276,16 @@ describe('Menú v2', () => {
       'workshop_equipment',
       'gestorTickets_maintenance',
     ].forEach(name => expect(menuFor(route(name)).parentNav).toBe('servicio'));
-    // Pagos de clientes es cobranza: en Ventas.
-    expect(menuFor(route('client_payments')).parentNav).toBe('ventas');
+    // Pagos del cliente va con Obligaciones (pestaña): en Clientes, no en Ventas.
+    expect(menuFor(route('client_payments')).parentNav).toBe('contacts');
     // El portal de soporte es configuración: en Ajustes, junto a Casos y etapas.
     expect(menuFor(route('gestorTickets_portals')).parentNav).toBe('settings');
     const ajustes = menuFor(route('agent_list')).menuItems.map(i => i.label);
     expect(ajustes).toContain('SUPPORT_PORTAL');
+    // «Configuración de cuenta» vive en Tu empresa (pestañas Datos, Marca y Asistente): ya no sale aparte.
+    expect(ajustes).toContain('BUSINESS_PROFILE');
+    expect(ajustes).not.toContain('ACCOUNT_SETTINGS');
+    expect(menuFor(route('general_settings_index')).parentNav).toBe('settings');
     // El Centro de ayuda está en Agentes IA, junto a Bases de conocimiento; dentro manda su
     // propio menú y se marca Agentes IA en el menú principal.
     const ayuda = menuFor({

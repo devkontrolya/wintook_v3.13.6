@@ -18,6 +18,12 @@
 #available at https://guides.rubyonrails.org/i18n.html.
 es:
   # Venta en ruta y reparto
+  collections:
+    payments:
+      not_own: 'Esta factura viene de tu cartera (Excel): se cierra con el siguiente corte, no aquí.'
+      already_paid: 'Ya está pagada.'
+      bad_amount: 'Pon el monto que pagó.'
+      too_much: 'Es más de lo que debe (%{balance}).'
   route_sales:
     price_changed: "Precio de la visita distinto al del catálogo hoy: %{items}."
     driver_link: "Hola %{name}, hoy tienes %{count} entregas. Tu reparto está en tu liga de siempre: %{url}"
@@ -30,6 +36,8 @@ es:
       closed: "Ese reparto ya se liquidó."
       bad_status: "Estado de entrega inválido."
       driver_pending: "Hay %{n} entregas sin marcar y el chofer no ha reportado en la última media hora: pudo marcarlas sin señal y aún no llegan. Espera a que tenga señal o liquida de todos modos."
+      phone_taken: "Ese WhatsApp ya es de %{name}, contacto de un cliente. Usa otro número o quítalo de ese contacto."
+      not_internal_asset: "solo un equipo de tu empresa (uso interno) puede ser de reparto"
     no_sale:
       closed: "Cerrado"
       has_stock: "Tiene producto"
@@ -262,7 +270,7 @@ es:
       no_conversation: 'Aviso pendiente («%{event}»): el cliente no tiene conversación para escribirle. %{text}'
       internal: 'Uso interno («%{event}»): es un equipo de tu empresa, no se le avisa a un cliente.'
     errors:
-      no_type: 'Activa el taller en Catálogos › Tipos de taller.'
+      no_type: 'Activa el taller en Catálogos › Taller tipos equipo.'
       no_contact: 'Elige el cliente o escribe su nombre.'
       no_equipment: 'Elige el equipo o escribe su identificador.'
       required_item: 'Falta «%{label}» en la hoja de recepción.'
@@ -616,7 +624,7 @@ es:
       guide: 'Aprender a usar la plataforma: cómo se hace algo, dónde está cada cosa y para qué sirve (p. ej. «¿cómo creo un contrato?», «¿para qué sirve el embudo?»).'
       quotes: 'Cotizaciones: armarlas con los productos y precios del catálogo, mandárselas al cliente y ver las que tiene abiertas (p. ej. «cotízale a Mario 3 mantenimientos de minisplit»).'
       reply: 'Contestar a tus clientes: qué conversaciones esperan respuesta, qué dijeron, y la respuesta lista en una tarjeta para mandarla; también llamarles por WhatsApp si la bandeja tiene llamadas (p. ej. «¿quién me escribió?», «dile a Mario que llega el jueves», «llámale a Mario»).'
-      field: 'Trabajo en campo: tus visitas del día, cuál sigue, qué se le hizo la última vez al cliente, avisarle «voy en camino» y dictar el reporte de la visita (p. ej. «¿qué visitas tengo hoy?», «reporta la visita: cambié el capacitor»).'
+      field: 'Tus visitas: tus visitas del día, cuál sigue, qué se le hizo la última vez al cliente, avisarle «voy en camino» y dictar el reporte de la visita (p. ej. «¿qué visitas tengo hoy?», «reporta la visita: cambié el capacitor»).'
       nfc: 'Captar en la expo: el enlace NFC del evento para grabarlo en una etiqueta («acercar el celular») y cuántos se captaron (p. ej. «quiero grabar la etiqueta NFC de la expo para Ana»).'
       client_tasks: 'Tareas con el cliente: qué le falta a un cliente, quién tiene tareas vencidas y asignarle una tarea que trabaja en su portal (p. ej. «asígnale a Acme probar la facturación para el viernes»).'
       team_day: 'Tu equipo: el día de una persona del equipo (sus tareas, citas y atrasadas) y asignarle tareas (p. ej. «¿qué tiene hoy Ana?», «agrégale una tarea a mi compañero Luis»).'
@@ -647,7 +655,7 @@ es:
       contracts: { label: 'Contratos', prompt: '¿Qué contratos vencen este mes?' }
       reply: { label: 'Sin responder', prompt: '¿Qué conversaciones tengo sin responder?' }
       quote: { label: 'Cotizar', prompt: 'Quiero hacer una cotización' }
-      route: { label: 'Visitas de hoy', prompt: '¿Qué visitas tengo hoy?' }
+      route: { label: 'Mis visitas', prompt: '¿Qué visitas tengo hoy?' }
       meeting: { label: 'Agendar', prompt: 'Quiero agendar una cita' }
       note: { label: 'Anotar', prompt: 'Quiero anotar algo de un cliente' }
       sales: { label: 'Ventas', prompt: '¿Cómo vamos este mes?' }

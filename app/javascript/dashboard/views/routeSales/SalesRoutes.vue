@@ -1,24 +1,27 @@
 <!--
-  Catálogos › Rutas (Venta en ruta y reparto): cada ruta con su vendedor, los días que se recorre y sus clientes en
+  Catálogos › Rutas y flotilla › Rutas (Venta en ruta y reparto): cada ruta con su vendedor, los días que se recorre y sus clientes en
   orden (se agregan con el buscador y se ordenan con las flechas).
 -->
 <script>
 import { useAlert } from 'dashboard/composables';
 import RouteSalesAPI from 'dashboard/api/routeSales';
-import ContactAPI from 'dashboard/api/contacts';
+import ContactPicker from 'dashboard/views/gestorTickets/ContactPicker.vue';
 import { WEEKDAYS } from './helpers';
 
 const T = 'ROUTE_SALES.ROUTES';
 
 export default {
   name: 'SalesRoutes',
+  components: { ContactPicker },
+  props: {
+    // Dentro de «Rutas y flotilla»: sin marco ni título propios
+    embedded: { type: Boolean, default: false },
+  },
   data() {
     return {
       routes: [],
       sellers: [],
       editing: null,
-      query: '',
-      results: [],
       weekdays: WEEKDAYS,
     };
   },
@@ -42,8 +45,6 @@ export default {
             stops: route.stops.map(s => ({ ...s })),
           }
         : { name: '', user_id: '', weekdays: [], stops: [], active: true };
-      this.results = [];
-      this.query = '';
     },
     toggleDay(day) {
       const list = this.editing.weekdays;
@@ -51,16 +52,14 @@ export default {
         ? list.filter(d => d !== day)
         : [...list, day];
     },
-    async search() {
-      if (this.query.trim().length < 2) return;
-      const { data } = await ContactAPI.search(this.query.trim());
-      this.results = (data.payload || []).slice(0, 8);
-    },
+    // Como «Uso interno»: se busca, se elige y entra al final de la lista (el orden se ajusta con las flechas).
     addStop(contact) {
-      if (!this.editing.stops.some(s => s.contact_id === contact.id))
-        this.editing.stops.push({ contact_id: contact.id, name: contact.name });
-      this.results = [];
-      this.query = '';
+      if (!contact) return;
+      if (this.editing.stops.some(s => s.contact_id === contact.id)) {
+        useAlert(this.t('ALREADY_IN', { name: contact.name }));
+        return;
+      }
+      this.editing.stops.push({ contact_id: contact.id, name: contact.name });
     },
     move(index, delta) {
       const stops = [...this.editing.stops];
@@ -85,6 +84,18 @@ export default {
         useAlert(err.response?.data?.error || this.t('ERROR'));
       }
     },
+    async setSeller(route, userId) {
+      try {
+        await RouteSalesAPI.saveRoute({
+          id: route.id,
+          user_id: userId || null,
+        });
+        useAlert(this.t(userId ? 'SELLER_SAVED' : 'SELLER_REMOVED'));
+        this.load();
+      } catch (err) {
+        useAlert(err.response?.data?.error || this.t('ERROR'));
+      }
+    },
     async remove(route) {
       await RouteSalesAPI.deleteRoute(route.id);
       this.load();
@@ -97,10 +108,16 @@ export default {
 </script>
 
 <template>
-  <div class="flex flex-col w-full h-full p-6 overflow-y-auto">
-    <div class="flex flex-col w-full max-w-5xl gap-4 mx-auto">
+  <div
+    class="flex flex-col w-full"
+    :class="embedded ? '' : 'h-full p-6 overflow-y-auto'"
+  >
+    <div
+      class="flex flex-col w-full gap-4"
+      :class="embedded ? '' : 'max-w-5xl mx-auto'"
+    >
       <header class="flex items-end justify-between gap-3">
-        <div>
+        <div v-if="!embedded">
           <h1
             class="m-0 text-xl font-semibold text-slate-900 dark:text-slate-25"
           >
@@ -108,7 +125,13 @@ export default {
           </h1>
           <p class="m-0 mt-1 text-sm text-slate-500">{{ t('SUBTITLE') }}</p>
         </div>
-        <woot-button v-if="!editing" size="small" icon="add" @click="start()">
+        <woot-button
+          v-if="!editing"
+          size="small"
+          icon="add"
+          class="ml-auto"
+          @click="start()"
+        >
           {{ t('NEW') }}
         </woot-button>
       </header>
@@ -119,18 +142,24 @@ export default {
         @submit.prevent="save"
       >
         <div class="grid gap-2 sm:grid-cols-2">
-          <input
-            v-model="editing.name"
-            type="text"
-            class="!mb-0"
-            :placeholder="t('NAME')"
-          />
-          <select v-model="editing.user_id" class="!mb-0">
-            <option value="">{{ t('NO_SELLER') }}</option>
-            <option v-for="s in sellers" :key="s.id" :value="s.id">
-              {{ s.name }}
-            </option>
-          </select>
+          <label class="text-sm">
+            {{ t('NAME_LABEL') }}
+            <input
+              v-model="editing.name"
+              type="text"
+              class="!mb-0"
+              :placeholder="t('NAME')"
+            />
+          </label>
+          <label class="text-sm">
+            {{ t('SELLER_LABEL') }}
+            <select v-model="editing.user_id" class="!mb-0">
+              <option :value="null">{{ t('PICK_SELLER') }}</option>
+              <option v-for="s in sellers" :key="s.id" :value="s.id">
+                {{ s.name }}
+              </option>
+            </select>
+          </label>
         </div>
         <div class="flex flex-wrap gap-1">
           <button
@@ -148,64 +177,60 @@ export default {
             {{ dayLabel(day) }}
           </button>
         </div>
-        <div class="flex gap-2">
-          <input
-            v-model="query"
-            type="search"
-            class="!mb-0 flex-1"
-            :placeholder="t('SEARCH_CLIENT')"
-            @keyup.enter.prevent="search"
-          />
-          <woot-button
-            type="button"
-            size="small"
-            variant="smooth"
-            @click="search"
-          >
-            {{ t('SEARCH') }}
-          </woot-button>
-        </div>
-        <div v-if="results.length" class="flex flex-wrap gap-1">
-          <button
-            v-for="c in results"
-            :key="c.id"
-            type="button"
-            class="px-2 py-1 text-xs border rounded border-woot-200 text-woot-700"
-            @click="addStop(c)"
-          >
-            {{ c.name }}
-          </button>
-        </div>
-        <ol class="flex flex-col gap-1 pl-5 m-0 text-sm">
-          <li v-for="(s, i) in editing.stops" :key="s.contact_id">
-            <span class="inline-flex items-center gap-2">
-              {{ s.name }}
-              <button
+        <!-- Clientes de la ruta: igual que «Uso interno» (buscar, elegir y queda en la lista) -->
+        <div class="flex flex-col gap-2">
+          <div>
+            <h4 class="m-0 text-sm font-semibold">{{ t('STOPS_TITLE') }}</h4>
+            <p class="m-0 text-xs text-slate-500">{{ t('STOPS_HINT') }}</p>
+          </div>
+          <div class="max-w-md">
+            <ContactPicker :value="null" @input="addStop" />
+          </div>
+          <p v-if="!editing.stops.length" class="m-0 text-sm text-slate-500">
+            {{ t('STOPS_EMPTY') }}
+          </p>
+          <ol v-else class="flex flex-col gap-1.5 p-0 m-0 list-none max-w-md">
+            <li
+              v-for="(s, i) in editing.stops"
+              :key="s.contact_id"
+              class="flex items-center gap-2 px-3 py-2 text-sm rounded-lg bg-slate-50 dark:bg-slate-800"
+            >
+              <span class="w-6 text-xs text-slate-500 tabular-nums">
+                {{ i + 1 }}
+              </span>
+              <span class="flex-1 truncate">{{ s.name }}</span>
+              <woot-button
                 type="button"
-                class="text-xs text-slate-500"
+                size="tiny"
+                variant="clear"
+                color-scheme="secondary"
+                icon="chevron-up"
                 :disabled="i === 0"
+                :title="t('MOVE_UP')"
                 @click="move(i, -1)"
-              >
-                <fluent-icon icon="chevron-up" size="12" />
-              </button>
-              <button
+              />
+              <woot-button
                 type="button"
-                class="text-xs text-slate-500"
+                size="tiny"
+                variant="clear"
+                color-scheme="secondary"
+                icon="chevron-down"
                 :disabled="i === editing.stops.length - 1"
+                :title="t('MOVE_DOWN')"
                 @click="move(i, 1)"
-              >
-                <fluent-icon icon="chevron-down" size="12" />
-              </button>
-              <button
+              />
+              <woot-button
                 type="button"
-                class="text-xs text-red-600"
+                size="tiny"
+                variant="clear"
+                color-scheme="alert"
+                icon="dismiss"
+                :title="t('REMOVE_STOP')"
                 @click="editing.stops.splice(i, 1)"
-              >
-                <fluent-icon icon="dismiss" size="12" />
-              </button>
-            </span>
-          </li>
-        </ol>
+              />
+            </li>
+          </ol>
+        </div>
         <div class="flex justify-end gap-2">
           <woot-button
             type="button"
@@ -226,7 +251,19 @@ export default {
         class="flex flex-wrap items-center gap-3 px-4 py-3 text-sm bg-white rounded-lg dark:bg-slate-800"
       >
         <span class="font-semibold">{{ route.name }}</span>
-        <span class="text-slate-500">{{ route.seller || t('NO_SELLER') }}</span>
+        <!-- El vendedor se cambia aquí mismo; sin vendedor la ruta no sale en «Ruta de hoy» -->
+        <select
+          class="!mb-0 !w-48 !h-8 !py-0 text-sm"
+          :class="{ '!border-amber-400 text-amber-700': !route.user_id }"
+          :value="route.user_id || ''"
+          :title="t('SELLER_LABEL')"
+          @change="setSeller(route, $event.target.value)"
+        >
+          <option value="">{{ t('NO_SELLER') }}</option>
+          <option v-for="s in sellers" :key="s.id" :value="s.id">
+            {{ s.name }}
+          </option>
+        </select>
         <span class="flex-1 text-xs text-slate-500">
           {{ route.weekdays.map(dayLabel).join(', ') }} ·
           {{ t('CLIENTS', { n: route.stops.length }) }}

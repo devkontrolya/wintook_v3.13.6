@@ -27,6 +27,10 @@ class RouteSalesAPI extends ApiClient {
     return axios.post(`${this.base}fleet/drivers`, data);
   }
 
+  setDelivery(assetId, on) {
+    return axios.post(`${this.base}fleet/assets/${assetId}/delivery`, { on });
+  }
+
   resetDriverLink(id) {
     return axios.post(`${this.base}fleet/drivers/${id}/reset_link`);
   }

@@ -14,7 +14,7 @@ module Assistant::RouteTools
     return capability_off_hint(:route_sales) unless @account.capability?(:route_sales)
 
     rows = RouteSales::Day.new(@account, @user, Time.current.in_time_zone(@zone).to_date).call
-    { clients: rows, pending: rows.count { |r| r[:status] == 'pending' }, page: 'Ventas › Ruta de hoy' }
+    { clients: rows, pending: rows.count { |r| r[:status] == 'pending' }, page: 'Ventas › Venta en ruta › Ruta de hoy' }
   end
 
   def prepare_route_order(args)

@@ -7,7 +7,7 @@
 #   PATCH  /equipment_types/:id               ·  DELETE /equipment_types/:id (con equipos: se desactiva)
 #   POST   /equipment_types/setup            «Activar taller»: el tipo de caso y la mano de obra (Workshop::Setup)
 class Api::V1::Accounts::EquipmentTypesController < Api::V1::Accounts::BaseController
-  FIELDS = [:name, :plural, :identifier_label, :meter_unit, :technician_label, :active, :position, :delivery_vehicle,
+  FIELDS = [:name, :plural, :identifier_label, :meter_unit, :technician_label, :active, :position,
             { fields: [:key, :label, :type, :required, { options: [] }] },
             { intake_items: [:key, :label, :kind, :required, { options: [] }] }].freeze
 
@@ -84,6 +84,6 @@ class Api::V1::Accounts::EquipmentTypesController < Api::V1::Accounts::BaseContr
 
   def type_json(type, assets_count)
     type.slice(:id, :name, :plural, :identifier_label, :meter_unit, :technician_label, :fields, :intake_items, :preset,
-               :position, :active, :delivery_vehicle).merge(plural_name: type.plural_name, assets_count: assets_count)
+               :position, :active).merge(plural_name: type.plural_name, assets_count: assets_count)
   end
 end

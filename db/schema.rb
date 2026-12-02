@@ -1351,6 +1351,22 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_05_100000) do
     t.index ["phone_number"], name: "index_channel_whatsapp_on_phone_number", unique: true
   end
 
+  create_table "client_deadlines", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "organization_id", null: false
+    t.bigint "user_id"
+    t.string "kind", default: "efirma", null: false
+    t.string "label"
+    t.date "expires_on", null: false
+    t.string "rfc"
+    t.string "serial"
+    t.integer "notified_days"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "expires_on"], name: "index_client_deadlines_on_account_id_and_expires_on"
+    t.index ["organization_id"], name: "index_client_deadlines_on_organization_id"
+  end
+
   create_table "client_obligations", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "obligation_assignment_id", null: false
@@ -2233,6 +2249,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_05_100000) do
     t.decimal "meter_value", precision: 12, scale: 1
     t.datetime "meter_read_at"
     t.bigint "default_driver_id"
+    t.boolean "delivery_vehicle", default: false, null: false
     t.index ["account_id", "identifier_key"], name: "index_customer_assets_on_account_identifier", unique: true, where: "(identifier_key IS NOT NULL)"
     t.index ["account_id"], name: "index_customer_assets_on_account_id"
     t.index ["contact_id"], name: "index_customer_assets_on_contact_id"
@@ -2403,7 +2420,6 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_05_100000) do
     t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.boolean "delivery_vehicle", default: false, null: false
     t.index ["account_id"], name: "index_equipment_types_on_account_id"
   end
 
@@ -3273,6 +3289,10 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_05_100000) do
     t.string "kind", null: false
     t.decimal "amount", precision: 14, scale: 2
     t.datetime "created_at", null: false
+    t.bigint "user_id"
+    t.string "payment_method"
+    t.date "paid_on"
+    t.string "note"
     t.index ["account_id"], name: "index_receivable_events_on_account_id"
     t.index ["receivable_id"], name: "index_receivable_events_on_receivable_id"
   end

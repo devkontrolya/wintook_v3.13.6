@@ -3661,7 +3661,7 @@
     "ERROR": "Could not save. Try again.",
     "ETA_OPTION": "{n} min",
     "NO_LOCATION": "No location: check the browser permission",
-    "TITLE": "My route",
+    "TITLE": "My visits",
     "TODAY": "Today",
     "BACK_TO_APP": "Go to Kontrolya",
     "PREV_DAY": "Previous day",
@@ -3718,7 +3718,7 @@
     "ERROR": "Could not save",
     "SEND_TO_TECH": "Send to technician",
     "SENT_TO_TECH": "Link sent to the technician",
-    "MENU": "My field route",
+    "MENU": "My visits",
     "PORTAL": {
       "TITLE": "Customer links",
       "HELP": "Tracking for this order: the customer sees where it stands, confirms the visit or asks for another date, sees the report and rates it when done. It goes in the notices (like «On my way»).",
@@ -3755,7 +3755,7 @@
       }
     },
     "TABS": {
-      "ROUTE": "My route",
+      "ROUTE": "My visits",
       "HISTORY": "My jobs"
     },
     "HISTORY": {
@@ -3980,8 +3980,6 @@
       "SAVED": "Equipment type saved",
       "ERROR": "Couldn't save",
       "FORM": {
-        "DELIVERY_VEHICLE": "Delivery vehicle",
-        "DELIVERY_VEHICLE_HINT": "Shows in Catalogs › Fleet to build delivery runs (Route sales).",
         "NAME": "Name (singular)",
         "NAME_PLACEHOLDER": "Vehicle, Forklift, Computer…",
         "PLURAL": "Plural",

@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
-# Catálogos › Flotilla (Venta en ruta y reparto): camiones (equipos de tu empresa de tipo «Vehículo de reparto») y
+# Catálogos › Rutas y flotilla (Venta en ruta y reparto): camiones (equipos de tu empresa de tipo «Vehículo de reparto») y
 # choferes (contactos de tu empresa con puesto «chofer»). RouteSales::Fleet.
 #   GET /fleet · POST /fleet/trucks · PATCH /fleet/trucks/:id { default_driver_id } · POST /fleet/drivers
+#   POST /fleet/assets/:id/delivery { on }   un equipo de tu empresa pasa a ser de reparto (o deja de serlo)
 class Api::V1::Accounts::FleetController < Api::V1::Accounts::BaseController
   include RouteSalesAccess
 
@@ -12,7 +13,8 @@ class Api::V1::Accounts::FleetController < Api::V1::Accounts::BaseController
     account = Current.account
     render json: { trucks: RouteSales::Fleet.trucks(account).map { |t| truck_json(t) },
                    drivers: RouteSales::Fleet.drivers(account).map { |d| driver_json(d) },
-                   vehicle_types: EquipmentType.where(account_id: account.id).where(delivery_vehicle: true).map { |t| { id: t.id, name: t.name } },
+                   vehicle_types: EquipmentType.where(account_id: account.id).active.order(:position, :id).map { |t| { id: t.id, name: t.name } },
+                   available: RouteSales::Fleet.available(account).map { |a| available_json(a) },
                    has_internal: account.internal_org_ids.any? }
   end
 
@@ -20,6 +22,13 @@ class Api::V1::Accounts::FleetController < Api::V1::Accounts::BaseController
     render json: { truck: truck_json(RouteSales::Fleet.create_truck!(Current.account, params.permit(:equipment_type_id, :name, :identifier,
                                                                                                     :brand, :model, :default_driver_id))) }
   rescue ArgumentError, ActiveRecord::RecordInvalid => e
+    render_error(e)
+  end
+
+  def set_delivery
+    asset = RouteSales::Fleet.set_delivery!(Current.account, params[:id], ActiveModel::Type::Boolean.new.cast(params[:on]))
+    render json: { truck: truck_json(asset) }
+  rescue ActiveRecord::RecordInvalid => e
     render_error(e)
   end
 
@@ -44,6 +53,10 @@ class Api::V1::Accounts::FleetController < Api::V1::Accounts::BaseController
   end
 
   private
+
+  def available_json(asset)
+    { id: asset.id, name: [asset.name, asset.identifier].compact_blank.join(' · '), type: asset.equipment_type&.name }
+  end
 
   def driver_json(driver)
     { id: driver.id, name: driver.name, phone_number: driver.phone_number, link: RouteSales::DriverLink.url(driver) }

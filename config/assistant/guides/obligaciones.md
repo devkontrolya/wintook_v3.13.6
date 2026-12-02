@@ -4,16 +4,19 @@ title: Obligaciones de los clientes y documentos que mandan
 areas: [service]
 keywords: [obligaciones, calendario de obligaciones, declaraciones, declaracion mensual, isr, iva, diot, imss, infonavit, impuesto sobre nomina, contabilidad electronica, declaracion anual, contador, contadores, despacho contable, que vence esta semana, que me falta presentar, marcar hecha, no aplica, vencida, documentos del cliente, estados de cuenta, facturas, pedir documentos, documentos del mes, que documentos faltan, tipos de obligacion]
 pages: [obligations_board, obligation_types, organizations]
-sources: [app/javascript/dashboard/views/obligations/*.vue, app/services/obligations/*.rb, app/services/document_requests/*.rb, app/controllers/api/v1/accounts/obligations_controller.rb, app/controllers/api/v1/accounts/document_requests_controller.rb, app/jobs/obligations/daily_job.rb]
-reviewed: 2026-11-30
+sources: [app/javascript/dashboard/views/obligations/*.vue, app/javascript/dashboard/views/clientDeadlines/*.vue, app/services/client_deadlines/*.rb, app/controllers/api/v1/accounts/client_deadlines_controller.rb, app/jobs/client_deadlines/daily_job.rb, app/services/obligations/*.rb, app/services/document_requests/*.rb, app/controllers/api/v1/accounts/obligations_controller.rb, app/controllers/api/v1/accounts/document_requests_controller.rb, app/jobs/obligations/daily_job.rb]
+reviewed: 2026-12-01
 ---
 ## Para qué sirve
 - Llevar el calendario de lo que presentas por cada cliente (declaraciones, DIOT, IMSS…) y ver de un vistazo qué está hecho, qué falta y qué ya venció.
 - Pedirle al cliente cada mes los documentos que te manda (estados de cuenta, facturas, nómina) en su portal, con recordatorios.
-- Pensado para despachos contables y de servicios profesionales. Se prende en Ajustes › Tu empresa › Capacidades: «Calendario de obligaciones» y «Documentos del cliente».
+- Pensado para despachos contables y de servicios profesionales. Se prende en Ajustes › Tu empresa › Capacidades: «Obligaciones, pagos del cliente y vencimientos» y «Pedir documentos al cliente».
+- Junto con cada obligación, lo que el cliente tiene que pagar (su línea de captura) en la pestaña «Pagos del cliente» ([[pagos_clientes]]).
+- Y lo que se le vence (e.firma, sello digital CSD, poder notarial, licencias) en la pestaña «Vencimientos», con avisos antes de que venza.
 
 ## Dónde está
-- Clientes › «Obligaciones» ([[obligations_board]]): el tablero del mes y la pestaña «Documentos del mes».
+- Clientes › «Obligaciones» ([[obligations_board]]): el tablero del mes y las pestañas «Documentos del mes», «Pagos del cliente» y «Vencimientos».
+- En la ficha de cada organización, pestaña «Obligaciones», con sus partes «Obligaciones y documentos», «Pagos del cliente» y «Vencimientos».
 - Catálogos › «Tipos de obligación» ([[obligation_types]]): qué obligaciones atiendes y cuándo vencen.
 - En la ficha de cada organización: «Obligaciones y documentos».
 
@@ -40,6 +43,15 @@ reviewed: 2026-11-30
 2. Cada mes Kontrolya abre un caso «Documentos de <mes>» con una tarea del cliente por documento; el cliente lo sube en su portal y le llegan los recordatorios de siempre.
 3. En Clientes › Obligaciones › «Documentos del mes» ves qué mandó cada cliente y qué falta. «Pedir los del mes ahora» los pide sin esperar al proceso diario.
 
+### Vencimientos: e.firma, CSD y lo demás
+1. En la ficha de la organización, pestaña «Obligaciones › Vencimientos», pulsa «Agregar vencimiento».
+2. Sube su certificado (.cer): se llenan solos la fecha en que vence, el RFC, el número de certificado y si es e.firma o sello digital (CSD). Solo el .cer: nunca subas el .key ni la contraseña (con eso se puede firmar a nombre del cliente).
+3. Sin .cer (un poder notarial, una licencia): elige «Otro», ponle nombre y la fecha en que vence.
+4. «Responsable»: a quién le llegan los avisos; vacío, al responsable de la organización.
+5. Avisos: al responsable, una tarea 60, 30 y 7 días antes y el día; al cliente, por su conversación con la liga de su portal, 30 y 7 días antes y el día. En su portal lo ve en «Tus vencimientos».
+6. Cuando lo renueve, «Renovar» y sube el .cer nuevo: la fecha se actualiza y los avisos vuelven a empezar.
+7. Clientes › Obligaciones › «Vencimientos»: los de todos los clientes, lo que vence primero arriba («Por vencer (60 días) y vencidos» o «Todos»); pulsa el cliente para abrir su ficha.
+
 ## Reglas y límites
 - Las fechas de las obligaciones comunes son las generales; revísalas con tu despacho.
 - Quien solo ve lo suyo, solo ve y marca las obligaciones que tiene a su cargo.
@@ -48,4 +60,5 @@ reviewed: 2026-11-30
 
 ## Preguntas frecuentes
 - ¿Puedo preguntarle a Dali? Sí: «¿qué obligaciones vencen esta semana?» o «¿qué me falta presentar?».
-- ¿Por qué no veo Obligaciones en el menú? Prende «Calendario de obligaciones» en Ajustes › Tu empresa › Capacidades.
+- ¿Por qué no veo Obligaciones en el menú? Prende «Obligaciones, pagos del cliente y vencimientos» en Ajustes › Tu empresa › Capacidades.
+- ¿Y los pagos del cliente? Van siempre con las obligaciones: son la pestaña «Pagos del cliente».

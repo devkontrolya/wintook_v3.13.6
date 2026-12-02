@@ -10,7 +10,7 @@ sources:
   - app/javascript/dashboard/routes/dashboard/organizations/routes.js
   - app/javascript/dashboard/routes/dashboard/contracts/routes.js
   - app/services/access/grant.rb
-reviewed: 2026-11-25
+reviewed: 2026-12-01
 ---
 ## Para qué sirve
 El área Clientes junta a la gente y a las empresas con las que trabajas:
@@ -39,7 +39,7 @@ El detalle completo está en la guía de la barra de arriba.
 2. Llena al menos el «Nombre completo» y pulsa «Crear contacto». Lo demás está en la guía «Contactos».
 
 ## Dudas frecuentes
-- ¿Dónde veo todo lo de un cliente? En la ficha del contacto (pestañas Resumen, Conversaciones, Casos, Cotizaciones, Tareas, Equipos, Contratos, Eventos y Notas) o en la página de su organización, que junta lo de todos sus contactos.
+- ¿Dónde veo todo lo de un cliente? En la ficha del contacto (pestañas Resumen, Conversaciones, Ventas —Cotizaciones, Contratos, Eventos—, Servicio —Casos, Equipos, Tareas— y Notas) o en la página de su organización, que junta lo de todos sus contactos.
 - ¿Qué es el responsable fijo? La persona a la que le llegan siempre las conversaciones y los casos nuevos de un contacto. Ver la guía «Responsable fijo».
 - ¿Cómo paso un contacto a otra empresa? En su ficha, bloque «Organización» › «Cambiar de organización». Ver la guía «Organizaciones».
 

@@ -474,6 +474,7 @@ Rails.application.routes.draw do
               get :promises
               get :claims
               post 'claims/:id/review', action: :review_claim
+              post 'receivables/:id/pay', action: :pay
             end
           end
           # Campaña con Vendedor IA (Motor 2.0): pantalla nueva; pausar/reanudar son los de tracking_campaigns
@@ -793,6 +794,7 @@ Rails.application.routes.draw do
             get '/', action: :index
             post :trucks, action: :create_truck
             patch 'trucks/:id', action: :update_truck
+            post 'assets/:id/delivery', action: :set_delivery
             post :drivers, action: :create_driver
             post 'drivers/:id/reset_link', action: :reset_link
           end
@@ -854,6 +856,8 @@ Rails.application.routes.draw do
               post :return, action: :return_payment
             end
           end
+          # Vencimientos del cliente (e.firma, CSD…): va con Obligaciones
+          resources :client_deadlines, only: [:index, :create, :update, :destroy]
           resources :profitability, only: [:index] do
             patch :settings, on: :collection
           end

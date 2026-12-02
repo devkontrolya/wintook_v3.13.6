@@ -222,6 +222,24 @@
         "case_tasks": "tasks: {count}",
         "case_meetings": "scheduled tasks: {count}"
       }
+    },
+    "DETAIL_TABS": {
+      "opportunities": "Opportunities",
+      "cases": "Cases",
+      "quotes": "Quotes",
+      "contracts": "Contracts",
+      "assets": "Equipment",
+      "tasks": "Tasks",
+      "obligations": "Obligations and documents",
+      "payments": "Client payments",
+      "deadlines": "Deadlines",
+      "history": "History"
+    },
+    "DETAIL_GROUPS": {
+      "sales": "Sales",
+      "service": "Service",
+      "compliance": "Compliance",
+      "history": "History"
     }
   }
 }

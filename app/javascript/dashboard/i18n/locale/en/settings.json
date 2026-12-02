@@ -400,10 +400,11 @@
     "CLIENT_PAYMENTS": "Customer payments",
     "PROFITABILITY": "Profitability",
     "TRAVEL_EXPENSES": "Travel expenses",
+    "ROUTE_SALES": "Route sales",
     "ROUTE_TODAY": "Route today",
     "ROUTE_ORDERS": "Orders",
     "DELIVERY_RUNS": "Delivery runs",
-    "ROUTE_FLEET": "Fleet",
+    "ROUTE_FLEET": "Routes and fleet",
     "SALES_ROUTES": "Routes",
     "ROUTE_SALES_REPORT": "Route sales",
     "CONVERSATION_ANALYSIS": "Conversation analysis",
@@ -411,8 +412,8 @@
     "EVENTS": "Events",
     "CLIENTS_DASHBOARD": "Customers dashboard",
     "CATALOG": "Catalog",
-    "FIELD_ROUTE": "My field route",
-    "DISPATCH": "Route planning",
+    "FIELD_ROUTE": "My visits",
+    "DISPATCH": "Schedule visits",
     "QUOTES": "Quotes",
     "AGENT_BOTS": "Bots",
     "AUDIT_LOGS": "Audit Logs",
@@ -515,7 +516,7 @@
     "SHOW_MENU": "Show the menu",
     "HIDE_MENU": "Hide the menu",
     "DEMO_KITS": "Demos",
-    "EQUIPMENT_TYPES": "Shop types",
+    "EQUIPMENT_TYPES": "Workshop equipment types",
     "WORKSHOP_RECEPTION": "Receive equipment",
     "BUSINESS_PROFILE": "Your company",
     "CASE_RATINGS": "Ratings"
@@ -653,17 +654,20 @@
   },
   "BUSINESS_PROFILE": {
     "HEADER": "Your company",
-    "INTRO": "What your company does, which parts of Kontrolya you use and how it talks to your customers. Turning something off only hides it: nothing is deleted.",
+    "INTRO": "Everything about your company in one place: details and brand, what it does, which parts of Kontrolya you use, how it talks to customers and its assistant. Whatever you turn off is only hidden: nothing is deleted.",
     "LOADING": "Loading…",
     "SAVED": "Saved.",
     "SAVE_ERROR": "Could not save.",
     "LOAD_ERROR": "Could not load.",
     "CANCEL": "Cancel",
     "TABS": {
+      "datos": "Details",
+      "marca": "Brand",
       "sector": "What it does",
       "capacidades": "Capabilities",
       "voz": "How your company talks",
-      "interno": "Internal use"
+      "interno": "Internal use",
+      "asistente": "Assistant"
     },
     "SECTOR": {
       "TITLE": "What does your company do?",
@@ -681,9 +685,10 @@
       "NEW": "Added",
       "BASE": "Always on in this sector",
       "KEEPS": "What you already have on stays on. If you don't use something, turn it off in «Capabilities».",
-      "PENDING": "To confirm",
+      "PENDING": "You haven't chosen what your company does yet. For now you only have what's included for everyone; choosing your industry turns on what helps you most (and you can turn on more in Capabilities).",
       "CHOOSE": "Choose this sector",
-      "NOT_SAVED": "The sector was not changed: click «Choose this sector» to save it."
+      "NOT_SAVED": "The sector was not changed: click «Choose this sector» to save it.",
+      "PENDING_BUTTON": "Choose your industry"
     },
     "OFF": {
       "TITLE": "This part is turned off",
@@ -708,7 +713,9 @@
       "HINT": "Your sector: {sector}. Turning one on also turns on what it needs; turning off only hides, nothing is deleted.",
       "CUSTOM": "Customize your account",
       "CUSTOM_HINT": "Checked ones are on. Check or uncheck what you want; your sector's come checked.",
-      "FROM_SECTOR": "From your sector"
+      "FROM_SECTOR": "From your sector",
+      "BETA": "Beta",
+      "BETA_HINT": "It's new: ready to use and we keep refining it with your feedback."
     }
   }
 }

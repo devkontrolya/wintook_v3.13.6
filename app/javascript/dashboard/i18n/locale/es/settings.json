@@ -400,10 +400,11 @@
     "CLIENT_PAYMENTS": "Pagos de clientes",
     "PROFITABILITY": "Rentabilidad",
     "TRAVEL_EXPENSES": "Control de viáticos",
+    "ROUTE_SALES": "Venta en ruta",
     "ROUTE_TODAY": "Ruta de hoy",
     "ROUTE_ORDERS": "Pedidos",
     "DELIVERY_RUNS": "Repartos",
-    "ROUTE_FLEET": "Flotilla",
+    "ROUTE_FLEET": "Rutas y flotilla",
     "SALES_ROUTES": "Rutas",
     "ROUTE_SALES_REPORT": "Venta en ruta",
     "CONVERSATION_ANALYSIS": "Análisis de conversaciones",
@@ -411,8 +412,8 @@
     "EVENTS": "Eventos",
     "CLIENTS_DASHBOARD": "Dashboard de clientes",
     "CATALOG": "Catálogo",
-    "FIELD_ROUTE": "Mi ruta en campo",
-    "DISPATCH": "Agendar rutas",
+    "FIELD_ROUTE": "Mis visitas",
+    "DISPATCH": "Agendar visitas",
     "QUOTES": "Cotizaciones",
     "AGENT_BOTS": "Bots",
     "AUDIT_LOGS": "Registros de Auditoría",
@@ -515,7 +516,7 @@
     "SHOW_MENU": "Mostrar el menú",
     "HIDE_MENU": "Ocultar el menú",
     "DEMO_KITS": "Demostraciones",
-    "EQUIPMENT_TYPES": "Tipos de taller",
+    "EQUIPMENT_TYPES": "Taller tipos equipo",
     "WORKSHOP_RECEPTION": "Recibir equipo",
     "BUSINESS_PROFILE": "Tu empresa",
     "CASE_RATINGS": "Calificaciones"
@@ -653,17 +654,20 @@
   },
   "BUSINESS_PROFILE": {
     "HEADER": "Tu empresa",
-    "INTRO": "A qué se dedica tu empresa, qué partes de Kontrolya usas y cómo habla con tus clientes. Lo que apagues solo se oculta: no se borra nada.",
+    "INTRO": "Todo de tu empresa en un lugar: sus datos y su marca, a qué se dedica, qué partes de Kontrolya usas, cómo habla con tus clientes y su asistente. Lo que apagues solo se oculta: no se borra nada.",
     "LOADING": "Cargando…",
     "SAVED": "Guardado.",
     "SAVE_ERROR": "No se pudo guardar.",
     "LOAD_ERROR": "No se pudo cargar.",
     "CANCEL": "Cancelar",
     "TABS": {
+      "datos": "Datos",
+      "marca": "Marca",
       "sector": "A qué se dedica",
       "capacidades": "Capacidades",
       "voz": "Cómo habla tu empresa",
-      "interno": "Uso interno"
+      "interno": "Uso interno",
+      "asistente": "Asistente"
     },
     "SECTOR": {
       "TITLE": "¿A qué se dedica tu empresa?",
@@ -681,9 +685,10 @@
       "NEW": "Se suma",
       "BASE": "Siempre prendida en este sector",
       "KEEPS": "Lo que ya tienes prendido se queda. Si algo no lo usas, apágalo en «Capacidades».",
-      "PENDING": "Por confirmar",
+      "PENDING": "Todavía no eliges a qué se dedica tu empresa. Por ahora tienes solo lo incluido para todos; al elegir tu giro se prende lo que más te sirve (y puedes prender más en Capacidades).",
       "CHOOSE": "Elegir este sector",
-      "NOT_SAVED": "No se cambió el sector: falta dar clic en «Elegir este sector»."
+      "NOT_SAVED": "No se cambió el sector: falta dar clic en «Elegir este sector».",
+      "PENDING_BUTTON": "Elegir a qué se dedica"
     },
     "OFF": {
       "TITLE": "Esta parte está apagada",
@@ -708,7 +713,9 @@
       "HINT": "Tu sector: {sector}. Al prender una se prenden también las que necesita; apagar solo oculta, no borra nada.",
       "CUSTOM": "Personaliza tu cuenta",
       "CUSTOM_HINT": "Palomeadas las que tienes prendidas. Marca o desmarca las que quieras; las de tu sector vienen marcadas.",
-      "FROM_SECTOR": "De tu sector"
+      "FROM_SECTOR": "De tu sector",
+      "BETA": "Beta",
+      "BETA_HINT": "Es nueva: ya se puede usar y la seguimos afinando con lo que nos digas."
     }
   }
 }

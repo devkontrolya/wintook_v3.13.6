@@ -7,16 +7,30 @@
       personalizar: palomeadas las prendidas, marcadas «De tu sector» las que trae el sector (base sin quitar).
       Prender suma (y prende lo que necesita); apagar solo oculta, no borra nada.
     · Cómo habla tu empresa: la misma pantalla de Agentes IA (también sigue allá como atajo).
+    · Datos, Marca y Asistente (2026-12-01): lo que antes era «Configuración de cuenta» (account/Index.vue, una parte
+      por pestaña): nombre, idioma, dominio, correo de soporte, resolver solas, ID y versión; logo y color; el
+      nombre del asistente y los modelos de IA.
 -->
 <script>
 import { useAlert } from 'dashboard/composables';
 import BusinessProfileAPI from 'dashboard/api/businessProfile';
 import CompanyVoice from 'dashboard/views/readyAgents/CompanyVoice.vue';
 import OrganizationPicker from 'dashboard/views/organizations/OrganizationPicker.vue';
+import AccountSettings from '../account/Index.vue';
 
 const T = 'BUSINESS_PROFILE';
-// «Cómo habla tu empresa» va primero (2026-11-30).
-const SECTIONS = ['voz', 'sector', 'capacidades', 'interno'];
+// Orden (2026-12-01, al juntar «Configuración de cuenta»): lo de la cuenta primero, el Asistente al final.
+const SECTIONS = [
+  'datos',
+  'marca',
+  'sector',
+  'capacidades',
+  'voz',
+  'interno',
+  'asistente',
+];
+// Las partes de «Configuración de cuenta» (account/Index.vue `section`).
+const ACCOUNT_PARTS = { datos: 'data', marca: 'brand', asistente: 'assistant' };
 
 // Lo que trae un sector (sus base y opcionales; las generales van en todos), con lo que se suma marcado.
 export const sectorBrings = (capabilities, sector) => {
@@ -34,7 +48,7 @@ export const sectorBrings = (capabilities, sector) => {
 
 export default {
   name: 'BusinessProfile',
-  components: { CompanyVoice, OrganizationPicker },
+  components: { CompanyVoice, OrganizationPicker, AccountSettings },
   data() {
     const section = this.$route?.query?.section;
     return {
@@ -54,6 +68,9 @@ export default {
     };
   },
   computed: {
+    accountPart() {
+      return ACCOUNT_PARTS[this.section] || '';
+    },
     sections() {
       return SECTIONS.map(key => ({ key, label: this.t(`TABS.${key}`) }));
     },
@@ -222,6 +239,19 @@ export default {
       <p class="m-0 text-sm text-slate-600 dark:text-slate-300">
         {{ t('INTRO') }}
       </p>
+      <!-- Cuenta nueva (sector «Por elegir»): solo lo incluido para todos hasta que elija a qué se dedica -->
+      <div
+        v-if="profile.sector_pending && section !== 'sector'"
+        class="flex flex-wrap items-center gap-3 p-3 border rounded-lg border-woot-300 bg-woot-25 dark:bg-woot-900/20"
+        data-test="sector-pending"
+      >
+        <p class="flex-1 m-0 text-sm text-slate-700 dark:text-slate-200">
+          {{ t('SECTOR.PENDING') }}
+        </p>
+        <woot-button size="small" @click="setSection('sector')">
+          {{ t('SECTOR.PENDING_BUTTON') }}
+        </woot-button>
+      </div>
       <nav class="flex gap-1 border-b border-slate-100 dark:border-slate-700">
         <button
           v-for="item in sections"
@@ -240,7 +270,12 @@ export default {
         </button>
       </nav>
 
-      <CompanyVoice v-if="section === 'voz'" embedded />
+      <AccountSettings
+        v-if="accountPart"
+        :key="accountPart"
+        :section="accountPart"
+      />
+      <CompanyVoice v-else-if="section === 'voz'" embedded />
       <p v-else-if="loading" class="m-0 text-sm text-slate-500">
         {{ t('LOADING') }}
       </p>
@@ -292,6 +327,13 @@ export default {
               <span class="flex flex-col">
                 <span>
                   {{ cap.name }}
+                  <span
+                    v-if="cap.beta"
+                    class="ml-1 px-1.5 py-0.5 text-xs font-medium rounded bg-amber-50 text-amber-700 dark:bg-amber-800/40 dark:text-amber-200"
+                    :title="t('CAPS.BETA_HINT')"
+                  >
+                    {{ t('CAPS.BETA') }}
+                  </span>
                   <span
                     v-if="cap.isNew"
                     class="ml-1 px-1.5 py-0.5 text-xs rounded bg-green-50 text-green-700 dark:bg-green-800/40 dark:text-green-200"
@@ -493,6 +535,14 @@ export default {
                 class="text-sm font-medium text-slate-800 dark:text-slate-100"
               >
                 {{ cap.name }}
+                <span
+                  v-if="cap.beta"
+                  class="ml-1 px-1.5 py-0.5 text-xs font-medium rounded bg-amber-50 text-amber-700 dark:bg-amber-800/40 dark:text-amber-200"
+                  :title="t('CAPS.BETA_HINT')"
+                  :data-test="`cap-beta-${cap.key}`"
+                >
+                  {{ t('CAPS.BETA') }}
+                </span>
                 <span
                   v-if="fromSector(cap)"
                   class="ml-1 px-1.5 py-0.5 text-xs font-normal rounded bg-woot-50 text-woot-700 dark:bg-woot-800/40 dark:text-woot-200"

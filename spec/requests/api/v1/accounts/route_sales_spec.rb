@@ -12,7 +12,7 @@ RSpec.describe 'Venta en ruta y reparto' do
   let!(:own) { account.organizations.create!(name: 'Mi empresa', internal_use: true) }
   let(:client) { create(:contact, account: account, name: 'Abarrotes López', phone_number: '+5215500000001') }
   let(:water) { account.catalog_items.create!(name: 'Caja de agua', kind: :product, price: 100, active: true) }
-  let(:truck_type) { EquipmentType.create!(account_id: account.id, name: 'Camión', plural: 'Camiones', delivery_vehicle: true) }
+  let(:truck_type) { EquipmentType.create!(account_id: account.id, name: 'Camión', plural: 'Camiones') }
 
   before do
     seller_role = AccessRole.for_account(account).find { |r| r.key == 'seller' }
@@ -33,6 +33,36 @@ RSpec.describe 'Venta en ruta y reparto' do
     expect(Contact.find(driver_id).organization_id).to eq(own.id)
   end
 
+  it 'flotilla: el WhatsApp del chofer se acepta con espacios y sin lada; si es de un cliente, avisa con su nombre' do
+    post "#{api}/fleet/drivers", params: { name: 'JUAN', phone_number: '312 118 6229' }, headers: headers, as: :json
+    expect(response.parsed_body.dig('driver', 'phone_number')).to eq('+523121186229')
+
+    customer = account.organizations.create!(name: 'Cliente SA')
+    create(:contact, account: account, name: 'Luisa Compras', phone_number: '+523121110000', organization: customer)
+    post "#{api}/fleet/drivers", params: { name: 'Otro', phone_number: '3121110000' }, headers: headers, as: :json
+    expect(response.parsed_body['error']).to include('Luisa Compras')
+  end
+
+  it 'flotilla: un equipo de tu empresa se vuelve de reparto (o deja de serlo); uno de un cliente, no' do
+    contact = RouteSales::Fleet.owner_contact(account)
+    van = CustomerAsset.create!(account: account, contact: contact, organization: own, equipment_type: truck_type, name: 'Camioneta')
+    get "#{api}/fleet", headers: headers
+    expect(response.parsed_body['available'].pluck('id')).to eq([van.id])
+
+    post "#{api}/fleet/assets/#{van.id}/delivery", params: { on: true }, headers: headers, as: :json
+    get "#{api}/fleet", headers: headers
+    expect(response.parsed_body['trucks'].pluck('id')).to eq([van.id])
+    post "#{api}/fleet/assets/#{van.id}/delivery", params: { on: false }, headers: headers, as: :json
+    expect(van.reload.delivery_vehicle).to be(false)
+
+    customer = account.organizations.create!(name: 'Cliente SA')
+    theirs = CustomerAsset.create!(account: account, contact: create(:contact, account: account, organization: customer),
+                                   organization: customer, name: 'Del cliente')
+    expect(theirs.update(delivery_vehicle: true)).to be(false)
+    post "#{api}/fleet/assets/#{theirs.id}/delivery", params: { on: true }, headers: headers, as: :json
+    expect(response).to have_http_status(:not_found)
+  end
+
   it 'ruta de hoy: los clientes del día, pedido levantado y «no compró»' do
     other = create(:contact, account: account, name: 'Tienda Juárez')
     post "#{api}/sales_routes", params: { name: 'Ruta Norte', user_id: seller.id, weekdays: [Time.zone.today.wday],
@@ -48,7 +78,7 @@ RSpec.describe 'Venta en ruta y reparto' do
                                                                      headers: seller.create_new_auth_token, as: :json
     day_for(seller)
     expect(response.parsed_body['rows'].pluck('status')).to eq(%w[ordered no_sale])
-    expect(Quote.orders.sole).to have_attributes(order_status: 'to_fulfill', assignee_id: seller.id)
+    expect(Quote.orders.where(account_id: account.id).sole).to have_attributes(order_status: 'to_fulfill', assignee_id: seller.id)
   end
 
   it 'reparto: la liga del chofer marca entregas y cobros; al liquidar queda la diferencia y lo a crédito va a Cobranza' do
@@ -82,7 +112,7 @@ RSpec.describe 'Venta en ruta y reparto' do
                items: [{ catalog_item_id: water.id, quantity: 1, unit_price: 90 }] }
     2.times { post "#{api}/route_day/orders", params: params, headers: seller.create_new_auth_token, as: :json }
     expect(Quote.orders.where(account_id: account.id).count).to eq(1)
-    order = Quote.orders.sole
+    order = Quote.orders.where(account_id: account.id).sole
     expect(order.items.sole.unit_price).to eq(90)
     expect(order.notes).to include('Caja de agua')
   end

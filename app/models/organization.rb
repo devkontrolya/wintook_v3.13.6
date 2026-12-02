@@ -47,6 +47,7 @@ class Organization < ApplicationRecord
   belongs_to :owner, class_name: 'User', optional: true
   has_many :contacts, dependent: :nullify
   has_many :events, class_name: 'OrganizationEvent', dependent: :destroy
+  has_many :client_deadlines, dependent: :destroy # Vencimientos del cliente (e.firma, CSD…)
 
   enum stage: { prospect: 0, customer: 1 }
   enum kind: { company: 0, general_public: 1 }

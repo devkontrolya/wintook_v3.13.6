@@ -114,13 +114,16 @@ export const routes = [
     meta: AGENT,
     component: () => import('../../../views/obligations/ObligationsBoard.vue'),
   },
-  // Plan-Organizador-Sectores F2 — Servicio › Pagos de clientes (C-PAGO-CLI).
+  // Pagos del cliente (C-PAGO-CLI) va siempre con Obligaciones: es su pestaña. La liga vieja lleva ahí.
   {
     path: frontendURL('accounts/:accountId/tickets/client-payments'),
     name: 'client_payments',
     meta: AGENT,
-    component: () =>
-      import('../../../views/clientPayments/ClientPaymentsList.vue'),
+    redirect: to => ({
+      name: 'obligations_board',
+      params: to.params,
+      query: { tab: 'pagos' },
+    }),
   },
   {
     path: frontendURL('accounts/:accountId/tickets/obligation-types'),

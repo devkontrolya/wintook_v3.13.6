@@ -136,7 +136,7 @@
       "CHECKLIST": "Puntos de la lista que quedan hechos",
       "MINUTES": "Tiempo dedicado (minutos)",
       "CLOSES_VISIT": "Al confirmar, la visita queda como realizada.",
-      "FIELD_REST": "Las fotos, la firma del cliente y terminar la orden se hacen en «Mi ruta».",
+      "FIELD_REST": "Las fotos, la firma del cliente y terminar la orden se hacen en «Mis visitas».",
       "nfc_link": "Enlace NFC",
       "NFC_MESSAGE": "Mensaje que envía el cliente",
       "NFC_WRITE": "Grabar en etiqueta",
@@ -370,7 +370,7 @@
         "INSTALL_HINT": "Ya adentro: en Android, menú › «Instalar app»; en iPhone, Compartir › «Agregar a inicio».",
         "ERROR": "No se pudo generar el código. Intenta de nuevo."
       },
-      "MY_ROUTE": "Mi ruta",
+      "MY_ROUTE": "Mis visitas",
       "NOTICES": {
         "BELL": "Avisos ({count} sin leer)",
         "EMPTY": "No tienes avisos nuevos.",

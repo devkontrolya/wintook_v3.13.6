@@ -3163,7 +3163,7 @@
     },
     "BACK_TO": {
       "METRICS": "Volver a métricas",
-      "DISPATCH": "Volver a Agendar rutas",
+      "DISPATCH": "Volver a Agendar visitas",
       "QUOTE": "Volver a la cotización",
       "CASE": "Volver al caso",
       "CONVERSATION": "Volver a la conversación",
@@ -3672,16 +3672,16 @@
     "ERROR": "No se pudo guardar. Inténtalo de nuevo.",
     "ETA_OPTION": "{n} min",
     "NO_LOCATION": "Sin ubicación: revisa el permiso del navegador",
-    "TITLE": "Mi ruta",
+    "TITLE": "Mis visitas",
     "TODAY": "Hoy",
     "BACK_TO_APP": "Ir a Kontrolya",
     "PREV_DAY": "Día anterior",
     "NEXT_DAY": "Día siguiente",
     "EMPTY": "No tienes visitas este día.",
     "EMPTY_OTHER": "Sin visitas este día.",
-    "WHO_ASSIGNS": "Tus visitas te las asigna tu coordinador en Servicio › Agendar rutas.",
+    "WHO_ASSIGNS": "Tus visitas te las asigna tu coordinador en Servicio › Agendar visitas.",
     "ROUTE_OF": "Ruta en campo de {name}: así ve su día en el celular.",
-    "BACK_TO_SCHEDULE": "Volver a Agendar rutas",
+    "BACK_TO_SCHEDULE": "Volver a Agendar visitas",
     "LOADING": "Cargando…",
     "STATES": {
       "pending": "Por visitar",
@@ -3729,7 +3729,7 @@
     "ERROR": "No se pudo guardar",
     "SEND_TO_TECH": "Enviar al técnico",
     "SENT_TO_TECH": "Enlace enviado al técnico",
-    "MENU": "Mi ruta en campo",
+    "MENU": "Mis visitas",
     "PORTAL": {
       "TITLE": "Ligas para el cliente",
       "HELP": "Seguimiento de esta orden: el cliente ve en qué va, confirma la visita o pide otra fecha, ve el reporte y califica al terminar. Va en los avisos (como «Voy en camino»).",
@@ -3766,7 +3766,7 @@
       }
     },
     "TABS": {
-      "ROUTE": "Mi ruta",
+      "ROUTE": "Mis visitas",
       "HISTORY": "Mis trabajos"
     },
     "HISTORY": {
@@ -3788,7 +3788,7 @@
     "AREA_ALL": "Todos",
     "AREA_SERVICE": "Soporte",
     "AREA_SALES": "Ventas",
-    "TITLE": "Agendar rutas",
+    "TITLE": "Agendar visitas",
     "HELP": "El día de cada técnico: quién va a dónde y a qué hora. Arrastra una orden a su columna para agendar la visita.",
     "UNSCHEDULED": "Por programar",
     "UNASSIGNED": "Visitas sin técnico",
@@ -3879,7 +3879,7 @@
       "UNIT": "Unidad",
       "NEXT_DUE": "Próxima fecha",
       "ASSIGNEE": "Técnico",
-      "NO_ASSIGNEE": "Sin técnico (se asigna en Agendar rutas)",
+      "NO_ASSIGNEE": "Sin técnico (se asigna en Agendar visitas)",
       "LEAD_DAYS": "Días de anticipación",
       "NOTIFY": "Avisar al cliente cuando se genere la orden",
       "ACTIVE": "Activo",
@@ -3991,8 +3991,6 @@
       "SAVED": "Tipo de equipo guardado",
       "ERROR": "No se pudo guardar",
       "FORM": {
-        "DELIVERY_VEHICLE": "Vehículo de reparto",
-        "DELIVERY_VEHICLE_HINT": "Sale en Catálogos › Flotilla para armar repartos (Venta en ruta).",
         "NAME": "Nombre (singular)",
         "NAME_PLACEHOLDER": "Vehículo, Montacargas, Computadora…",
         "PLURAL": "Plural",
@@ -4047,8 +4045,8 @@
     "RECEPTION": {
       "TITLE": "Recibir equipo",
       "SUBTITLE": "Busca el equipo por su identificador; si es nuevo, dalo de alta con su cliente.",
-      "NO_WORKSHOP": "Primero activa el taller en Catálogos › Tipos de taller.",
-      "GO_SETUP": "Ir a Tipos de taller",
+      "NO_WORKSHOP": "Primero activa el taller en Catálogos › Taller tipos equipo.",
+      "GO_SETUP": "Ir a Taller tipos equipo",
       "SEARCH": "Placas, número económico o serie",
       "FIND": "Buscar",
       "FOUND": "Es de {name}",

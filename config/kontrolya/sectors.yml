@@ -7,6 +7,16 @@
 #   capabilities  solo las del sector (las general: true de capabilities.yml van en todos y no se listan aquí)
 #               base (siempre prendida) · optional (prendida, se puede apagar) · available (apagada, se puede prender)
 #               lo que no está en la lista va apagado y se puede prender
+# Por elegir (2026-12-02): donde arranca una cuenta NUEVA (Account#start_with_included). Solo lo incluido para
+# todos (general: true); al elegir su sector se prende lo suyo. No sale en la lista ni se elige.
+starter:
+  code: S-
+  name: Por elegir
+  about: Cuenta nueva que todavía no elige a qué se dedica. Solo trae lo incluido para todos.
+  status: active
+  visible: false
+  selectable: false
+  capabilities: {}
 general:
   code: S0
   name: General

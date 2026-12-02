@@ -1,22 +1,32 @@
 <!--
-  Catálogos › Flotilla (Venta en ruta y reparto). Camiones: equipos de tu empresa cuyo tipo es «Vehículo de reparto»
+  Catálogos › Rutas y flotilla (Venta en ruta y reparto), en pestañas: Rutas (lo que más se mueve) · Camiones · Choferes.
+  La pestaña va en la liga (?tab=routes|trucks|drivers). Camiones: equipos de tu empresa cuyo tipo es «Vehículo de reparto»
   (Catálogos › Tipos de equipo), con su chofer habitual. Choferes: contactos de tu empresa (Uso interno) con puesto
   chofer. No es un catálogo aparte: el taller interno y los viáticos usan los mismos camiones.
 -->
 <script>
 import { useAlert } from 'dashboard/composables';
 import RouteSalesAPI from 'dashboard/api/routeSales';
+import SalesRoutes from './SalesRoutes.vue';
+
+const TABS = ['routes', 'trucks', 'drivers'];
 
 const T = 'ROUTE_SALES.FLEET';
 
 export default {
   name: 'RouteFleet',
+  components: { SalesRoutes },
   data() {
     return {
-      tab: 'trucks',
+      tabs: TABS,
+      tab: TABS.includes(this.$route.query.tab)
+        ? this.$route.query.tab
+        : 'routes',
       trucks: [],
       drivers: [],
       vehicleTypes: [],
+      available: [], // equipos de tu empresa que aún no son de reparto
+      picking: false,
       hasInternal: true,
       truck: null,
       driver: null,
@@ -29,12 +39,33 @@ export default {
     t(key, params) {
       return this.$t(`${T}.${key}`, params);
     },
+    pick(key) {
+      this.tab = key;
+      if (this.$route.query.tab !== key)
+        this.$router.replace({ query: { ...this.$route.query, tab: key } });
+    },
     async load() {
       const { data } = await RouteSalesAPI.fleet();
       this.trucks = data.trucks;
       this.drivers = data.drivers;
       this.vehicleTypes = data.vehicle_types;
+      this.available = data.available || [];
       this.hasInternal = data.has_internal;
+    },
+    // Un equipo de tu empresa pasa a ser de reparto, o deja de serlo (no se borra: sigue en taller y viáticos).
+    async setDelivery(assetId, on) {
+      try {
+        await RouteSalesAPI.setDelivery(assetId, on);
+        this.picking = false;
+        this.load();
+      } catch (e) {
+        useAlert(e.response?.data?.error || this.t('ERROR'));
+      }
+    },
+    removeTruck(truck) {
+      // eslint-disable-next-line no-alert
+      if (window.confirm(this.t('REMOVE_CONFIRM', { name: truck.name })))
+        this.setDelivery(truck.id, false);
     },
     async saveTruck() {
       try {
@@ -91,9 +122,15 @@ export default {
       >
         {{ t('NO_INTERNAL') }}
       </p>
+      <p
+        v-else-if="tab === 'routes' && !drivers.length"
+        class="p-3 m-0 text-sm rounded-lg bg-slate-50 text-slate-600 dark:bg-slate-800"
+      >
+        {{ t('START_HINT') }}
+      </p>
       <nav class="flex gap-1 border-b border-slate-100 dark:border-slate-700">
         <button
-          v-for="key in ['trucks', 'drivers']"
+          v-for="key in tabs"
           :key="key"
           type="button"
           class="px-3 py-2 -mb-px text-sm bg-transparent rounded-none !border-x-0 !border-t-0 border-b-2"
@@ -102,13 +139,14 @@ export default {
               ? 'border-woot-500 text-woot-600 font-medium'
               : 'border-transparent text-slate-500'
           "
-          @click="tab = key"
+          @click="pick(key)"
         >
           {{ t(`TABS.${key}`) }}
         </button>
       </nav>
 
-      <section v-if="tab === 'trucks'" class="flex flex-col gap-2">
+      <SalesRoutes v-if="tab === 'routes'" embedded />
+      <section v-else-if="tab === 'trucks'" class="flex flex-col gap-2">
         <div>
           <woot-button
             v-if="!truck"
@@ -126,6 +164,33 @@ export default {
           >
             {{ t('NEW_TRUCK') }}
           </woot-button>
+          <woot-button
+            v-if="!truck && available.length"
+            size="small"
+            variant="smooth"
+            class="ml-2"
+            @click="picking = !picking"
+          >
+            {{ t('USE_EXISTING') }}
+          </woot-button>
+          <div
+            v-if="picking"
+            class="flex flex-col gap-1 p-3 mt-2 bg-white border rounded-lg dark:bg-slate-800 border-slate-100"
+          >
+            <p class="m-0 text-xs text-slate-500">
+              {{ t('USE_EXISTING_HINT') }}
+            </p>
+            <button
+              v-for="a in available"
+              :key="a.id"
+              type="button"
+              class="flex justify-between px-2 py-1 text-sm text-left rounded hover:bg-slate-50 dark:hover:bg-slate-700"
+              @click="setDelivery(a.id, true)"
+            >
+              <span>{{ a.name }}</span>
+              <span class="text-slate-500">{{ a.type }}</span>
+            </button>
+          </div>
           <p
             v-if="!vehicleTypes.length"
             class="m-0 mt-1 text-xs text-slate-500"
@@ -195,6 +260,14 @@ export default {
               {{ d.name }}
             </option>
           </select>
+          <woot-button
+            size="tiny"
+            variant="clear"
+            color-scheme="secondary"
+            @click="removeTruck(tr)"
+          >
+            {{ t('REMOVE_TRUCK') }}
+          </woot-button>
         </div>
         <p v-if="!trucks.length" class="m-0 text-sm text-slate-500">
           {{ t('EMPTY_TRUCKS') }}

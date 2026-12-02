@@ -143,11 +143,16 @@ export const routes = [
     meta: { permissions: ['administrator', 'agent'] },
     component: () => import('../../../views/routeSales/Fleet.vue'),
   },
+  // Rutas vive como pestaña de «Rutas y flotilla»; la liga de antes lleva ahí
   {
     path: frontendURL('accounts/:accountId/route-sales/routes'),
     name: 'sales_routes',
     meta: { permissions: ['administrator', 'agent'] },
-    component: () => import('../../../views/routeSales/SalesRoutes.vue'),
+    redirect: to => ({
+      name: 'route_fleet',
+      params: to.params,
+      query: { tab: 'routes' },
+    }),
   },
   {
     path: frontendURL('accounts/:accountId/route-day'),

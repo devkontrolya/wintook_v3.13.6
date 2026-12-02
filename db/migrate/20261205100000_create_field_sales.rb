@@ -5,6 +5,8 @@
 #   comprueban con esos gastos; «a nombre de» un usuario (user_id) o un chofer que no es usuario (contact_id).
 # - Venta en ruta y reparto (capacidad :route_sales): rutas, visitas y pedidos (una cotización con order_status);
 #   repartos con la liga fija del chofer (funciona sin señal) y su liquidación.
+# - Cobranza › «Registrar pago»: el pago a mano de lo que nació en Kontrolya (crédito de ruta, hitos).
+# - Vencimientos del cliente (va con Obligaciones): e.firma, CSD y otros, con avisos antes de que venzan.
 class CreateFieldSales < ActiveRecord::Migration[7.0]
   def change
     internal_use
@@ -16,6 +18,8 @@ class CreateFieldSales < ActiveRecord::Migration[7.0]
     order_columns
     create_delivery_runs
     create_delivery_stops
+    payment_columns
+    create_client_deadlines
   end
 
   private
@@ -76,9 +80,36 @@ class CreateFieldSales < ActiveRecord::Migration[7.0]
     table.bigint :reimbursed_by_id
   end
 
-  # Flotilla: el tipo de equipo que es vehículo de reparto, el chofer habitual de cada camión y la liga fija del chofer.
+  # Flotilla: qué equipos de tu empresa son de reparto, el chofer habitual de cada camión y la liga fija del chofer.
+  # Vencimientos del cliente: qué vence (efirma, csd, other + label), cuándo, de qué RFC y número de certificado (leídos
+  # del .cer, que se guarda con Active Storage), su responsable y el último aviso que se dio (60, 30, 7 o 0 días antes).
+  def create_client_deadlines
+    create_table :client_deadlines do |t|
+      t.bigint :account_id, null: false
+      t.bigint :organization_id, null: false
+      t.bigint :user_id
+      t.string :kind, null: false, default: 'efirma'
+      t.string :label
+      t.date :expires_on, null: false
+      t.string :rfc
+      t.string :serial
+      t.integer :notified_days
+      t.timestamps
+    end
+    add_index :client_deadlines, %i[account_id expires_on]
+    add_index :client_deadlines, :organization_id
+  end
+
+  # Registrar pago: quién, cómo y cuándo pagó (el comprobante va con Active Storage).
+  def payment_columns
+    add_column :receivable_events, :user_id, :bigint
+    add_column :receivable_events, :payment_method, :string
+    add_column :receivable_events, :paid_on, :date
+    add_column :receivable_events, :note, :string
+  end
+
   def fleet_columns
-    add_column :equipment_types, :delivery_vehicle, :boolean, null: false, default: false
+    add_column :customer_assets, :delivery_vehicle, :boolean, null: false, default: false # solo equipos de uso interno
     add_column :customer_assets, :default_driver_id, :bigint
     add_column :contacts, :driver_token, :string
     add_index :contacts, :driver_token, unique: true, where: 'driver_token IS NOT NULL'

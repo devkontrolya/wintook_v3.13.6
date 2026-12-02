@@ -16,7 +16,7 @@ sources:
   - app/services/contracts/renewals.rb
   - app/services/contracts/included.rb
   - app/models/contract_type.rb
-reviewed: 2026-11-29
+reviewed: 2026-12-01
 ---
 ## Para qué sirve
 Un contrato es lo que un cliente paga o renueva cada cierto tiempo: monitoreos, igualas, licencias, pólizas, membresías… Lleva cuánto se cobra, cada cuánto, el próximo cobro y el plazo.
@@ -24,12 +24,12 @@ Un contrato es lo que un cliente paga o renueva cada cierto tiempo: monitoreos, 
 ## Dónde está
 - Clientes › Contratos: todos, con pestañas por estado («Todos», «Al corriente», «Por renovar», «Pago vencido», «Terminado», «Suspendido», «Cancelado»), el buscador «Buscar por cliente o concepto» y el filtro «Todos los tipos» (o un tipo).
 - Columnas: «Cliente» (púlsalo para abrir su ficha), «Concepto», «Monto», «Próximo cobro», «Fin del plazo» («Sin plazo» si no tiene), «Estado», «Responsable» y el menú «⋯».
-- La pestaña «Contratos» de la ficha del contacto, y la de la página de la organización.
+- En la ficha del contacto y en la página de la organización: pestaña «Ventas» › «Contratos».
 - Los tipos se dan de alta en Catálogos › Tipos de contrato.
 
 ## Cómo se hace
 ### Crear un contrato
-1. Pulsa «Nuevo contrato» en Clientes › Contratos o en la pestaña «Contratos» del contacto.
+1. Pulsa «Nuevo contrato» en Clientes › Contratos o en la ficha del contacto › Ventas › «Contratos».
 2. Elige el cliente: «Organización (opcional)» y «Contacto» (desde la ficha ya viene puesto y no se pregunta).
 3. Elige el «Tipo de contrato»: se llenan solos cada cuánto se cobra, el plazo y si se renueva solo (los puedes cambiar). Si no hay tipos te dice «Primero da de alta un tipo de contrato en Catálogos › Tipos de contrato.».
 4. Si quieres, elige un producto en «Del catálogo (opcional)» y escribe el «Concepto» (ej. Monitoreo 24/7). Contacto, tipo y concepto son obligatorios.
@@ -47,7 +47,7 @@ Un contrato es lo que un cliente paga o renueva cada cierto tiempo: monitoreos, 
 2. «Registrar pago» (solo si está activo): el próximo cobro avanza un periodo.
 3. «Renovar»: le suma otro plazo igual (solo si tiene plazo y no está cancelado).
 4. «Suspender» (si está activo), «Reactivar» (si está suspendido o cancelado), «Cancelar contrato» (pide «¿Por qué se cancela? (opcional)») y «Editar».
-5. En la pestaña «Contratos» del contacto cada contrato muestra su próximo cobro, su plazo, el equipo y, si se canceló, la fecha y el motivo.
+5. En la ficha del contacto › Ventas › «Contratos», cada contrato muestra su próximo cobro, su plazo, el equipo y, si se canceló, la fecha y el motivo.
 
 ### Importar varios
 1. Pulsa «Plantilla» para bajar las columnas y llénala (en Excel: Guardar como › CSV UTF-8).

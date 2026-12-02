@@ -35,6 +35,7 @@ module RouteSalesAccess
   end
 
   def render_error(error)
-    render json: { error: error.message }, status: :unprocessable_entity
+    message = error.respond_to?(:record) && error.record ? error.record.errors.full_messages.to_sentence : error.message
+    render json: { error: message }, status: :unprocessable_entity
   end
 end

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Catálogos › Rutas (Venta en ruta y reparto): nombre, vendedor, días (0 domingo … 6 sábado) y sus clientes en orden.
+# Catálogos › Rutas y flotilla › Rutas (Venta en ruta y reparto): nombre, vendedor, días (0 domingo … 6 sábado) y sus clientes en orden.
 #   GET /sales_routes · POST /sales_routes · PATCH /sales_routes/:id { name, user_id, weekdays, active, contact_ids } · DELETE
 class Api::V1::Accounts::SalesRoutesController < Api::V1::Accounts::BaseController
   include RouteSalesAccess

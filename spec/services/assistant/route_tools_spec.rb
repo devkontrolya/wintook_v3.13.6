@@ -20,7 +20,7 @@ RSpec.describe Assistant::RouteTools do
     executor = Assistant::Executor.new(account: account, user: user, grant: grant, zone: Time.zone)
     done = executor.call('route_order', proposal['payload'])
     expect(done['label']).to include('Pedido')
-    expect(Quote.orders.sole).to have_attributes(contact_id: client.id, order_status: 'to_fulfill')
+    expect(Quote.orders.where(account_id: account.id).sole).to have_attributes(contact_id: client.id, order_status: 'to_fulfill')
     expect(account.route_visits.sole.status).to eq('ordered')
   end
 

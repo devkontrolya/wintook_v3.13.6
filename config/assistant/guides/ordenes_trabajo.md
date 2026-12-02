@@ -13,7 +13,7 @@ Una orden de trabajo es un trabajo planeado para un cliente: tiene técnico (su 
 ## Dónde está
 - Servicio › Casos, clase Órdenes (si tu cuenta la tiene activa).
 - En la orden: «Más ▾› Reporte de servicio» junta todo el trabajo de campo y los datos de la orden.
-- El técnico la trabaja desde el celular en Agenda › Mi ruta en campo.
+- El técnico la trabaja desde el celular en Agenda › Mis visitas.
 - Si el cliente trae el equipo al taller (autos, montacargas, computadoras), la orden se crea al recibirlo: se recibe en [[workshop_reception]] (guía «Taller»).
 
 ## Cómo se hace
@@ -33,13 +33,13 @@ La lista muestra Próxima visita, Horas (real / est.), Técnico y Etapa.
 
 ### Programar la visita
 1. En «Reporte de servicio», en la tarjeta «Orden de trabajo», pulsa «Programar visita».
-2. Elige fecha y hora. Se crea una tarea agendada; si la orden se atiende en campo, el técnico la ve en Mi ruta en campo.
+2. Elige fecha y hora. Se crea una tarea agendada; si la orden se atiende en campo, el técnico la ve en Mis visitas.
 3. Arriba dice «Próxima visita:» con la fecha (o «sin programar»). Si la hora pasa sin terminar, sale «Visita vencida». También se agenda y reasigna desde Servicio › Despacho.
 
 ### Llevar el reporte de servicio
 1. «Dónde se atiende»: En campo o En oficina o remoto (por omisión, «(como dice el tipo)»). En campo y con técnico, «Enviar al técnico» le manda la visita a su WhatsApp.
 2. «Equipo»: el equipo del cliente que se atiende (o «Sin equipo»). Si nació de un mantenimiento, dice «Del mantenimiento «…»».
-3. «Checklist»: las tareas de la etapa; las marcadas «Obligatoria» se deben terminar. Palomearlas aquí o en Mi ruta no pide reporte por punto (la orden cierra con su reporte de servicio); concluirlas desde Tareas, Mi día o el caso sí pide el reporte de cierre.
+3. «Checklist»: las tareas de la etapa; las marcadas «Obligatoria» se deben terminar. Palomearlas aquí o en Mis visitas no pide reporte por punto (la orden cierra con su reporte de servicio); concluirlas desde Tareas, Mi día o el caso sí pide el reporte de cierre.
 4. «Bitácora»: escribe qué se hizo y pulsa «Agregar nota»; también «Foto antes», «Foto después» y «Archivo».
 5. «Horas»: «Iniciar» y «Terminar» para el cronómetro, o escribe «Minutos» y una «Nota» y pulsa «Agregar». Abajo sale «Horas reales: …».
 6. En la tarjeta «Orden de trabajo» editas «Dirección del servicio», «Horas estimadas», «Horas reales» y «Facturable», y pulsas «Guardar» (o «Descartar»).

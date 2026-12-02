@@ -1,19 +1,20 @@
 {
   "ROUTE_SALES": {
     "FLEET": {
-      "TITLE": "Fleet",
-      "SUBTITLE": "Your company's trucks and drivers for deliveries. Same equipment as the internal workshop and same drivers as expenses.",
+      "TITLE": "Routes and fleet",
+      "SUBTITLE": "Your sellers' routes and the delivery trucks and drivers (the same equipment as the internal workshop and the same drivers as expenses).",
       "NO_INTERNAL": "First mark your company in Settings › Your company › Internal use: your trucks and drivers live there.",
       "TABS": {
+        "routes": "Routes",
         "trucks": "Trucks",
         "drivers": "Drivers"
       },
       "NEW_TRUCK": "Add truck",
       "NEW_DRIVER": "Add driver",
-      "NO_TYPES": "Mark an equipment type as «Delivery vehicle» in Catalogs › Equipment types.",
+      "NO_TYPES": "First add an equipment type (e.g. «Truck») in Catalogs › Workshop equipment types.",
       "PLATES": "Plates or unit number",
       "NAME": "Name",
-      "PHONE": "WhatsApp",
+      "PHONE": "WhatsApp (10 digits)",
       "NO_DRIVER": "No usual driver",
       "EMPTY_TRUCKS": "No trucks yet.",
       "EMPTY_DRIVERS": "No drivers yet.",
@@ -24,15 +25,19 @@
       "RESET_LINK": "Change link",
       "RESET_CONFIRM": "Change {name}'s link? The old one stops working: send the new one.",
       "LINK_COPIED": "Link copied: send it to the driver to save on their phone.",
-      "LINK_RESET": "Link changed: copy the new one and send it."
+      "LINK_RESET": "Link changed: copy the new one and send it.",
+      "START_HINT": "Getting started? Add your drivers and trucks first, then build the routes.",
+      "USE_EXISTING": "Use equipment I already have",
+      "USE_EXISTING_HINT": "Your company equipment (internal use) not yet used for delivery:",
+      "REMOVE_TRUCK": "Remove from delivery",
+      "REMOVE_CONFIRM": "Remove «{name}» from delivery? The equipment is not deleted: it stays in the workshop and expenses."
     },
     "ROUTES": {
       "TITLE": "Routes",
       "SUBTITLE": "Each route with its seller, the days it runs and its customers in order.",
       "NEW": "New route",
       "NAME": "Name (e.g. North route)",
-      "NO_SELLER": "No seller",
-      "SEARCH_CLIENT": "Search a customer to add",
+      "NO_SELLER": "No seller (not in Today's route)",
       "SEARCH": "Search",
       "CLIENTS": "{n} customers",
       "EMPTY": "No routes yet.",
@@ -47,13 +52,25 @@
         "4": "Thu",
         "5": "Fri",
         "6": "Sat"
-      }
+      },
+      "STOPS_TITLE": "Route clients, in visit order",
+      "STOPS_HINT": "Search a client and pick it: it goes to the end of the list. Reorder with the arrows.",
+      "STOPS_EMPTY": "No clients in this route yet.",
+      "ALREADY_IN": "{name} is already in this route.",
+      "MOVE_UP": "Move up",
+      "MOVE_DOWN": "Move down",
+      "REMOVE_STOP": "Remove from route",
+      "NAME_LABEL": "Route name",
+      "SELLER_LABEL": "Seller",
+      "PICK_SELLER": "Pick the seller",
+      "SELLER_SAVED": "Seller assigned: it now shows in their Today's route.",
+      "SELLER_REMOVED": "The route has no seller now."
     },
     "TODAY": {
       "TITLE": "Route today",
       "PENDING": "{n} of {total} customers left",
       "ME": "My route",
-      "EMPTY": "No customers on your route for this day.",
+      "EMPTY": "No clients in your route for this day. Check in Catalogs › Routes and fleet › Routes that the route has a seller and this day selected.",
       "STATUS": {
         "pending": "To visit",
         "ordered": "With order",

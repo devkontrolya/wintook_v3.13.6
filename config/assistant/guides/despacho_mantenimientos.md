@@ -1,31 +1,31 @@
 ---
 key: despacho_mantenimientos
-title: Agendar rutas (antes Agenda de técnicos o Despacho) y mantenimientos
+title: Agendar visitas (antes Agendar rutas, Agenda de técnicos o Despacho) y mantenimientos
 areas: [service]
-keywords: [agenda de tecnicos, equipos, buscar equipo, placas, despacho, despachar, tecnicos, dia de los tecnicos, asignar tecnico, mover visita, reprogramar visita, por programar, visitas sin tecnico, choques de horario, se encima, zona, habilidades, ruta en maps, mantenimiento, mantenimientos, recurrente, preventivo, equipo, equipos, nuevo equipo, dar de baja, garantia, historial del equipo, generar ya, proxima fecha, dias de anticipacion, incluir pausados]
+keywords: [mis visitas, agendar visitas, agenda de tecnicos, equipos, buscar equipo, placas, despacho, despachar, tecnicos, dia de los tecnicos, asignar tecnico, mover visita, reprogramar visita, por programar, visitas sin tecnico, choques de horario, se encima, zona, habilidades, ruta en maps, mantenimiento, mantenimientos, recurrente, preventivo, equipo, equipos, nuevo equipo, dar de baja, garantia, historial del equipo, generar ya, proxima fecha, dias de anticipacion, incluir pausados]
 pages: [dispatch, maintenance, equipment, cases, case, contact, equipment_types]
 sources: [app/javascript/dashboard/views/gestorTickets/dispatch/Dispatch.vue, app/services/field/dispatch_board.rb, app/controllers/api/v1/accounts/field_dispatch_controller.rb, app/javascript/dashboard/views/gestorTickets/maintenance/*.vue, app/javascript/dashboard/routes/dashboard/contacts/components/ContactAssetsTab.vue, app/controllers/api/v1/accounts/maintenance_plans_controller.rb, app/services/maintenance_plans/generator.rb]
 reviewed: 2026-11-14
 ---
 ## Para qué sirve
-- Agendar rutas (antes «Agenda de técnicos» y «Despacho») es el tablero del día: una columna por técnico (y por vendedor con visitas) para repartir y acomodar el trabajo en campo.
+- Agendar visitas (antes «Agendar rutas», «Agenda de técnicos» y «Despacho») es el tablero del día: una columna por técnico (y por vendedor con visitas) para repartir y acomodar el trabajo en campo.
 - Mantenimientos junta los servicios que se repiten cada cierto tiempo (por ejemplo, un mantenimiento preventivo cada 3 meses) de todos los clientes. Cada uno crea su orden de trabajo sola antes de la fecha.
 
 ## Dónde está
-- Servicio › Agendar rutas.
+- Servicio › Agendar visitas.
 - Servicio › Equipos: los equipos de todos los clientes, con buscador por placas, serie, modelo o cliente, su última lectura y la orden abierta.
 - Servicio › Mantenimientos.
 - Los equipos y mantenimientos de un cliente se dan de alta en la página del contacto, pestaña Equipos.
 
 ## Cómo se hace
-### Repartir el día en Agendar rutas
-1. Entra a Servicio › Agendar rutas y elige el día con las flechas.
+### Repartir el día en Agendar visitas
+1. Entra a Servicio › Agendar visitas y elige el día con las flechas.
 2. A la izquierda están «Por programar» (órdenes en campo, abiertas y sin visita) y «Visitas sin técnico» (órdenes con visita pero sin responsable).
 3. Arrastra una orden «Por programar» a la columna de un técnico: se abre «Agendar visita de … con …». Escribe «Hora» y «Duración (min)» y pulsa «Agendar».
 4. Arrastra una «Visita sin técnico» a una columna y queda asignada a ese técnico con su misma hora.
 5. Arrastra una visita a otra columna para pasársela a otro técnico: te pide la «Hora» (puedes cambiarla) y «Agendar».
 6. Doble clic en una tarjeta abre la orden; con «Volver» regresas al mismo día.
-7. Lo que repartes aquí es lo que cada técnico ve en su celular en Agenda › Mi ruta en campo. «Ver su ruta», arriba de cada columna, abre su día tal como lo ve él; «Volver a Agendar rutas» te regresa al mismo día. «Ruta en Maps» abre el recorrido en Google Maps.
+7. Lo que repartes aquí es lo que cada técnico ve en su celular en Agenda › Mis visitas. «Ver su ruta», arriba de cada columna, abre su día tal como lo ve él; «Volver a Agendar visitas» te regresa al mismo día. «Ruta en Maps» abre el recorrido en Google Maps.
 
 ### Ver mejor el día
 1. Filtra con «Todos», «Soporte» (los técnicos) o «Ventas» (las tareas agendadas marcadas como visita, por vendedor).
@@ -39,7 +39,7 @@ reviewed: 2026-11-14
 2. Si hace falta, pulsa «Nuevo equipo» y escribe «Nombre», «Marca», «Modelo», «Serie», «Ubicación», «Instalado el», «Garantía hasta» y «Notas».
 3. Pulsa «Nuevo mantenimiento» (en el equipo o en la sección Mantenimientos).
 4. Escribe el «Nombre», elige el «Equipo» (o «Sin equipo») y el «Tipo de orden», cada cuánto («Cada» y la «Unidad»: Semanas o Meses) y la «Próxima fecha».
-5. Elige el «Técnico» (o «Sin técnico (se asigna en Agendar rutas)») y los «Días de anticipación».
+5. Elige el «Técnico» (o «Sin técnico (se asigna en Agendar visitas)») y los «Días de anticipación».
 6. Marca «Avisar al cliente cuando se genere la orden» si quieres, escribe «Notas» y pulsa «Guardar». Nace activo; al editarlo puedes quitar «Activo» para pausarlo.
 
 ### Cuidar los equipos del cliente
@@ -60,10 +60,10 @@ Con un equipo que tiene medidor (su tipo de equipo cuenta km u horas), el manten
 - ¿Cuándo se crea la orden sola? Una vez al día se revisa y se crea cuando la próxima fecha ya entra en los días de anticipación. Si el mantenimiento ya tiene una orden abierta, no crea otra: solo adelanta la fecha.
 - ¿Qué le llega al cliente? Si marcaste el aviso, un mensaje por su conversación más reciente con el folio y el enlace para seguir su servicio.
 - Si eliminas un mantenimiento, las órdenes ya generadas se quedan.
-- No salen técnicos en Agendar rutas («No hay técnicos…»): ponles el rol Técnico, o habilidades y zona de trabajo al editar el usuario en Ajustes › Usuarios.
+- No salen técnicos en Agendar visitas («No hay técnicos…»): ponles el rol Técnico, o habilidades y zona de trabajo al editar el usuario en Ajustes › Usuarios.
 - Las órdenes que se atienden en oficina o remoto no salen en Despacho, ni las cerradas o canceladas (las de taller se ven en el tablero de Órdenes y en Servicio › Equipos).
 
 ## Quién puede
-- Agendar rutas: el Administrador y quien pueda reasignar casos y vea todo (o vea sin cambiar) Servicio o Ventas; por omisión, el Supervisor. A los demás no les aparece en el menú.
+- Agendar visitas: el Administrador y quien pueda reasignar casos y vea todo (o vea sin cambiar) Servicio o Ventas; por omisión, el Supervisor. A los demás no les aparece en el menú.
 - Mantenimientos: los ve quien tenga Servicio o Clientes; los crea, edita, genera y elimina quien tenga Servicio en todo o en solo lo suyo.
 - Equipos del cliente: quien tenga Clientes, Servicio o Ventas.

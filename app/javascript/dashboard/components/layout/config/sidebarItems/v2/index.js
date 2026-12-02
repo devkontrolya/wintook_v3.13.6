@@ -89,7 +89,6 @@ const CATALOG_CASE_SETTINGS = [
 const SALES_ROUTES = [
   'collections', // Cobranza
   'billable_hours', // Horas por cobrar (F1.3)
-  'client_payments', // Pagos de clientes (F2; es cobranza: va en Ventas)
   'travel_expenses', // Control de viáticos
   'route_today', // Venta en ruta
   'route_orders',
@@ -110,6 +109,8 @@ const AI_TOOLS = [
 const AI_TOOL_ROUTES = [...AI_TOOLS, 'macros_new', 'macros_edit'];
 // En Ajustes «Agentes IA» (plantillas) solo redirigía a la lista de Agentes IA.
 const DUPLICATED_SETTINGS = ['tracking_templates_list'];
+// «Configuración de cuenta» vive dentro de Tu empresa (pestañas Datos, Marca y Asistente; 2026-12-01).
+const MERGED_SETTINGS = ['general_settings_index'];
 // Todo lo que sale de Ajustes (opciones y rutas).
 const MOVED_SETTINGS = [
   ...CATALOG_SETTINGS,
@@ -224,20 +225,13 @@ const catalogItems = accountId => {
       toState: url('tickets/equipment-types'),
       toStateName: 'workshop_equipment_types',
     },
-    // Venta en ruta y reparto: la flotilla (camiones y choferes de tu empresa) y las rutas de visita.
+    // Venta en ruta y reparto: una sola opción con pestañas Rutas · Camiones · Choferes.
     {
-      icon: 'briefcase',
+      icon: 'location',
       label: 'ROUTE_FLEET',
       capability: 'route_sales',
       toState: url('route-sales/fleet'),
       toStateName: 'route_fleet',
-    },
-    {
-      icon: 'location',
-      label: 'SALES_ROUTES',
-      capability: 'route_sales',
-      toState: url('route-sales/routes'),
-      toStateName: 'sales_routes',
     },
     // Las recetas del Seguimiento IA (antes pestaña de «Cómo habla tu empresa»).
     {
@@ -535,27 +529,28 @@ const ventas = accountId => {
         toStateName: 'gestorTickets_quotes',
         activeRoutes: ['gestorTickets_quote_new', 'gestorTickets_quote'],
       },
-      // Venta en ruta y reparto (2026-12-01): la ruta del vendedor, los pedidos y los repartos con liquidación.
+      // Venta en ruta y reparto (2026-12-01): una opción que se abre con la ruta del vendedor, los pedidos y los
+      // repartos con liquidación (en el orden del día: se levanta, se surte, se entrega).
       {
         icon: 'location',
-        label: 'ROUTE_TODAY',
+        label: 'ROUTE_SALES',
         capability: 'route_sales',
-        toState: frontendURL(`accounts/${accountId}/route-day`),
+        hasSubMenu: true,
+        collapsible: true,
+        toState: 'route_sales_group',
         toStateName: 'route_today',
-      },
-      {
-        icon: 'receipt',
-        label: 'ROUTE_ORDERS',
-        capability: 'route_sales',
-        toState: frontendURL(`accounts/${accountId}/route-orders`),
-        toStateName: 'route_orders',
-      },
-      {
-        icon: 'send',
-        label: 'DELIVERY_RUNS',
-        capability: 'route_sales',
-        toState: frontendURL(`accounts/${accountId}/delivery-runs`),
-        toStateName: 'delivery_runs',
+        children: [
+          ['route_today', 'ROUTE_TODAY', 'route-day', 'location'],
+          ['route_orders', 'ROUTE_ORDERS', 'route-orders', 'receipt'],
+          ['delivery_runs', 'DELIVERY_RUNS', 'delivery-runs', 'send'],
+        ].map(([name, label, path, icon]) => ({
+          id: `route-sales-${name}`,
+          label,
+          icon,
+          translate: true,
+          toState: frontendURL(`accounts/${accountId}/${path}`),
+          toStateName: name,
+        })),
       },
       // Cobranza: la cartera (Excel o sistema administrativo) y su agente
       {
@@ -564,14 +559,6 @@ const ventas = accountId => {
         capability: 'collections',
         toState: frontendURL(`accounts/${accountId}/collections`),
         toStateName: 'collections',
-      },
-      // Plan-Organizador-Sectores F2 — pagos que deben hacer los clientes y sus comprobantes (cobranza).
-      {
-        icon: 'receipt',
-        label: 'CLIENT_PAYMENTS',
-        capability: 'client_payments',
-        toState: frontendURL(`accounts/${accountId}/tickets/client-payments`),
-        toStateName: 'client_payments',
       },
       // Control de viáticos (2026-12-01): gastos de vendedores y choferes, anticipos, reembolsos y reportes.
       {
@@ -800,6 +787,7 @@ const clientes = accountId => {
       'organization_detail',
       'contracts_list',
       'obligations_board',
+      'client_payments', // Pagos del cliente: pestaña de Obligaciones
     ],
     // Primero las organizaciones (prospectos y clientes), luego sus contactos.
     menuItems: [
@@ -824,7 +812,7 @@ const clientes = accountId => {
         toState: frontendURL(`accounts/${accountId}/contracts`),
         toStateName: 'contracts_list',
       },
-      // Plan-Organizador-Sectores F2 — obligaciones del mes por cliente y documentos que mandan.
+      // Plan-Organizador-Sectores F2 — obligaciones del mes por cliente, documentos que mandan y pagos del cliente.
       {
         icon: 'document-list-clock',
         label: 'OBLIGATIONS',
@@ -894,11 +882,11 @@ const agenda = accountId => ({
       toState: frontendURL(`accounts/${accountId}/tickets/task-reports`),
       toStateName: 'gestorTickets_task_reports',
     },
-    // Plan-Trabajo-Campo R2 — portal del técnico (abre la pantalla para celular).
+    // Plan-Trabajo-Campo R2 — «Mis visitas» (pantalla para celular): de todos los que tienen Agenda. Sin «Trabajo en
+    // campo» solo las visitas a clientes de la agenda (vendedores); con ella, además las órdenes de los técnicos.
     {
       icon: 'location',
       label: 'FIELD_ROUTE',
-      capability: 'field',
       featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
       toState: frontendURL(`accounts/${accountId}/campo`),
       toStateName: 'field_route',
@@ -1052,11 +1040,14 @@ const ajustes = accountId => {
         label: 'BUSINESS_PROFILE',
         toState: frontendURL(`accounts/${accountId}/settings/business`),
         toStateName: 'business_profile',
+        activeRoutes: MERGED_SETTINGS,
         meta: { permissions: ['administrator'] },
       },
       ...afterInboxes(
         base.menuItems.filter(
-          item => !MOVED_SETTINGS.includes(item.toStateName)
+          item =>
+            !MOVED_SETTINGS.includes(item.toStateName) &&
+            !MERGED_SETTINGS.includes(item.toStateName)
         ),
         contactFunnelsItem(accountId)
       ),

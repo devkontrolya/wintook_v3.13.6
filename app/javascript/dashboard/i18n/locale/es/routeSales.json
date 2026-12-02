@@ -1,19 +1,20 @@
 {
   "ROUTE_SALES": {
     "FLEET": {
-      "TITLE": "Flotilla",
-      "SUBTITLE": "Los camiones y choferes de tu empresa para el reparto. Son los mismos equipos del taller interno y los mismos choferes de viáticos.",
+      "TITLE": "Rutas y flotilla",
+      "SUBTITLE": "Las rutas de tus vendedores y los camiones y choferes del reparto (los mismos equipos del taller interno y los mismos choferes de viáticos).",
       "NO_INTERNAL": "Primero marca tu empresa en Ajustes › Tu empresa › Uso interno: ahí viven tus camiones y choferes.",
       "TABS": {
+        "routes": "Rutas",
         "trucks": "Camiones",
         "drivers": "Choferes"
       },
       "NEW_TRUCK": "Agregar camión",
       "NEW_DRIVER": "Agregar chofer",
-      "NO_TYPES": "Marca un tipo de equipo como «Vehículo de reparto» en Catálogos › Tipos de equipo.",
+      "NO_TYPES": "Primero da de alta un tipo de equipo (por ejemplo «Camión») en Catálogos › Taller tipos equipo.",
       "PLATES": "Placas o número económico",
       "NAME": "Nombre",
-      "PHONE": "WhatsApp",
+      "PHONE": "WhatsApp (10 dígitos)",
       "NO_DRIVER": "Sin chofer habitual",
       "EMPTY_TRUCKS": "Aún no hay camiones.",
       "EMPTY_DRIVERS": "Aún no hay choferes.",
@@ -24,15 +25,19 @@
       "RESET_LINK": "Cambiar liga",
       "RESET_CONFIRM": "¿Cambiar la liga de {name}? La anterior deja de servir: mándale la nueva.",
       "LINK_COPIED": "Liga copiada: mándasela al chofer para que la guarde en su celular.",
-      "LINK_RESET": "Liga cambiada: copia la nueva y mándasela."
+      "LINK_RESET": "Liga cambiada: copia la nueva y mándasela.",
+      "START_HINT": "¿Empiezas? Da de alta primero a tus choferes y camiones; luego arma las rutas.",
+      "USE_EXISTING": "Usar un equipo que ya tengo",
+      "USE_EXISTING_HINT": "Equipos de tu empresa (uso interno) que aún no son de reparto:",
+      "REMOVE_TRUCK": "Quitar de reparto",
+      "REMOVE_CONFIRM": "¿Quitar «{name}» de reparto? El equipo no se borra: sigue en el taller y en viáticos."
     },
     "ROUTES": {
       "TITLE": "Rutas",
       "SUBTITLE": "Cada ruta con su vendedor, los días que se recorre y sus clientes en orden.",
       "NEW": "Nueva ruta",
       "NAME": "Nombre (p. ej. Ruta Norte)",
-      "NO_SELLER": "Sin vendedor",
-      "SEARCH_CLIENT": "Buscar cliente para agregar",
+      "NO_SELLER": "Sin vendedor (no sale en Ruta de hoy)",
       "SEARCH": "Buscar",
       "CLIENTS": "{n} clientes",
       "EMPTY": "Aún no hay rutas.",
@@ -47,13 +52,25 @@
         "4": "Jue",
         "5": "Vie",
         "6": "Sáb"
-      }
+      },
+      "STOPS_TITLE": "Clientes de la ruta, en orden de visita",
+      "STOPS_HINT": "Busca un cliente y elígelo: entra al final de la lista. Acomódalo con las flechas.",
+      "STOPS_EMPTY": "Aún no hay clientes en esta ruta.",
+      "ALREADY_IN": "{name} ya está en esta ruta.",
+      "MOVE_UP": "Subir",
+      "MOVE_DOWN": "Bajar",
+      "REMOVE_STOP": "Quitar de la ruta",
+      "NAME_LABEL": "Nombre de la ruta",
+      "SELLER_LABEL": "Vendedor",
+      "PICK_SELLER": "Elige al vendedor",
+      "SELLER_SAVED": "Vendedor asignado: ya sale en su Ruta de hoy.",
+      "SELLER_REMOVED": "La ruta quedó sin vendedor."
     },
     "TODAY": {
       "TITLE": "Ruta de hoy",
       "PENDING": "Te faltan {n} de {total} clientes",
-      "ME": "Mi ruta",
-      "EMPTY": "No hay clientes en tu ruta para este día.",
+      "ME": "La mía",
+      "EMPTY": "No hay clientes en tu ruta para este día. Revisa en Catálogos › Rutas y flotilla › Rutas que la ruta tenga vendedor y este día marcado.",
       "STATUS": {
         "pending": "Por visitar",
         "ordered": "Con pedido",
