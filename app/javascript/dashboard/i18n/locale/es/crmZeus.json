@@ -193,7 +193,8 @@
         "QUOTE_SETTINGS": "Parámetros",
         "WAREHOUSES": "Almacenes",
         "CHARACTERISTICS": "Características",
-        "ERP_SYNC": "Sincronización"
+        "ERP_SYNC": "Sincronización",
+        "CITIES": "Ciudades"
       },
       "COLUMNS": {
         "NAME": "Nombre",
@@ -247,7 +248,8 @@
         "QUOTE_SETTINGS": "parámetro",
         "WAREHOUSES": "almacén",
         "CHARACTERISTICS": "característica",
-        "ERP_SYNC": "sincronización"
+        "ERP_SYNC": "sincronización",
+        "CITIES": "ciudad"
       },
       "ISO_PLACEHOLDER": "USD",
       "COUNTRY": "País",
@@ -285,7 +287,10 @@
       "NO_VALUES": "Sin valores",
       "MOVE_UP": "Subir",
       "MOVE_DOWN": "Bajar",
-      "CONFIRM_DELETE_CHARACTERISTIC": "Se eliminará «{name}» con sus valores. No se puede si algún artículo la usa."
+      "CONFIRM_DELETE_CHARACTERISTIC": "Se eliminará «{name}» con sus valores. No se puede si algún artículo la usa.",
+      "STATE": "Estado",
+      "CONFIRM_DELETE_CITY": "Se eliminará la ciudad «{name}». No se puede si alguna dirección la usa.",
+      "NO_STATES_FOR_CITIES": "Este país no tiene estados: dalos de alta en Estados para poder agregar ciudades."
     },
     "ARTICLES": {
       "TITLE": "Artículos",

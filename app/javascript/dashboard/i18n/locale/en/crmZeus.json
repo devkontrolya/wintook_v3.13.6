@@ -193,7 +193,8 @@
         "QUOTE_SETTINGS": "Settings",
         "WAREHOUSES": "Warehouses",
         "CHARACTERISTICS": "Characteristics",
-        "ERP_SYNC": "Synchronization"
+        "ERP_SYNC": "Synchronization",
+        "CITIES": "Cities"
       },
       "COLUMNS": {
         "NAME": "Name",
@@ -247,7 +248,8 @@
         "QUOTE_SETTINGS": "setting",
         "WAREHOUSES": "warehouse",
         "CHARACTERISTICS": "characteristic",
-        "ERP_SYNC": "synchronization"
+        "ERP_SYNC": "synchronization",
+        "CITIES": "city"
       },
       "ISO_PLACEHOLDER": "USD",
       "COUNTRY": "Country",
@@ -285,7 +287,10 @@
       "NO_VALUES": "No values",
       "MOVE_UP": "Move up",
       "MOVE_DOWN": "Move down",
-      "CONFIRM_DELETE_CHARACTERISTIC": "«{name}» will be deleted with its values. Not allowed if an article uses it."
+      "CONFIRM_DELETE_CHARACTERISTIC": "«{name}» will be deleted with its values. Not allowed if an article uses it.",
+      "STATE": "State",
+      "CONFIRM_DELETE_CITY": "The city «{name}» will be deleted. Not allowed if an address uses it.",
+      "NO_STATES_FOR_CITIES": "This country has no states: add them in States to be able to add cities."
     },
     "ARTICLES": {
       "TITLE": "Articles",

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_12_02_100100) do
+ActiveRecord::Schema[7.0].define(version: 2026_12_02_100200) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1773,6 +1773,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_02_100100) do
     t.string "name", limit: 50, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "is_default", default: false, null: false
     t.index "state_id, lower((name)::text)", name: "index_crm_cities_unique_name", unique: true
     t.index ["account_id"], name: "index_crm_cities_on_account_id"
     t.index ["state_id"], name: "index_crm_cities_on_state_id"

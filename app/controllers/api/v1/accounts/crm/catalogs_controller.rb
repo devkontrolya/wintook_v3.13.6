@@ -13,6 +13,7 @@ class Api::V1::Accounts::Crm::CatalogsController < Api::V1::Accounts::Crm::BaseC
       article_statuses: CrmArticle.statuses.keys,
       warehouses: warehouses, # K0.1
       characteristics: characteristics, # K0.3
+      default_city: default_city, # ciudad predeterminada para las direcciones nuevas
       # Parámetros de la cuenta (Q3.1)
       settings: CrmSetting.for_account(account).as_crm_json
     }
@@ -63,6 +64,11 @@ class Api::V1::Accounts::Crm::CatalogsController < Api::V1::Accounts::Crm::BaseC
 
   def characteristics
     account.crm_characteristics.includes(:values).ordered.map { |item| Crm::CatalogJson.characteristic(item) }
+  end
+
+  def default_city
+    city = CrmCity.includes(state: :country).find_by(account_id: account.id, is_default: true)
+    city && Crm::CatalogJson.city(city)
   end
 
   def account

@@ -53,6 +53,6 @@ module Crm::CatalogJson
   end
 
   def city(item)
-    { id: item.id, name: item.name, state_id: item.state_id, full_name: item.full_name }
+    { id: item.id, name: item.name, state_id: item.state_id, full_name: item.full_name, is_default: item.is_default }
   end
 end

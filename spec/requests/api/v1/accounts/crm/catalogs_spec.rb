@@ -142,6 +142,37 @@ RSpec.describe 'CrmZeus Catalogs API' do
     expect(response.parsed_body['message']).to include('Lo usa 1 artículo')
   end
 
+  it 'ABC de ciudades: por estado, una predeterminada por cuenta, que se propone; no se borra la que usa una dirección' do
+    Crm::DefaultCatalogs.ensure!(account)
+    states = account.crm_countries.find_by!(iso_code: 'MEX').states
+    coahuila = states.find_by!(abbreviation: 'COA')
+    durango = states.find_by!(abbreviation: 'DUR')
+    torreon = coahuila.cities.create!(name: 'Torreón', is_default: true)
+    coahuila.cities.create!(name: 'Saltillo')
+
+    get "#{base}/cities", params: { catalog: 'true', state_id: coahuila.id }, headers: agent.create_new_auth_token, as: :json
+    expect(response.parsed_body['items'].pluck('name')).to eq(%w[Saltillo Torreón])
+    get "#{base}/cities", params: { catalog: 'true' }, headers: agent.create_new_auth_token, as: :json
+    expect(response.parsed_body['items']).to eq([]) # país sin estados: no lista todas
+
+    post "#{base}/cities", params: { city: { name: 'Lerdo', state_id: durango.id, is_default: true } },
+                           headers: admin.create_new_auth_token, as: :json
+    expect(torreon.reload).not_to be_is_default
+    get "#{base}/catalogs", headers: agent.create_new_auth_token, as: :json
+    expect(response.parsed_body['default_city']).to include('name' => 'Lerdo', 'full_name' => 'Lerdo, DUR, México')
+
+    patch "#{base}/cities/#{torreon.id}", params: { city: { name: 'Torreón Coah' } }, headers: agent.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:forbidden)
+    patch "#{base}/cities/#{torreon.id}", params: { city: { name: 'Gómez Palacio', state_id: durango.id } },
+                                          headers: admin.create_new_auth_token, as: :json
+    expect(torreon.reload).to have_attributes(name: 'Gómez Palacio', state_id: durango.id)
+
+    organization = account.crm_organizations.create!(legal_name: 'X', trade_name: 'X')
+    organization.create_home_address!(account: account, consignee_name: 'X', city: torreon)
+    delete "#{base}/cities/#{torreon.id}", headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body['message']).to start_with('Lo usa 1 dirección')
+  end
+
   it 'busca ciudades por las primeras letras y las da de alta al vuelo' do
     get "#{base}/catalogs", headers: agent.create_new_auth_token, as: :json
     coahuila = response.parsed_body['countries'].first['states'].find { |s| s['abbreviation'] == 'COA' }

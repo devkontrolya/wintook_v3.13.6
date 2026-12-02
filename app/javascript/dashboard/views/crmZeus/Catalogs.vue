@@ -87,6 +87,15 @@ const CATALOGS = [
     hasDefault: false,
     group: 'locations',
   },
+  // ABC de ciudades (master2 catalogs/cities): por país y estado; la predeterminada se
+  // propone en las direcciones nuevas. Siguen dándose de alta al vuelo en la dirección.
+  {
+    id: 'cities',
+    resource: 'cities',
+    key: 'city',
+    hasActive: false,
+    group: 'locations',
+  },
   // CrmZeus Q2/Q3.1 — pantallas propias (`panel` = componente), no el ABC genérico.
   { id: 'quote_series', panel: 'QuoteSeriesPanel', group: 'quotes' },
   { id: 'quote_settings', panel: 'QuoteSettingsPanel', group: 'quotes' },
@@ -106,6 +115,7 @@ const GROUP_ICONS = {
 const NAME_MAX = {
   countries: 50,
   states: 50,
+  cities: 50,
   article_lines: 50,
   units: 20,
   taxes: 30,
@@ -150,6 +160,7 @@ const BLANKS = {
     is_default: false,
   }),
   states: () => ({ name: '', abbreviation: '' }),
+  cities: () => ({ name: '', state_id: '', is_default: false }),
   article_lines: () => ({
     name: '',
     key: '',
@@ -187,6 +198,7 @@ export default {
       saving: false,
       countries: [],
       countryId: null,
+      stateId: null,
       lineGroups: [],
       taxTypes: [],
     };
@@ -220,6 +232,10 @@ export default {
     defaultColumn() {
       return this.isWarehouses ? 'MAIN' : 'DEFAULT';
     },
+    // Ciudades de un país sin estados: no se pueden agregar ni listar.
+    noStatesForCities() {
+      return this.resource === 'cities' && !this.stateId;
+    },
     isGeo() {
       return ['countries', 'states'].includes(this.resource);
     },
@@ -237,6 +253,7 @@ export default {
       const keys = {
         countries: 'CONFIRM_DELETE_COUNTRY',
         states: 'CONFIRM_DELETE_STATE',
+        cities: 'CONFIRM_DELETE_CITY',
         warehouses: 'CONFIRM_DELETE_WAREHOUSE',
         characteristics: 'CONFIRM_DELETE_CHARACTERISTIC',
       };
@@ -280,6 +297,11 @@ export default {
         this.countryId = (preferred || this.countries[0] || {}).id || null;
       }
     },
+    // Ciudades: los estados del país elegido (vienen con el país).
+    countryStates() {
+      const country = this.countries.find(item => item.id === this.countryId);
+      return country ? country.states : [];
+    },
     async fetchLineGroups() {
       const { data } = await CrmCatalogs.list('lookups', {
         kind: 'line_group',
@@ -294,6 +316,20 @@ export default {
         if (this.resource === 'states') {
           await this.fetchCountries();
           params.country_id = this.countryId;
+        }
+        if (this.resource === 'cities') {
+          await this.fetchCountries();
+          const states = this.countryStates();
+          if (!states.some(state => state.id === this.stateId)) {
+            this.stateId = (states[0] || {}).id || null;
+          }
+          // País sin estados: no hay ciudades que mostrar (sin estado no se filtra).
+          if (!this.stateId) {
+            this.items = [];
+            return;
+          }
+          params.catalog = 'true';
+          params.state_id = this.stateId;
         }
         if (this.resource === 'article_lines') await this.fetchLineGroups();
         if (this.resource === 'taxes' && !this.taxTypes.length) {
@@ -361,6 +397,7 @@ export default {
     },
     openNew() {
       this.form = BLANKS[this.resource]();
+      if (this.resource === 'cities') this.form.state_id = this.stateId || '';
       // Una línea nueva propone el grupo predeterminado, como el artículo propone su línea.
       if (this.resource === 'article_lines') {
         this.form.group_id = defaultId(this.lineGroups) || '';
@@ -423,6 +460,7 @@ export default {
         country_name: ____,
         group_name: ______,
         erp_id: _______,
+        full_name: _________,
         wasMain: ________,
         country_id: _____,
         ...rest
@@ -511,6 +549,7 @@ export default {
         v-if="isAdmin && !current.panel"
         size="small"
         icon="add"
+        :is-disabled="noStatesForCities"
         @click="openNew"
       >
         {{ $t('CRM_ZEUS.CATALOGS.ADD', { item: singular(current) }) }}
@@ -553,6 +592,35 @@ export default {
         <component :is="current.panel" :is-admin="isAdmin" />
       </div>
       <div v-else class="flex-1 overflow-auto">
+        <div
+          v-if="resource === 'cities'"
+          class="flex flex-wrap items-center gap-4 mb-3 text-sm"
+        >
+          <label class="flex items-center gap-2">
+            {{ $t('CRM_ZEUS.CATALOGS.COUNTRY') }}
+            <select v-model="countryId" class="!mb-0" @change="fetch">
+              <option
+                v-for="country in countries"
+                :key="country.id"
+                :value="country.id"
+              >
+                {{ country.name }}
+              </option>
+            </select>
+          </label>
+          <label class="flex items-center gap-2">
+            {{ $t('CRM_ZEUS.CATALOGS.STATE') }}
+            <select v-model="stateId" class="!mb-0" @change="fetch">
+              <option
+                v-for="state in countryStates()"
+                :key="state.id"
+                :value="state.id"
+              >
+                {{ state.name }}
+              </option>
+            </select>
+          </label>
+        </div>
         <label
           v-if="resource === 'states'"
           class="flex items-center max-w-sm gap-2 mb-3 text-sm"
@@ -573,7 +641,11 @@ export default {
           v-else-if="!items.length"
           class="py-12 text-sm text-center text-slate-500"
         >
-          {{ $t('CRM_ZEUS.CATALOGS.EMPTY') }}
+          {{
+            noStatesForCities
+              ? $t('CRM_ZEUS.CATALOGS.NO_STATES_FOR_CITIES')
+              : $t('CRM_ZEUS.CATALOGS.EMPTY')
+          }}
         </p>
         <table v-else class="w-full text-sm">
           <thead>
@@ -661,6 +733,19 @@ export default {
               :maxlength="nameMax"
               required
             />
+          </label>
+
+          <label v-if="resource === 'cities'">
+            {{ $t('CRM_ZEUS.CATALOGS.STATE') }}
+            <select v-model="form.state_id" required>
+              <option
+                v-for="state in countryStates()"
+                :key="state.id"
+                :value="state.id"
+              >
+                {{ state.name }}
+              </option>
+            </select>
           </label>
 
           <div
