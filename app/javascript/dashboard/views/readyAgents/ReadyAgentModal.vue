@@ -9,6 +9,7 @@
   El agente queda en la lista de agentes. Emite `saved` con el agente.
 -->
 <script>
+import ReplyWait from './ReplyWait.vue';
 import { mapGetters } from 'vuex';
 import { useAlert } from 'dashboard/composables';
 import ReadyAgentsAPI from 'dashboard/api/readyAgents';
@@ -103,6 +104,8 @@ const blank = kind => ({
     appointment_minutes: '30',
     appointment_kind: 'llamada',
     appointment_location: '',
+    // Citas de servicio: la cita dura lo de cada servicio del Catálogo (Motor2::Skills::AppointmentServices).
+    appointment_services: false,
     // Tu negocio
     business_what: '',
     // ¿Dónde están tus productos y precios? catalog | google_sheet:<id> | canned | none (paso «Qué sabe»).
@@ -120,6 +123,7 @@ const blank = kind => ({
     appointment_notice: { on: true, template: '' },
     // En cuántas horas hábiles le debe escribir el vendedor (0 = sin aviso).
     attend_hours: 1,
+    reply_wait: 15, // segundos antes de contestar (Motor2.wait_for)
     // Cotizar (Motor2::Skills::Quote): off | draft | send.
     quote: { mode: 'off', follow_days: 3 },
   },
@@ -128,6 +132,7 @@ const blank = kind => ({
 export default {
   name: 'ReadyAgentModal',
   components: {
+    ReplyWait,
     AgentFiles,
     SourceOrder,
     FollowUpPlan,
@@ -619,6 +624,7 @@ export default {
                 </option>
               </select>
             </label>
+            <ReplyWait v-model="form.settings.reply_wait" />
             <div>
               <span class="field-label">{{ t('FIELDS.INBOXES') }}</span>
               <div class="flex flex-wrap gap-1.5">
@@ -1029,6 +1035,19 @@ export default {
               <p class="m-0 text-xs text-slate-500">
                 {{ t('FIELDS.APPOINTMENT_HINT') }}
               </p>
+              <label class="flex items-start gap-2 text-sm">
+                <input
+                  v-model="form.settings.appointment_services"
+                  type="checkbox"
+                  class="!m-0 mt-1"
+                />
+                <span>
+                  {{ t('FIELDS.APPOINTMENT_SERVICES') }}
+                  <span class="block text-xs text-slate-500">
+                    {{ t('FIELDS.APPOINTMENT_SERVICES_HINT') }}
+                  </span>
+                </span>
+              </label>
               <label class="flex items-start gap-2 text-sm">
                 <input
                   v-model="form.settings.appointment_notice.on"

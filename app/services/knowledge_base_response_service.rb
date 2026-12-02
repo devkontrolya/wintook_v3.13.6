@@ -1031,6 +1031,8 @@ class KnowledgeBaseResponseService
     user_prompt = canned_prompt_user_prompt(first_name, question, canned_prompt) if canned_prompt
     user_prompt = "#{user_prompt}\n\n#{variables_reminder}" if variables_reminder
     user_prompt = "#{conversation_turn_note}\n\n#{user_prompt}" if conversation_turn_note
+    media_note = ContactTrackings::MediaNote.turn_note(ContactTrackings::MediaNote.with_marks(question, @message))
+    user_prompt = "#{user_prompt}\n\n#{media_note}" if media_note
 
     history  = load_history
     messages = [{ role: 'system', content: system_prompt }]

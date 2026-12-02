@@ -1,0 +1,49 @@
+<%# Cotizaciones › Formatos — el bloque Firmas (doc: Quotes::Document). En el documento o, en el PDF por hojas, al pie
+    de la última o de cada hoja (quotes/page_region, in_region: true).
+    Alineación (doc.align('signatures')): spread = separadas a los lados, como siempre (vendedor a la izquierda,
+    cliente a la derecha); left/center/right = juntas, una al lado de la otra, en ese lado. %>
+<% in_region = local_assigns.fetch(:in_region, false) %>
+<% seller = doc.seller_signature? %>
+<% client_sign = doc.client_signature? %>
+<% if seller || client_sign %>
+  <% seller_html = capture do %>
+    <div class="q-sign"><%= doc.quote.assignee.name %><br /><span class="q-small q-muted"><%= doc.company['legal_name'] %></span></div>
+  <% end if seller %>
+  <% client_html = capture do %>
+    <div style="text-align: center;">
+      <% if doc.quote.accepted_signature.present? %>
+        <img src="<%= doc.quote.accepted_signature %>" alt="" style="height: 56px;" />
+      <% end %>
+    </div>
+    <div class="q-sign">
+      <%= doc.quote.accepted_by_name.presence || t('quote_formats.client_signature') %>
+      <% if doc.quote.won? && doc.quote.decided_at %>
+        <br /><span class="q-small q-muted"><%= t('quote_formats.accepted_on', date: doc.quote.decided_at.strftime('%d/%m/%Y')) %></span>
+      <% end %>
+    </div>
+  <% end if client_sign %>
+  <% align = doc.align('signatures') %>
+  <div class="q-block" style="margin-top: <%= in_region ? 6 : 36 %>px;">
+    <table>
+      <tr>
+        <% if align == 'spread' %>
+          <td style="width: 45%; vertical-align: bottom;"><%= seller_html %></td>
+          <td style="width: 10%;"></td>
+          <td style="width: 45%; vertical-align: bottom;"><%= client_html %></td>
+        <% else %>
+          <% signs = [seller_html, client_html].compact %>
+          <% width = signs.size == 2 ? 40 : 45 %>
+          <% used = (width * signs.size) + (signs.size == 2 ? 6 : 0) %>
+          <% left_gap = { 'left' => 0, 'center' => (100 - used) / 2.0, 'right' => 100 - used }.fetch(align) %>
+          <% if left_gap.positive? %><td style="width: <%= left_gap %>%;"></td><% end %>
+          <% signs.each_with_index do |html, index| %>
+            <% if index.positive? %><td style="width: 6%;"></td><% end %>
+            <td style="width: <%= width %>%; vertical-align: bottom;"><%= html %></td>
+          <% end %>
+          <% right_gap = 100 - used - left_gap %>
+          <% if right_gap.positive? %><td style="width: <%= right_gap %>%;"></td><% end %>
+        <% end %>
+      </tr>
+    </table>
+  </div>
+<% end %>

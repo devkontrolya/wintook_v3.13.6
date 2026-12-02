@@ -23,6 +23,7 @@ import EmailEditor, { toMarkdown } from './EmailEditor.vue';
 import DaliWriter from './DaliWriter.vue';
 import AudienceList from './AudienceList.vue';
 import LastCall from './LastCall.vue';
+import AppointmentReminder from './AppointmentReminder.vue';
 import CampaignChat from './CampaignChat.vue';
 import CampaignSimulator from './CampaignSimulator.vue';
 import CampaignTestRun from './CampaignTestRun.vue';
@@ -92,6 +93,7 @@ const SURVEY_STEPS = [
 const RENEW_STEPS = ['due', 'pay', 'messages', 'replies', 'review'];
 const KINDS = ['offer', 'invite', 'reactivate', 'renew', 'survey'];
 const FILTER_TYPE_CONTACT = 'contact';
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ATTENDEE_STATUSES = [
   'invited',
   'confirmed',
@@ -170,6 +172,7 @@ export default {
     DaliWriter,
     AudienceList,
     LastCall,
+    AppointmentReminder,
     CampaignChat,
     CampaignSimulator,
     CampaignTestRun,
@@ -212,6 +215,9 @@ export default {
       checks: [],
       casesRun: null, // los Casos corridos (CampaignCases): siguen al regresar a «Revisar»
       checkError: false,
+      checkErrorText: '', // la causa que dio el servidor (al guardar o al revisar)
+      touchDefaultsFrom: null, // { from: 'agent' | 'campaign', name }: de dónde salieron los toques de inicio
+      testTo: '', // «Enviar prueba a:» (por omisión, el correo de quien la arma)
       loadFailed: false, // editando, no se pudo traer la campaña: no se guarda (crearía otra)
       touchTab: 1,
       messageTab: 'touches', // sub-pestaña de «Mensajes»
@@ -234,7 +240,27 @@ export default {
     };
   },
   computed: {
-    ...mapGetters({ labels: 'labels/getLabels' }),
+    ...mapGetters({
+      labels: 'labels/getLabels',
+      currentUser: 'getCurrentUser',
+    }),
+    currentUserEmail() {
+      return this.currentUser?.email || '';
+    },
+    checkErrorMessage() {
+      const base = this.t('REVIEW.CHECK_ERROR');
+      return this.checkErrorText ? `${base}: ${this.checkErrorText}` : base;
+    },
+    touchDefaultsText() {
+      const d = this.touchDefaultsFrom;
+      if (!d) return '';
+      const key = d.from === 'agent' ? 'AGENT' : 'CAMPAIGN';
+      return this.t(`MESSAGES.TOUCHES_FROM_${key}`, { name: d.name });
+    },
+    testToInvalid() {
+      const to = (this.testTo || '').trim();
+      return !!to && !EMAIL_PATTERN.test(to);
+    },
     // Encuesta e invitación no llevan relevo: solo a quién pasa el que pide una persona.
     relayChoices() {
       return ['survey', 'invite'].includes(this.kind)
@@ -396,6 +422,10 @@ export default {
       if (this.isInvite) tabs.push('reminders');
       // Ofrecer y Reactivar con vigencia: el «Último aviso» antes de que termine (TrackingCampaigns::LastCall).
       if (this.offerLike && this.form.brief.valid_until) tabs.push('last_call');
+      // Con objetivo «cita»: el recordatorio de la cita (TrackingCampaigns::AppointmentReminder).
+      if (this.offerLike && this.form.brief.offer_goal === 'appointment') {
+        tabs.push('appointment');
+      }
       // Quien ya platicó y dejó de contestar: en todos los tipos (el vendedor lo vuelve a buscar).
       if (this.form.attend) tabs.push('silent');
       return tabs;
@@ -620,6 +650,13 @@ export default {
     },
   },
   watch: {
+    // «Enviar prueba a:» viene lleno con el correo de quien la arma (se puede cambiar).
+    currentUserEmail: {
+      immediate: true,
+      handler(email) {
+        if (!this.testTo && email) this.testTo = email;
+      },
+    },
     'form.touches.attempts'(n) {
       const count = Number(n) || 1;
       this.form.touches.templates = this.form.touches.templates.slice(0, count);
@@ -918,6 +955,7 @@ export default {
     },
     applyDefaults() {
       this.form.attend = this.copyAttend(this.options.attend);
+      this.applyTouchDefaults(this.options.touch_defaults);
       [this.form.brief.offer_goal] = this.goals;
       this.resetLabels();
       if (this.options.inboxes.length === 1) {
@@ -927,6 +965,16 @@ export default {
         body: '',
         blocks: [],
       }));
+    },
+    // Cuántos toques y cada cuánto: los que tiene configurados el agente (o la última campaña); se pueden cambiar.
+    applyTouchDefaults(defaults) {
+      if (!defaults || !defaults.attempts) return;
+      this.form.touches.attempts = Number(defaults.attempts);
+      this.form.touches.every_value =
+        Number(defaults.every_value) || this.form.touches.every_value;
+      this.form.touches.every_unit =
+        defaults.every_unit === 'hours' ? 'hours' : 'days';
+      this.touchDefaultsFrom = { from: defaults.from, name: defaults.name };
     },
     async load(id) {
       const { data } = await Motor2CampaignsAPI.show(id);
@@ -1096,8 +1144,10 @@ export default {
           ? await Motor2CampaignsAPI.update(this.campaignId, this.body())
           : await Motor2CampaignsAPI.create(this.body());
         this.campaignId = data.id;
-        return true;
+        // El id (no solo true): quien llama lo usa ya, sin esperar a que le llegue el prop campaignId.
+        return data.id || true;
       } catch (e) {
+        this.checkErrorText = this.errorText(e);
         useAlert(e.response?.data?.error || this.t('SAVE_ERROR'));
         return false;
       } finally {
@@ -1112,6 +1162,7 @@ export default {
     },
     async saveAndCheck() {
       this.checkError = false;
+      this.checkErrorText = '';
       if (!(await this.save())) {
         this.checkError = true;
         return;
@@ -1121,7 +1172,17 @@ export default {
         this.checks = data.items || [];
       } catch (e) {
         this.checkError = true;
+        this.checkErrorText = this.errorText(e);
       }
+    },
+    // La causa que regresó el servidor, para enseñarla tal cual («No se pudo revisar la campaña: …»).
+    errorText(e) {
+      const data = e?.response?.data;
+      if (data?.error) return data.error;
+      if (data?.message) return data.message;
+      if (e?.response?.status)
+        return this.t('REVIEW.HTTP_ERROR', { status: e.response.status });
+      return e?.message || '';
     },
     async launch() {
       await this.saveAndCheck();
@@ -1209,16 +1270,23 @@ export default {
       }
     },
     async sendTestEmail() {
+      const to = (this.testTo || '').trim() || this.currentUserEmail;
+      if (!EMAIL_PATTERN.test(to)) {
+        useAlert(this.t('EMAIL.TEST_TO_INVALID'));
+        return;
+      }
       this.sendingTest = true;
       try {
         const { data } = await Motor2CampaignsAPI.testEmail({
+          to,
+          campaign_id: this.campaignId,
           email_signature: this.form.attend?.email_signature,
           subject: this.form.email_subject,
           body: this.currentEmail.body,
         });
         useAlert(this.t('EMAIL.TEST_SENT', { email: data.sent_to }));
       } catch (e) {
-        useAlert(this.t('EMAIL.TEST_ERROR'));
+        useAlert(e.response?.data?.error || this.t('EMAIL.TEST_ERROR'));
       } finally {
         this.sendingTest = false;
       }
@@ -1334,7 +1402,13 @@ export default {
           class="flex flex-col gap-3 pr-1 md:overflow-y-auto"
           :class="showSide ? 'md:col-span-3' : 'md:col-span-5 max-w-4xl'"
         >
-          <p class="m-0 text-xs text-slate-500">{{ stepHint }}</p>
+          <!-- En «Mensajes» no va la explicación: las pestañas ya dicen cada situación -->
+          <p
+            v-if="!(step === 'messages' && inbox)"
+            class="m-0 text-xs text-slate-500"
+          >
+            {{ stepHint }}
+          </p>
 
           <!-- Ofrecer · 1 · La oferta: productos, promoción, vigencia y lo que sabe la IA -->
           <OfferProducts
@@ -1830,7 +1904,7 @@ export default {
             <p v-if="isList && !isEmail" class="m-0 text-xs text-red-600">
               {{ t('LIST.ONLY_EMAIL') }}
             </p>
-            <!-- Sub-pestañas: apertura y toques · información completa · lo de cada tipo -->
+            <!-- Sub-pestañas: si no contesta · cuando le interesa · lo de cada tipo -->
             <div
               v-if="inbox"
               class="flex flex-wrap gap-1 border-b border-slate-100 dark:border-slate-700"
@@ -1895,6 +1969,9 @@ export default {
                 </div>
                 <p class="m-0 text-xs text-slate-500">
                   {{ t('MESSAGES.TOUCHES_HINT') }}
+                </p>
+                <p v-if="touchDefaultsFrom" class="m-0 text-xs text-slate-500">
+                  {{ touchDefaultsText }}
                 </p>
               </template>
 
@@ -1982,17 +2059,32 @@ export default {
                     {{ t('EMAIL.CLICKED_HINT') }}
                   </span>
                 </label>
-                <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="flex items-center gap-2 text-sm">
+                    <span class="whitespace-nowrap">{{
+                      t('EMAIL.TEST_TO')
+                    }}</span>
+                    <input
+                      v-model.trim="testTo"
+                      type="email"
+                      class="!mb-0 !w-64 h-8 text-sm"
+                      :class="{ '!border-red-400': testToInvalid }"
+                      :placeholder="currentUserEmail"
+                    />
+                  </label>
                   <woot-button
                     size="small"
                     variant="smooth"
                     icon="mail"
                     :is-loading="sendingTest"
-                    :disabled="!currentEmail.body"
+                    :disabled="!currentEmail.body || testToInvalid"
                     @click="sendTestEmail"
                   >
                     {{ t('EMAIL.SEND_TEST') }}
                   </woot-button>
+                  <span v-if="testToInvalid" class="text-xs text-red-600">
+                    {{ t('EMAIL.TEST_TO_INVALID') }}
+                  </span>
                 </div>
               </template>
             </template>
@@ -2044,6 +2136,15 @@ export default {
             <!-- Ofrecer y Reactivar con vigencia: el último aviso -->
             <LastCall
               v-if="currentMessageTab === 'last_call'"
+              :brief.sync="form.brief"
+              :is-whatsapp="isWhatsapp"
+              :templates="inboxTemplates"
+              :campaign-id="campaignId"
+              :save="save"
+            />
+            <!-- Ofrecer y Reactivar con cita: el recordatorio de la cita -->
+            <AppointmentReminder
+              v-if="currentMessageTab === 'appointment'"
               :brief.sync="form.brief"
               :is-whatsapp="isWhatsapp"
               :templates="inboxTemplates"
@@ -2420,7 +2521,7 @@ export default {
               v-if="checkError"
               class="flex items-center gap-2 m-0 text-xs text-red-600"
             >
-              {{ t('REVIEW.CHECK_ERROR') }}
+              <span>{{ checkErrorMessage }}</span>
               <button
                 type="button"
                 class="text-woot-600 hover:underline"

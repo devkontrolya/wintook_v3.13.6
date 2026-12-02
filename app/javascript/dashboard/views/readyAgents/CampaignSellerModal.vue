@@ -7,6 +7,7 @@
   No atiende bandejas: se elige en la pantalla de campañas. Emite `saved` con el agente.
 -->
 <script>
+import ReplyWait from './ReplyWait.vue';
 import { mapGetters } from 'vuex';
 import { useAlert } from 'dashboard/composables';
 import ReadyAgentsAPI from 'dashboard/api/readyAgents';
@@ -83,6 +84,7 @@ const blank = () => ({
     // Lo que comparten los tres agentes (Motor2::Functions::Extras).
     follow_up: { nudges: 2, templates: [], template_days: 2 },
     attend_hours: 1,
+    reply_wait: 15, // segundos antes de contestar (Motor2.wait_for)
     appointment_notice: { on: true, template: '' },
     quote: { mode: 'off', follow_days: 3 },
   },
@@ -91,6 +93,7 @@ const blank = () => ({
 export default {
   name: 'CampaignSellerModal',
   components: {
+    ReplyWait,
     AgentFiles,
     SourceOrder,
     FollowUpPlan,
@@ -407,6 +410,7 @@ export default {
                 </option>
               </select>
             </label>
+            <ReplyWait v-model="form.settings.reply_wait" />
             <p class="m-0 text-xs text-slate-500">{{ c('WHERE_USED') }}</p>
             <label class="block">
               <span class="field-label">{{ c('EMAIL_SIGNATURE') }}</span>

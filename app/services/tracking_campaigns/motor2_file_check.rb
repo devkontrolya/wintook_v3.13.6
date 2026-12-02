@@ -3,9 +3,11 @@
 # Campaña con IA — la parte de la revisión antes de lanzar (Motor2Check) que mira las imágenes y archivos de la
 # campaña: que cada uno tenga cuándo va y que ese momento pueda pasar con como está armada la campaña.
 #   interest → la primera muestra de interés (información, «le interesa», cotizar, pide la liga, ya lo hizo); en correo,
-#              adjunta al primer correo; en Invitar, cuando pide la información del evento · confirm → Invitar, al
-#              confirmar (también con la palabra clave) ·
-#   ask → cuando lo pida o le sirva. No van por toque (la apertura y los toques en WhatsApp son plantilla).
+#              adjunta al primer correo; en Invitar, cuando pide la información del evento · confirm → cuando lo logra:
+#              Invitar al confirmar; Ofrecer y Reactivar al agendar o decir que ya compró; Recordar al decir que pagó
+#              (también con la palabra clave). Con «le interesa → pasa a quien sigue» no hay ese momento ·
+#   ask → cuando lo pida o le sirva · first → desde el primer envío: va con el toque 1 (en correo, adjunto al primer
+#   correo; en WhatsApp solo si el toque sale como mensaje con la ventana abierta: con plantilla no va).
 class TrackingCampaigns::Motor2FileCheck
   def initialize(campaign)
     @campaign = campaign
@@ -20,20 +22,21 @@ class TrackingCampaigns::Motor2FileCheck
 
   def problem(file)
     rules = file.rules.to_h
-    moments = %w[interest confirm ask].select { |k| rules[k] }
-    text = text_for(moments)
+    moments = %w[first interest confirm ask].select { |k| rules[k] }
+    text = text_for(moments) || first_text(moments)
     text && { key: :"file_#{file.id}", level: 'warning', text: "«#{file.name}»: #{text}" }
   end
 
   def text_for(moments)
     return 'no tiene cuándo va; nunca se manda. Márcale un momento.' if moments.empty?
-    return nil if moments.include?('ask') # «Cuando lo pida»: siempre puede salir
+    return nil if moments.intersect?(%w[ask first]) # «Cuando lo pida» y «Desde el primer envío»: siempre pueden salir
 
     wrong_moment unless moments.intersect?(own_moments)
   end
 
   def wrong_moment
     return 'en una encuesta no hay interés ni confirmación; márcale «Cuando lo pida».' if survey?
+    return 'con «le interesa → pasa a quien sigue» la campaña no llega a ese momento (lo cierra quien sigue); márcale otro.' if relay?
 
     'su momento no aplica a este tipo de campaña; márcale otro.'
   end
@@ -41,9 +44,19 @@ class TrackingCampaigns::Motor2FileCheck
   def own_moments
     return [] if survey?
 
-    invite? ? %w[interest confirm] : %w[interest]
+    relay? ? %w[interest] : %w[interest confirm]
   end
 
+  # WhatsApp: el primer toque casi siempre sale como plantilla (ventana cerrada) y ahí no va el archivo.
+  def first_text(moments)
+    return nil unless moments.include?('first') && @campaign.inbox&.whatsapp?
+    return nil if moments.intersect?(%w[interest ask])
+
+    'va «desde el primer envío», pero en WhatsApp la apertura suele salir como plantilla y ahí no va: ponlo en el ' \
+      'encabezado de la plantilla o márcale también «Cuando muestre interés».'
+  end
+
+  def relay? = TrackingCampaigns::CampaignKit.goal(@kind, @campaign.brief.to_h['offer_goal']) == 'relay'
+
   def survey? = @kind == 'survey'
-  def invite? = @kind == 'invite'
 end

@@ -11,8 +11,13 @@
 class Api::V1::Accounts::Crm::CitiesController < Api::V1::Accounts::Crm::CatalogBaseController
   LIMIT = 30
 
+  # Migración CRM Zeus F3: también desde los domicilios de la organización de Clientes. El ABC (cambio y baja) sigue
+  # siendo solo del Administrador; el alta al vuelo del selector, de quien escribe en Ventas o en Clientes.
+  skip_before_action :check_sales_access
   skip_before_action :check_admin_access, only: %i[create]
-  before_action :check_sales_write_access, only: %i[create]
+  before_action -> { render_access_denied unless access_grant.allowed?(:sales) || access_grant.allowed?(:clients) }
+  before_action -> { render_access_denied unless access_grant.writable?(:sales) || access_grant.writable?(:clients) },
+                only: %i[create]
 
   def index
     if params[:catalog] == 'true'

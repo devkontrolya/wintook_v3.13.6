@@ -115,6 +115,8 @@
       },
       "TEMPLATE": "Template",
       "create_quote": "New quote",
+      "route_order": "Order (route sales)",
+      "no_sale": "Did not buy",
       "send_quote": "Send quote",
       "QUANTITY": "Quantity",
       "UNIT_PRICE": "Price before tax",
@@ -235,6 +237,7 @@
     },
     "AI_FOLLOW_UP": {
       "TITLE": "Delegate to AI follow-up",
+      "READY_AGENT": "This conversation is handled by «{name}» (ready agent). When you delegate the follow-up, «{name}» steps aside and takes it back when the follow-up ends: they never both write.",
       "INTRO": "The agent writes to the customer in this conversation, answers questions with the company sources and lets you know when it's done.",
       "OBJECTIVE": "What do you want to achieve?",
       "OBJECTIVE_PLACEHOLDER": "E.g.: get the customer to confirm quote 1520, or learn why not",
@@ -367,7 +370,7 @@
         "INSTALL_HINT": "Once inside: on Android, menu › “Install app”; on iPhone, Share › “Add to Home Screen”.",
         "ERROR": "Couldn't generate the code. Try again."
       },
-      "MY_ROUTE": "My route",
+      "MY_ROUTE": "My visits",
       "NOTICES": {
         "BELL": "Notices ({count} unread)",
         "EMPTY": "You have no new notices.",
@@ -473,6 +476,13 @@
     }
   },
   "READY_AGENTS": {
+    "FOLLOW_UP_AGENT": {
+      "TITLE": "Follow-up",
+      "SUMMARY": "Follows up with a customer until a goal is reached: reactivate, close a quote, ask for documents… It insists as many times as you say and uses a WhatsApp template after 24 hours.",
+      "EMPTY": "You have no follow-up types yet: create the first one in «Follow-up templates» or use an example.",
+      "HOW": "Delegate it from the conversation or the case with «Delegate follow-up» (you choose the type) or ask Dali. If another ready agent handles the conversation, it steps aside while the follow-up lasts.",
+      "PRESETS": "Follow-up templates"
+    },
     "TITLE": "Ready agents",
     "SUBTITLE": "Each function has its own wizard: answer a few questions, name it and you're done. You can have several of the same kind; they all go to the agents list and work in campaigns, automations and Delegate.",
     "LOADING": "Loading…",
@@ -539,7 +549,9 @@
       "NO_TEMPLATE_OPTION": "No template",
       "TEMPLATE_WARN": "Without a template, after 24 h since their last message it can't ask (WhatsApp doesn't allow it): the seller is notified to write.",
       "TEMPLATE_NONE": "Your WhatsApp inbox has no approved templates: create one in Settings › Inboxes › Templates (or «Create with Dali»). Without it, after 24 h it can't ask.",
-      "TEMPLATE_HINT": "Within 24 h it writes in its own voice; after that, with this template. Separate from the Follow-up ones."
+      "TEMPLATE_HINT": "Within 24 h it writes in its own voice; after that, with this template. Separate from the Follow-up ones.",
+      "CART": "Build the customer's tab in the chat",
+      "CART_HINT": "While they ask prices it offers «Shall I add it to your tab?» and shows the list with its total (the system does the math, with each product's tax). With «send it», the quote comes from the tab; if there's one already, it's updated."
     },
     "SOURCE_ORDER": {
       "TITLE": "Lookup order",
@@ -560,7 +572,9 @@
       "SUMMARY": {
         "prospects": "Served {total} in the last {days} days: {conversion}% qualified or booked.",
         "customers": "Handled {total} conversations in the last {days} days: {conversion}% solved without handing over.",
-        "campaign_seller": "{total} replied in the last {days} days: {conversion}% were interested."
+        "campaign_seller": "{total} replied in the last {days} days: {conversion}% were interested.",
+        "customers_appointment": "Handled {total} conversations in the last {days} days: {conversion}% booked an appointment.",
+        "customers_quote": "Handled {total} conversations in the last {days} days: {conversion}% left with a quote."
       },
       "RESULTS": {
         "qualified": "Qualified",
@@ -635,7 +649,9 @@
       "REQUIRED_CONTACT": "Details to collect before handing off",
       "DISPLAY_NAME": "Name the customer sees (optional)",
       "DISPLAY_NAME_PLACEHOLDER": "E.g. Ana",
-      "APPOINTMENT_NOTICE_NO_TEMPLATE": "Without a template, if 24 h have passed since their last message the reminder can't be sent (WhatsApp doesn't allow it): whoever handles the appointment is notified to write."
+      "APPOINTMENT_NOTICE_NO_TEMPLATE": "Without a template, if 24 h have passed since their last message the reminder can't be sent (WhatsApp doesn't allow it): whoever handles the appointment is notified to write.",
+      "APPOINTMENT_SERVICES": "Service appointments (salon, clinic, workshop…)",
+      "APPOINTMENT_SERVICES_HINT": "Asks which service they want and the appointment lasts each service's «Duration (minutes)» in Products and services (several add up). They can ask for a person. Books as soon as they want a service, without waiting to qualify."
     },
     "TONES": {
       "cercano": "Friendly",
@@ -684,7 +700,11 @@
       "le_interesa": "Interested: hands over",
       "no_le_interesa": "Not interested",
       "confirmar_asistencia": "Confirmed or declined the event",
-      "enviar_archivo": "Sent a file"
+      "enviar_archivo": "Sent a file",
+      "agregar_a_cuenta": "Added to their tab",
+      "quitar_de_cuenta": "Removed from their tab",
+      "ver_cuenta": "Checked their tab",
+      "cotizar": "Quoted"
     },
     "DECISIONS": {
       "prospecto_calificado": "Qualified prospect",
@@ -893,7 +913,8 @@
       }
     },
     "CUSTOMERS": {
-      "SUBTITLE": "Serves your customers: tells support, sales and admin apart, answers from your sources and opens a case or hands it to the right team.",
+      "SUBTITLE": "Serves your customers: gives technical support, quotes, books appointments and handles admin matters. Answers from your sources and, when needed, opens a case or hands it to your team.",
+      "SUBTITLE_WORKSHOP": "Serves your customers: gives technical support, quotes, books appointments, handles admin matters and tells them how their equipment is going in the workshop. Answers from your sources and, when needed, opens a case or hands it to your team.",
       "NAME_PLACEHOLDER": "e.g. WhatsApp customers",
       "PAIR_HINT": "An inbox can have this agent and a «Prospect care» one: existing customers come here, everyone else goes to prospects.",
       "STEPS": {
@@ -920,6 +941,22 @@
         "follow": "If they stop answering, how soon your team must write and appointment reminders.",
         "quote": "When the customer asks Sales for a quote and the products and quantities are known, it builds it with Catalog prices."
       },
+      "WORKSHOP": {
+        "status": "Tells how their equipment is going",
+        "status_HINT": "Stage, promised date, parts on order, the link to their order and to the quote to approve (they approve it on the link). Only that customer's equipment.",
+        "booking": "Books their drop-off at the workshop",
+        "booking_HINT": "Asks for plate or serial, the fault and the mileage, registers the equipment if new and books the appointment with that noted.",
+        "readings": "Records the mileage or hours they mention",
+        "readings_HINT": "Saved as an equipment reading; it drives usage-based maintenance.",
+        "warranty": "Checks warranty if it failed again",
+        "warranty_HINT": "If the last job is still under warranty, leaves a note on that order and hands it to the workshop person.",
+        "BOOKING_USERS": "Who the drop-off is booked with",
+        "BOOKING_MINUTES": "Appointment length (minutes)",
+        "PICKUP": "To pick up their equipment (hours and address)",
+        "PICKUP_PLACEHOLDER": "e.g. Mon-Fri 9-18, Sat 9-13, 10 Juarez Ave. Empty uses «Your company».",
+        "OVERDUE_HANDOFF": "If the promised date has passed, hand off to a workshop person (no new date promised)",
+        "ALWAYS": "Always: it only sees the equipment of whoever writes (another customer's plate gives nothing) and never approves a quote in chat."
+      },
       "AREAS": {
         "support": {
           "TITLE": "Support",
@@ -936,6 +973,10 @@
         "other": {
           "TITLE": "Other area",
           "ABOUT": "Something else your company handles (name it)."
+        },
+        "workshop": {
+          "TITLE": "Workshop",
+          "ABOUT": "Their equipment in the workshop: how it's going, if it's ready, bringing it in, mileage or a repeat failure."
         }
       },
       "AREAS_NONE": "Turn on at least one area.",
@@ -982,6 +1023,12 @@
           "LABEL": "If they ask for a salesperson visit",
           "handoff": "The salesperson arranges it",
           "appointment": "Schedules it"
+        },
+        "booking": {
+          "LABEL": "If they want an appointment for a service (salon, clinic, workshop…)",
+          "handoff": "It is logged and someone confirms it",
+          "appointment": "Books it with the duration of each service",
+          "HINT": "Asks which service they want, finds a time in the calendar of whoever you choose below (or whoever they ask for), and the appointment lasts the «Duration» of each service in the Catalog (no duration: 30 minutes)."
         },
         "EVIDENCE": "It only states what your sources confirm; the rest it says it can't confirm. It never offers a demo instead of a visit."
       },
@@ -1039,7 +1086,8 @@
           "support": "E.g. Before giving steps, confirm they have the latest version.",
           "sales": "E.g. Never offer discounts; prices already include VAT.",
           "admin": "E.g. Invoices can only be corrected within the same month.",
-          "other": "E.g. Ask for their order number before handing over."
+          "other": "E.g. Ask for their order number before handing over.",
+          "workshop": "E.g. Don't diagnose over chat: the mechanic must check it."
         },
         "HOURS": "Area hours (optional): from",
         "TO": "to",
@@ -1053,7 +1101,19 @@
       "AREA_ON": "Handle this area",
       "AREA_OFF": "(off)",
       "QUOTE_NEEDS_SALES": "It only quotes when the Sales area is on (in «What it handles»).",
-      "QUOTE_HINT": "When the customer asks Sales for a quote and the products and quantities are known, it builds it with Catalog prices."
+      "QUOTE_HINT": "When the customer asks Sales for a quote and the products and quantities are known, it builds it with Catalog prices.",
+      "GOAL": {
+        "LABEL": "What should it achieve?",
+        "none": "Just serve (solve and route)",
+        "appointment": "Book an appointment",
+        "quote": "Leave with a quote",
+        "MODE": "How much it invites",
+        "soft": "Soft (after prices or info)",
+        "active": "Active (also when greeting)",
+        "HINT_none": "Answers, solves and routes; doesn't push anything.",
+        "HINT_appointment": "After giving information it invites once to book («Shall I find a time?»). If they say no it stops; once booked it only moves or cancels. Never in support, admin, complaints or when they ask for a person. Needs appointments on in Sales.",
+        "HINT_quote": "After giving information it invites once to get a quote. If they say no it stops. Needs «Quotes» on."
+      }
     },
     "CAMPAIGN": {
       "SUBTITLE": "Knocks on the door in your campaigns: the campaign sends the first message and it follows up when they reply. It sparks interest, answers the first questions and hands the interested ones over.",
@@ -1180,7 +1240,8 @@
         "welcome": "With the welcome",
         "booking": "When the appointment is booked",
         "tickets": "When a case is opened",
-        "touch": "On touch {n}"
+        "touch": "On touch {n}",
+        "first": "From the first send"
       },
       "ADD": "Upload images or files",
       "UPLOADING": "Uploading…",
@@ -1189,7 +1250,13 @@
       "LIMITS": "At most 2 per message and never repeats one unless asked. WhatsApp accepts JPG or PNG images up to 5 MB, video up to 16 MB and PDF up to 100 MB. On a touch it only goes out if the 24 h window is open.",
       "IMAGE_TYPE": "«{name}»: the image must be JPG or PNG.",
       "TOO_BIG": "«{name}» is bigger than WhatsApp accepts.",
-      "UPLOAD_ERROR": "Could not upload the file."
+      "UPLOAD_ERROR": "Could not upload the file.",
+      "REMOVE_CONFIRM": "Remove “{name}”? The agent will no longer be able to send it.",
+      "REMOVE_ERROR": "Could not remove the file; try again."
+    },
+    "TEMPLATE_EYE": {
+      "SHOW": "See how the template looks",
+      "HIDE": "Close"
     },
     "AGENT_VOICE": {
       "TITLE": "How this agent talks",
@@ -1288,6 +1355,22 @@
       "SAVE_ERROR": "It couldn't be saved.",
       "IN_LIST": "{n} customers with balance · {contacted} contacted in 7 days",
       "OUTREACH_OFF": "auto-collect: off"
+    },
+    "REPLY_WAIT": {
+      "LABEL": "Wait before replying",
+      "HINT": "In case the customer sends several messages in a row: it answers them together. On WhatsApp 15 s works best (people type in bits); on the website chat 5 s is enough.",
+      "OPTIONS": {
+        "3": "3 seconds",
+        "5": "5 seconds",
+        "8": "8 seconds",
+        "15": "15 seconds (recommended for WhatsApp)",
+        "30": "30 seconds"
+      }
     }
+  },
+  "APP_UPDATE": {
+    "AVAILABLE": "A new version is available",
+    "RELOAD": "Update",
+    "MENU": "Update"
   }
 }

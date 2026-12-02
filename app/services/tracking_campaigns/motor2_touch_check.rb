@@ -24,7 +24,7 @@ class TrackingCampaigns::Motor2TouchCheck
   end
 
   # El mensaje 1 es la apertura; los demás, los toques a quien no contesta.
-  def self.label(number) = number == 1 ? 'Apertura' : "Toque #{number - 1}"
+  def self.label(number) = number == 1 ? 'Primer mensaje' : "Recordatorio #{number - 1}"
 
   private
 

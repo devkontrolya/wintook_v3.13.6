@@ -34,7 +34,7 @@ Para aprender Kontrolya haciendo. Cada módulo tiene lecciones cortas y ejercici
 
 ### Configura tu cuenta (administradores)
 Lo que hay que dejar listo para que el equipo trabaje. Cada paso dice si es «Indispensable», «Recomendado» o «Cuando estés listo»:
-- Indispensable: el nombre y el logo de la empresa (Ajustes › Configuración de cuenta), conectar WhatsApp, invitar a tu equipo, darle a cada quien su rol (Ajustes › Usuarios), elegir quién atiende cada bandeja y revisar tus tipos de caso y sus etapas.
+- Indispensable: el nombre y el logo de la empresa (Ajustes › Tu empresa, pestañas «Datos» y «Marca»), conectar WhatsApp, invitar a tu equipo, darle a cada quien su rol (Ajustes › Usuarios), elegir quién atiende cada bandeja y revisar tus tipos de caso y sus etapas.
 - Recomendado: motivos de cierre, resultados de las tareas, respuestas predefinidas, plantillas de WhatsApp, horario de atención y productos con sus precios.
 - Cuando estés listo: el presupuesto de ventas, subir tus contactos, y las lecciones de Seguimiento IA y Agentes listos.
 

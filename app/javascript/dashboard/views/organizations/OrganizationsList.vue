@@ -11,6 +11,7 @@ import OrganizationsAPI from 'dashboard/api/organizations';
 import Spinner from 'shared/components/Spinner.vue';
 import OrganizationForm from './OrganizationForm.vue';
 import OrganizationSuggestions from './OrganizationSuggestions.vue';
+import InternalUseTag from './InternalUseTag.vue';
 import {
   KINDS,
   STAGES,
@@ -20,7 +21,12 @@ import {
 
 export default {
   name: 'OrganizationsList',
-  components: { Spinner, OrganizationForm, OrganizationSuggestions },
+  components: {
+    Spinner,
+    OrganizationForm,
+    OrganizationSuggestions,
+    InternalUseTag,
+  },
   data() {
     return {
       organizations: [],
@@ -287,10 +293,11 @@ export default {
               >
                 {{ organization.name }}
               </span>
+              <InternalUseTag v-if="organization.internal_use" class="ml-1" />
               <span class="block text-xs text-slate-500">
                 {{ $t(`ORGANIZATIONS.KINDS.${organization.kind}`) }}
-                <template v-if="organization.industry">
-                  · {{ organization.industry }}
+                <template v-if="organization.industry_name">
+                  · {{ organization.industry_name }}
                 </template>
               </span>
             </td>

@@ -5,6 +5,8 @@ key: customers
 order: 2
 available: true
 title: Atención a clientes
-summary: 'Atiende a tus clientes: entiende si es soporte, algo comercial o administrativo, contesta con tus fuentes, levanta su caso o lo pasa al equipo correcto.'
+summary: 'Atiende a tus clientes: da soporte técnico, cotiza, agenda citas y resuelve temas administrativos. Contesta con tus fuentes y, si hace falta, levanta su caso o lo pasa a tu equipo.'
+# Con el taller activo (Motor2::Functions::CustomerWorkshop) la tarjeta dice esta.
+summary_workshop: 'Atiende a tus clientes: da soporte técnico, cotiza, agenda citas, resuelve temas administrativos y les dice cómo va su equipo en el taller. Contesta con tus fuentes y, si hace falta, levanta su caso o lo pasa a tu equipo.'
 objective: Atender a los clientes, entender qué necesitan (soporte, comercial o administrativo) y resolverlo o pasarlo al equipo correcto.
 entry: inbox

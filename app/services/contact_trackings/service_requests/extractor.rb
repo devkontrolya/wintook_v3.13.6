@@ -139,7 +139,18 @@ class ContactTrackings::ServiceRequests::Extractor
   def user_prompt
     contexto = @context.present? ? "Mensajes anteriores de la conversación:\n#{@context.truncate(2000)}\n\n" : ''
     casos = @open_cases.any? ? "Casos ya registrados en esta conversación:\n#{@open_cases.join("\n")}\n\n" : ''
-    "#{contexto}#{casos}Mensaje actual del cliente:\n\"\"\"\n#{@text.truncate(MAX_TEXT)}\n\"\"\""
+    "#{glossary_text}#{contexto}#{casos}Mensaje actual del cliente:\n\"\"\"\n#{@text.truncate(MAX_TEXT)}\n\"\"\""
+  end
+
+  # 27/11/2026 (conv. 209: «DESCARGA DE TP - KM14» salió con destino «TP - KM14»): el agente puede
+  # declarar en su prompt una sección [GLOSARIO] con cómo escriben sus clientes (lugares, folios,
+  # «TP sola = tubería»). Si la tiene, se le pasa al capturista; sin ella, nada cambia.
+  GLOSSARY_RE = /^[ \t]*\[[ \t]*GLOSARIO[ \t]*\][ \t]*\n(.*?)(?=^[ \t]*\[[^\]\n]+\]|\z)/mi
+  MAX_GLOSSARY = 3000
+
+  def glossary_text
+    glosario = @tracking&.complementary_prompt.to_s[GLOSSARY_RE, 1].to_s.strip
+    glosario.present? ? "Glosario de cómo escriben los clientes de esta empresa:\n#{glosario.truncate(MAX_GLOSSARY)}\n\n" : ''
   end
 
   RULES = <<~RULES
@@ -187,6 +198,12 @@ class ContactTrackings::ServiceRequests::Extractor
       CLIENTE que se va a mover («equipo 1: plataforma articulada Haulotte HA20», «mi
       excavadora», «equipo de izaje con certificados») es CARGA o requisito, NUNCA equipo.tipo.
       Si el cliente no dice con qué unidad (p. ej. «flete de maquinaria»), equipo.tipo = null.
+    - peso_t: lo que PESA la carga del cliente, en toneladas. Acepta «t», «tn», «tns», «ton»,
+      «tons», «toneladas»; kilos entre 1000 («8,800 kg» = 8.8). Si el agente pidió el peso y el
+      cliente contesta con toneladas («20 tons», «1. 50 tons 20 x 20 x 10 metros»), eso es
+      peso_t de ese servicio, aunque el equipo pedido tenga capacidad. equipo.capacidad_t es solo
+      lo que el cliente pide que AGUANTE el equipo («grúa de 50 t»).
+    - medidas: largo × ancho × alto de la pieza mayor, tal cual («20 x 20 x 10 metros», «12 mts»).
     - paradas: en orden. «Presentarse en» / «origen» / «carga en» = origen. «Entregar en» /
       «destino» = destino. Un viaje redondo repite el origen al final.
     - fecha: SOLO el día, copiado como lo escribió el cliente («mañana», «el lunes 01 de junio»,

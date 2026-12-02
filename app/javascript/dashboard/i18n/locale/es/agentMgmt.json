@@ -63,6 +63,14 @@
     "EDIT": {
       "TITLE": "Editar usuario",
       "FORM": {
+        "CONTACT_SEARCH": {
+          "PLACEHOLDER": "Buscar contacto por nombre o teléfono..."
+        },
+        "PHONE": {
+          "LABEL": "Teléfono de trabajo",
+          "PLACEHOLDER": "+52 55 1234 5678",
+          "HINT": "Sale con su nombre en las cotizaciones que tenga asignadas (si el formato lo pide)."
+        },
         "NAME": {
           "LABEL": "Nombre del usuario",
           "PLACEHOLDER": "Por favor ingrese el nombre del usuario"
@@ -167,7 +175,9 @@
       "TAKE_UNASSIGNED": "Tomar lo que no tiene dueño (ve «No asignadas»)",
       "DELETE": "Borrar",
       "EXPORT": "Exportar",
-      "SEE_AMOUNTS": "Ver montos"
+      "SEE_AMOUNTS": "Ver montos",
+      "CAPTURE_EXPENSES": "Capturar viáticos a nombre de otros",
+      "APPROVE_EXPENSES": "Aprobar y reembolsar viáticos"
     }
   }
 }

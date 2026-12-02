@@ -4,16 +4,19 @@
 # (CampaignForm, tracking_campaigns y contact_tracking_bulk_assigns) no cambia. Pausar y reanudar son los de siempre
 # (tracking_campaigns/:id/pause|resume).
 #
-#   GET   motor2_campaigns/options              vendedores, bandejas (WhatsApp/correo, con sus plantillas) y eventos
+#   GET   motor2_campaigns/options              vendedores, bandejas (WhatsApp/correo, con sus plantillas), eventos y
+#                                              touch_defaults (cuántos toques y cada cuánto, los del agente)
 #   POST  motor2_campaigns/preview              a quién le llega { payload, template_id, inbox_id, excluded_contact_ids }
 #   POST  motor2_campaigns/test                 «Probar» { template_id, brief, messages, state }
-#   POST  motor2_campaigns/test_email           «Enviarme una prueba» { subject, body, template_id }
+#   POST  motor2_campaigns/test_email           «Enviar prueba a:» { to, subject, body, template_id, campaign_id } (to: por omisión
+#                                              el correo de quien la arma; con campaign_id lleva los adjuntos del primer correo)
 #   GET   motor2_campaigns/:id                  para editarla
 #   POST  motor2_campaigns  · PATCH :id          guardar (nace y sigue Guardada; solo se modifica Guardada)
 #   POST  motor2_campaigns/:id/list             subir una lista fría de correos (CSV) { file, name, cleanup_days }
 #   GET   motor2_campaigns/:id/check            la revisión antes de lanzar
 #   POST  motor2_campaigns/:id/launch           revisa y la pone en curso (TrackingCampaigns::Launch)
 #   GET   motor2_campaigns/:id/results          el tablero · GET :id/contacts?group=… los de un grupo
+#   POST  motor2_campaigns/:id/send_now         «Mandar ya» los que esperan por la regla de 24 h (solo administradores)
 #   POST  motor2_campaigns/:id/insights         «Qué dicen los contactos» (IA)
 #   POST  motor2_campaigns/:id/follow_up        otra campaña Guardada con los de un grupo { group }
 #   POST  motor2_campaigns/:id/duplicate        copia Guardada
@@ -34,7 +37,8 @@ class Api::V1::Accounts::Motor2CampaignsController < Api::V1::Accounts::BaseCont
 
   # Encuesta (tipo del caso por calificación baja) y Recordar (de qué contratos).
   def kind_lists
-    { case_types: names(Current.account.case_types.active), contract_types: names(Current.account.contract_types) }
+    { case_types: names(Current.account.case_types.active), contract_types: names(Current.account.contract_types),
+      touch_defaults: TrackingCampaigns::CampaignAgent.touch_defaults(Current.account) }
   end
 
   # «A quién»: la audiencia clasificada, por páginas, con filtro y búsqueda (TrackingCampaigns::AudiencePage).
@@ -63,10 +67,9 @@ class Api::V1::Accounts::Motor2CampaignsController < Api::V1::Accounts::BaseCont
   def run_case = render(json: campaign_cases.run(params[:key]))
 
   def test_email
-    body = Motor2::CampaignTouch.fill(params[:body].to_s.first(6000), Contact.new(name: current_user.name))
-    Motor2CampaignMailer.test_touch(to: current_user.email, subject: params[:subject].to_s, body: body,
-                                    signature: test_signature).deliver_later
-    render json: { sent_to: current_user.email }
+    data = { to: params[:to], subject: params[:subject], body: params[:body], signature: test_signature }
+    result = TrackingCampaigns::TestEmail.new(current_user, data, saved_campaign).call
+    result[:error] ? render_error(result[:error]) : render(json: result)
   end
 
   def show = render(json: campaign_json(@campaign))
@@ -108,6 +111,12 @@ class Api::V1::Accounts::Motor2CampaignsController < Api::V1::Accounts::BaseCont
   def contacts = render(json: { contacts: TrackingCampaigns::Motor2Results.new(@campaign).contacts(params[:group]) })
 
   def insights = render(json: TrackingCampaigns::Motor2Insights.new(@campaign).call)
+
+  def send_now
+    return render_access_denied unless access_grant.admin?
+
+    render json: { sent: TrackingCampaigns::SendWaits.new(@campaign).send_now! }
+  end
 
   def follow_up
     ids = TrackingCampaigns::Motor2Results.new(@campaign).contact_ids(params[:group])
@@ -238,7 +247,8 @@ class Api::V1::Accounts::Motor2CampaignsController < Api::V1::Accounts::BaseCont
                        respect_working_hours daily_cap email_subject email_subject_b event_id event_status tracking_template_id
                        inbox_id paused_reason paused_at created_at])
             .merge(attend: TrackingCampaigns::CampaignAgent.attend(campaign.tracking_template), inbox_name: campaign.inbox&.name,
-                   channel: campaign.inbox&.whatsapp? ? 'whatsapp' : 'email', stats: campaign.stats)
+                   channel: campaign.inbox&.whatsapp? ? 'whatsapp' : 'email', stats: campaign.stats,
+                   has_test_run: campaign.saved? && campaign.test_runs.exists?)
   end
 
   def inbox_json(inbox)

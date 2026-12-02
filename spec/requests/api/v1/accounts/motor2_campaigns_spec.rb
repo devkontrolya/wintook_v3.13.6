@@ -52,6 +52,13 @@ RSpec.describe 'Motor2 campaigns API' do
     expect(wa['templates'].first).to include('name' => 'sample_shipping_confirmation', 'body' => a_string_including('{{1}}'))
   end
 
+  it 'opciones: los toques de inicio salen del «Vendedor de campaña» configurado (en horas si los tiene en minutos)' do
+    seller.follow_up_attempts = 4
+    seller.update!(retry_interval_value: 90, retry_interval_unit: 'minutes')
+    get "#{api}/options", headers: headers
+    expect(response.parsed_body['touch_defaults']).to include('attempts' => 4, 'every_value' => 2, 'every_unit' => 'hours', 'from' => 'agent')
+  end
+
   it 'guarda la campaña 2.0 Guardada con su propio agente («Cómo atiende»), que no sale en las listas' do # rubocop:disable RSpec/MultipleExpectations -- un recorrido
     campaign = create_campaign(attend: { display_name: 'Ana', settings: { tone: 'formal', instructions: 'Sin descuentos' } })
     agent = campaign.tracking_template
@@ -161,6 +168,27 @@ RSpec.describe 'Motor2 campaigns API' do
 
     expect { post "#{api}/#{copy.id}/launch", headers: headers }.to have_enqueued_job(TrackingCampaigns::Motor2EnrollJob)
     expect(copy.reload.status).to eq('running')
+  end
+
+  it 'los en espera por la regla de 24 h salen en Resultados y solo un administrador los manda ya' do
+    campaign = create_campaign
+    campaign.update!(status: 'running', scheduled_for: 1.minute.ago)
+    tracking = TrackingCampaigns::Enroll.new(campaign, contacts.first, source: 'batch', agent: admin).call.contact_tracking
+    TrackingCampaigns::SendGate.hold!(tracking, { action: :wait, at: 3.hours.from_now, reason: 'frequency' })
+
+    get "#{api}/#{campaign.id}/results", headers: headers
+    expect(response.parsed_body['waiting'].sole).to include('reason' => 'frequency', 'count' => 1)
+    get "#{api}/#{campaign.id}/contacts", params: { group: 'held' }, headers: headers
+    expect(response.parsed_body['contacts'].sole).to include('contact_id' => contacts.first.id, 'wait' => 'frequency')
+
+    agent = create(:user, account: account, role: :agent)
+    post "#{api}/#{campaign.id}/send_now", headers: agent.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:unauthorized).or have_http_status(:forbidden)
+
+    post "#{api}/#{campaign.id}/send_now", headers: headers, as: :json
+    expect(response.parsed_body['sent']).to eq(1)
+    expect(tracking.reload.motor2_state).to include('skip_frequency' => true)
+    expect(tracking.scheduled_for).to be <= Time.current
   end
 
   describe 'lista fría de correos' do
@@ -273,7 +301,7 @@ RSpec.describe 'Motor2 campaigns API' do
     end
 
     it 'lee SPF, DMARC y DKIM del DNS' do
-      allow(Rails.cache).to receive(:fetch).and_yield
+      allow(Rails.cache).to receive(:read).and_return(nil)
       allow(TrackingCampaigns::EmailDomainCheck).to receive(:call).and_call_original
       allow(TrackingCampaigns::EmailDomainCheck).to receive(:texts) do |name|
         { 'empresa.com' => ['v=spf1 include:_spf.google.com ~all'], '_dmarc.empresa.com' => ['v=DMARC1; p=none'],
@@ -281,6 +309,36 @@ RSpec.describe 'Motor2 campaigns API' do
       end
       expect(TrackingCampaigns::EmailDomainCheck.call('ventas@empresa.com')).to include(spf: true, dmarc: true, dkim: true)
       expect(TrackingCampaigns::EmailDomainCheck.call('yo@gmail.com')).to include(free: true)
+    end
+
+    it 'el DNS lento no tumba la revisión: las consultas van juntas con tope y lo que no contestó queda sin revisar' do
+      allow(Rails.cache).to receive(:read).and_return(nil)
+      allow(TrackingCampaigns::EmailDomainCheck).to receive(:call).and_call_original
+      stub_const('TrackingCampaigns::EmailDomainCheck::BUDGET', 0.3)
+      allow(TrackingCampaigns::EmailDomainCheck).to receive(:texts) do |name|
+        sleep(2) if name.include?('_domainkey')
+        name == 'lento.com' ? ['v=spf1 -all'] : []
+      end
+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      result = TrackingCampaigns::EmailDomainCheck.call('ventas@lento.com')
+      expect(Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).to be < 1.5
+      expect(result).to include(spf: true, dmarc: false, dkim: nil)
+    end
+
+    it 'si el dominio o una parte de la revisión truena, sale como aviso y la revisión sigue' do
+      campaign = create_campaign
+      allow(TrackingCampaigns::EmailDomainCheck).to receive(:call).and_call_original
+      allow(TrackingCampaigns::EmailDomainCheck).to receive(:lookup).and_raise(Resolv::ResolvError, 'sin red')
+      items = TrackingCampaigns::Motor2Check.new(campaign.reload).call.index_by { |i| i[:key] }
+      expect(items[:domain]).to include(level: 'warning')
+      expect(items[:domain][:text]).to include('No se pudo verificar el dominio')
+
+      allow(TrackingCampaigns::Motor2TouchCheck).to receive(:new).and_raise(NoMethodError, 'roto')
+      allow(TrackingCampaigns::Motor2PlanCheck).to receive(:new).and_raise(NoMethodError, 'roto')
+      get "#{api}/#{campaign.id}/check", headers: headers, as: :json
+      expect(response).to have_http_status(:ok)
+      keys = response.parsed_body['items'].pluck('key')
+      expect(keys).to include('plan_cost_failed', 'seller', 'offer')
     end
 
     it 'calentando el dominio el tope sube 50, 100, 200… y por lote cada contacto cae en su día' do

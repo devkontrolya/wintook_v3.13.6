@@ -1,0 +1,79 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+
+# Ajustes › Tu empresa (Plan-Organizador-Sectores): sector y capacidades, solo administradores.
+RSpec.describe 'Business profile API' do
+  let(:account) { create(:account) }
+  let(:admin) { create(:user, account: account, role: :administrator) }
+  let(:agent) { create(:user, account: account, role: :agent) }
+  let(:url) { "/api/v1/accounts/#{account.id}/business_profile" }
+
+  def caps = response.parsed_body['capabilities'].index_by { |c| c['key'] }
+
+  it 'solo administradores' do
+    get url, headers: agent.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:forbidden)
+  end
+
+  it 'muestra los sectores visibles; los congelados no se eligen' do
+    get url, headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body['sector']).to eq('general')
+    expect(response.parsed_body['sectors'].pluck('key')).to include('technical_service', 'trading')
+    expect(response.parsed_body['sectors'].pluck('key')).not_to include('unit_sales')
+
+    patch url, params: { sector: 'unit_sales' }, headers: admin.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:bad_request)
+  end
+
+  it 'cambia de sector, prende con lo que necesita y vuelve a lo del sector' do
+    patch url, params: { sector: 'trading' }, headers: admin.create_new_auth_token, as: :json
+    expect(caps['workshop']['on']).to be(false)
+    expect(caps['contracts']).to include('on' => true, 'role' => 'general', 'source' => 'general')
+
+    patch url, params: { capabilities: { workshop: true } }, headers: admin.create_new_auth_token, as: :json
+    expect(caps['workshop']).to include('on' => true, 'source' => 'company')
+    expect(caps['equipment']['on']).to be(true)
+    expect(account.reload.capability?(:workshop)).to be(true)
+
+    patch url, params: { capabilities: { workshop: nil } }, headers: admin.create_new_auth_token, as: :json
+    expect(caps['workshop']['source']).to eq('sector')
+  end
+
+  it 'de un sector a otro solo se suma; desde General se acomoda al sector' do
+    patch url, params: { sector: 'trading' }, headers: admin.create_new_auth_token, as: :json
+    expect(caps['equipment']['on']).to be(false)
+
+    patch url, params: { sector: 'technical_service' }, headers: admin.create_new_auth_token, as: :json
+    patch url, params: { sector: 'professional_services', capabilities: { billable_hours: false } },
+               headers: admin.create_new_auth_token, as: :json
+    expect(caps['obligations']).to include('on' => true, 'source' => 'base')
+    expect(caps['equipment']).to include('on' => true, 'source' => 'company')
+    expect(caps['field']).to include('on' => true, 'source' => 'company')
+    expect(caps['billable_hours']['on']).to be(false)
+  end
+
+  it 'Uso interno: marca exactamente las organizaciones elegidas' do
+    own = account.organizations.create!(name: 'Mi empresa')
+    branch = account.organizations.create!(name: 'Sucursal Norte')
+    client = account.organizations.create!(name: 'Cliente SA')
+    patch url, params: { internal_org_ids: [own.id, branch.id] }, headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body['internal_orgs'].pluck('name')).to eq(['Mi empresa', 'Sucursal Norte'])
+    patch url, params: { internal_org_ids: [own.id] }, headers: admin.create_new_auth_token, as: :json
+    expect([own, branch, client].map { |o| o.reload.internal_use }).to eq([true, false, false])
+    expect(account.reload.internal_org_ids).to eq([own.id])
+  end
+
+  it 'las generales no se apagan' do
+    patch url, params: { capabilities: { collections: false } }, headers: admin.create_new_auth_token, as: :json
+    expect(caps['collections']['on']).to be(true)
+    expect(account.reload.custom_attributes.dig('kontrolya', 'capabilities').to_h).not_to have_key('collections')
+  end
+
+  it 'guarda lo que pide la empresa y la cuenta trae sus capacidades' do
+    patch url, params: { sector_request: 'Rentamos maquinaria' }, headers: admin.create_new_auth_token, as: :json
+    expect(account.reload.kontrolya_profile).to include('Rentamos maquinaria')
+    get "/api/v1/accounts/#{account.id}", headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body['capabilities']).to include('workshop', 'contracts')
+  end
+end

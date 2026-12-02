@@ -9,12 +9,13 @@ import { useAlert } from 'dashboard/composables';
 import TaskOutcomesAPI from 'dashboard/api/taskOutcomes';
 import TaskReportsAPI from 'dashboard/api/taskReports';
 import TimeSpentField from './TimeSpentField.vue';
+import BillingChoice from './BillingChoice.vue';
 
 const MAX_FILES = 5;
 
 export default {
   name: 'TaskReportModal',
-  components: { TimeSpentField },
+  components: { TimeSpentField, BillingChoice },
   props: {
     item: { type: Object, default: null },
   },
@@ -27,6 +28,7 @@ export default {
       outcomes: [],
       minutes: null,
       minutesRequired: true,
+      billing: null, // F1.3 horas cobrables
       saving: false,
       // Cita (item.askAttendance): ¿se realizó o el cliente no asistió?
       attendance: 'held',
@@ -43,6 +45,7 @@ export default {
       this.outcomeId = '';
       this.files = [];
       this.minutes = null;
+      this.billing = null;
       this.attendance = 'held';
       this.loadSuggestion();
       try {
@@ -60,6 +63,7 @@ export default {
           id: id || (ids && ids[0]),
         });
         this.minutesRequired = data.required;
+        if (data.billable) this.billing = data.billing || null;
         // Para varias a la vez se captura el total, no lo de una.
         if (!ids && this.minutes === null) this.minutes = data.minutes || null;
       } catch {
@@ -101,6 +105,7 @@ export default {
           outcomeId: this.outcomeId,
           files: this.files,
           minutes: this.minutesEach((ids || [id]).length),
+          billing: this.billing,
         };
         await Promise.all(
           (ids || [id]).map(itemId =>
@@ -173,6 +178,7 @@ export default {
         />
       </label>
       <TimeSpentField v-model="minutes" :required="minutesRequired" />
+      <BillingChoice v-if="minutes" v-model="billing" />
       <p
         v-if="item && item.ids && item.ids.length > 1"
         class="m-0 -mt-2 text-xs text-slate-500 dark:text-slate-400"

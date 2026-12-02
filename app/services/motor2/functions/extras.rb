@@ -5,13 +5,16 @@
 #   follow_up            { nudges 0-2, templates [], template_days }  si deja de contestar (Motor2::FollowUp)
 #   appointment_notice   { on, template }  recordatorio de la cita y «¿otro horario?» si no llegó (Motor2::AppointmentNotice)
 #   attend_hours         en cuántas horas hábiles le debe escribir alguien al pasarlo (Motor2::AttendClock)
-#   quote                { mode off | draft | send, follow (true), follow_days, template }  cotizar (Motor2::Skills::Quote);
+#   reply_wait           segundos que espera antes de contestar, por si manda varios mensajes seguidos (Motor2.wait_for)
+#   quote                { mode off | draft | send, follow (true), follow_days, template, cart }  cotizar (Motor2::Skills::Quote);
+#                        cart: ir armando «su cuenta» en el chat mientras pregunta precios (Motor2::Skills::QuoteCart);
 #                        template: su plantilla propia para preguntar por ella pasadas 24 h (no la de follow_up)
 #   business_mode        company (los datos del negocio de «Cómo habla tu empresa») | own (los de este agente,
 #                        business_what…business_practical); sin guardar: own si tiene alguno lleno (los de antes)
 # Los agentes de antes (sin guardar) quedan sin nada de esto hasta que lo prendan.
 module Motor2::Functions::Extras
   QUOTE_MODES = %w[off draft send].freeze
+  REPLY_WAITS = [3, 5, 8, 15, 30].freeze
   BUSINESS_KEYS = %w[business_what business_who business_coverage business_why business_practical].freeze
 
   # Lo que manda el asistente, limpio.
@@ -19,6 +22,7 @@ module Motor2::Functions::Extras
     raw = Motor2::Sanitizer.plain(raw)
     { 'follow_up' => follow_up(raw['follow_up']), 'appointment_notice' => notice(raw['appointment_notice']),
       'attend_hours' => raw['attend_hours'].to_s.presence&.to_i&.clamp(0, 48), 'quote' => quote(raw['quote']),
+      'reply_wait' => raw['reply_wait'].to_i.presence_in(REPLY_WAITS),
       'business_mode' => raw['business_mode'].to_s.presence_in(%w[company own]) }.compact
   end
 
@@ -43,7 +47,8 @@ module Motor2::Functions::Extras
     return nil if raw.empty?
 
     { 'mode' => raw['mode'].to_s.presence_in(QUOTE_MODES) || 'off', 'follow' => raw['follow'].to_s != 'false',
-      'follow_days' => raw['follow_days'].to_i.clamp(1, 15), 'template' => raw['template'].to_s.strip.first(200).presence }.compact
+      'follow_days' => raw['follow_days'].to_i.clamp(1, 15), 'template' => raw['template'].to_s.strip.first(200).presence,
+      'cart' => ActiveModel::Type::Boolean.new.cast(raw['cart']) || false }.compact
   end
 
   def follow_up
@@ -77,6 +82,9 @@ module Motor2::Functions::Extras
   def company_business = @company_business ||= AgentBase::BusinessData.get(config.account)['fixed']
 
   def quote_mode = answer(:quote).to_h['mode'].to_s.presence_in(QUOTE_MODES) || 'off'
+
+  # «Ir armando la cuenta en el chat» (Motor2::Skills::QuoteCart).
+  def quote_cart? = quote_mode != 'off' && answer(:quote).to_h['cart'] == true
 
   def quote_follow_days = answer(:quote).to_h['follow_days'].to_i.clamp(1, 15)
 

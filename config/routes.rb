@@ -37,6 +37,7 @@ Rails.application.routes.draw do
   end
 
   get '/api', to: 'api#index'
+  get '/app_version', to: 'app_versions#show' # Dali y Mi ruta: ¿hay versión nueva? (2026-11-30)
   namespace :api, defaults: { format: 'json' } do
     namespace :v1 do
       # ----------------------------------
@@ -72,7 +73,15 @@ Rails.application.routes.draw do
             post :restore, on: :member
           end
           # Plan-Trabajo-Campo R4 — equipos del cliente y mantenimientos recurrentes
-          resources :customer_assets, only: [:index, :show, :create, :update]
+          resources :customer_assets, only: [:index, :show, :create, :update] do
+            get :lookup, on: :collection # Plan-Servicio-Taller-Equipos T1 — por su identificador (placas, serie)
+            get :list, on: :collection # Servicio › Equipos: los de todos los clientes
+          end
+          # Plan-Servicio-Taller-Equipos — tipos de equipo (Catálogos), «Activar taller» y recibir un equipo
+          resources :equipment_types, only: [:index, :create, :update, :destroy] do
+            post :setup, on: :collection
+          end
+          resources :workshop_receptions, only: [:create]
           resources :maintenance_plans, only: [:index, :create, :update, :destroy] do
             post :generate, on: :member
           end
@@ -117,6 +126,8 @@ Rails.application.routes.draw do
               get :template
               post :import
             end
+            # Migración CRM Zeus F2 — domicilio y consignatarios de la organización
+            resources :addresses, only: [:index, :create, :update, :destroy], controller: 'organization_addresses'
           end
           # Plan-Contratos R1 — servicios recurrentes del cliente
           resources :contract_types, only: [:index, :create, :update]
@@ -155,21 +166,41 @@ Rails.application.routes.draw do
               post :company_logo
               delete :company_logo, action: :remove_company_logo
               post :preview
+              post :pdf_preview
+              post :import # (file) el .json que bajó «Exportar» (en esta u otra cuenta)
             end
             member do
               post :duplicate
+              post :export # (settings, name, logo, company) → el .json del formato
               post :logo
               delete :logo, action: :remove_logo
             end
           end
+          # Catálogos › Condiciones de pago
+          resources :payment_terms, only: [:index, :create, :update, :destroy] do
+            post :presets, on: :collection
+          end
+          resources :general_conditions, only: [:index, :create, :update, :destroy] # Catálogos › Condiciones generales
           resources :quotes, only: [:index, :show, :create, :update, :destroy] do
             get :summary, on: :collection
-            get :withholdings_default, on: :collection # retenciones: ¿el cliente es persona moral?
+            # lo que la cotización nueva toma del cliente: retenciones (persona moral) y su condición de pago
+            get :withholdings_default, on: :collection
             member do
               post :transition
               post :new_version
               post :link_opportunity
               post :deliver
+            end
+            # Plan-Organizador-Sectores F1.6 — cobro por hitos
+            resources :quote_milestones, only: [], path: 'milestones' do
+              collection do
+                get '', action: :index
+                put '', action: :update
+              end
+              member do
+                post :due
+                post :pay
+              end
             end
           end
           # CrmZeus O1 — organizaciones (clientes / prospectos), consignatarios y catálogos
@@ -234,6 +265,7 @@ Rails.application.routes.draw do
             member do
               post :image
               delete :image, action: :remove_image
+              post :catalog, action: :mark_catalogued # Migración CRM Zeus: «por catalogar» → catalogado
             end
           end
           resources :agent_bots, only: [:index, :create, :show, :update, :destroy] do
@@ -460,6 +492,7 @@ Rails.application.routes.draw do
               get :promises
               get :claims
               post 'claims/:id/review', action: :review_claim
+              post 'receivables/:id/pay', action: :pay
             end
           end
           # Campaña con Vendedor IA (Motor 2.0): pantalla nueva; pausar/reanudar son los de tracking_campaigns
@@ -479,6 +512,7 @@ Rails.application.routes.draw do
               post :launch
               get :results
               get :contacts
+              post :send_now
               post :insights
               post :follow_up
               post :duplicate
@@ -622,6 +656,7 @@ Rails.application.routes.draw do
               post :timer
               post :time_entries, action: :create_time_entry
               delete 'time_entries/:id', action: :destroy_time_entry
+              patch 'time_entries/:id', action: :update_time_entry # F1.3: cómo se cobra (billing)
               post :deliver
               post :external_link # Plan-Trabajo-Campo R5 — técnico externo
               delete :external_link, action: :revoke_external_link
@@ -659,7 +694,13 @@ Rails.application.routes.draw do
             # @tickets_cases — ligar (o crear) la conversación de un caso que no tiene
             resource :case_conversation, only: [:create], path: 'conversation'
             # Plan Actividad del caso — conversaciones ligadas (principal y adicionales) y la actividad
-            resources :case_conversations, only: [:index, :destroy], path: 'conversations'
+            resources :case_conversations, only: [:index, :destroy], path: 'conversations' do
+              get :move_targets, on: :collection # casos del mismo contacto a los que se puede mover
+              member do
+                post :move    # { target_case_id } — pasa la conversación a otro caso
+                post :primary # la adicional pasa a ser la principal
+              end
+            end
             resource :case_activity, only: [:show], path: 'activity'
             # @tickets_cases 2E — relaciones entre tickets
             resources :case_ticket_relations, only: [:index, :create, :destroy], path: 'relations'
@@ -674,6 +715,13 @@ Rails.application.routes.draw do
             end
             # Plan-Clase-Orden-de-Trabajo F2a — materiales de la orden
             resources :case_work_order_items, only: [:create, :update, :destroy], path: 'work_order_items'
+            # Plan-Servicio-Taller-Equipos — panel de taller, lecturas y refacciones pedidas
+            resource :case_workshop, only: [:show], path: 'workshop' do
+              post :reading
+            end
+            resources :part_orders, only: [:create, :update, :destroy]
+            # Plan-Organizador-Sectores F1.4 — pedidos al proveedor de una venta
+            resources :purchase_orders, only: [:index, :create, :update, :destroy]
             # Plan-Clase-Proyecto P2 — casos dentro del proyecto (crear o ligar / quitar)
             resources :case_project_children, only: [:index, :create, :destroy], path: 'project_children' do
               collection { get :timeline } # Plan-Clase-Proyecto P3 — línea de tiempo
@@ -763,6 +811,98 @@ Rails.application.routes.draw do
             get :metrics, on: :member # «Atención a prospectos»: cómo terminan, dónde se van y de qué anuncio vienen
             post :suggest, on: :collection # ejemplos por área o preguntas para calificar, según «Tu negocio»
           end
+          # Ajustes › Tu empresa: sector y capacidades (Plan-Organizador-Sectores)
+          resource :business_profile, only: [:show, :update]
+          # Venta en ruta y reparto (capacidad :route_sales)
+          resource :fleet, only: [], controller: 'fleet' do
+            get '/', action: :index
+            post :trucks, action: :create_truck
+            patch 'trucks/:id', action: :update_truck
+            post 'assets/:id/delivery', action: :set_delivery
+            post :drivers, action: :create_driver
+            post 'drivers/:id/reset_link', action: :reset_link
+          end
+          resources :sales_routes, only: [:index, :create, :update, :destroy]
+          resource :route_day, only: [:show], controller: 'route_day' do
+            post :visits, action: :add_visit
+            post 'visits/:id/no_sale', action: :no_sale
+            post :orders, action: :order
+            get :catalog
+          end
+          resources :route_orders, only: [:index] do
+            post :cancel, on: :member
+          end
+          resources :delivery_runs, only: [:index, :create, :show] do
+            member do
+              patch 'stops/:stop_id', action: :update_stop
+              post :send_link
+              post :settle
+            end
+          end
+          resource :route_sales_report, only: [:show]
+          # Ventas › Control de viáticos (capacidad :travel_expenses)
+          resources :travel_expenses, only: [:index, :create, :update, :destroy] do
+            collection do
+              post :review
+              post :reimburse
+              get :people
+              get :balances
+              get :report
+              post :advances
+              post 'advances/:id/settle', action: :settle, as: :settle_advance
+            end
+          end
+          # Plan-Organizador-Sectores F2 — calendario de obligaciones y documentos que manda el cliente
+          resources :obligations, only: [:update] do
+            collection do
+              get :types
+              post :types, action: :create_type
+              patch 'types/:id', action: :update_type
+              delete 'types/:id', action: :destroy_type
+              post :presets, action: :add_presets
+              get :assignments
+              post :assignments, action: :create_assignments
+              patch 'assignments/:id', action: :update_assignment
+              delete 'assignments/:id', action: :destroy_assignment
+              get :board
+            end
+          end
+          resources :document_requests, only: [:index, :create, :update, :destroy] do
+            collection do
+              get :status
+              post :ask
+            end
+          end
+          # Plan-Organizador-Sectores F2 — pagos del cliente (con comprobante) y rentabilidad por cliente
+          resources :client_payments, only: [:index, :create, :update, :destroy] do
+            member do
+              post :confirm
+              post :return, action: :return_payment
+            end
+          end
+          # Vencimientos del cliente (e.firma, CSD…): va con Obligaciones
+          resources :client_deadlines, only: [:index, :create, :update, :destroy]
+          resources :profitability, only: [:index] do
+            patch :settings, on: :collection
+          end
+          # Ventas › Horas por cobrar (Plan-Organizador-Sectores F1.3)
+          resources :billable_hours, only: [:index] do
+            collection do
+              post :quote
+              patch :settings
+            end
+          end
+          # Informes › Calificaciones (Plan-Organizador-Sectores F1.5)
+          resources :case_ratings, only: [:index]
+          # Ajustes › Demostraciones: exportar / importar kits de demo (agentes, catálogo, bandejas) y limpiarlos
+          resources :demo_kits, only: [:index, :destroy] do
+            collection do
+              post :export
+              post :preview
+              post :import
+            end
+            post :clean, on: :member
+          end
           resources :ready_agent_sessions, only: [:index] do
             member do
               patch :pause
@@ -787,6 +927,9 @@ Rails.application.routes.draw do
           resources :case_sla_policies, only: [:index, :create, :update, :destroy] # @tickets_cases 2I
           resources :case_portals, only: [:index, :create, :update, :destroy] # @tickets_cases — User Portal
           resource  :case_setting, only: [:show, :update] # @tickets_cases — modo simple/ITIL
+          # Reglas de uso (N-REGLAS) — Mi resumen › Reglas de uso: cumplimiento y lo que hay que corregir.
+          get 'usage_rules_audit', to: 'usage_rules_audits#show'
+          get 'usage_rules_audit/items', to: 'usage_rules_audits#items'
           resources :case_outcome_reasons, only: [:index, :create, :update, :destroy] # Plan-Clase-Comercial F3
           resource  :case_folio_config, only: [:show, :update], controller: 'case_folio_configs'
           resource  :case_ai_config, only: [:show, :update], controller: 'case_ai_configs' # @tickets_cases 3A
@@ -1417,8 +1560,19 @@ Rails.application.routes.draw do
   get  'cliente/:token',                 to: 'public/client_portals#show',   as: :public_client_portal
   post 'cliente/:token/quien',           to: 'public/client_portals#person', as: :public_client_portal_person
   post 'cliente/:token/tareas/:task_id', to: 'public/client_portals#task',   as: :public_client_portal_task
+  post 'cliente/:token/lectura/:asset_id', to: 'public/client_portals#reading', as: :public_client_portal_reading # Plan-Servicio-Taller-Equipos T6
+  post 'cliente/:token/solicitud', to: 'public/client_portals#request_case', as: :public_client_portal_request # Ajustes › Portales
+  post 'cliente/:token/pagos/:payment_id', to: 'public/client_portals#payment', as: :public_client_portal_payment # Plan-Organizador-Sectores F2
   post 'servicio/:token/visita',     to: 'public/service_portals#visit', as: :public_service_portal_visit
   post 'servicio/:token/calificar',  to: 'public/service_portals#rate',  as: :public_service_portal_rate
+  # Venta en ruta: la liga del chofer (sin usuario) para marcar entregas y cobros
+  # La liga fija del chofer: funciona sin señal (guarda su reparto en el celular y manda lo marcado después)
+  get  'chofer/sw.js',             to: 'public/drivers#service_worker', as: :public_driver_sw
+  get  'chofer/:token',            to: 'public/drivers#show',  as: :public_driver
+  get  'chofer/:token/datos',      to: 'public/drivers#data',  as: :public_driver_data
+  post 'chofer/:token/enviar',     to: 'public/drivers#sync',  as: :public_driver_sync
+  get  'reparto/:token', to: 'public/delivery_runs#show', as: :public_delivery_run
+  post 'reparto/:token/entregas/:stop_id', to: 'public/delivery_runs#update', as: :public_delivery_run_stop
   get  'tecnico/:token',             to: 'public/external_visits#show',   as: :public_external_visit
   post 'tecnico/:token/llegue',      to: 'public/external_visits#arrive', as: :public_external_visit_arrive
   post 'tecnico/:token/nota',        to: 'public/external_visits#log',    as: :public_external_visit_log

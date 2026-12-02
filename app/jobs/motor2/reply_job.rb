@@ -12,6 +12,8 @@ class Motor2::ReplyJob < ApplicationJob
     return unless message&.incoming?
 
     return unless last_unanswered?(message)
+    # Un solo dueño: mientras corre un Seguimiento en la conversación, el agente listo no contesta (Motor2::YieldToFollowUp).
+    return if AiFollowUp.live_for?(message.conversation_id)
 
     tracking = Motor2.tracking_for(message) || start(message)
     return hand_to_v1(message) unless tracking

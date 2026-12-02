@@ -19,7 +19,8 @@ module Assistant::FieldTools
 
   def tool_my_route(args)
     day = (Date.parse(args['day'].to_s) rescue nil) || Time.current.in_time_zone(@zone).to_date # rubocop:disable Style/RescueModifier
-    visits = Field::Route.new(cases, @user, day, @zone).visits
+    # Con «Servicio en campo» apagada solo salen las visitas de la agenda (Plan-Organizador-Sectores §8).
+    visits = Field::Route.new(@account.capability?(:field) ? cases : cases.none, @user, day, @zone).visits
     { day: day.to_s, visits: visits.map { |v| route_row(v) } }
   end
 
@@ -65,6 +66,8 @@ module Assistant::FieldTools
   end
 
   def field_order(id)
+    raise ArgumentError, capability_off_hint(:field)[:hint] unless @account.capability?(:field)
+
     order = cases.find(id)
     raise ArgumentError, 'Ese caso no es una orden de trabajo.' unless order.work_order?
 

@@ -2,11 +2,14 @@
   Cotizar (los tres agentes listos; Motor2::Skills::Quote): no cotiza, arma un borrador para el vendedor o se la
   manda con precios del Catálogo, y a los N días le pregunta si pudo revisarla (en borrador, desde que el vendedor la
   manda), con su PROPIA plantilla si ya pasaron 24 h (no la del Seguimiento).
-  v-model: { mode, follow, follow_days, template }.
+  v-model: { mode, follow, follow_days, template, cart }. cart: ir armando «su cuenta» en el chat (Motor2::Skills::QuoteCart).
 -->
 <script>
+import TemplateEye from './TemplateEye.vue';
+
 export default {
   name: 'QuoteMode',
+  components: { TemplateEye },
   model: { prop: 'value', event: 'input' },
   props: {
     value: { type: Object, required: true },
@@ -56,6 +59,18 @@ export default {
       </span>
     </label>
     <template v-if="value.mode !== 'off'">
+      <label class="flex items-start gap-2 mt-2 text-sm">
+        <input
+          type="checkbox"
+          class="!m-0 mt-1"
+          :checked="value.cart === true"
+          @change="set('cart', $event.target.checked)"
+        />
+        <span>
+          {{ t('CART') }}
+          <span class="block text-xs text-slate-500">{{ t('CART_HINT') }}</span>
+        </span>
+      </label>
       <label class="flex flex-wrap items-center gap-2 mt-2 text-sm">
         <input
           type="checkbox"
@@ -93,8 +108,9 @@ export default {
         <p v-if="!value.template" class="m-0 text-xs text-amber-700">
           {{ templates.length ? t('TEMPLATE_WARN') : t('TEMPLATE_NONE') }}
         </p>
-        <p v-else class="m-0 text-xs text-slate-500">
+        <p v-else class="flex items-center gap-1 m-0 text-xs text-slate-500">
           {{ t('TEMPLATE_HINT') }}
+          <TemplateEye :key="value.template" :name="value.template" />
         </p>
       </template>
     </template>

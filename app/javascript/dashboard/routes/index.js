@@ -1,3 +1,4 @@
+import { capabilityOffRoute } from '../helper/routeCapabilities';
 import VueRouter from 'vue-router';
 
 import { frontendURL } from '../helper/URLHelper';
@@ -60,6 +61,10 @@ export const validateAuthenticateRoutePermission = (
 
   const landing = landingRoute(to, from, user);
   if (landing) return next(landing);
+
+  // Plan-Organizador-Sectores §8 — una capacidad apagada no se abre por liga.
+  const off = capabilityOffRoute(to, getters['accounts/hasCapability']);
+  if (off) return next(off);
 
   const nextRoute = validateLoggedInRoutes(to, getters.getCurrentUser);
   return nextRoute ? next(frontendURL(nextRoute)) : next();

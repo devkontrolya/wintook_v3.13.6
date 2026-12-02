@@ -9,15 +9,36 @@
 module Assistant::Capabilities
   module_function
 
-  def for(grant)
+  # account/user: para lo que depende de la cuenta (quién ve Mi negocio). `role`: su rol, para contestar
+  # «Como Supervisor te ayudo con…».
+  def for(grant, account: nil, user: nil)
     keys = %w[consult record] + work_keys(grant)
     keys << (grant.own?(:sales) ? 'sales_own' : 'sales') if grant.allowed?(:sales)
     keys << 'quotes' if grant.writable?(:sales)
+    keys.concat(route_keys(grant, account))
+    keys.concat(manager_keys(grant, account, user))
     keys << 'setup' if grant.admin?
     keys << 'guide'
     { lines: keys.map { |k| I18n.t("assistant.capabilities.#{k}") } << I18n.t('assistant.capabilities.limits'),
-      starters: starters(grant) }
+      starters: starters(grant, account: account, user: user), role: I18n.t("assistant.roles.#{grant.role_key}", default: grant.role_key.to_s) }
   end
+
+  # Lo de quien dirige (Assistant::ManagerTools): Mi negocio y el análisis de conversaciones, el equipo, la cobranza
+  # y los contratos, cada uno con el mismo permiso que su pantalla.
+  def manager_keys(grant, account, user)
+    business = account && user && CaseSetting.for_account(account).business_summary_visible_to?(user)
+    # El análisis se ofrece aunque su IA esté apagada: al pedirlo, Dali dice dónde prenderla (AnalysisTools).
+    { 'business' => business, 'analysis' => business,
+      'team' => team_view?(grant), 'collections' => grant.admin?, 'contracts' => contracts_view?(grant) }.select { |_k, v| v }.keys
+  end
+
+  # Venta en ruta: «Ruta de hoy» y levantar pedidos, para quien ve Ventas y con la capacidad prendida.
+  def route_keys(grant, account) = account&.capability?(:route_sales) && grant.allowed?(:sales) ? %w[route_sales] : []
+
+  # Ve la Agenda de todos (igual que «Día de:»).
+  def team_view?(grant) = grant.admin? || (grant.allowed?(:agenda) && !grant.own?(:agenda))
+
+  def contracts_view?(grant) = grant.admin? || grant.allowed?(:clients) || grant.allowed?(:sales)
 
   # Casos, contestar, delegar y campo, según el rol.
   def work_keys(grant)
@@ -38,16 +59,21 @@ module Assistant::Capabilities
     grant.own?(:agenda) ? %w[field] : %w[field team_day]
   end
 
-  def starters(grant)
+  # Las preguntas de ejemplo del saludo (plática nueva con «+»): quien dirige ve primero lo que necesita atención.
+  def starters(grant, account: nil, user: nil)
     list = [I18n.t('assistant.starters.today')]
+    manager = manager_keys(grant, account, user)
+    list << I18n.t('assistant.starters.attention') if manager.include?('business')
+    list << I18n.t('assistant.starters.analysis') if manager.include?('analysis')
     list << I18n.t('assistant.starters.sales_month') << I18n.t('assistant.starters.closing') if grant.allowed?(:sales)
     list << I18n.t('assistant.starters.how_to') if grant.allowed?(:agenda)
     list << I18n.t('assistant.starters.help')
     list
   end
 
-  def shortcuts(grant)
-    keys = %w[today]
+  # Los botones rápidos de la app (arriba de donde se escribe): los de quien dirige van después de «Mi día».
+  def shortcuts(grant, account: nil, user: nil)
+    keys = %w[today] + route_keys(grant, account) + manager_keys(grant, account, user)
     keys << 'reply' if grant.writable?(:conversations)
     keys << 'quote' if grant.writable?(:sales)
     keys << 'route' if grant.allowed?(:agenda)

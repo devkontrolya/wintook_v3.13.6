@@ -6,6 +6,10 @@
 #   POST  /catalog_items/import     CSV (file): actualiza por clave, si no, por nombre
 #   POST  /catalog_items            PATCH /catalog_items/:id
 #   POST  /catalog_items/:id/image  (image) · DELETE /catalog_items/:id/image   la foto del producto
+#   POST  /catalog_items/:id/catalog  el que estaba «por catalogar» queda catalogado
+#
+# Migración CRM Zeus: ?catalog_status=uncatalogued (por catalogar) · ?sellable=true (lo que se cotiza: activo y sin
+# ventas suspendidas). Al guardar llegan también `components` (si es kit) y `prices` (por lista): reemplazan los que hay.
 #
 # Lo consulta quien tiene Ventas o Servicio; lo edita Ventas con «Todo» (o el
 # Administrador). El costo solo viaja con «Ver montos». No se borra: se desactiva.
@@ -13,12 +17,13 @@ class Api::V1::Accounts::CatalogItemsController < Api::V1::Accounts::BaseControl
   require 'csv'
 
   PER_PAGE = 50
+  ZEUS_FIELDS = CatalogItems::ZeusParts::FIELDS # Migración CRM Zeus: estatus, kit, compra y peso, notas
   CSV_COLUMNS = %w[clave nombre tipo categoria unidad precio moneda costo descripcion activo impuesto precio_con_impuesto clave_sat
-                   retenciones].freeze
+                   retenciones duracion_min].freeze
 
   before_action :check_read_access
-  before_action :check_write_access, only: %i[create update import image remove_image]
-  before_action :set_item, only: %i[update image remove_image]
+  before_action :check_write_access, only: %i[create update import image remove_image mark_catalogued]
+  before_action :set_item, only: %i[update image remove_image mark_catalogued]
 
   def index
     CatalogParameters.ensure!(Current.account)
@@ -26,7 +31,8 @@ class Api::V1::Accounts::CatalogItemsController < Api::V1::Accounts::BaseControl
     page = [params[:page].to_i, 1].max
     render json: {
       catalog_items: items.offset((page - 1) * PER_PAGE).limit(PER_PAGE).map { |item| item_json(item) },
-      meta: { count: items.count, page: page, per_page: PER_PAGE, can_edit: access_grant.catalog_writable? }
+      meta: { count: items.count, page: page, per_page: PER_PAGE, can_edit: access_grant.catalog_writable?,
+              uncatalogued: catalog.uncatalogued.count }
     }
   end
 
@@ -36,12 +42,19 @@ class Api::V1::Accounts::CatalogItemsController < Api::V1::Accounts::BaseControl
   end
 
   def create
-    item = catalog.new(item_params)
-    item.save ? render(json: { catalog_item: item_json(item) }, status: :created) : render_errors(item)
+    item = catalog.new(item_params.merge(created_by: current_user, updated_by: current_user))
+    return render_errors(item) unless CatalogItems::ZeusParts.save(item, params[:catalog_item])
+
+    render json: { catalog_item: item_json(item) }, status: :created
   end
 
   def update
-    @item.update(item_params) ? render(json: { catalog_item: item_json(@item) }) : render_errors(@item)
+    @item.assign_attributes(item_params.merge(updated_by: current_user))
+    CatalogItems::ZeusParts.save(@item, params[:catalog_item]) ? render(json: { catalog_item: item_json(@item) }) : render_errors(@item)
+  end
+
+  def mark_catalogued
+    render json: { catalog_item: item_json(@item.tap { |item| item.catalog!(current_user) }) }
   end
 
   def image
@@ -87,7 +100,7 @@ class Api::V1::Accounts::CatalogItemsController < Api::V1::Accounts::BaseControl
   def filtered
     items = catalog.search(params[:q])
     items = items.where(kind: params[:kind]) if CatalogItem.kinds.key?(params[:kind].to_s)
-    items = by_ids(by_category(items))
+    items = by_ids(by_category(items)).zeus_filtered(params[:catalog_status], params[:sellable])
     case params[:active].to_s
     when 'all' then items
     when 'false' then items.where(active: false)
@@ -104,7 +117,7 @@ class Api::V1::Accounts::CatalogItemsController < Api::V1::Accounts::BaseControl
   def item_params
     permitted = params.require(:catalog_item).permit(:name, :sku, :kind, :category, :unit, :price, :currency, :description, :active,
                                                      :catalog_category_id, :catalog_unit_id, :tax_rate_id, :price_includes_tax, :sat_code,
-                                                     withholding_rate_ids: [])
+                                                     :duration_minutes, *ZEUS_FIELDS, withholding_rate_ids: [], extra_tax_rate_ids: [])
     permitted[:cost] = params[:catalog_item][:cost] if access_grant.can?(:see_amounts) && params[:catalog_item].key?(:cost)
     permitted
   end
@@ -125,9 +138,10 @@ class Api::V1::Accounts::CatalogItemsController < Api::V1::Accounts::BaseControl
     {
       id: item.id, name: item.name, sku: item.sku, kind: item.kind, category: item.category, unit: item.unit,
       price: item.price.to_f, currency: item.currency, description: item.description, active: item.active,
+      duration_minutes: item.duration_minutes,
       cost: (item.cost&.to_f if access_grant.can?(:see_amounts)),
       image_url: (url_for(item.image) if item.image.attached?)
-    }.merge(parameters_json(item))
+    }.merge(parameters_json(item)).merge(CatalogItems::ZeusParts.json(item))
   end
 
   # Productos y servicios › Parámetros: sus listas, y el impuesto y precio con que entra a una partida.
@@ -142,7 +156,7 @@ class Api::V1::Accounts::CatalogItemsController < Api::V1::Accounts::BaseControl
     cost = access_grant.can?(:see_amounts) ? item.cost&.to_f : nil
     [item.sku, item.name, item.kind, item.category, item.unit, item.price.to_f, item.currency, cost,
      item.description, item.active ? 'si' : 'no', item.tax_rate&.name, item.price_includes_tax ? 'si' : 'no', item.sat_code,
-     item.withholding_rates.map(&:name).join('; ')]
+     item.withholding_rates.map(&:name).join('; '), item.duration_minutes]
   end
 
   # Cada fila crea o actualiza (por clave; sin clave, por nombre). Devuelve el conteo
@@ -171,7 +185,13 @@ class Api::V1::Accounts::CatalogItemsController < Api::V1::Accounts::BaseControl
     attrs[:kind] = CatalogItem.kind_from(value.call('tipo')) || 'product'
     attrs[:price] = money(value.call('precio')) || 0
     attrs[:cost] = money(value.call('costo')) if access_grant.can?(:see_amounts)
-    attrs.merge(tax_attributes(value))
+    attrs.merge(tax_attributes(value)).merge(duration_attribute(value))
+  end
+
+  # duracion_min (servicios: minutos de la cita), si viene en el archivo.
+  def duration_attribute(value)
+    raw = value.call('duracion_min')
+    raw.nil? ? {} : { duration_minutes: raw.to_s.strip.presence&.to_i }
   end
 
   # impuesto (nombre o porcentaje; vacío = el de por omisión), precio_con_impuesto (si/no), clave_sat.

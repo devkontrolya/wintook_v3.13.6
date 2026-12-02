@@ -115,6 +115,8 @@
       },
       "TEMPLATE": "Plantilla",
       "create_quote": "Nueva cotización",
+      "route_order": "Pedido (venta en ruta)",
+      "no_sale": "No compró",
       "send_quote": "Enviar cotización",
       "QUANTITY": "Cantidad",
       "UNIT_PRICE": "Precio sin IVA",
@@ -134,7 +136,7 @@
       "CHECKLIST": "Puntos de la lista que quedan hechos",
       "MINUTES": "Tiempo dedicado (minutos)",
       "CLOSES_VISIT": "Al confirmar, la visita queda como realizada.",
-      "FIELD_REST": "Las fotos, la firma del cliente y terminar la orden se hacen en «Mi ruta».",
+      "FIELD_REST": "Las fotos, la firma del cliente y terminar la orden se hacen en «Mis visitas».",
       "nfc_link": "Enlace NFC",
       "NFC_MESSAGE": "Mensaje que envía el cliente",
       "NFC_WRITE": "Grabar en etiqueta",
@@ -235,6 +237,7 @@
     },
     "AI_FOLLOW_UP": {
       "TITLE": "Delegar a Seguimiento IA",
+      "READY_AGENT": "Esta conversación la atiende «{name}» (agente listo). Al delegar el seguimiento, «{name}» se hace a un lado y la retoma cuando el seguimiento termine: nunca le escriben los dos.",
       "INTRO": "El agente le escribe al cliente por esta conversación, contesta sus dudas con las fuentes de la empresa y te avisa al terminar.",
       "OBJECTIVE": "¿Qué quieres lograr?",
       "OBJECTIVE_PLACEHOLDER": "Ej.: que confirme la cotización 1520 o saber por qué no",
@@ -367,7 +370,7 @@
         "INSTALL_HINT": "Ya adentro: en Android, menú › «Instalar app»; en iPhone, Compartir › «Agregar a inicio».",
         "ERROR": "No se pudo generar el código. Intenta de nuevo."
       },
-      "MY_ROUTE": "Mi ruta",
+      "MY_ROUTE": "Mis visitas",
       "NOTICES": {
         "BELL": "Avisos ({count} sin leer)",
         "EMPTY": "No tienes avisos nuevos.",
@@ -473,6 +476,13 @@
     }
   },
   "READY_AGENTS": {
+    "FOLLOW_UP_AGENT": {
+      "TITLE": "Seguimiento",
+      "SUMMARY": "Le da seguimiento a un cliente hasta lograr un objetivo: reactivar, cerrar una cotización, pedir documentos… Insiste las veces que digas y usa plantilla de WhatsApp cuando pasan 24 horas.",
+      "EMPTY": "Aún no tienes tipos de seguimiento: crea el primero en «Plantillas de seguimiento» o usa un ejemplo.",
+      "HOW": "Se delega desde la conversación o el caso con «Delegar seguimiento» (eliges el tipo) o pidiéndoselo a Dali. Si la conversación la atiende otro agente listo, ese se hace a un lado mientras dura el seguimiento.",
+      "PRESETS": "Plantillas de seguimiento"
+    },
     "TITLE": "Agentes listos",
     "SUBTITLE": "Cada función trae su asistente: contesta unas preguntas, ponle nombre y listo. Puedes tener varios del mismo tipo; todos quedan en la lista de agentes y se usan en campañas, automatizaciones y Delegar.",
     "LOADING": "Cargando…",
@@ -539,7 +549,9 @@
       "NO_TEMPLATE_OPTION": "Sin plantilla",
       "TEMPLATE_WARN": "Sin plantilla, si ya pasaron 24 h desde su último mensaje no se le podrá preguntar (WhatsApp no deja): se le avisa al vendedor para que le escriba.",
       "TEMPLATE_NONE": "Tu bandeja de WhatsApp no tiene plantillas aprobadas: créala en Ajustes › Bandejas › Plantillas (o con «Crear con Dali»). Sin ella, pasadas 24 h no se le podrá preguntar.",
-      "TEMPLATE_HINT": "Dentro de las 24 h le escribe con su voz; pasadas, con esta plantilla. Es aparte de las de Seguimiento."
+      "TEMPLATE_HINT": "Dentro de las 24 h le escribe con su voz; pasadas, con esta plantilla. Es aparte de las de Seguimiento.",
+      "CART": "Ir armando la cuenta en el chat",
+      "CART_HINT": "Mientras pregunta precios le ofrece «¿Te lo agrego a tu cuenta?» y le enseña la lista con el total (las cuentas las hace el sistema, con el IVA de cada producto). Con «mándamela», la cotización sale de su cuenta; si ya tenía una, se actualiza la misma."
     },
     "SOURCE_ORDER": {
       "TITLE": "Orden de consulta",
@@ -560,7 +572,9 @@
       "SUMMARY": {
         "prospects": "Atendió a {total} en los últimos {days} días: {conversion}% calificó o agendó cita.",
         "customers": "Atendió {total} conversaciones en los últimos {days} días: {conversion}% las resolvió sin pasarlas.",
-        "campaign_seller": "Contestaron {total} en los últimos {days} días: a {conversion}% le interesó."
+        "campaign_seller": "Contestaron {total} en los últimos {days} días: a {conversion}% le interesó.",
+        "customers_appointment": "Atendió {total} conversaciones en los últimos {days} días: {conversion}% agendó su cita.",
+        "customers_quote": "Atendió {total} conversaciones en los últimos {days} días: {conversion}% salió con su cotización."
       },
       "RESULTS": {
         "qualified": "Calificados",
@@ -635,7 +649,9 @@
       "REQUIRED_CONTACT": "Datos que debe juntar antes de pasarlo",
       "DISPLAY_NAME": "Nombre que ve el cliente (opcional)",
       "DISPLAY_NAME_PLACEHOLDER": "Ej. Ana",
-      "APPOINTMENT_NOTICE_NO_TEMPLATE": "Sin plantilla, si ya pasaron 24 h desde su último mensaje el recordatorio no le llega (WhatsApp no deja): se le avisa a quien atiende la cita para que le escriba."
+      "APPOINTMENT_NOTICE_NO_TEMPLATE": "Sin plantilla, si ya pasaron 24 h desde su último mensaje el recordatorio no le llega (WhatsApp no deja): se le avisa a quien atiende la cita para que le escriba.",
+      "APPOINTMENT_SERVICES": "Citas de servicio (estética, consultorio, taller…)",
+      "APPOINTMENT_SERVICES_HINT": "Pregunta qué servicio quiere y la cita dura lo que diga «Duración (minutos)» de cada servicio en Productos y servicios (varios se suman). Puede pedir con quién. Agenda en cuanto quiera un servicio, sin esperar a que califique."
     },
     "TONES": {
       "cercano": "Cercano (de tú)",
@@ -684,7 +700,11 @@
       "le_interesa": "Le interesa: pasa el relevo",
       "no_le_interesa": "No le interesa",
       "confirmar_asistencia": "Confirmó o declinó el evento",
-      "enviar_archivo": "Mandó un archivo"
+      "enviar_archivo": "Mandó un archivo",
+      "agregar_a_cuenta": "Agregó a su cuenta",
+      "quitar_de_cuenta": "Quitó de su cuenta",
+      "ver_cuenta": "Vio su cuenta",
+      "cotizar": "Cotizó"
     },
     "DECISIONS": {
       "prospecto_calificado": "Prospecto calificado",
@@ -893,7 +913,8 @@
       }
     },
     "CUSTOMERS": {
-      "SUBTITLE": "Atiende a tus clientes: entiende si es soporte, algo comercial o administrativo, contesta con tus fuentes y levanta su caso o lo pasa al equipo correcto.",
+      "SUBTITLE": "Atiende a tus clientes: da soporte técnico, cotiza, agenda citas y resuelve temas administrativos. Contesta con tus fuentes y, si hace falta, levanta su caso o lo pasa a tu equipo.",
+      "SUBTITLE_WORKSHOP": "Atiende a tus clientes: da soporte técnico, cotiza, agenda citas, resuelve temas administrativos y les dice cómo va su equipo en el taller. Contesta con tus fuentes y, si hace falta, levanta su caso o lo pasa a tu equipo.",
       "NAME_PLACEHOLDER": "p. ej. Clientes WhatsApp",
       "PAIR_HINT": "Una bandeja puede tener este agente y uno de «Atención a prospectos»: quien ya es cliente viene aquí y los demás van con el de prospectos.",
       "STEPS": {
@@ -920,6 +941,22 @@
         "follow": "Si deja de contestar, el plazo para que tu equipo le escriba y el recordatorio de las citas.",
         "quote": "Cuando el cliente pide una cotización en Comercial y ya se sabe qué productos y cuántos, la arma con los precios del Catálogo."
       },
+      "WORKSHOP": {
+        "status": "Contesta cómo va su equipo",
+        "status_HINT": "Etapa, fecha promesa, refacciones que se esperan, la liga de su orden y la de la cotización por autorizar (la autoriza él en la liga). Solo de los equipos de ese cliente.",
+        "booking": "Agenda su entrada al taller",
+        "booking_HINT": "Pide placa o serie, la falla y el kilometraje, da de alta el equipo si es nuevo y agenda la cita con eso anotado.",
+        "readings": "Anota el kilometraje u horas que le diga",
+        "readings_HINT": "Queda como una lectura del equipo y mueve los mantenimientos por uso.",
+        "warranty": "Revisa la garantía si dice que volvió a fallar",
+        "warranty_HINT": "Si el último trabajo sigue en garantía, deja una nota en esa orden y lo pasa a la persona del taller.",
+        "BOOKING_USERS": "Con quién se agenda la entrada",
+        "BOOKING_MINUTES": "Cuánto dura la cita (minutos)",
+        "PICKUP": "Para recoger su equipo (horario y dirección)",
+        "PICKUP_PLACEHOLDER": "p. ej. L-V de 9 a 18 h y sábados de 9 a 13 h, Av. Juárez 10. Si lo dejas vacío usa lo de «Tu empresa».",
+        "OVERDUE_HANDOFF": "Si la fecha promesa ya pasó, lo pasa a una persona del taller (no promete otra fecha)",
+        "ALWAYS": "Siempre: solo ve los equipos de quien escribe (una placa de otro cliente no da ningún dato) y nunca aprueba una cotización por el chat."
+      },
       "AREAS": {
         "support": {
           "TITLE": "Soporte",
@@ -936,6 +973,10 @@
         "other": {
           "TITLE": "Otra área",
           "ABOUT": "Algo más que atiende tu empresa (ponle nombre)."
+        },
+        "workshop": {
+          "TITLE": "Taller",
+          "ABOUT": "Su equipo en el taller: cómo va, si ya está, traerlo a servicio, su kilometraje o que volvió a fallar."
         }
       },
       "AREAS_NONE": "Prende al menos un área.",
@@ -982,6 +1023,12 @@
           "LABEL": "Si pide que un vendedor lo visite",
           "handoff": "El vendedor la acuerda",
           "appointment": "La agenda"
+        },
+        "booking": {
+          "LABEL": "Si quiere una cita para un servicio (estética, consultorio, taller…)",
+          "handoff": "Se registra y alguien le confirma",
+          "appointment": "La agenda con la duración de cada servicio",
+          "HINT": "Pregunta qué servicio quiere, busca horario en la agenda de quien elijas abajo (o de quien pida) y la cita dura lo que diga «Duración» de cada servicio en el Catálogo (sin duración: 30 minutos)."
         },
         "EVIDENCE": "Solo afirma lo que confirman tus fuentes; lo demás dice que no lo puede confirmar. Nunca ofrece una demo en lugar de una visita."
       },
@@ -1039,7 +1086,8 @@
           "support": "Ej. Antes de dar pasos, confirma que tiene la versión más reciente.",
           "sales": "Ej. Nunca ofrezcas descuentos; los precios ya incluyen IVA.",
           "admin": "Ej. Las facturas solo se corrigen dentro del mismo mes.",
-          "other": "Ej. Pide su número de pedido antes de pasarlo."
+          "other": "Ej. Pide su número de pedido antes de pasarlo.",
+          "workshop": "Ej. No des diagnósticos por chat: que lo revise el mecánico."
         },
         "HOURS": "Horario del área (opcional): de",
         "TO": "a",
@@ -1053,7 +1101,19 @@
       "AREA_ON": "Atender esta área",
       "AREA_OFF": "(apagada)",
       "QUOTE_NEEDS_SALES": "Cotiza solo cuando el área Comercial está prendida (en «Qué atiende»).",
-      "QUOTE_HINT": "Cuando el cliente pide una cotización en Comercial y ya se sabe qué productos y cuántos, la arma con los precios del Catálogo."
+      "QUOTE_HINT": "Cuando el cliente pide una cotización en Comercial y ya se sabe qué productos y cuántos, la arma con los precios del Catálogo.",
+      "GOAL": {
+        "LABEL": "¿Qué quieres que logre?",
+        "none": "Solo atender (resolver y canalizar)",
+        "appointment": "Que agende una cita",
+        "quote": "Que salga con su cotización",
+        "MODE": "Qué tanto invita",
+        "soft": "Suave (al dar precios o informes)",
+        "active": "Activo (también al saludar)",
+        "HINT_none": "Contesta, resuelve y canaliza; no empuja a nada.",
+        "HINT_appointment": "Después de dar información invita una vez a agendar («¿Te busco un horario?»). Si dice que no, ya no insiste; si ya agendó, solo mueve o cancela. Nunca en soporte, administrativo, quejas o si pide una persona. Necesita citas prendidas en Comercial.",
+        "HINT_quote": "Después de dar información invita una vez a cotizar («¿Te preparo la cotización?»). Si dice que no, ya no insiste. Necesita «Cotizaciones» prendido."
+      }
     },
     "CAMPAIGN": {
       "SUBTITLE": "Toca la puerta en tus campañas: la campaña manda el primer mensaje y él sigue cuando contestan. Despierta el interés, resuelve las primeras dudas y pasa al interesado a quien sigue.",
@@ -1180,7 +1240,8 @@
         "welcome": "Con la bienvenida",
         "booking": "Al agendar la cita",
         "tickets": "Al levantar un caso",
-        "touch": "En el toque {n}"
+        "touch": "En el toque {n}",
+        "first": "Desde el primer envío"
       },
       "ADD": "Subir imágenes o archivos",
       "UPLOADING": "Subiendo…",
@@ -1189,7 +1250,13 @@
       "LIMITS": "Máximo 2 por mensaje y nunca repite uno, salvo que se lo pidan. WhatsApp acepta imagen JPG o PNG hasta 5 MB, video hasta 16 MB y PDF hasta 100 MB. En un toque solo sale si la ventana de 24 h está abierta.",
       "IMAGE_TYPE": "«{name}»: la imagen debe ser JPG o PNG.",
       "TOO_BIG": "«{name}» pesa más de lo que acepta WhatsApp.",
-      "UPLOAD_ERROR": "No se pudo subir el archivo."
+      "UPLOAD_ERROR": "No se pudo subir el archivo.",
+      "REMOVE_CONFIRM": "¿Quitar «{name}»? El agente ya no lo podrá mandar.",
+      "REMOVE_ERROR": "No se pudo quitar el archivo; intenta de nuevo."
+    },
+    "TEMPLATE_EYE": {
+      "SHOW": "Ver cómo se ve la plantilla",
+      "HIDE": "Cerrar"
     },
     "AGENT_VOICE": {
       "TITLE": "Cómo habla este agente",
@@ -1288,6 +1355,22 @@
       "SAVE_ERROR": "No se pudo guardar.",
       "IN_LIST": "{n} clientes con saldo · {contacted} contactados en 7 días",
       "OUTREACH_OFF": "cobrar solo: apagado"
+    },
+    "REPLY_WAIT": {
+      "LABEL": "Esperar antes de contestar",
+      "HINT": "Por si el cliente manda varios mensajes seguidos: contesta todo junto. En WhatsApp conviene 15 s (escriben en pedacitos); en el chat de la página bastan 5 s.",
+      "OPTIONS": {
+        "3": "3 segundos",
+        "5": "5 segundos",
+        "8": "8 segundos",
+        "15": "15 segundos (recomendado en WhatsApp)",
+        "30": "30 segundos"
+      }
     }
+  },
+  "APP_UPDATE": {
+    "AVAILABLE": "Hay una versión nueva",
+    "RELOAD": "Actualizar",
+    "MENU": "Actualizar"
   }
 }

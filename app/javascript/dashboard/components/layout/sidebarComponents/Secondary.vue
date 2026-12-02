@@ -163,48 +163,26 @@ export default {
       if (!this.currentRole) {
         return [];
       }
-      const menuItemsFilteredByPermissions = this.menuConfig.menuItems.filter(
-        menuItem => {
-          const userPermissions = getUserPermissions(
-            this.currentUser,
-            this.accountId
+      // Catálogos en grupos (2026-12-02): cada opción del grupo pasa por el mismo filtro
+      // (permiso, área, capacidad…) y el grupo sin opciones no sale.
+      return this.menuConfig.menuItems
+        .map(item => {
+          if (!item.childrenByAccess) return item;
+          const children = (item.children || []).filter(
+            child =>
+              (!child.featureFlag ||
+                this.isFeatureEnabledonAccount(
+                  this.accountId,
+                  child.featureFlag
+                )) &&
+              this.isMenuItemAccessible(child)
           );
-          return hasPermissions(
-            routesWithPermissions[menuItem.toStateName],
-            userPermissions
-          );
-        }
-      );
-      return menuItemsFilteredByPermissions
-        .filter(item => {
-          if (item.showOnlyOnCloud) {
-            return this.isOnChatwootCloud;
-          }
-          // Ítem de otra área (p. ej. Inicio › Presupuesto es de Ventas): solo si el rol la ve.
-          if (
-            item.area &&
-            !canSeeArea(
-              getUserAccess(this.currentUser, this.accountId),
-              item.area
-            )
-          ) {
-            return false;
-          }
-          // Permiso que no es un área completa (p. ej. Despacho).
-          if (
-            item.accessCheck &&
-            !ACCESS_CHECKS[item.accessCheck](
-              getUserAccess(this.currentUser, this.accountId)
-            )
-          ) {
-            return false;
-          }
-          // @tickets_cases — permiso que decide el backend (p. ej. «Resumen del negocio»).
-          if (item.visibleGetter) {
-            return this.$store.getters[item.visibleGetter];
-          }
-          return true;
+          return children.length ? { ...item, children } : null;
         })
+        .filter(
+          item =>
+            item && (item.childrenByAccess || this.isMenuItemAccessible(item))
+        )
         .map(item =>
           // Inicio › Notificaciones: los avisos sin leer (solo si hay).
           item.showUnreadNotifications && this.notificationMetadata.unreadCount
@@ -544,6 +522,56 @@ export default {
     },
   },
   methods: {
+    // Si la persona puede ver esta opción del menú (permiso de la ruta, nube, área,
+    // permiso suelto, capacidad y lo que decide el backend).
+    isMenuItemAccessible(item) {
+      const userPermissions = getUserPermissions(
+        this.currentUser,
+        this.accountId
+      );
+      if (
+        !hasPermissions(
+          routesWithPermissions[item.toStateName],
+          userPermissions
+        )
+      ) {
+        return false;
+      }
+      if (item.showOnlyOnCloud) {
+        return this.isOnChatwootCloud;
+      }
+      // Ítem de otra área (p. ej. Inicio › Presupuesto es de Ventas): solo si el rol la ve.
+      if (
+        item.area &&
+        !canSeeArea(getUserAccess(this.currentUser, this.accountId), item.area)
+      ) {
+        return false;
+      }
+      // Permiso que no es un área completa (p. ej. Despacho).
+      if (
+        item.accessCheck &&
+        !ACCESS_CHECKS[item.accessCheck](
+          getUserAccess(this.currentUser, this.accountId)
+        )
+      ) {
+        return false;
+      }
+      // Plan-Organizador-Sectores — la capacidad apagada en Ajustes › Tu empresa no sale.
+      if (
+        item.capability &&
+        !this.$store.getters['accounts/hasCapability'](
+          this.accountId,
+          item.capability
+        )
+      ) {
+        return false;
+      }
+      // @tickets_cases — permiso que decide el backend (p. ej. «Resumen del negocio»).
+      if (item.visibleGetter) {
+        return this.$store.getters[item.visibleGetter];
+      }
+      return true;
+    },
     // Acordeón: abrir uno cierra los demás; volver a tocar el abierto lo cierra.
     onFoldInboxGroup(key) {
       this.openInboxGroup = toggleOpenGroup(this.effectiveOpenInboxGroup, key);

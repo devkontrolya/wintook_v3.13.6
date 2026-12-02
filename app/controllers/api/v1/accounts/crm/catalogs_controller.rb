@@ -3,6 +3,10 @@
 #
 #   GET /crm/catalogs   ?all=true incluye los inactivos (pantalla de catálogos); trae también los parámetros
 class Api::V1::Accounts::Crm::CatalogsController < Api::V1::Accounts::Crm::BaseController
+  # Migración CRM Zeus F3: el formulario de organización de Clientes también los lee (Ventas o Clientes).
+  skip_before_action :check_sales_access
+  before_action -> { render_access_denied unless access_grant.allowed?(:sales) || access_grant.allowed?(:clients) }
+
   def show
     ::Crm::DefaultCatalogs.ensure!(Current.account)
     render json: {

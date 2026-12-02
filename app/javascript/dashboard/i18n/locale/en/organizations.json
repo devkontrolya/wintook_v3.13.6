@@ -1,5 +1,6 @@
 {
   "ORGANIZATIONS": {
+    "INTERNAL_USE": "Internal use",
     "TITLE": "Organizations",
     "DESCRIPTION": "Prospects and customers, companies or general public, with their contacts.",
     "NEW": "New organization",
@@ -56,7 +57,16 @@
       "OWNER": "Owner",
       "PROSPECT_SINCE": "Prospect since",
       "CUSTOMER_SINCE": "Customer since",
-      "NOTES": "Notes"
+      "NOTES": "Notes",
+      "LEGAL_NAME": "Legal name",
+      "KEY": "Key",
+      "STATUS": "Status",
+      "CUSTOMER_TYPE": "Customer type",
+      "RATING": "Rating",
+      "ZONE": "Zone",
+      "COLLECTOR": "Collector",
+      "CREDIT_LIMIT": "Credit limit",
+      "EMAIL": "Email"
     },
     "EVENTS": {
       "STAGE": "Moved from {from} to {to}",
@@ -68,6 +78,15 @@
       "NOWHERE": "no organization"
     },
     "FORM": {
+      "TABS": {
+        "general": "General",
+        "address": "Address",
+        "admin": "Administration",
+        "notes": "Notes"
+      },
+      "TRADE_NAME": "Trade name",
+      "SELLER": "Seller (owner)",
+      "ADDRESS_HINT": "The main address. Other addresses (consignees) are added in the record, «Addresses» tab.",
       "NEW_TITLE": "New organization",
       "EDIT_TITLE": "Edit organization",
       "FROM_CONTACT_TITLE": "Turn {name} into a prospect",
@@ -87,7 +106,12 @@
       "ADDRESS": "Address",
       "NOTES": "Notes",
       "CANCEL": "Cancel",
-      "SAVE": "Save"
+      "SAVE": "Save",
+      "HOURLY_RATE": "Hourly rate",
+      "HOURLY_RATE_HINT": "For «Billable hours». Empty: the account rate.",
+      "PAYMENT_TERM": "Payment terms",
+      "PAYMENT_TERM_NONE": "The account default",
+      "PAYMENT_TERM_HINT": "Their new quotes take it (Catalogs › Sales conditions)."
     },
     "CONTACT": {
       "TITLE": "Organization",
@@ -219,6 +243,37 @@
         "case_tasks": "tasks: {count}",
         "case_meetings": "scheduled tasks: {count}"
       }
-    }
+    },
+    "DETAIL_TABS": {
+      "opportunities": "Opportunities",
+      "cases": "Cases",
+      "quotes": "Quotes",
+      "contracts": "Contracts",
+      "assets": "Equipment",
+      "tasks": "Tasks",
+      "obligations": "Obligations and documents",
+      "payments": "Client payments",
+      "deadlines": "Deadlines",
+      "history": "History"
+    },
+    "DETAIL_GROUPS": {
+      "addresses": "Addresses",
+      "sales": "Sales",
+      "service": "Service",
+      "compliance": "Compliance",
+      "history": "History"
+    },
+    "ADDRESSES": {
+      "HINT": "The main address and the other addresses (consignees). Only one is for billing.",
+      "ADD_HOME": "Add address",
+      "ADD_CONSIGNEE": "Add consignee",
+      "LOADING": "Loading addresses…",
+      "EMPTY": "No addresses yet.",
+      "HOME": "Main address",
+      "CONSIGNEE": "Consignee",
+      "BILLING": "For billing",
+      "FOR_BILLING": "This address is for billing"
+    },
+    "CATALOGS_TITLE": "Organization catalogs"
   }
 }

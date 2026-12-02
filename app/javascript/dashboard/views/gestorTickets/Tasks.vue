@@ -30,6 +30,7 @@ import TaskHistoryModal from 'dashboard/views/gestorTickets/tasks/TaskHistoryMod
 import caseAiWriter from 'dashboard/mixins/caseAiWriter';
 import { LocalStorage } from 'shared/helpers/localStorage';
 import MyDay from './tasks/MyDay.vue';
+import RecurringTasks from './recurring/RecurringTasks.vue';
 import { formatDay } from 'dashboard/helper/caseCommercial';
 import {
   allowedAssigneeTabs,
@@ -53,6 +54,15 @@ const QUICK_FILTERS = [
   { key: 'mine', label: 'MINE' },
   { key: 'unassigned', label: 'UNASSIGNED' },
   { key: 'all', label: 'ALL' },
+];
+
+// Pestañas de la pantalla: las de arriba más «Que se repiten» (la lista de tareas
+// fijas, sin filtros de tareas) después de «Mías».
+const RECURRING_TAB = 'recurring';
+const TABS = [
+  ...QUICK_FILTERS.slice(0, 2),
+  { key: RECURRING_TAB, label: 'RECURRING' },
+  ...QUICK_FILTERS.slice(2),
 ];
 
 const PRIORITY_DOT = {
@@ -117,6 +127,7 @@ export default {
     WootDropdownItem,
     WootDropdownDivider,
     MyDay,
+    RecurringTasks,
     QuickTaskModal,
     CancelItemModal,
     ScheduleTaskModal,
@@ -165,6 +176,7 @@ export default {
       askUnassigned: false, // ¿guardar sin responsable?
       unassignedOk: false,
       editingTask: null,
+      reportFromForm: false, // el reporte de cierre se pidió desde el formulario
       viewing: false,
       isSaving: false,
       form: {
@@ -228,9 +240,9 @@ export default {
       const allowed = allowedAssigneeTabs(
         access,
         'agenda',
-        QUICK_FILTERS.map(f => f.key)
+        TABS.map(f => f.key)
       );
-      return QUICK_FILTERS.filter(f => allowed.includes(f.key));
+      return TABS.filter(f => allowed.includes(f.key));
     },
     activeQuickTabIndex() {
       const i = this.quickFilters.findIndex(f => f.key === this.quickFilter);
@@ -257,6 +269,9 @@ export default {
     // Plan-Bandeja-Prioridad F1 — «Mi día»: mis pendientes en orden sugerido.
     isMyDay() {
       return this.quickFilter === 'my_day';
+    },
+    isRecurring() {
+      return this.quickFilter === RECURRING_TAB;
     },
     // Administrador / Supervisor (Agenda en «todo»): puede ver el día de otro.
     canSeeOthersDay() {
@@ -616,7 +631,8 @@ export default {
           field: 'id',
           key: 'actions',
           title: '',
-          width: 48,
+          // 56: el botón ⋮ (32) + el relleno de la celda; con 48 se cortaba.
+          width: 56,
           fixed: 'right',
           align: 'center',
           renderBodyCell: ({ row }) =>
@@ -777,6 +793,8 @@ export default {
       return p;
     },
     async fetch() {
+      // «Que se repiten» trae su propia lista.
+      if (this.isRecurring) return;
       await this.$store.dispatch(
         'caseTickets/fetchMyTasks',
         this.buildParams()
@@ -1202,9 +1220,11 @@ export default {
         this.$emitter.emit('newToastMessage', {
           message: this.$t('CASE_TICKETS.TASKS.COMPLETE_ERROR'),
         });
+        return false; // el reporte ya está mandado: al reintentar no se vuelve a pedir
       } finally {
         this.completingId = null;
       }
+      return true;
     },
     // Sin responsable: confirmar antes de guardar. Solo al quedarse sin nadie (si ya no
     // tenía, no vuelve a preguntar) y nunca en las del cliente (esas las hace el cliente).
@@ -1224,19 +1244,26 @@ export default {
     },
     async submitForm(reported = false) {
       const title = this.form.title.trim();
-      if (!title || this.isSaving || !this.editingTask) return;
+      if (!title || this.isSaving || !this.editingTask) return false;
       // Concluirla desde el formulario también pide el reporte.
+      // La confirmación de «sin responsable» vive dentro del formulario: va antes
+      // del reporte, que se pide con el formulario ya cerrado.
+      if (this.needsAssigneeConfirm(this.editingTask.assignee_id, true)) {
+        this.askUnassigned = true;
+        return false;
+      }
       const { status, id, report_required: required } = this.editingTask;
       const concludes = this.form.status === 'done' && status !== 'done';
       if (concludes && required !== false && !reported) {
-        this.askReport({ type: 'task', id, title }, () =>
-          this.submitForm(true)
-        );
-        return;
-      }
-      if (this.needsAssigneeConfirm(this.editingTask.assignee_id, true)) {
-        this.askUnassigned = true;
-        return;
+        // Se cierra el formulario para que el reporte quede a la vista; editingTask y
+        // form se quedan para guardar al mandarlo. Si se cancela, vuelve a abrirse.
+        this.showModal = false;
+        this.reportFromForm = true;
+        this.askReport({ type: 'task', id, title }, () => {
+          this.reportFromForm = false;
+          return this.submitForm(true);
+        });
+        return false;
       }
       const payload = {
         title,
@@ -1261,9 +1288,19 @@ export default {
         this.$emitter.emit('newToastMessage', {
           message: this.$t('CASE_TICKETS.TASKS.INBOX.SAVE_ERROR'),
         });
+        // Concluir tras el reporte: el formulario estaba cerrado; vuelve con lo escrito.
+        if (reported) this.showModal = true;
+        return false; // el reporte ya está mandado: al reintentar no se vuelve a pedir
       } finally {
         this.isSaving = false;
       }
+      return true;
+    },
+    // Cerrar el reporte sin mandarlo: si venía del formulario, el formulario regresa.
+    closeReport() {
+      this.cancelReport();
+      if (this.reportFromForm && this.editingTask) this.showModal = true;
+      this.reportFromForm = false;
     },
     // ── Borrado ────────────────────────────────────────────────────
     remove(task) {
@@ -1405,11 +1442,6 @@ export default {
         </woot-button>
       </div>
       <QuickTaskModal :show="showQuickTask" @close="showQuickTask = false" />
-      <TaskReportModal
-        :item="reportItem"
-        @close="cancelReport"
-        @reported="onReported"
-      />
       <TaskHistoryModal
         v-if="historyTaskId"
         show
@@ -1419,22 +1451,51 @@ export default {
         @action="onHistoryAction"
       />
 
-      <woot-tabs
-        v-if="!embedded"
-        :index="activeQuickTabIndex"
-        @change="onQuickTabChange"
+      <!-- Pestañas a la izquierda y el buscador a la derecha, en un renglón. -->
+      <div
+        class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2"
+        :class="{ 'justify-end': embedded }"
       >
-        <woot-tabs-item
-          v-for="(f, i) in quickFilters"
-          :key="f.key"
-          :index="i"
-          :name="quickTabLabel(f.key)"
-          :show-badge="false"
-        />
-      </woot-tabs>
+        <woot-tabs
+          v-if="!embedded"
+          class="min-w-0"
+          :index="activeQuickTabIndex"
+          @change="onQuickTabChange"
+        >
+          <woot-tabs-item
+            v-for="(f, i) in quickFilters"
+            :key="f.key"
+            :index="i"
+            :name="quickTabLabel(f.key)"
+            :show-badge="false"
+          />
+        </woot-tabs>
+        <div v-if="!isRecurring" class="relative w-full mb-1 sm:w-72">
+          <fluent-icon
+            icon="search"
+            size="16"
+            class="absolute -translate-y-1/2 left-3 top-1/2 text-slate-400 dark:text-slate-500"
+          />
+          <input
+            v-model="filters.q"
+            type="text"
+            class="w-full pl-9 pr-9 !mb-0 text-sm"
+            :placeholder="$t('CASE_TICKETS.TASKS.INBOX.SEARCH_PLACEHOLDER')"
+            @input="onSearchInput"
+          />
+          <button
+            v-if="filters.q"
+            type="button"
+            class="absolute -translate-y-1/2 right-3 top-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+            @click="clearSearch"
+          >
+            <fluent-icon icon="dismiss" size="14" />
+          </button>
+        </div>
+      </div>
 
-      <!-- Dos columnas 70/30: izquierda "Actualizar" + desplegables, derecha búsqueda. -->
-      <div class="grid items-start grid-cols-1 gap-2 lg:grid-cols-[7fr_3fr]">
+      <!-- Filtros a todo lo ancho (el buscador subió al renglón de las pestañas). -->
+      <div v-if="!isRecurring">
         <div class="flex flex-wrap items-center gap-2">
           <!-- «Día de»: Administrador/Supervisor ven el «Mi día» de otra persona. -->
           <label
@@ -1444,7 +1505,7 @@ export default {
             {{ $t('CASE_TICKETS.TASKS.MY_DAY.DAY_OF') }}
             <select
               v-model="myDayUserId"
-              class="!mb-0 text-sm w-44"
+              class="!mb-0 text-sm w-40"
               data-test="my-day-user"
               @change="onFilterChange"
             >
@@ -1463,7 +1524,7 @@ export default {
           <select
             v-if="!isMyDay"
             v-model="filters.status"
-            class="!mb-0 text-sm w-36"
+            class="!mb-0 text-sm w-40"
             @change="onFilterChange"
           >
             <option value="pending">
@@ -1479,7 +1540,7 @@ export default {
           <select
             v-if="!isMyDay"
             v-model="filters.item_type"
-            class="!mb-0 text-sm w-36"
+            class="!mb-0 text-sm w-40"
             @change="onFilterChange"
           >
             <option value="">
@@ -1524,7 +1585,7 @@ export default {
           <select
             v-if="!isMyDay"
             v-model="filters.due"
-            class="!mb-0 text-sm w-36"
+            class="!mb-0 text-sm w-40"
             @change="onFilterChange"
           >
             <option value="">
@@ -1580,35 +1641,14 @@ export default {
             @click="refresh"
           />
         </div>
-
-        <div class="relative">
-          <fluent-icon
-            icon="search"
-            size="16"
-            class="absolute -translate-y-1/2 left-3 top-1/2 text-slate-400 dark:text-slate-500"
-          />
-          <input
-            v-model="filters.q"
-            type="text"
-            class="w-full pl-9 pr-9 !mb-0 text-sm"
-            :placeholder="$t('CASE_TICKETS.TASKS.INBOX.SEARCH_PLACEHOLDER')"
-            @input="onSearchInput"
-          />
-          <button
-            v-if="filters.q"
-            type="button"
-            class="absolute -translate-y-1/2 right-3 top-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-            @click="clearSearch"
-          >
-            <fluent-icon icon="dismiss" size="14" />
-          </button>
-        </div>
       </div>
     </div>
 
+    <!-- «Que se repiten»: la lista de tareas fijas, con su botón y Mías/Todas. -->
+    <RecurringTasks v-if="isRecurring" embedded />
     <!-- Loading inicial -->
     <div
-      v-if="isFetching && !tasks.length"
+      v-else-if="isFetching && !tasks.length"
       class="flex items-center justify-center flex-1 text-slate-400"
     >
       {{ $t('CASE_TICKETS.LIST.LOADING') }}
@@ -2108,6 +2148,13 @@ export default {
       :error="scheduleError"
       @close="scheduleTarget = null"
       @submit="submitSchedule"
+    />
+    <!-- Al final: con el mismo z-index gana el último del DOM; así el reporte de
+         cierre queda encima de cualquier otro modal (como en TicketTasks.vue). -->
+    <TaskReportModal
+      :item="reportItem"
+      @close="closeReport"
+      @reported="onReported"
     />
   </div>
 </template>

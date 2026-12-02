@@ -2,7 +2,7 @@
 key: dali_telefono
 title: Dali en el teléfono (instalarlo como app)
 areas: []
-keywords: [dali en el telefono, celular, movil, app movil, aplicacion, descargar, descargar la app, play store, app store, google play, tienda de aplicaciones, kontrolya en el celular, instalar, instalar app, icono, pantalla de inicio, agregar a inicio, agregar a pantalla principal, android, iphone, safari, chrome, qr, codigo qr, /dali, app de dali, dictar, microfono, permiso del microfono, no me deja instalar, me pide firmarme, avisos, notificaciones, notificacion, campanita, no me llegan avisos, push, ahora no, marcar todo como leido, cambiar de empresa, ir a kontrolya, abrir en kontrolya, mi ruta, generar otro codigo]
+keywords: [mis visitas, agendar visitas, dali en el telefono, celular, movil, app movil, aplicacion, descargar, descargar la app, play store, app store, google play, tienda de aplicaciones, kontrolya en el celular, instalar, instalar app, icono, pantalla de inicio, agregar a inicio, agregar a pantalla principal, android, iphone, safari, chrome, qr, codigo qr, /dali, app de dali, dictar, microfono, permiso del microfono, no me deja instalar, me pide firmarme, avisos, notificaciones, notificacion, campanita, no me llegan avisos, push, ahora no, marcar todo como leido, cambiar de empresa, ir a kontrolya, abrir en kontrolya, mi ruta, generar otro codigo]
 pages: [profile, field_route]
 sources:
   - app/javascript/dashboard/views/dali/**/*.vue
@@ -39,9 +39,9 @@ Usar a Dali desde el celular a pantalla completa, como una app con su propio íc
 ### Usarlo
 1. Ábrelo con el ícono: se ve a pantalla completa y no te vuelve a pedir la contraseña durante 2 meses.
 2. Escribe o toca el micrófono para dictar; vuelve a tocarlo al terminar. El texto queda en el cuadro para que lo revises y lo mandes.
-3. Los botones de abajo empiezan la plática, según tu rol: «Mi día», «Sin responder» (si puedes escribir en Conversaciones), «Cotizar» (si puedes crear en Ventas), «Visitas de hoy» (si tienes Agenda), «Agendar», «Anotar» y «Ventas» (si tienes Ventas).
+3. Los botones de abajo empiezan la plática, según tu rol: «Mi día», «Sin responder» (si puedes escribir en Conversaciones), «Cotizar» (si puedes crear en Ventas), «Mis visitas» (si tienes Agenda; te contesta en la plática), «Agendar», «Anotar» y «Ventas» (si tienes Ventas).
 4. Arriba: el «+» empieza una conversación nueva y el menú ⋮ tiene «Ir a Kontrolya» (abre la plataforma), «Activar avisos en este teléfono» (si aún no los activas), «Instalar en este teléfono» (cuando el navegador lo permite) y, si estás en varias empresas, «Empresa» para cambiar.
-5. Si sales a campo (y tienes Agenda), el botón «Mi ruta» de arriba abre tus visitas para marcar «Llegué», tomar fotos y la firma; «Volver a Dali» te regresa.
+5. Si sales a campo (y tienes Agenda), el botón «Mis visitas» de arriba abre tus visitas para marcar «Llegué», tomar fotos y la firma; «Volver a Dali» te regresa.
 6. Dali no cambia de pantalla solo: cuando hay algo que abrir deja el botón «Abrir en Kontrolya», y las pantallas que nombra salen como liga. Se abren en la plataforma (un caso, una cotización, una conversación); el botón «Volver a Dali» te regresa.
 
 ### Avisos en el teléfono

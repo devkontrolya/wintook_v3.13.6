@@ -85,6 +85,68 @@ export const routes = [
     component: () =>
       import('../../../views/gestorTickets/maintenance/MaintenancePlans.vue'),
   },
+  // Plan-Servicio-Taller-Equipos — Servicio › Recibir equipo y Catálogos › Tipos de equipo.
+  {
+    path: frontendURL('accounts/:accountId/tickets/workshop/receive'),
+    name: 'workshop_reception',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/gestorTickets/workshop/Reception.vue'),
+  },
+  {
+    path: frontendURL('accounts/:accountId/tickets/equipment'),
+    name: 'workshop_equipment',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/gestorTickets/workshop/EquipmentList.vue'),
+  },
+  {
+    path: frontendURL('accounts/:accountId/tickets/equipment-types'),
+    name: 'workshop_equipment_types',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/gestorTickets/workshop/EquipmentTypes.vue'),
+  },
+  // Plan-Organizador-Sectores F2 — Servicio › Obligaciones y Catálogos › Obligaciones.
+  {
+    path: frontendURL('accounts/:accountId/tickets/obligations'),
+    name: 'obligations_board',
+    meta: AGENT,
+    component: () => import('../../../views/obligations/ObligationsBoard.vue'),
+  },
+  // Pagos del cliente (C-PAGO-CLI) va siempre con Obligaciones: es su pestaña. La liga vieja lleva ahí.
+  {
+    path: frontendURL('accounts/:accountId/tickets/client-payments'),
+    name: 'client_payments',
+    meta: AGENT,
+    redirect: to => ({
+      name: 'obligations_board',
+      params: to.params,
+      query: { tab: 'pagos' },
+    }),
+  },
+  // Catálogos › Condiciones de venta: Condiciones de pago | Condiciones generales (?tab=general).
+  {
+    path: frontendURL('accounts/:accountId/tickets/sales-conditions'),
+    name: 'sales_conditions',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/gestorTickets/catalog/SalesConditions.vue'),
+  },
+  // Migración CRM Zeus F3 — Catálogos › Organizaciones (listas, monedas y ubicaciones).
+  {
+    path: frontendURL('accounts/:accountId/tickets/organization-catalogs'),
+    name: 'organization_catalogs',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/organizations/OrganizationCatalogs.vue'),
+  },
+  {
+    path: frontendURL('accounts/:accountId/tickets/obligation-types'),
+    name: 'obligation_types',
+    meta: AGENT,
+    component: () => import('../../../views/obligations/ObligationTypes.vue'),
+  },
   // Presupuesto de ventas — Inicio › Presupuesto: avance y captura.
   {
     path: frontendURL('accounts/:accountId/tickets/budget'),
@@ -187,7 +249,8 @@ export const routes = [
     path: frontendURL('accounts/:accountId/tickets/portals'),
     name: 'gestorTickets_portals',
     meta: { permissions: ['administrator'] },
-    component: () => import('../../../views/gestorTickets/Portals.vue'),
+    // Ajustes › Portales: Portal de servicio | Portal del cliente
+    component: () => import('../../../views/gestorTickets/PortalsHub.vue'),
   },
   {
     path: frontendURL('accounts/:accountId/tickets/commercial-settings'),
@@ -212,12 +275,16 @@ export const routes = [
     component: () => import('../../../views/gestorTickets/TaskReports.vue'),
   },
   {
-    // Tareas que se repiten: tareas fijas que se vuelven a crear cada cierto tiempo.
+    // Tareas que se repiten: desde 2026-12-02 es la pestaña «Que se repiten» de
+    // Agenda › Tareas; la liga de antes lleva ahí.
     path: frontendURL('accounts/:accountId/tickets/recurring-tasks'),
     name: 'gestorTickets_recurring_tasks',
     meta: { permissions: ['administrator', 'agent'] },
-    component: () =>
-      import('../../../views/gestorTickets/recurring/RecurringTasks.vue'),
+    redirect: to => ({
+      name: 'gestorTickets_tasks',
+      params: to.params,
+      query: { tab: 'recurring' },
+    }),
   },
   {
     path: frontendURL('accounts/:accountId/tickets/task-outcomes'),
@@ -226,13 +293,14 @@ export const routes = [
     component: () =>
       import('../../../views/gestorTickets/TaskOutcomesConfig.vue'),
   },
-  // Plan-Bandeja-Prioridad F3 — pesos del puntaje de «Mi día».
+  // Ajustes › Reglas de uso: «Reglas a auditar» y «Puntaje de tareas» (los pesos de
+  // «Mi día», Plan-Bandeja-Prioridad F3), en pestañas (?tab=reglas|puntaje).
   {
     path: frontendURL('accounts/:accountId/tickets/task-settings'),
     name: 'gestorTickets_task_settings',
     meta: { permissions: ['administrator'] },
     component: () =>
-      import('../../../views/gestorTickets/TaskPriorityConfig.vue'),
+      import('../../../views/gestorTickets/usageRules/UsageRulesSettings.vue'),
   },
   // «Mi resumen» (Inicio): donde aterriza cada usuario al iniciar sesión, salvo que
   // en su perfil elija otra página (ver routes/index.js → landingRoute).

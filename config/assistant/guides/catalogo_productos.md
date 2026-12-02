@@ -2,28 +2,29 @@
 key: catalogo_productos
 title: Catálogo de productos y servicios
 areas: [sales, service]
-keywords: [catalogo, productos, producto, servicios, servicio, refaccion, refacciones, precio, precio de venta, costo, margen, clave, sku, categoria, subcategoria, categorias, unidad, unidades de medida, impuesto, impuestos, iva, iva 16, iva 8, frontera, iva 0, exento, impuesto por omision, precio con iva, precio incluye iva, retencion, retenciones, retencion de iva, retencion de isr, isr, resico, fletes, persona moral, clave sat, parametros, moneda, importar, exportar, csv, lista de precios, desactivar, inactivo, alta de producto, borrar producto, eliminar producto]
+keywords: [moneda, monedas, catalogo de monedas, dolares, usd, kit, kits, componentes, juego, paquete de productos, lista de precios, listas de precios, mayoreo, precio por lista, por catalogar, catalogar, ieps, impuestos adicionales, estatus, de baja, suspendido, ventas suspendidas, compras suspendidas, inventariable, unidad de compra, contenido, peso, notas internas, nombre repetido, catalogo, productos, producto, servicios, servicio, refaccion, refacciones, precio, precio de venta, costo, margen, clave, sku, categoria, subcategoria, categorias, unidad, unidades de medida, impuesto, impuestos, iva, iva 16, iva 8, frontera, iva 0, exento, impuesto por omision, precio con iva, precio incluye iva, duracion, duracion del servicio, minutos, retencion, retenciones, retencion de iva, retencion de isr, isr, resico, fletes, persona moral, clave sat, parametros, moneda, importar, exportar, csv, lista de precios, desactivar, inactivo, alta de producto, borrar producto, eliminar producto]
 pages: [catalog, quotes, contracts]
-sources: [app/javascript/dashboard/views/gestorTickets/catalog/*.vue, app/javascript/dashboard/api/catalogItems.js, app/controllers/api/v1/accounts/catalog_items_controller.rb, app/controllers/api/v1/accounts/catalog_parameters_controller.rb, app/models/catalog_item.rb, app/models/concerns/catalog_item_parameters.rb, app/models/catalog_category.rb, app/models/catalog_unit.rb, app/models/tax_rate.rb, app/services/catalog_parameters.rb, app/services/quotes/withholdings.rb]
-reviewed: 2026-11-25
+sources: [app/services/catalog_currencies.rb, app/models/concerns/catalog_item_zeus.rb, app/models/catalog_item_component.rb, app/models/catalog_item_price.rb, app/services/catalog_items/zeus_parts.rb, app/javascript/dashboard/views/gestorTickets/catalog/*.vue, app/javascript/dashboard/api/catalogItems.js, app/controllers/api/v1/accounts/catalog_items_controller.rb, app/controllers/api/v1/accounts/catalog_parameters_controller.rb, app/models/catalog_item.rb, app/models/concerns/catalog_item_parameters.rb, app/models/catalog_category.rb, app/models/catalog_unit.rb, app/models/tax_rate.rb, app/services/catalog_parameters.rb, app/services/quotes/withholdings.rb]
+reviewed: 2026-12-02
 ---
 ## Para qué sirve
 El catálogo es la lista de lo que vende tu empresa (productos y servicios) y de las refacciones que usa el técnico, con su precio. Se da de alta una vez y se usa en las cotizaciones, las órdenes de trabajo y los contratos.
 
 ## Dónde está
-- Catálogos › Productos y servicios (la pantalla se llama «Catálogo de productos y servicios»). Tiene dos pestañas: «Productos» (la lista) y «Parámetros» (las categorías, los impuestos, las retenciones y las unidades de medida que se eligen en cada producto).
-- Arriba hay una búsqueda («Buscar por nombre o clave») y tres filtros: tipo («Todos los tipos», «Servicio», «Producto», «Refacción»), categoría («Todas las categorías» o una de la lista; una categoría incluye sus subcategorías) y estado («Activos», «Inactivos» o «Todos»). Por omisión se ven solo los activos.
-- La lista tiene las columnas «Clave», «Nombre», «Tipo», «Categoría», «Unidad», «Precio», «Costo» y «Activo», ordenada por nombre y de 50 en 50 (flechas abajo para cambiar de página). Los inactivos se ven más tenues.
+- Catálogos › Productos y servicios (la pantalla se llama «Catálogo de productos y servicios»). Tiene cuatro pestañas: «Productos» (la lista), «Parámetros» (las categorías, los impuestos, las retenciones y las unidades de medida que se eligen en cada producto), «Listas de precios» (las listas como Mayoreo o Distribuidor, para dar a cada producto otro precio) y «Monedas» (el catálogo de monedas, el mismo de CRM Zeus y de la organización).
+- Arriba hay una búsqueda («Buscar por nombre o clave») y tres filtros: tipo («Todos los tipos», «Servicio», «Producto», «Refacción»), categoría («Todas las categorías» o una de la lista; una categoría incluye sus subcategorías) y estado («Activos», «Inactivos» o «Todos»). Por omisión se ven solo los activos. Si hay productos dados de alta desde una cotización que nadie ha revisado, sale además el botón «Por catalogar (…)», que muestra solo esos.
+- La lista tiene las columnas «Clave», «Nombre», «Tipo», «Categoría», «Unidad», «Precio», «Costo» y «Activo», ordenada por nombre y de 50 en 50 (flechas abajo para cambiar de página). En «Activo» sale una palomita si está activo y, si no, su estatus («De baja», «Ventas suspendidas»…). Junto al nombre salen las marcas «Kit» y «Por catalogar». Los inactivos se ven más tenues.
 
 ## Cómo se hace
 ### Dar de alta un producto o servicio
 1. Entra a Catálogos › Productos y servicios.
 2. Pulsa «Producto o servicio».
-3. Escribe el «Nombre» (obligatorio). La «Clave» es opcional, sirve para buscar e importar y no se puede repetir.
+3. El formulario tiene cuatro pestañas: «General», «Precios e impuestos», «Compra y peso» y «Kit». En «General» escribe el «Nombre» (obligatorio; no se puede repetir, sin importar mayúsculas). La «Clave» es opcional, sirve para buscar e importar y no se puede repetir.
 4. Elige el «Tipo»: «Servicio» (viene marcado), «Producto» o «Refacción». Si quieres, elige la «Categoría» y la «Unidad» de sus listas (se dan de alta en la pestaña «Parámetros»).
-5. Pon el «Precio de venta» y la «Moneda» (3 letras, por ejemplo MXN; si la dejas vacía toma la de tu cuenta). El «Costo» es opcional y sirve para ver el margen.
+5. En «Precios e impuestos» pon el «Precio de venta» y elige la «Moneda» de la lista (viene la predeterminada; las monedas se dan de alta en la pestaña «Monedas»). El «Costo» es opcional y sirve para ver el margen.
+6. En un servicio sale «Duración (minutos)» (opcional): si «Atención a clientes» agenda citas de servicio, la cita ocupa ese tiempo en la agenda (con varios servicios, la suma).
 6. En «Impuesto» deja «Por omisión (…)» o elige otro (por ejemplo IVA 0 % para alimentos o Exento). Marca «El precio ya incluye el impuesto» si tu precio de venta es con IVA: al cotizar se separa el impuesto para que el total sea ese precio. En «Retenciones» marca las que lleva (por ejemplo Ret. IVA 10.67 % y Ret. ISR 10 % en un servicio profesional): en la cotización se restan solo si el cliente es persona moral. La «Clave SAT de producto o servicio» es opcional.
-7. Agrega una «Descripción» si hace falta y deja marcado «Activo (se puede usar en cotizaciones y órdenes)».
+7. En «General» agrega una «Descripción» si hace falta (la ve el cliente) y, si quieres, «Notas internas» (solo las ve el equipo). El «Estatus» viene en «Activo».
 8. Pulsa «Guardar».
 
 ### Cambiar un precio o un dato
@@ -41,21 +42,59 @@ El catálogo es la lista de lo que vende tu empresa (productos y servicios) y de
 7. En «Unidades de medida» cada una tiene nombre, abreviatura (la que sale en cotizaciones y órdenes) y clave SAT opcional. Vienen Pieza, Servicio, Hora, Día, Kilogramo, Metro, Litro, Caja, Juego y Paquete.
 8. Las categorías y unidades que ya estaban escritas en tus productos pasaron solas a estas listas la primera vez que se abrió el catálogo.
 
+### Estatus: suspender o dar de baja
+1. Abre el producto y, en «General», cambia el «Estatus»: «Activo», «Compras suspendidas», «Ventas suspendidas», «Suspendido» o «De baja».
+2. Si no es «Activo» salen «Suspendido desde» y «Motivo» (opcionales). Al regresarlo a «Activo» se borran.
+3. Se cotiza lo «Activo» y lo que tiene solo las compras suspendidas. Con ventas suspendidas, suspendido o de baja ya no sale al buscar en las partidas de una cotización ni lo ofrecen Dali ni los agentes. «De baja» además lo pasa a los inactivos.
+
+### Precios por lista (pestaña «Listas de precios»)
+1. En la pestaña «Listas de precios» da de alta las listas (por ejemplo Mayoreo, Distribuidor). Las cambia el Administrador. Son las mismas listas de CRM Zeus.
+2. Abre un producto y, en «Precios e impuestos» › «Precio por lista», pon su precio en cada lista. Vacío = usa el precio de venta.
+3. En la cotización se elige la «Lista de precios»: las partidas del catálogo toman el precio de esa lista (o el de venta si el producto no tiene precio en ella). Si cambias la lista, las partidas del catálogo se vuelven a poner con el precio de la nueva.
+4. Si el producto tiene marcado «El precio ya incluye el impuesto», el precio de la lista también se toma con impuesto incluido.
+5. Junto a cada precio de lista hay una moneda: «Igual» usa la del producto, o elige otra (por ejemplo la lista de exportación en USD).
+
+### Monedas (pestaña «Monedas»)
+1. Es el catálogo de monedas de CRM Zeus: nombre, clave ISO (MXN, USD…), símbolo, importe con letra, si es la local, tipo de cambio fijo y cuál es la predeterminada. Lo cambia el Administrador; también está en Catálogos › Organizaciones.
+2. Una cuenta sin monedas recibe sola la suya (Peso mexicano · MXN, local y predeterminada).
+3. En el producto solo se pueden elegir las que tienen clave ISO: sin ella la cotización no sabe en qué moneda va.
+
+### Impuestos adicionales (IEPS…)
+1. En «Precios e impuestos», debajo del «Impuesto», está «Impuestos adicionales»: marca los que se suman al principal (por ejemplo IEPS 8 %). Primero dalos de alta en «Parámetros» › «Impuestos».
+2. Todos se calculan sobre el importe neto de la partida, igual que en CRM Zeus. En la cotización la columna «Imp.» muestra el principal y debajo «+ IEPS 8 %»; en el PDF y la liga del cliente cada impuesto sale en su propio renglón de totales.
+
+### Kits (productos que se venden juntos)
+1. Abre el producto y, en la pestaña «Kit», marca «Es un kit».
+2. Busca cada producto que lleva en «Buscar un producto para agregarlo al kit…» y pon su «Cantidad por kit». «Se puede cambiar» deja cambiar ese componente por otro al cotizar; «Cantidad editable» deja cambiar sus unidades.
+3. Pulsa «Guardar». Un kit no puede llevar otro kit, ni un producto que ya es componente puede volverse kit.
+4. Al cotizarlo sale una sola partida con el precio del kit y, debajo, «Incluye:» con sus componentes (sin precio) multiplicados por la cantidad del kit. En el PDF y la liga del cliente también sale desglosado.
+
+### Compra y peso
+En la pestaña «Compra y peso»: «Inventariable» (lleva existencias; los servicios vienen sin marcar), la «Unidad de compra» (cómo lo compras: caja, rollo…), su «Contenido» (una caja con 12 piezas = 12) y el «Peso por unidad (kg)». Son datos de referencia que también usa la sincronización con el sistema administrativo.
+
+### Por catalogar
+1. En una cotización, una partida que no es del catálogo (escrita con «Usar «…» sin catálogo») trae la casilla «Dar de alta en el catálogo (por catalogar)».
+2. Si la marcas, al guardar la cotización se crea el producto con ese nombre, precio, unidad e impuesto, marcado «Por catalogar». Si ya había uno con ese nombre, la partida se liga a ese.
+3. Quien edita el catálogo lo ve con el botón «Por catalogar (…)» de la lista. Al abrirlo sale un aviso amarillo: revisa sus datos y pulsa «Catalogar».
+
 ### Importar o exportar la lista
 1. «Exportar» descarga el catálogo completo (activos e inactivos) en un archivo CSV.
-2. «Importar» sube un CSV. La primera fila debe traer los nombres de las columnas, sin acentos: clave, nombre, tipo, categoria, unidad, precio, moneda, costo, descripcion, activo, impuesto, precio_con_impuesto, clave_sat, retenciones (las cuatro últimas son opcionales).
+2. «Importar» sube un CSV. La primera fila debe traer los nombres de las columnas, sin acentos: clave, nombre, tipo, categoria, unidad, precio, moneda, costo, descripcion, activo, impuesto, precio_con_impuesto, clave_sat, retenciones, duracion_min (las cinco últimas son opcionales; duracion_min son los minutos del servicio).
 3. Si el renglón ya existe (por clave o, si no tiene clave, por nombre) se actualiza; si no, se crea. Al terminar dice «Importado: … nuevos, … actualizados» y, si hubo, cuántas filas tuvieron error y cuál fue el primero.
 4. En «tipo» escribe producto, servicio o refaccion (lo que no se reconozca queda como Producto). En «activo», «no», «0» o «inactivo» lo desactivan; cualquier otra cosa lo deja activo.
 5. En «categoria» escribe «Categoría › Subcategoría» (o con >). La categoría o unidad que no exista en «Parámetros» se crea. En «impuesto» va el nombre o el porcentaje (IVA 16 %, 16, exento); si no se reconoce, usa el de por omisión. En «precio_con_impuesto» escribe si o no. En «retenciones» van sus nombres o porcentajes separados por punto y coma (Ret. IVA 10.67 %; Ret. ISR 10 %); las que no existan se ignoran.
 
 ### Dejar de usar un producto
-1. Abre el producto y desmarca «Activo».
-2. Pulsa «Guardar». Los productos no se borran (no hay botón de borrar): se desactivan, para conservar la historia. Para volver a verlos usa el filtro «Inactivos».
+1. Abre el producto y en «Estatus» elige «De baja».
+2. Pulsa «Guardar». Los productos no se borran (no hay botón de borrar): se dan de baja, para conservar la historia. Para volver a verlos usa el filtro «Inactivos».
 
 ## Límites
 - No se pueden borrar productos, solo desactivar.
 - Al importar, una columna vacía en el CSV deja vacío ese dato en el producto (por ejemplo la descripción o la categoría). Exporta primero, cambia el archivo y vuelve a importarlo completo.
-- Si en el CSV pones una clave nueva con un nombre que ya existe, se crea otro producto con el mismo nombre.
+- El nombre no se puede repetir: si en el CSV pones una clave nueva con un nombre que ya existe, esa fila marca error.
+- En el CSV la «moneda» va con su clave (MXN, USD); si esa moneda no está en el catálogo, se crea.
+- El CSV no trae el estatus fino, los kits, los precios por lista ni los impuestos adicionales: esos se capturan en el formulario. En «activo», «no» lo da de baja.
+- Un kit no puede llevar otro kit.
 
 ## Dudas frecuentes
 - ¿Cómo lo uso en una cotización? En las partidas escribe en «Buscar en el catálogo…» y elige el producto: llega con su nombre, unidad, precio e impuesto, que puedes ajustar en esa cotización. Ver la guía Cotizaciones.
@@ -65,8 +104,9 @@ El catálogo es la lista de lo que vende tu empresa (productos y servicios) y de
 - ¿Y en un contrato? En el contrato elige el producto en «Del catálogo (opcional)» y marca «Usar el precio del producto». Desmárcala para darle a ese cliente un precio especial.
 - ¿Puedo cotizar algo que no está en el catálogo? Sí, con «Usar «…» sin catálogo» en las partidas.
 - ¿Por qué no veo la columna Costo? Solo la ve quien tiene el permiso «Ver montos» (tampoco sale en el formulario ni en el archivo exportado).
-- Solo los productos activos se pueden usar en cotizaciones y órdenes.
+- Solo los productos activos y sin ventas suspendidas salen al buscar en las cotizaciones.
+- ¿El kit descuenta sus componentes del almacén? Todavía no hay inventario: el desglose sirve para que el cliente vea qué incluye.
 - No hay productos: sale «Todavía no hay productos ni servicios. Agrega el primero o importa tu lista.»
 
 ## Quién puede
-Lo consulta y lo exporta cualquiera con acceso a Ventas o a Servicio (el técnico busca refacciones). Dar de alta, editar e importar solo lo hace quien tiene Ventas en «Todo» (por ejemplo el Administrador y el Supervisor); los demás no ven los botones «Producto o servicio» ni «Importar» y al hacer clic en un renglón no se abre nada. El costo solo lo ve y lo cambia quien tiene «Ver montos».
+Lo consulta y lo exporta cualquiera con acceso a Ventas o a Servicio (el técnico busca refacciones). Dar de alta, editar e importar solo lo hace quien tiene Ventas en «Todo» (por ejemplo el Administrador y el Supervisor); los demás no ven los botones «Producto o servicio» ni «Importar» y al hacer clic en un renglón no se abre nada. «Catalogar» también es de quien edita el catálogo, pero dar de alta «por catalogar» desde una cotización lo hace quien puede cotizar. Las listas de precios las da de alta el Administrador. El costo solo lo ve y lo cambia quien tiene «Ver montos».

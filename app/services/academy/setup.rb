@@ -9,7 +9,7 @@
 #
 #   Academy::Setup.new(account:, user:).call('whatsapp') → true | false
 class Academy::Setup
-  CHECKS = %w[company whatsapp team roles inbox_members case_stages close_reasons task_outcomes
+  CHECKS = %w[company sector whatsapp team roles inbox_members case_stages close_reasons task_outcomes
               canned_responses whatsapp_templates working_hours catalog budget contacts_import
               avatar signature google phone dali].freeze
 
@@ -26,6 +26,9 @@ class Academy::Setup
 
   # ── La cuenta ──────────────────────────────────────────────────────────────
   def company? = @account.brand_logo.attached?
+
+  # Ya eligió a qué se dedica (una cuenta nueva arranca en «Por elegir», solo con lo incluido para todos).
+  def sector? = !Kontrolya::Capabilities.new(@account).sector_pending?
 
   def whatsapp? = whatsapp_inboxes.exists?
 

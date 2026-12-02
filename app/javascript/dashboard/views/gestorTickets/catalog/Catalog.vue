@@ -4,6 +4,8 @@
   órdenes (Servicio). Lo edita Ventas con «Todo»; el resto solo lo consulta.
   El costo solo se muestra con «Ver montos». No se borra: se desactiva.
   Pestaña «Parámetros»: categorías, impuestos y unidades (CatalogParameters).
+  Migración CRM Zeus: pestaña «Listas de precios» (la de catálogos de Zeus, solo esa), filtro «Por catalogar»,
+  estatus y marca de kit en la lista.
 -->
 <script>
 import { mapGetters } from 'vuex';
@@ -12,14 +14,16 @@ import CatalogItemsAPI from 'dashboard/api/catalogItems';
 import Spinner from 'shared/components/Spinner.vue';
 import CatalogItemForm from './CatalogItemForm.vue';
 import CatalogParameters from './CatalogParameters.vue';
+import CrmZeusCatalogs from 'dashboard/views/crmZeus/Catalogs.vue';
 import { formatMoney } from 'dashboard/helper/caseCommercial';
 import { canDo, getUserAccess } from 'dashboard/helper/accessHelper';
 
 const KINDS = ['service', 'product', 'part'];
+const TABS = ['items', 'parameters', 'price_lists', 'currencies'];
 
 export default {
   name: 'CatalogView',
-  components: { Spinner, CatalogItemForm, CatalogParameters },
+  components: { Spinner, CatalogItemForm, CatalogParameters, CrmZeusCatalogs },
   data() {
     return {
       items: [],
@@ -28,9 +32,18 @@ export default {
       perPage: 50,
       canEdit: false,
       loading: true,
-      tab: this.$route.query.tab === 'parameters' ? 'parameters' : 'items',
+      tab: TABS.includes(this.$route.query.tab)
+        ? this.$route.query.tab
+        : 'items',
+      uncataloguedCount: 0,
       params: { categories: [], taxes: [], units: [], can_edit: false },
-      filters: { q: '', kind: '', category_id: '', active: 'true' },
+      filters: {
+        q: '',
+        kind: '',
+        category_id: '',
+        active: 'true',
+        catalog_status: '',
+      },
       showForm: false,
       editing: null,
       timer: null,
@@ -43,6 +56,16 @@ export default {
     }),
     kinds() {
       return KINDS;
+    },
+    tabs() {
+      return TABS;
+    },
+    tabLabel() {
+      const zeus = {
+        price_lists: 'CATALOG.ZEUS.LIST_PRICE_TAB',
+        currencies: 'CATALOG.ZEUS.CURRENCY_TAB',
+      };
+      return key => this.$t(zeus[key] || `CATALOG.TABS.${key.toUpperCase()}`);
     },
     showCost() {
       return canDo(
@@ -71,6 +94,11 @@ export default {
     'filters.kind': 'reload',
     'filters.category_id': 'reload',
     'filters.active': 'reload',
+    'filters.catalog_status': 'reload',
+    // Al regresar de «Listas de precios», el formulario necesita las listas nuevas.
+    tab(value, old) {
+      if (['price_lists', 'currencies'].includes(old)) this.fetchParams();
+    },
   },
   mounted() {
     this.$store.dispatch('caseTickets/fetchSettings');
@@ -97,6 +125,7 @@ export default {
         this.count = data.meta.count;
         this.perPage = data.meta.per_page;
         this.canEdit = data.meta.can_edit;
+        this.uncataloguedCount = data.meta.uncatalogued || 0;
       } catch {
         this.items = [];
       } finally {
@@ -226,20 +255,34 @@ export default {
 
     <woot-tabs
       class="px-6 mb-3"
-      :index="tab === 'parameters' ? 1 : 0"
-      @change="i => (tab = i === 1 ? 'parameters' : 'items')"
+      :index="tabs.indexOf(tab)"
+      @change="i => (tab = tabs[i])"
     >
       <woot-tabs-item
-        v-for="(key, i) in ['items', 'parameters']"
+        v-for="(key, i) in tabs"
         :key="key"
         :index="i"
-        :name="$t(`CATALOG.TABS.${key.toUpperCase()}`)"
+        :name="tabLabel(key)"
         :show-badge="false"
       />
     </woot-tabs>
 
     <div v-if="tab === 'parameters'" class="flex-1 px-6 pb-6 overflow-auto">
       <CatalogParameters :params="params" @update:params="onParams" />
+    </div>
+    <!-- Migración CRM Zeus: las monedas (el mismo catálogo de CRM Zeus y de la organización) -->
+    <div v-if="tab === 'currencies'" class="flex-1 overflow-auto">
+      <CrmZeusCatalogs
+        :only="['currencies']"
+        :title="$t('CATALOG.ZEUS.CURRENCY_TAB')"
+      />
+    </div>
+    <!-- Migración CRM Zeus: las listas de precios (las mismas de CRM Zeus) -->
+    <div v-if="tab === 'price_lists'" class="flex-1 overflow-auto">
+      <CrmZeusCatalogs
+        :only="['price_list']"
+        :title="$t('CATALOG.ZEUS.LIST_PRICE_TAB')"
+      />
     </div>
 
     <div
@@ -274,6 +317,19 @@ export default {
           {{ $t(`CATALOG.ACTIVE.${key}`) }}
         </option>
       </select>
+      <woot-button
+        v-if="uncataloguedCount || filters.catalog_status"
+        size="small"
+        :variant="filters.catalog_status ? 'solid' : 'smooth'"
+        color-scheme="warning"
+        @click="
+          filters.catalog_status = filters.catalog_status ? '' : 'uncatalogued'
+        "
+      >
+        {{
+          $t('CATALOG.ZEUS.UNCATALOGUED_FILTER', { count: uncataloguedCount })
+        }}
+      </woot-button>
     </div>
 
     <div v-if="tab === 'items'" class="flex-1 px-6 pb-4 overflow-auto">
@@ -331,6 +387,18 @@ export default {
             </td>
             <td class="px-3 py-2 text-slate-800 dark:text-slate-100">
               {{ item.name }}
+              <span
+                v-if="item.is_kit"
+                class="px-1.5 ml-1 text-xs rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300"
+              >
+                {{ $t('CATALOG.ZEUS.KIT_BADGE') }}
+              </span>
+              <span
+                v-if="item.catalog_status === 'uncatalogued'"
+                class="px-1.5 ml-1 text-xs rounded bg-amber-50 text-amber-800 dark:bg-amber-900/30 dark:text-amber-200"
+              >
+                {{ $t('CATALOG.ZEUS.UNCATALOGUED') }}
+              </span>
             </td>
             <td class="px-3 py-2 whitespace-nowrap">
               {{ $t(`CATALOG.KINDS.${item.kind}`) }}
@@ -345,11 +413,14 @@ export default {
             </td>
             <td class="px-3 py-2">
               <fluent-icon
-                v-if="item.active"
+                v-if="item.status === 'active'"
                 icon="checkmark"
                 size="16"
                 class="text-green-600"
               />
+              <span v-else class="text-xs whitespace-nowrap text-slate-500">
+                {{ $t(`CATALOG.ZEUS.STATUSES.${item.status}`) }}
+              </span>
             </td>
           </tr>
         </tbody>

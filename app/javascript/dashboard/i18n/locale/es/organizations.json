@@ -1,5 +1,6 @@
 {
   "ORGANIZATIONS": {
+    "INTERNAL_USE": "Uso interno",
     "TITLE": "Organizaciones",
     "DESCRIPTION": "Los prospectos y clientes, empresas o público en general, con sus contactos.",
     "NEW": "Nueva organización",
@@ -56,7 +57,16 @@
       "OWNER": "Responsable",
       "PROSPECT_SINCE": "Prospecto desde",
       "CUSTOMER_SINCE": "Cliente desde",
-      "NOTES": "Notas"
+      "NOTES": "Notas",
+      "LEGAL_NAME": "Razón social",
+      "KEY": "Clave",
+      "STATUS": "Estatus",
+      "CUSTOMER_TYPE": "Tipo de cliente",
+      "RATING": "Calificación",
+      "ZONE": "Zona",
+      "COLLECTOR": "Cobrador",
+      "CREDIT_LIMIT": "Límite de crédito",
+      "EMAIL": "Correo"
     },
     "EVENTS": {
       "STAGE": "Pasó de {from} a {to}",
@@ -68,6 +78,15 @@
       "NOWHERE": "ninguna organización"
     },
     "FORM": {
+      "TABS": {
+        "general": "General",
+        "address": "Domicilio",
+        "admin": "Administración",
+        "notes": "Notas"
+      },
+      "TRADE_NAME": "Nombre comercial",
+      "SELLER": "Vendedor (responsable)",
+      "ADDRESS_HINT": "El domicilio principal. Las demás direcciones (consignatarios) se agregan en la ficha, pestaña «Domicilios».",
       "NEW_TITLE": "Nueva organización",
       "EDIT_TITLE": "Editar organización",
       "FROM_CONTACT_TITLE": "Convertir a {name} en prospecto",
@@ -87,7 +106,12 @@
       "ADDRESS": "Dirección",
       "NOTES": "Notas",
       "CANCEL": "Cancelar",
-      "SAVE": "Guardar"
+      "SAVE": "Guardar",
+      "HOURLY_RATE": "Tarifa por hora",
+      "HOURLY_RATE_HINT": "Para «Horas por cobrar». Vacío: la tarifa de la cuenta.",
+      "PAYMENT_TERM": "Condición de pago",
+      "PAYMENT_TERM_NONE": "La predeterminada de la cuenta",
+      "PAYMENT_TERM_HINT": "Sus cotizaciones nuevas la toman (Catálogos › Condiciones de venta)."
     },
     "CONTACT": {
       "TITLE": "Organización",
@@ -219,6 +243,37 @@
         "case_tasks": "tareas: {count}",
         "case_meetings": "tareas agendadas: {count}"
       }
-    }
+    },
+    "DETAIL_TABS": {
+      "opportunities": "Oportunidades",
+      "cases": "Casos",
+      "quotes": "Cotizaciones",
+      "contracts": "Contratos",
+      "assets": "Equipos",
+      "tasks": "Tareas",
+      "obligations": "Obligaciones y documentos",
+      "payments": "Pagos del cliente",
+      "deadlines": "Vencimientos",
+      "history": "Bitácora"
+    },
+    "DETAIL_GROUPS": {
+      "addresses": "Domicilios",
+      "sales": "Ventas",
+      "service": "Servicio",
+      "compliance": "Obligaciones",
+      "history": "Bitácora"
+    },
+    "ADDRESSES": {
+      "HINT": "El domicilio principal y las demás direcciones (consignatarios). Solo una es para facturar.",
+      "ADD_HOME": "Agregar domicilio",
+      "ADD_CONSIGNEE": "Agregar consignatario",
+      "LOADING": "Cargando domicilios…",
+      "EMPTY": "Sin domicilios todavía.",
+      "HOME": "Domicilio",
+      "CONSIGNEE": "Consignatario",
+      "BILLING": "Para facturar",
+      "FOR_BILLING": "Esta dirección es para facturar"
+    },
+    "CATALOGS_TITLE": "Catálogos de organizaciones"
   }
 }

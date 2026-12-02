@@ -2,7 +2,7 @@
   Campaña con Vendedor IA — «Redactar con Dali» (Motor2Campaigns::CopiesController → TrackingCampaigns::CopyWriter).
   Escribe con lo que ya tiene la campaña. Primero guarda la campaña (para que Dali lea lo último), luego muestra la
   propuesta: «Usar este texto» la pone (emit use), «Otra versión» pide otra, y con texto escrito se puede mejorar.
-    target   info | opener | touch | email | reminder     number  el toque o el correo · extra  más datos
+    target   info | touch | email | reminder     number  el toque o el correo · extra  más datos
     current  el texto de ahora                 compact  solo el botón y una línea (apertura y toques)
   emit use: { text } · email: { subject, subject_b, blocks }
 -->
@@ -54,10 +54,17 @@ export default {
       return this.$t(`CAMPAIGNS2.DALI_WRITER.${key}`, params);
     },
     async write() {
-      if (!(await this.save())) return;
+      const saved = await this.save();
+      if (!saved) return;
+      // La primera vez la campaña nace en save(): su id llega en lo que regresa (el prop campaignId aún no cambia).
+      const id = typeof saved === 'number' ? saved : this.campaignId;
+      if (!id) {
+        useAlert(this.t('NO_CAMPAIGN'));
+        return;
+      }
       this.loading = true;
       try {
-        const { data } = await Motor2CampaignsAPI.copy(this.campaignId, {
+        const { data } = await Motor2CampaignsAPI.copy(id, {
           ...this.extra,
           target: this.target,
           number: this.number,
@@ -68,7 +75,12 @@ export default {
         });
         this.result = data;
       } catch (e) {
-        useAlert(e.response?.data?.error || this.t('ERROR'));
+        // La causa precisa del servidor; si no la hay, el código HTTP (p. ej. 500) para poder buscarla en el log.
+        const status = e.response?.status;
+        useAlert(
+          e.response?.data?.error ||
+            (status ? this.t('ERROR_STATUS', { status }) : this.t('ERROR'))
+        );
       } finally {
         this.loading = false;
       }

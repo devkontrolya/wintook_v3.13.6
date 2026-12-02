@@ -11,7 +11,8 @@
 #     o días hábiles)                         de QUIET_START a QUIET_END de lunes a viernes, en la zona de la bandeja)
 #   llegó al tope de envíos del día         → al día siguiente (el tope cuenta TODOS los toques, no solo los primeros)
 #   otra campaña 2.0 le escribió hace menos → 24 h después de ese mensaje (máximo un mensaje de campañas al día por
-#     de FREQUENCY                            contacto, como Klaviyo y el tope de marketing de WhatsApp)
+#     de FREQUENCY                            contacto, como Klaviyo y el tope de marketing de WhatsApp); la pantalla
+#                                             lo muestra y «Mandar ya» lo salta una vez (TrackingCampaigns::SendWaits)
 #
 # En «Prueba real» solo cuentan la baja, el fin y la persona: los toques salen cada pocos minutos.
 #
@@ -47,7 +48,7 @@ class TrackingCampaigns::SendGate
   end
 
   def self.reschedule(tracking, decision, previous_attempt_at)
-    state = tracking.motor2_state.to_h.merge('send_wait' => decision[:reason].to_s)
+    state = tracking.motor2_state.to_h.merge('send_wait' => decision[:reason].to_s, 'send_wait_until' => decision[:at].to_i)
     tracking.update_columns(status: 'scheduled', scheduled_for: decision[:at], last_attempt_at: previous_attempt_at, # rubocop:disable Rails/SkipsModelValidations
                             motor2_state: state, updated_at: Time.current)
     ContactTrackingJob.set(wait_until: decision[:at]).perform_later(tracking.id) unless TrackingDispatch.enabled_for?(tracking.account_id)
@@ -115,8 +116,10 @@ class TrackingCampaigns::SendGate
     sent >= cap ? today.last + 1.second : nil
   end
 
-  # Otra campaña 2.0 (de verdad) le escribió hace menos de FREQUENCY.
+  # Otra campaña 2.0 (de verdad) le escribió hace menos de FREQUENCY. «Mandar ya» (TrackingCampaigns::SendWaits) la salta.
   def frequency_at
+    return nil if @tracking.motor2_state.to_h[TrackingCampaigns::SendWaits::SKIP]
+
     last = ContactTracking.where(contact_id: @tracking.contact_id, account_id: @tracking.account_id)
                           .where.not(id: @tracking.id).where.not(tracking_campaign_id: [nil, @campaign.id])
                           .joins(:tracking_campaign).where(tracking_campaigns: { engine: '2', test_of_id: nil })

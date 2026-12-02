@@ -8,15 +8,18 @@
 #   exits    no le interesa, pidió una persona, se dio de baja, rebotó, falló el envío, no contestó (ya sin toques),
 #            en curso (aún con toques por salir), omitidos y por qué
 #   Cotizaciones y ganadas: de los que contestaron, hechas desde que empezó y hasta ATTRIBUTION después del fin.
-#   kind     invitar: confirmó / no va / sin respuesta · encuesta: contestaron, promedio, bajas y casos
+#   kind     invitar: confirmó / no va / sin respuesta · encuesta: contestaron, promedio, bajas y casos ·
+#            ofrecer y reactivar: le interesó, pasó al relevo, cita, lo hizo (palabra clave), ventas · recordar: pagaron,
+#            sin pagar y lo que falta por cobrar de sus contratos
 #   money    cotizaciones y lo ganado de sus contactos desde que empezó
 #   reasons  los últimos motivos de «no le interesa»
+#   waiting  los que están en espera (horario, tope del día, otra campaña hace < 24 h): TrackingCampaigns::SendWaits
 #
 #   TrackingCampaigns::Motor2Results.new(campaign).call
 #   TrackingCampaigns::Motor2Results.new(campaign).contacts(group) → [{ contact_id, name, … }] (los de un grupo)
 class TrackingCampaigns::Motor2Results
   GROUPS = %w[replied auto_replied interested relayed appointment not_interested no_reply in_progress not_read clicked confirmed declined low_score
-              failed bounced achieved not_now future_yes].freeze
+              failed bounced achieved not_now future_yes unpaid held].freeze
   MAX_LIST = 500
   ATTRIBUTION = 30.days
   FINISHED = %w[completed cancelled].freeze
@@ -29,7 +32,7 @@ class TrackingCampaigns::Motor2Results
 
   def call
     { funnel: funnel, touches: touches, exits: exits, kind: kind_results, money: money, reasons: reasons, list: list_summary,
-      goal: goal_results,
+      goal: goal_results, waiting: TrackingCampaigns::SendWaits.new(@campaign).summary,
       channel: @campaign.inbox&.whatsapp? ? 'whatsapp' : 'email' }
   end
 
@@ -38,10 +41,7 @@ class TrackingCampaigns::Motor2Results
     scope = group_scope(group.to_s)
     return [] unless scope
 
-    scope.includes(:contact, :conversation).limit(MAX_LIST).map do |t|
-      { contact_id: t.contact_id, name: t.contact&.name, phone_number: t.contact&.phone_number, email: t.contact&.email,
-        conversation_id: t.conversation&.display_id, outcome: t.outcome, status: t.status }
-    end
+    scope.includes(:contact, :conversation).limit(MAX_LIST).map { |t| contact_row(t) }
   end
 
   # Todos los contactos de un grupo (para «Otra campaña con…»; sin el tope de MAX_LIST de la lista en pantalla).
@@ -51,6 +51,14 @@ class TrackingCampaigns::Motor2Results
   end
 
   private
+
+  # Con por qué espera y cuándo sale (grupo «held»).
+  def contact_row(tracking)
+    contact = tracking.contact
+    { contact_id: tracking.contact_id, name: contact&.name, phone_number: contact&.phone_number, email: contact&.email,
+      conversation_id: tracking.conversation&.display_id, outcome: tracking.outcome, status: tracking.status,
+      wait: tracking.motor2_state.to_h['send_wait'], scheduled_for: tracking.scheduled_for&.iso8601 }
+  end
 
   # La lista fría subida, si hay: cuántos válidos, descartados por motivo, cuántos ya contestaron.
   def list_summary
@@ -86,9 +94,25 @@ class TrackingCampaigns::Motor2Results
     case @campaign.brief.to_h['kind']
     when 'invite' then invite_results
     when 'survey' then survey_results
+    when 'offer', 'reactivate' then offer_results
+    when 'renew' then renew_results
     else {}
     end
   end
+
+  def offer_results
+    { what: @campaign.brief.to_h['offer_what'], interested: interested.count, relayed: relayed.count,
+      appointment: appointment.count, achieved: achieved.count, won: quotes.won.count, won_total: quotes.won.sum(:total).to_f }
+  end
+
+  # Recordar: pagaron (lo dijeron o la palabra clave) y lo que falta por cobrar de los contratos de los que no.
+  def renew_results
+    contracts = Contract.where(id: unpaid.select(:contract_id))
+    { paid: achieved.count, unpaid: unpaid.count, to_collect: contracts.sum('quantity * price').to_f,
+      currency: contracts.pick(:currency) || 'MXN' }
+  end
+
+  def unpaid = @trackings.where.not(id: achieved.select(:id))
 
   def invite_results
     event = @campaign.event
@@ -194,6 +218,8 @@ class TrackingCampaigns::Motor2Results
                 'failed' => -> { @trackings.where(status: 'failed') }, 'bounced' => -> { bounced } }
     special[group]&.call || send(group)
   end
+
+  def held = TrackingCampaigns::SendWaits.new(@campaign).scope
 
   def attendee_scope(status)
     return @trackings.none unless @campaign.event

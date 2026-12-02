@@ -6,6 +6,7 @@
 -->
 <script>
 import { useAlert } from 'dashboard/composables';
+import { useAdmin } from 'dashboard/composables/useAdmin';
 import Motor2CampaignsAPI from 'dashboard/api/motor2Campaigns';
 import TrackingCampaignsAPI from 'dashboard/api/trackingCampaigns';
 
@@ -42,6 +43,10 @@ const FOLLOW_GROUPS = [
 
 export default {
   name: 'CampaignResults',
+  setup() {
+    const { isAdmin } = useAdmin();
+    return { isAdmin };
+  },
   data() {
     return {
       EXIT_GROUPS,
@@ -55,6 +60,7 @@ export default {
       insightsLoading: false,
       busy: false,
       confirmFinish: false,
+      confirmSendNow: false,
     };
   },
   computed: {
@@ -66,6 +72,16 @@ export default {
     },
     funnel() {
       return this.data?.funnel || {};
+    },
+    // En espera (TrackingCampaigns::SendWaits): fuera de horario, tope del día u otra campaña hace < 24 h.
+    waiting() {
+      return this.data?.waiting || [];
+    },
+    waitingTotal() {
+      return this.waiting.reduce((sum, w) => sum + w.count, 0);
+    },
+    frequencyHeld() {
+      return this.waiting.find(w => w.reason === 'frequency')?.count || 0;
     },
     isWhatsapp() {
       return this.data?.channel === 'whatsapp';
@@ -277,6 +293,48 @@ export default {
         this.busy = false;
       }
     },
+    // «Mandar ya»: salta la regla de 24 h una vez para los que esperan por ella.
+    async sendNow() {
+      this.confirmSendNow = false;
+      this.busy = true;
+      try {
+        const { data } = await Motor2CampaignsAPI.sendNow(this.id);
+        useAlert(this.t('WAITING.SENT', { n: data.sent }));
+        this.group = null;
+        await this.load();
+      } catch (e) {
+        useAlert(e.response?.data?.error || this.t('ACTION_ERROR'));
+      } finally {
+        this.busy = false;
+      }
+    },
+    // «hoy 18:07», «mañana 09:00» o «vie 28 nov 18:07».
+    when(iso) {
+      if (!iso) return '';
+      const date = new Date(iso);
+      const time = date.toLocaleTimeString('es-MX', {
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+      const days = Math.round(
+        (new Date(date).setHours(0, 0, 0, 0) -
+          new Date().setHours(0, 0, 0, 0)) /
+          86400000
+      );
+      if (days === 0) return this.t('WAITING.TODAY', { time });
+      if (days === 1) return this.t('WAITING.TOMORROW', { time });
+      const day = date.toLocaleDateString('es-MX', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+      });
+      return `${day} ${time}`;
+    },
+    waitText(row) {
+      return this.t(`WAITING.ROW.${row.wait}`, {
+        until: this.when(row.scheduled_for),
+      });
+    },
     async loadInsights() {
       this.insightsLoading = true;
       try {
@@ -374,6 +432,13 @@ export default {
       </div>
     </div>
 
+    <!-- Guardada con «Prueba real»: la prueba es otra campaña aparte; esta sigue sin lanzar (por eso no hay Pausar). -->
+    <p
+      v-if="campaign.status === 'saved' && campaign.has_test_run"
+      class="p-3 mb-3 text-sm rounded-md text-amber-800 bg-amber-50 dark:bg-amber-900/20"
+    >
+      {{ t('NOT_LAUNCHED_TEST') }}
+    </p>
     <p v-if="loading" class="text-sm text-slate-500">{{ t('LOADING') }}</p>
     <template v-else-if="data">
       <p
@@ -382,6 +447,41 @@ export default {
       >
         {{ t('PAUSED_REASON', { reason: campaign.paused_reason }) }}
       </p>
+
+      <!-- En espera: SendGate los corrió (horario, tope del día, otra campaña hace menos de 24 h) -->
+      <div
+        v-if="waiting.length"
+        class="p-3 mb-3 text-sm rounded-md text-amber-800 bg-amber-50 dark:text-amber-200 dark:bg-amber-900/20"
+      >
+        <p class="m-0 font-medium">
+          {{ t('WAITING.TITLE', { n: waitingTotal }) }}
+        </p>
+        <ul class="pl-4 m-0 mt-1 list-disc">
+          <li v-for="w in waiting" :key="w.reason">
+            {{ t(`WAITING.${w.reason}`, { n: w.count, until: when(w.until) }) }}
+          </li>
+        </ul>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <woot-button
+            size="small"
+            variant="smooth"
+            color-scheme="secondary"
+            @click="openGroup('held')"
+          >
+            {{ t('WAITING.SEE') }}
+          </woot-button>
+          <woot-button
+            v-if="isAdmin && frequencyHeld && campaign.status === 'running'"
+            size="small"
+            color-scheme="warning"
+            icon="send"
+            :is-loading="busy"
+            @click="confirmSendNow = true"
+          >
+            {{ t('WAITING.SEND_NOW', { n: frequencyHeld }) }}
+          </woot-button>
+        </div>
+      </div>
 
       <!-- Embudo -->
       <section class="mb-4">
@@ -609,6 +709,59 @@ export default {
               </ul>
             </details>
           </template>
+          <!-- Ofrecer y Reactivar: cada número abre su lista -->
+          <template v-else-if="['offer', 'reactivate'].includes(kind)">
+            <p v-if="kindData.what" class="m-0 text-sm text-slate-600">
+              {{ kindData.what }}
+            </p>
+            <button
+              v-for="key in [
+                'interested',
+                'relayed',
+                'appointment',
+                'achieved',
+              ]"
+              v-show="kindData[key]"
+              :key="key"
+              type="button"
+              class="block text-sm"
+              @click="openGroup(key)"
+            >
+              {{
+                t('KIND_COUNT', { label: t(`GROUPS.${key}`), n: kindData[key] })
+              }}
+            </button>
+            <p v-if="kindData.won" class="m-0 text-sm">
+              {{
+                t('KIND_WON', {
+                  n: kindData.won,
+                  total: money$(kindData.won_total),
+                })
+              }}
+            </p>
+          </template>
+          <!-- Recordar: pagaron, sin pagar y lo que falta por cobrar -->
+          <template v-else-if="kind === 'renew'">
+            <button
+              type="button"
+              class="block text-sm"
+              @click="openGroup('achieved')"
+            >
+              {{ t('KIND_PAID', { n: kindData.paid || 0 }) }}
+            </button>
+            <button
+              type="button"
+              class="block text-sm"
+              @click="openGroup('unpaid')"
+            >
+              {{
+                t('KIND_UNPAID', {
+                  n: kindData.unpaid || 0,
+                  total: money$(kindData.to_collect),
+                })
+              }}
+            </button>
+          </template>
           <p v-else class="m-0 text-sm text-slate-600">
             {{ campaign.brief && campaign.brief.offer_what }}
           </p>
@@ -747,7 +900,11 @@ export default {
                 {{ isWhatsapp ? row.phone_number : row.email }}
               </td>
               <td class="py-1 text-xs text-slate-500">
-                {{ outcomeText(row.outcome) }}
+                {{
+                  group === 'held' && row.wait
+                    ? waitText(row)
+                    : outcomeText(row.outcome)
+                }}
               </td>
             </tr>
           </tbody>
@@ -762,6 +919,16 @@ export default {
       :message="$t('TRACKING_CAMPAIGNS_VIEW.FINISH_CONFIRM')"
       :message-value="campaign ? ` «${campaign.name}»?` : ''"
       :confirm-text="$t('TRACKING_CAMPAIGNS_VIEW.FINISH_YES')"
+      :reject-text="$t('TRACKING_CAMPAIGNS_VIEW.DELETE_NO')"
+    />
+    <woot-delete-modal
+      :show="confirmSendNow"
+      :on-close="() => (confirmSendNow = false)"
+      :on-confirm="sendNow"
+      :title="t('WAITING.CONFIRM_TITLE')"
+      :message="t('WAITING.CONFIRM', { n: frequencyHeld })"
+      message-value=""
+      :confirm-text="t('WAITING.CONFIRM_YES')"
       :reject-text="$t('TRACKING_CAMPAIGNS_VIEW.DELETE_NO')"
     />
   </div>

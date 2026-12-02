@@ -74,6 +74,18 @@ describe('Menú v2', () => {
       'OPPORTUNITIES',
       'CONTACT_FUNNEL',
       'QUOTES',
+      'ROUTE_SALES',
+      'COLLECTIONS',
+      'TRAVEL_EXPENSES',
+      'BILLABLE_HOURS',
+    ]);
+    // Venta en ruta se abre con sus tres opciones, en el orden del día.
+    const routeSales = ventas.menuItems.find(i => i.label === 'ROUTE_SALES');
+    expect(routeSales.capability).toBe('route_sales');
+    expect(routeSales.children.map(c => c.toStateName)).toEqual([
+      'route_today',
+      'route_orders',
+      'delivery_runs',
     ]);
     // Oportunidades abre el tablero la primera vez y se marca en las tres vistas.
     const opportunities = ventas.menuItems[0];
@@ -112,7 +124,7 @@ describe('Menú v2', () => {
     const menus = getSidebarItemsV2(ACCOUNT, route('home')).secondaryMenu;
     const item = key => menus.find(m => m.parentNav === key).menuItems;
     expect(item('ventas')[0].toState).toContain('tickets/commercial/metrics');
-    expect(item('servicio')).toHaveLength(4);
+    expect(item('servicio')).toHaveLength(5);
     expect(item('servicio')[0].toState).toContain('tickets/support/board');
     const primary = primaryMenuV2(ACCOUNT, route('home'));
     expect(primary.find(i => i.key === 'servicio').toState).toContain(
@@ -127,16 +139,29 @@ describe('Menú v2', () => {
       'BUSINESS_SUMMARY',
       'SALES_DASHBOARD',
       'SERVICE_DASHBOARD',
+      'CONVERSATION_ANALYSIS',
+      'ROUTE_SALES_REPORT',
+      'CASE_RATINGS',
+      'PROFITABILITY',
       'CLIENTS_DASHBOARD',
       'CAMPAIGNS_DASHBOARD_REPORT',
       'REPORTS_GROUP_CONVERSATIONS',
     ]);
     expect(menuFor(route('organizations_dashboard')).parentNav).toBe('reports');
+    // Plan-Organizador-Sectores F1.5 — Calificaciones solo con la capacidad «Calificar al cerrar».
+    expect(informes.menuItems[5].capability).toBe('case_survey');
+    // Análisis de conversaciones: los mismos que ven Mi negocio.
+    expect(informes.menuItems[3]).toMatchObject({
+      toStateName: 'conversation_analysis',
+      visibleGetter: 'caseTickets/getCanViewBusinessSummary',
+    });
+    expect(menuFor(route('conversation_analysis')).parentNav).toBe('reports');
+    expect(menuFor(route('case_ratings')).parentNav).toBe('reports');
     expect(informes.menuItems[1].toState).toContain(
       'tickets/commercial/metrics'
     );
     expect(informes.menuItems[2].toState).toContain('tickets/support/metrics');
-    const grupo = informes.menuItems[5];
+    const grupo = informes.menuItems[9];
     expect(grupo.collapsible).toBe(true);
     expect(grupo.children.map(c => c.label)).toEqual([
       'REPORTS_LIVE',
@@ -160,36 +185,57 @@ describe('Menú v2', () => {
   it('Catálogos: las listas que se usan en todo el sistema', () => {
     const catalogos = menuFor(route('labels_list'));
     expect(catalogos.parentNav).toBe('catalogos');
-    expect(catalogos.menuItems.map(i => i.label)).toEqual([
-      'LABELS',
-      'CUSTOM_ATTRIBUTES',
-      'CANNED_RESPONSES',
-      'WHATSAPP_TEMPLATES',
-      'CATALOG_PRODUCTS',
-      'TICKET_CLOSE_REASONS',
-      'TICKET_TASK_OUTCOMES',
-      'CONTACT_FUNNELS',
-      'TICKET_TYPES',
-      'CATALOG_CLASSIFICATIONS',
-      'CATALOG_SLA_POLICIES',
-      'CONTRACT_TYPES',
+    // En 4 grupos plegables; cada opción se filtra por permiso/capacidad en Secondary.
+    const grupos = catalogos.menuItems;
+    expect(grupos.every(g => g.collapsible && g.childrenByAccess)).toBe(true);
+    expect(grupos.map(g => [g.label, g.children.map(c => c.label)])).toEqual([
+      [
+        'CATALOG_GROUP_SALES',
+        [
+          'CATALOG_PRODUCTS',
+          'SALES_CONDITIONS',
+          'ORGANIZATION_CATALOGS',
+          'CONTRACT_TYPES',
+          'ROUTE_FLEET',
+        ],
+      ],
+      [
+        'CATALOG_GROUP_SERVICE',
+        [
+          'TICKET_TYPES',
+          'CATALOG_CLASSIFICATIONS',
+          'CATALOG_SLA_POLICIES',
+          'TICKET_CLOSE_REASONS',
+          'TICKET_TASK_OUTCOMES',
+          'EQUIPMENT_TYPES',
+          'OBLIGATION_TYPES',
+        ],
+      ],
+      [
+        'CATALOG_GROUP_COMMUNICATION',
+        ['WHATSAPP_TEMPLATES', 'CANNED_RESPONSES', 'FOLLOW_UP_PRESETS'],
+      ],
+      ['CATALOG_GROUP_DATA', ['LABELS', 'CUSTOM_ATTRIBUTES']],
     ]);
+    const opciones = grupos.flatMap(g => g.children);
     [
       'labels_list',
       'attributes_list',
       'canned_list',
       'whatsapp_templates_index',
+      'follow_up_presets',
       'whatsapp_templates_wrapper',
       'whatsapp_templates_new',
       'whatsapp_templates_edit',
       'whatsapp_templates_show',
       'gestorTickets_catalog',
+      'sales_conditions',
       'gestorTickets_close_reasons',
-      'kanban_types_list',
       'gestorTickets_types',
       'gestorTickets_type_detail',
       'gestorTickets_classification',
       'gestorTickets_sla',
+      'workshop_equipment_types',
       'contract_types',
     ].forEach(name => expect(menuFor(route(name)).parentNav).toBe('catalogos'));
     // Salen de Ajustes y de Casos y etapas.
@@ -200,8 +246,13 @@ describe('Menú v2', () => {
       'CANNED_RESPONSES',
       'WHATSAPP_TEMPLATES',
       'CUSTOM_ATTRIBUTES',
-      'CONTACT_FUNNELS',
     ].forEach(label => expect(labels).not.toContain(label));
+    // Embudos de contactos es configuración: en Ajustes, después de Bandejas.
+    const inboxes = ajustes.findIndex(
+      i => i.toStateName === 'settings_inbox_list'
+    );
+    expect(ajustes[inboxes + 1].toStateName).toBe('kanban_types_list');
+    expect(menuFor(route('kanban_types_list')).parentNav).toBe('settings');
     const grupo = ajustes.find(i => i.label === 'CASES_AND_STAGES');
     expect(grupo.toStateName).toBe('gestorTickets_rules');
     expect(grupo.children.map(c => c.toStateName)).not.toEqual(
@@ -216,27 +267,42 @@ describe('Menú v2', () => {
     const primary = primaryMenuV2(ACCOUNT, route('home')).find(
       i => i.key === 'catalogos'
     );
-    expect(primary.toStateName).toBe('labels_list');
+    expect(primary.toStateName).toBe('gestorTickets_catalog');
     expect(primary.alternatives.map(a => a.toStateName)).toEqual(
-      catalogos.menuItems.slice(1).map(i => i.toStateName)
+      opciones.slice(1).map(i => i.toStateName)
     );
   });
 
-  it('Servicio: casos, despacho, mantenimientos y portales', () => {
+  it('Servicio: casos, recibir equipo (con taller), equipos, agendar rutas y mantenimientos', () => {
     const servicio = menuFor(
       route('gestorTickets_class_list', { caseClass: 'support' })
     );
     expect(servicio.menuItems.map(i => i.toStateName)).toEqual([
       'gestorTickets_class_list',
+      'workshop_reception',
+      'workshop_equipment',
       'gestorTickets_dispatch',
       'gestorTickets_maintenance',
-      'gestorTickets_portals',
     ]);
+    expect(servicio.menuItems[1].visibleGetter).toBe(
+      'caseTickets/getWorkshopActive'
+    );
     [
       'gestorTickets_dispatch',
+      'workshop_reception',
+      'workshop_equipment',
       'gestorTickets_maintenance',
-      'gestorTickets_portals',
     ].forEach(name => expect(menuFor(route(name)).parentNav).toBe('servicio'));
+    // Pagos del cliente va con Obligaciones (pestaña): en Clientes, no en Ventas.
+    expect(menuFor(route('client_payments')).parentNav).toBe('contacts');
+    // El portal de soporte es configuración: en Ajustes, junto a Casos y etapas.
+    expect(menuFor(route('gestorTickets_portals')).parentNav).toBe('settings');
+    const ajustes = menuFor(route('agent_list')).menuItems.map(i => i.label);
+    expect(ajustes).toContain('SUPPORT_PORTAL');
+    // «Configuración de cuenta» vive en Tu empresa (pestañas Datos, Marca y Asistente): ya no sale aparte.
+    expect(ajustes).toContain('BUSINESS_PROFILE');
+    expect(ajustes).not.toContain('ACCOUNT_SETTINGS');
+    expect(menuFor(route('general_settings_index')).parentNav).toBe('settings');
     // El Centro de ayuda está en Agentes IA, junto a Bases de conocimiento; dentro manda su
     // propio menú y se marca Agentes IA en el menú principal.
     const ayuda = menuFor({
@@ -263,12 +329,11 @@ describe('Menú v2', () => {
     );
   });
 
-  it('Agenda: Tareas (abre en Mi día), Calendario, Tareas que se repiten, Reportes y Ruta de campo', () => {
+  it('Agenda: Tareas (abre en Mi día; «Que se repiten» es pestaña), Calendario, Reportes y Ruta de campo', () => {
     const agenda = menuFor(route('gestorTickets_tasks'));
     expect(agenda.menuItems.map(i => i.label)).toEqual([
       'TASKS_V2',
       'CALENDAR',
-      'RECURRING_TASKS',
       'TASK_REPORTS',
       'FIELD_ROUTE',
     ]);
@@ -293,16 +358,22 @@ describe('Menú v2', () => {
     );
   });
 
-  it('Clientes: contactos, organizaciones y contratos', () => {
+  it('Clientes: contactos, organizaciones, contratos y obligaciones', () => {
     const clientes = menuFor(route('contracts_list'));
     expect(clientes.parentNav).toBe('contacts');
     expect(clientes.menuItems.map(i => i.label)).toEqual([
       'ORGANIZATIONS',
       'CONTACTS',
       'CONTRACTS',
+      'OBLIGATIONS',
     ]);
-    ['organizations_list', 'organization_detail'].forEach(name =>
-      expect(menuFor(route(name)).parentNav).toBe('contacts')
+    // Plan-Organizador-Sectores F2 — solo con la capacidad (Secondary filtra); con su ícono.
+    expect(clientes.menuItems[3]).toMatchObject({
+      capability: 'obligations',
+      icon: 'document-list-clock',
+    });
+    ['organizations_list', 'organization_detail', 'obligations_board'].forEach(
+      name => expect(menuFor(route(name)).parentNav).toBe('contacts')
     );
   });
 

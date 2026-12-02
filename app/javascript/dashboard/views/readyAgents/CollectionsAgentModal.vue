@@ -4,6 +4,7 @@
   La cartera no se captura aquí: vive en Ventas › Cobranza (Excel hoy; el sistema administrativo después).
 -->
 <script>
+import ReplyWait from './ReplyWait.vue';
 import { mapGetters } from 'vuex';
 import { useAlert } from 'dashboard/composables';
 import ReadyAgentsAPI from 'dashboard/api/readyAgents';
@@ -54,12 +55,14 @@ const blank = () => ({
     follow_up: { nudges: 1, templates: [], template_days: 2 },
     voice: {},
     voice_mode: 'company',
+    reply_wait: 15, // segundos antes de contestar (Motor2.wait_for)
   },
 });
 
 export default {
   name: 'CollectionsAgentModal',
   components: {
+    ReplyWait,
     WizardTabs,
     AgentBusiness,
     AgentVoice,
@@ -251,6 +254,7 @@ export default {
               </label>
             </div>
             <p class="m-0 text-xs text-slate-500">{{ c('COLLECTOR_HINT') }}</p>
+            <ReplyWait v-model="form.settings.reply_wait" />
           </template>
 
           <template v-if="step === 'business'">

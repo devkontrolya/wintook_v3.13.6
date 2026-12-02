@@ -2,7 +2,7 @@
 key: agenda
 title: Agenda, tareas y reportes
 areas: [agenda]
-keywords: [agenda, agendar, agendar tarea, agendo, como agendo, tarea, tareas, mi dia, dia de, dia de otro, ver el dia de, mi dia de otro usuario, supervisar, mi orden de hoy, pasar a manana, completar, concluir, hecho hoy, tarea agendada, cita, llamada, visita, reporte, reporte de cierre, reportar actividad, reportar avance, avance, ver reportes, historial, historial de la tarea, ver historial, tiempo dedicado, minutos, horas, llegadas, mi ruta, puntaje de tareas, mias, no asignadas, vencidas, programada, cancelar, cancelar tarea, cancelar cita, motivo de cancelacion, reabrir, sin responsable, sin asignar, borrar tarea, no puedo borrar, reprogramar, solicitante, prioridad, duracion estimada, programada para, plan de mi dia, siguiente, exportar csv, evidencia, buscar tarea, participantes, participas, invitar compañero, con quien voy, no puedo ir, ocupado a esa hora]
+keywords: [mis visitas, agendar visitas, agenda, agendar, agendar tarea, agendo, como agendo, tarea, tareas, mi dia, dia de, dia de otro, ver el dia de, mi dia de otro usuario, supervisar, mi orden de hoy, pasar a manana, completar, concluir, hecho hoy, tarea agendada, cita, llamada, visita, reporte, reporte de cierre, reportar actividad, reportar avance, avance, ver reportes, historial, historial de la tarea, ver historial, tiempo dedicado, minutos, horas, llegadas, mi ruta, puntaje de tareas, mias, no asignadas, vencidas, programada, cancelar, cancelar tarea, cancelar cita, motivo de cancelacion, reabrir, sin responsable, sin asignar, borrar tarea, no puedo borrar, reprogramar, solicitante, prioridad, duracion estimada, programada para, plan de mi dia, siguiente, exportar csv, evidencia, buscar tarea, participantes, participas, invitar compañero, con quien voy, no puedo ir, ocupado a esa hora]
 pages: [tasks, agenda, my_day, calendar, task_reports, field_route, task_outcomes, task_scoring, case]
 sources:
   - app/javascript/dashboard/views/gestorTickets/Tasks.vue
@@ -15,16 +15,16 @@ sources:
   - app/controllers/api/v1/accounts/task_histories_controller.rb
   - app/javascript/dashboard/components/agenda/ParticipantsPicker.vue
   - app/services/cases/meetings/participants.rb
-reviewed: 2026-11-23
+reviewed: 2026-12-02
 ---
 ## Para qué sirve
 La Agenda junta todo lo que tienes que hacer: tareas (con fecha, sin hora) y tareas agendadas (con hora: llamadas, reuniones, visitas), y lo que ya se hizo, con su reporte.
 
 ## Dónde está
-- Agenda › Tareas: pestañas Mi día, Mías, No asignadas y Todas. Abre en Mi día. Mi día también está en Inicio › Mi resumen. Arriba a la derecha, el botón «Nueva tarea».
+- Agenda › Tareas: pestañas Mi día, Mías, Que se repiten, No asignadas y Todas. Abre en Mi día. «Que se repiten» lista las tareas fijas (guía [[tareas_que_se_repiten]]). Mi día también está en Inicio › Mi resumen. Arriba a la derecha, el botón «Nueva tarea».
 - Agenda › Calendario (si tu empresa lo tiene): ver la guía del calendario.
 - Agenda › Reportes: pestañas Reportes y Llegadas.
-- Agenda › Mi ruta en campo: la pantalla para celular de quien sale a visitas.
+- Agenda › Mis visitas: la pantalla para celular de quien sale a visitas.
 
 ## Cómo se hace
 ### Trabajar Mi día
@@ -68,6 +68,8 @@ La Agenda junta todo lo que tienes que hacer: tareas (con fecha, sin hora) y tar
 2. Escribe «Qué se hizo», el Tiempo dedicado, el Resultado y, si quieres, evidencia (hasta 5 archivos).
 3. Pulsa «Concluir». El reporte queda en Agenda › Reportes, en la ficha del cliente y, si tiene caso, en su actividad; el tiempo suma a las horas del caso.
 4. El tiempo que te propone es lo estimado de la tarea menos lo que ya reportaste en sus avances.
+5. También puedes concluirla desde «Editar»: elige el estado «Concluida» y guarda; el formulario se cierra y aparece el reporte de cierre. Si cierras el reporte sin mandarlo, el formulario regresa con lo que escribiste.
+6. Si el reporte se mandó pero la tarea no se pudo concluir (por ejemplo, se cayó la conexión), vuelve a pulsar «Completar»: ya no te pide el reporte, usa el que mandaste. Si lo vuelves a llenar, se reemplaza el anterior; nunca quedan dos.
 
 ### Reportar avance de una tarea (sin completarla)
 Para lo que hiciste en una tarea que sigue pendiente (una llamada, una parte del trabajo).
@@ -117,8 +119,8 @@ Son dos cosas distintas:
 
 ### Participantes de una tarea agendada
 Solo las agendadas (con hora) llevan participantes: otros del equipo que van además del responsable.
-1. Al agendar (en «Tarea» con hora, en «Agendar tarea» del caso o en el calendario) toca los nombres en «Participantes». Si alguno ya tiene algo a esa hora (en Kontrolya o en su Google Calendar), te lo avisa; puedes agendar igual.
-2. Cada participante la ve en su Agenda, su Mi día y su Mi ruta con la etiqueta «Participas», y le llega aviso cuando lo agregan o quitan, si cambia la hora, si se cancela y media hora antes de empezar. Si tiene Google Calendar conectado, le llega también como invitación.
+1. Al agendar (en «Tarea» con hora, en «Agendar tarea» del caso o en el calendario) toca los nombres en «Participantes». Si alguno ya tiene algo a esa hora (en Kontrolya o en su Google Calendar), te lo avisa; puedes agendar igual. En el calendario están en la pestaña «Participantes» › «Del equipo»; también puedes escribir su nombre en el buscador «Agregar del equipo o invitados». Para una junta del equipo sin cliente, marca «Interno, sin cliente» (detalle en [[calendario_google]]).
+2. Cada participante la ve en su Agenda, su Mi día y Mis visitas con la etiqueta «Participas», y le llega aviso cuando lo agregan o quitan, si cambia la hora, si se cancela y media hora antes de empezar. Si tiene Google Calendar conectado, le llega también como invitación.
 3. Solo el responsable la edita, marca «Voy en camino» y «Llegué» y la concluye con el reporte.
 4. Si no puedes ir, pulsa «No puedo ir» (en Mi día o al abrirla en el calendario) y escribe por qué: le llega al responsable y en el formulario sale «no puede ir».
 5. A Dali: «agéndame la visita a Grúas el jueves a las 10 con Beto».
@@ -137,15 +139,16 @@ Los reportes (cierre, avance y actividad) salen en la actividad del caso como re
 
 ## Dudas frecuentes
 - ¿Cómo agendo una tarea? Agendar es ponerle día y hora para que entre al calendario. Hay tres caminos: (1) una nueva: «Nueva tarea» en Agenda › Tareas (o «Tarea» en la barra de arriba) y llena «Fecha programada» y «Hora (opcional)»; con hora queda agendada; (2) una que ya existe y tiene caso: en el caso, menú de la tarea › «Agendar tarea» (día y hora; se puede repetir o hacer «Serie»); (3) una que ya existe sin caso: «Pasar a la agenda» (eliges día, hora y lugar). También se lo puedes pedir a Dali: «agéndame llamar a Mario el jueves a las 10».
-- ¿Una tarea fija que se vuelva a crear cada semana o cada mes? Marca «Se repite» al crearla; se ven en Agenda › Tareas que se repiten (guía [[tareas_que_se_repiten]]).
+- ¿Una tarea fija que se vuelva a crear cada semana o cada mes? Marca «Se repite» al crearla; se ven en Agenda › Tareas, pestaña «Que se repiten» (guía [[tareas_que_se_repiten]]).
 - ¿Por qué el vencimiento de una tarea no tiene hora? Una tarea sin agendar no entra al calendario: su vencimiento es solo el día y vence al final de ese día. Si necesitas una hora exacta (cita, llamada, visita), es una tarea agendada: usa «Agendar tarea» o «Pasar a la agenda».
 - ¿Es obligatorio el tiempo dedicado? Por omisión sí. El administrador lo cambia en Catálogos › Resultados de tareas («Exigir el tiempo dedicado en los reportes»); ahí también da de alta los resultados.
+- ¿Cómo marco si el tiempo se cobra? Con la capacidad «Horas cobrables» sale «¿Cómo se cobra este tiempo?» (póliza, cobrable o interno). Detalle en la guía [[horas_cobrables]].
 - Si concluyes varias tareas a la vez, el tiempo se reparte por igual entre ellas.
-- ¿Cómo se decide el orden de Mi día? Por los pesos de Ajustes › Puntaje de tareas (administrador).
-- Una visita entra a Mi ruta en campo del técnico y a Servicio › Despacho.
+- ¿Cómo se decide el orden de Mi día? Por los pesos de Ajustes › Reglas de uso › «Puntaje de tareas» (administrador).
+- Una visita entra a Mis visitas del técnico y a Servicio › Agendar visitas.
 
 ## Quién puede
 - Con Agenda en «Todo» ves todas las pestañas y los reportes de todos.
 - Con Agenda en «Todo» puedes ver el Mi día de otra persona («Día de:»).
 - Con «Solo lo suyo» no hay pestaña Todas ni «Día de:», «No asignadas» solo si tu rol puede tomar lo que no tiene dueño, y en Reportes ves solo los tuyos.
-- Puntaje de tareas y Resultados de tareas: solo el Administrador.
+- Reglas de uso (con el Puntaje de tareas) y Resultados de tareas: solo el Administrador.
