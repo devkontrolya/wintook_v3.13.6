@@ -167,8 +167,9 @@ RSpec.describe 'CrmZeus Catalogs API' do
                                           headers: admin.create_new_auth_token, as: :json
     expect(torreon.reload).to have_attributes(name: 'Gómez Palacio', state_id: durango.id)
 
-    organization = account.crm_organizations.create!(legal_name: 'X', trade_name: 'X')
-    organization.create_home_address!(account: account, consignee_name: 'X', city: torreon)
+    # Migración CRM Zeus (develop): los domicilios ya son de la organización de Kontrolya.
+    organization = account.organizations.create!(name: 'X')
+    CrmOrganizationAddress.create!(account: account, organization: organization, is_primary: true, consignee_name: 'X', city: torreon)
     delete "#{base}/cities/#{torreon.id}", headers: admin.create_new_auth_token, as: :json
     expect(response.parsed_body['message']).to start_with('Lo usa 1 dirección')
   end
