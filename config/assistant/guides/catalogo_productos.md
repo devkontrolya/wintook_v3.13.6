@@ -12,24 +12,23 @@ El catálogo es la lista de lo que vende tu empresa (productos y servicios) y de
 
 ## Dónde está
 - Catálogos › Productos y servicios (la pantalla se llama «Catálogo de productos y servicios»). Tiene cuatro pestañas: «Productos» (la lista), «Parámetros» (las categorías, los impuestos, las retenciones y las unidades de medida que se eligen en cada producto), «Listas de precios» (las listas como Mayoreo o Distribuidor, para dar a cada producto otro precio) y «Monedas» (el catálogo de monedas, el mismo de CRM Zeus y de la organización).
-- Arriba hay una búsqueda («Buscar por nombre o clave») y tres filtros: tipo («Todos los tipos», «Servicio», «Producto», «Refacción»), categoría («Todas las categorías» o una de la lista; una categoría incluye sus subcategorías) y estado («Activos», «Inactivos» o «Todos»). Por omisión se ven solo los activos. Si hay productos dados de alta desde una cotización que nadie ha revisado, sale además el botón «Por catalogar (…)», que muestra solo esos.
-- La lista tiene las columnas «Clave», «Nombre», «Tipo», «Categoría», «Unidad», «Precio», «Costo» y «Activo», ordenada por nombre y de 50 en 50 (flechas abajo para cambiar de página). En «Activo» sale una palomita si está activo y, si no, su estatus («De baja», «Ventas suspendidas»…). Junto al nombre salen las marcas «Kit» y «Por catalogar». Los inactivos se ven más tenues.
+- Arriba hay una búsqueda («Buscar por nombre o clave») y tres filtros: «Inventariable» («Inventariables y no», «Inventariables» o «No inventariables»), categoría («Todas las categorías» o una de la lista; una categoría incluye sus subcategorías) y estado («Activos», «Inactivos» o «Todos»). Por omisión se ven solo los activos. Si hay productos dados de alta desde una cotización que nadie ha revisado, sale además el botón «Por catalogar (…)», que muestra solo esos.
+- La lista tiene las columnas «Clave», «Nombre», «Inventariable», «Categoría», «Unidad», «Precio», «Costo» y «Activo», ordenada por nombre y de 50 en 50 (flechas abajo para cambiar de página). En «Activo» sale una palomita si está activo y, si no, su estatus («De baja», «Ventas suspendidas»…). Junto al nombre salen las marcas «Kit» y «Por catalogar». Los inactivos se ven más tenues.
 
 ## Cómo se hace
 ### Dar de alta un producto o servicio
 1. Entra a Catálogos › Productos y servicios.
 2. Pulsa «Producto o servicio».
-3. El formulario tiene cuatro pestañas: «General», «Precios e impuestos», «Compra y peso» y «Kit». En «General» escribe el «Nombre» (obligatorio; no se puede repetir, sin importar mayúsculas). La «Clave» es opcional, sirve para buscar e importar y no se puede repetir.
-4. Elige el «Tipo»: «Servicio» (viene marcado), «Producto» o «Refacción». Si quieres, elige la «Categoría» y la «Unidad» de sus listas (se dan de alta en la pestaña «Parámetros»).
-5. En «Precios e impuestos» › «Precio por lista», el primer renglón es la lista predeterminada («Precio de lista»): su precio y su moneda son el precio del producto (el que usan cotizaciones, contratos y Dali) y es obligatorio. Ya no hay «Precio de venta» aparte. El «Costo» (opcional, para ver el margen) está en la pestaña «Compra y peso».
-6. En un servicio sale «Duración (minutos)» (opcional): si «Atención a clientes» agenda citas de servicio, la cita ocupa ese tiempo en la agenda (con varios servicios, la suma).
-6. En «Impuesto» deja «Por omisión (…)» o elige otro (por ejemplo IVA 0 % para alimentos o Exento). Marca «El precio ya incluye el impuesto» si tu precio de venta es con IVA: al cotizar se separa el impuesto para que el total sea ese precio. En «Retenciones» marca las que lleva (por ejemplo Ret. IVA 10.67 % y Ret. ISR 10 % en un servicio profesional): en la cotización se restan solo si el cliente es persona moral. La «Clave SAT de producto o servicio» es opcional.
-7. En «General» agrega una «Descripción» si hace falta (la ve el cliente) y, si quieres, «Notas internas» (solo las ve el equipo). El «Estatus» viene en «Activo».
+3. El formulario tiene cuatro pestañas, de lo más usado a lo menos: «General», «Impuestos», «Compra y peso» y «Kit». En «General» escribe el «Nombre» (obligatorio; no se puede repetir, sin importar mayúsculas). La «Clave» es opcional, sirve para buscar e importar y no se puede repetir.
+4. Marca «Inventariable» si es un producto o refacción que se guarda en almacén; sin marcar es un servicio (como en CRM Zeus, ya no se elige «Tipo»: Kontrolya lo pone solo). Elige la «Unidad» y la «Categoría» de sus listas (se dan de alta en la pestaña «Parámetros»).
+5. En «Precio por lista», el primer renglón es la lista predeterminada («Precio de lista»): su precio y su moneda son el precio del producto (el que usan cotizaciones, contratos y Dali) y es obligatorio. Con «Agregar precio» le das precio en otras listas. Marca «El precio ya incluye el impuesto» solo si tu precio es con IVA (viene sin marcar): al cotizar se separa el impuesto para que el total sea ese precio.
+6. Abajo, en «General»: «Descripción» (la ve el cliente), «Duración (minutos)» si no es inventariable (si «Atención a clientes» agenda citas de servicio, la cita ocupa ese tiempo), la «Foto», el «Estatus» (viene en «Activo») y al final «Notas internas» (solo las ve el equipo).
+7. En «Impuestos»: el «Impuesto» (deja «Por omisión (…)» o elige otro, por ejemplo IVA 0 % o Exento), los «Impuestos adicionales» (como IEPS), las «Retenciones» (se restan en la cotización solo si el cliente es persona moral) y la «Clave SAT». En «Compra y peso»: el «Costo» (opcional, para ver el margen), la unidad de compra, su contenido y el peso.
 8. Pulsa «Guardar».
 
 ### Cambiar un precio o un dato
 1. Haz clic en el renglón del producto: se abre «Editar producto o servicio».
-2. Cambia el precio de la lista predeterminada en «Precios e impuestos» (o lo que necesites) y pulsa «Guardar».
+2. Cambia el precio de la lista predeterminada en «General» (o lo que necesites) y pulsa «Guardar».
 3. Los contratos que tienen marcado «Usar el precio del producto» se actualizan solos. Las cotizaciones ya hechas no cambian: guardan el precio con el que se cotizó.
 
 ### Categorías, impuestos y unidades (pestaña «Parámetros»)
@@ -49,7 +48,7 @@ El catálogo es la lista de lo que vende tu empresa (productos y servicios) y de
 
 ### Precios por lista (pestaña «Listas de precios»)
 1. En la pestaña «Listas de precios» da de alta las listas (por ejemplo Mayoreo, Distribuidor). Las cambia el Administrador. Son las mismas listas de CRM Zeus.
-2. Abre un producto y, en «Precios e impuestos» › «Precio por lista», agrega un renglón por lista con «Agregar precio»: elige la lista, escribe su precio y su moneda; la ✕ lo quita (la predeterminada no se quita). Puede tener varias listas, un precio por lista. Sin precio en una lista usa el de la predeterminada. Cada cuenta tiene su lista predeterminada; si no tenía, se creó «Precio de lista» con el precio que ya tenía cada producto. Si ya usa todas, «Dar de alta otra lista» te lleva a la pestaña «Listas de precios».
+2. Abre un producto y, en «General» › «Precio por lista», agrega un renglón por lista con «Agregar precio»: elige la lista, escribe su precio y su moneda; la ✕ lo quita (la predeterminada no se quita). Puede tener varias listas, un precio por lista. Sin precio en una lista usa el de la predeterminada. Cada cuenta tiene su lista predeterminada; si no tenía, se creó «Precio de lista» con el precio que ya tenía cada producto. Si ya usa todas, «Dar de alta otra lista» te lleva a la pestaña «Listas de precios».
 3. En la cotización se elige la «Lista de precios»: las partidas del catálogo toman el precio de esa lista (o el de venta si el producto no tiene precio en ella). Si cambias la lista, las partidas del catálogo se vuelven a poner con el precio de la nueva.
 4. Si el producto tiene marcado «El precio ya incluye el impuesto», el precio de la lista también se toma con impuesto incluido.
 5. Junto a cada precio de lista hay una moneda: «Igual» usa la del producto, o elige otra (por ejemplo la lista de exportación en USD).
@@ -60,7 +59,7 @@ El catálogo es la lista de lo que vende tu empresa (productos y servicios) y de
 3. En el producto solo se pueden elegir las que tienen clave ISO: sin ella la cotización no sabe en qué moneda va.
 
 ### Impuestos adicionales (IEPS…)
-1. En «Precios e impuestos», debajo del «Impuesto», está «Impuestos adicionales»: marca los que se suman al principal (por ejemplo IEPS 8 %). Primero dalos de alta en «Parámetros» › «Impuestos».
+1. En la pestaña «Impuestos», debajo del «Impuesto», está «Impuestos adicionales»: marca los que se suman al principal (por ejemplo IEPS 8 %). Primero dalos de alta en «Parámetros» › «Impuestos».
 2. Todos se calculan sobre el importe neto de la partida, igual que en CRM Zeus. En la cotización la columna «Imp.» muestra el principal y debajo «+ IEPS 8 %»; en el PDF y la liga del cliente cada impuesto sale en su propio renglón de totales.
 
 ### Kits (productos que se venden juntos)

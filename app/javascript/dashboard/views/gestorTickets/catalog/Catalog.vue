@@ -18,7 +18,8 @@ import CrmZeusCatalogs from 'dashboard/views/crmZeus/Catalogs.vue';
 import { formatMoney } from 'dashboard/helper/caseCommercial';
 import { canDo, getUserAccess } from 'dashboard/helper/accessHelper';
 
-const KINDS = ['service', 'product', 'part'];
+// «Inventariable» (como CRM Zeus): product = inventariables (también las refacciones), service = no inventariables.
+const KINDS = ['product', 'service'];
 const TABS = ['items', 'parameters', 'price_lists', 'currencies'];
 
 export default {
@@ -305,9 +306,9 @@ export default {
         @input="onSearch"
       />
       <select v-model="filters.kind" class="!mb-0 w-44">
-        <option value="">{{ $t('CATALOG.ALL_KINDS') }}</option>
+        <option value="">{{ $t('CATALOG.STOCK.ALL') }}</option>
         <option v-for="kind in kinds" :key="kind" :value="kind">
-          {{ $t(`CATALOG.KINDS.${kind}`) }}
+          {{ $t(`CATALOG.STOCK.${kind}`) }}
         </option>
       </select>
       <select v-model="filters.category_id" class="!mb-0 w-48">
@@ -360,7 +361,7 @@ export default {
               {{ $t('CATALOG.COLUMNS.NAME') }}
             </th>
             <th class="px-3 py-2 font-medium">
-              {{ $t('CATALOG.COLUMNS.KIND') }}
+              {{ $t('CATALOG.STOCK.COLUMN') }}
             </th>
             <th class="px-3 py-2 font-medium">
               {{ $t('CATALOG.COLUMNS.CATEGORY') }}
@@ -409,7 +410,11 @@ export default {
               </span>
             </td>
             <td class="px-3 py-2 whitespace-nowrap">
-              {{ $t(`CATALOG.KINDS.${item.kind}`) }}
+              {{
+                item.kind === 'service'
+                  ? $t('CATALOG.STOCK.NO')
+                  : $t('CATALOG.STOCK.YES')
+              }}
             </td>
             <td class="px-3 py-2">{{ item.category || '—' }}</td>
             <td class="px-3 py-2">{{ item.unit || '—' }}</td>

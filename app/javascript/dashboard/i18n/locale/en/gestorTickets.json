@@ -3571,7 +3571,7 @@
       "PRICE_CURRENCY_SAME": "Same",
       "FORM_TABS": {
         "GENERAL": "General",
-        "PRICES": "Prices and taxes",
+        "TAXES": "Taxes",
         "PURCHASE": "Purchasing and weight",
         "KIT": "Kit"
       },
@@ -3606,7 +3606,7 @@
       "PRICE_LISTS_HINT": "The default list is the product price (used by quotes, contracts and Dali). The others are optional: without a price they use the default one. One price per list.",
       "PRICE_LISTS_NONE": "There are no price lists.",
       "IS_STOCKABLE": "Stockable",
-      "IS_STOCKABLE_HINT": "Keeps stock in the warehouse. Services usually don't.",
+      "IS_STOCKABLE_HINT": "Check it for a product or spare part kept in stock. Unchecked, it is a service (it can have a duration).",
       "PURCHASE_UNIT": "Purchase unit",
       "PURCHASE_UNIT_HINT": "How you buy it from the supplier (box, roll…).",
       "PURCHASE_UNIT_CONTENT": "Purchase unit content",
@@ -3693,6 +3693,7 @@
     "SEARCH": "Search by name or code",
     "ALL_KINDS": "All types",
     "ALL_CATEGORIES": "All categories",
+    "STOCK": {"ALL": "Stocked or not", "product": "Stocked", "service": "Not stocked", "COLUMN": "Stocked", "YES": "Yes", "NO": "—"},
     "ACTIVE": {
       "true": "Active",
       "false": "Inactive",

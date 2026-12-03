@@ -3582,7 +3582,7 @@
       "PRICE_CURRENCY_SAME": "Igual",
       "FORM_TABS": {
         "GENERAL": "General",
-        "PRICES": "Precios e impuestos",
+        "TAXES": "Impuestos",
         "PURCHASE": "Compra y peso",
         "KIT": "Kit"
       },
@@ -3617,7 +3617,7 @@
       "PRICE_LISTS_HINT": "La lista predeterminada es el precio del producto (el que usan cotizaciones, contratos y Dali). Las demás son opcionales: sin precio usan el de la predeterminada. Un precio por lista.",
       "PRICE_LISTS_NONE": "No hay listas de precios.",
       "IS_STOCKABLE": "Inventariable",
-      "IS_STOCKABLE_HINT": "Lleva existencias en el almacén. Los servicios normalmente no.",
+      "IS_STOCKABLE_HINT": "Márcalo si es un producto o refacción que se guarda en almacén. Sin marcar es un servicio (puede llevar duración).",
       "PURCHASE_UNIT": "Unidad de compra",
       "PURCHASE_UNIT_HINT": "Como lo compras al proveedor (caja, rollo…).",
       "PURCHASE_UNIT_CONTENT": "Contenido de la unidad de compra",
@@ -3704,6 +3704,7 @@
     "SEARCH": "Buscar por nombre o clave",
     "ALL_KINDS": "Todos los tipos",
     "ALL_CATEGORIES": "Todas las categorías",
+    "STOCK": {"ALL": "Inventariables y no", "product": "Inventariables", "service": "No inventariables", "COLUMN": "Inventariable", "YES": "Sí", "NO": "—"},
     "ACTIVE": {
       "true": "Activos",
       "false": "Inactivos",

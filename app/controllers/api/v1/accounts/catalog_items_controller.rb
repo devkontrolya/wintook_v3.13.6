@@ -98,8 +98,7 @@ class Api::V1::Accounts::CatalogItemsController < Api::V1::Accounts::BaseControl
   end
 
   def filtered
-    items = catalog.search(params[:q])
-    items = items.where(kind: params[:kind]) if CatalogItem.kinds.key?(params[:kind].to_s)
+    items = catalog.search(params[:q]).of_kind(params[:kind])
     items = by_ids(by_category(items)).zeus_filtered(params[:catalog_status], params[:sellable])
     case params[:active].to_s
     when 'all' then items
