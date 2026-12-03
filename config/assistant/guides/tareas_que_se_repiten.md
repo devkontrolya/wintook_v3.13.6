@@ -52,6 +52,8 @@ En Inicio › Mi resumen › Tareas, pestaña «Que se repiten», ves cada una e
 - «Terminar»: ya no se vuelve a crear; las tareas que ya creó se quedan.
 
 ## Dudas frecuentes
+- ¿Por qué no veo la tarea en el caso si ya la guardé? Se crea el día que toca, no antes. Al guardar te dice cuándo sale la primera («La primera ya está creada (hoy)» o «La primera sale el jueves 10 dic.») y mientras tanto la ves en la pestaña «Tareas que se repiten» del caso con «Sale el …».
+- En «Cada semana», el día se acomoda solo a la fecha que pones en «Programada para» (si eliges varios días a mano, no se tocan).
 - ¿En qué se diferencia de un agente IA de seguimiento? Aquí lo hace una persona; el sistema solo le pone la tarea cada vez y mide si la hizo.
 - ¿Y de una «Serie» de tareas agendadas? La serie crea de una vez todas las citas de un tiempo fijo; la tarea que se repite se crea una por una cuando toca, puede no tener hora y puede contar desde la última vez.
 - ¿Cuándo aparece la del día? Al empezar el día (se revisa cada hora).
