@@ -39,7 +39,7 @@ El menú de Catálogos empieza con «Productos y servicios», suelto arriba, y s
 - Comunicación:
   - «Plantillas de WhatsApp» y «Respuestas Predefinidas»: las plantillas aprobadas para escribir por WhatsApp y los textos listos para contestar. Detalle en la guía respuestas_plantillas.
   - «Plantillas de seguimiento»: las recetas del Seguimiento IA.
-- Datos generales:
+- Otros:
   - «Etiquetas» y «Atributos Personalizados»: para clasificar conversaciones y contactos, y los campos extra que quieras guardar.
 
 Los embudos de contactos se configuran en Ajustes (guía embudo_contactos).
