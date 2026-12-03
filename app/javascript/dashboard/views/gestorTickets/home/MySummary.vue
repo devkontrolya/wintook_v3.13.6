@@ -225,7 +225,7 @@ export default {
 <template>
   <!-- min-w-0: la tabla ancha de Tareas no ensancha la página (si no, el encabezado se recorre al cambiar de pestaña) -->
   <div class="flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden">
-    <div class="flex-shrink-0 w-full max-w-6xl px-6 pt-5 mx-auto">
+    <div class="flex-shrink-0 w-full px-6 pt-5">
       <header class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1
@@ -287,11 +287,11 @@ export default {
     <!-- Notificaciones: la misma página de siempre (/notifications). -->
     <NotificationsView
       v-else-if="tab === 'notifications'"
-      class="summary-notifications !h-auto flex-1 min-h-0 w-full max-w-6xl px-6 mx-auto"
+      class="summary-notifications !h-auto flex-1 min-h-0 w-full px-6"
     />
 
     <div v-else class="flex-1 min-h-0 overflow-auto">
-      <div class="flex flex-col w-full max-w-6xl gap-5 px-6 py-5 mx-auto">
+      <div class="flex flex-col w-full gap-5 px-6 py-5">
         <MyDayNotices />
 
         <p v-if="isLoading && !summary" class="m-0 text-sm text-slate-400">
