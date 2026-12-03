@@ -329,7 +329,6 @@
       "FIELDS": {
         "email": "Correo",
         "phone": "Teléfono",
-        "company": "Empresa",
         "city": "Ciudad",
         "identifier": "Identificador",
         "custom": "Atributos",
@@ -3457,7 +3456,7 @@
       "moneda": "Clave de la moneda, p. ej. MXN",
       "moneda_nombre": "Nombre de la moneda (Catálogos › Organizaciones › Monedas), p. ej. Peso mexicano",
       "vendedor": "Nombre del vendedor",
-      "vendedor_telefono": "Celular del vendedor (Ajustes › Agentes)",
+      "vendedor_telefono": "Celular del vendedor (Ajustes › Usuarios)",
       "vendedor_correo": "Correo del vendedor",
       "empresa": "Razón social de tu empresa"
     },
@@ -3514,7 +3513,7 @@
         "OVERRIDE": "Cambiar datos solo en este formato (vacío = los de la empresa)",
         "SHOW_NAME": "Mostrar el nombre de la empresa (quítalo si tu logo o banda ya lo trae)",
         "SELLER": "Vendedor (junto al folio)",
-        "SELLER_HINT": "El teléfono es el que tiene el usuario en Ajustes › Agentes.",
+        "SELLER_HINT": "El teléfono es el que tiene el usuario en Ajustes › Usuarios.",
         "QUOTE": "Datos de la cotización (bajo el folio y la fecha)",
         "QUOTE_HINT": "La condición de pago es la que se eligió en la cotización (Catálogos › Condiciones de venta); si no tiene, no sale."
       },
@@ -3600,7 +3599,7 @@
           "client": "Texto personalizado (hasta 3 renglones), p. ej. Nombre, firma y sello del representante legal"
         },
         "TEXT_HINT": "Puedes usar: {list}",
-        "ACCEPTED_HINT": "Si el cliente acepta en línea, sale su firma y el nombre que escribió (en lugar del nombre principal), y abajo la fecha. El celular del vendedor es el de Ajustes › Agentes.",
+        "ACCEPTED_HINT": "Si el cliente acepta en línea, sale su firma y el nombre que escribió (en lugar del nombre principal), y abajo la fecha. El celular del vendedor es el de Ajustes › Usuarios.",
         "TITLE": "Firmas",
         "HINT": "Línea de firma del vendedor y de aceptación del cliente (con su firma si la aceptó en línea).",
         "seller": "Firma del vendedor",

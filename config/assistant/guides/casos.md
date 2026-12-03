@@ -12,7 +12,7 @@ Un caso es un trabajo con un cliente que empieza y termina: una oportunidad de v
 
 ## Dónde está
 - Ventas › Oportunidades: los casos de venta.
-- Servicio › Casos: los de servicio; arriba eliges la clase: Soporte, Proyectos (de base) y Órdenes (si tu cuenta tiene órdenes de trabajo).
+- Servicio › Casos: los de servicio; arriba eliges la clase: Soporte, Proyectos y Órdenes (las tres de base).
 - En los dos eliges la forma de ver: Tablero (por etapas), Lista o Dashboard. Se recuerda la última que usaste, y también tus filtros.
 - Debajo eliges de quién: «Mías», «No asignadas» o «Todas» («Todos» en Soporte; «Míos», «No asignados», «Todos» en Proyectos).
 - El folio es el número del caso. Se arma solo con el prefijo del tipo de caso y un consecutivo; el administrador lo ajusta en Ajustes › Casos y etapas › Configuración de folio.

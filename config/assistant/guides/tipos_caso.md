@@ -22,7 +22,7 @@ Las tres están en Catálogos, grupo «Casos y servicio» (junto con Motivos de 
 ### Crear un tipo de caso
 1. Entra a Catálogos › Casos y servicio › Tipos de caso y pulsa «+ Nuevo tipo».
 2. Escribe el «Nombre» (obligatorio, por ejemplo «Postventa»).
-3. En «Clase de caso» elige «Soporte» (viene marcada), «Ventas», «Orden de trabajo» o «Proyecto». Solo salen las clases activas en tu cuenta (Proyecto es de base; Orden de trabajo, si tu cuenta tiene órdenes).
+3. En «Clase de caso» elige «Soporte» (viene marcada), «Ventas», «Orden de trabajo» o «Proyecto». Solo salen las clases activas en tu cuenta (Proyecto y Orden de trabajo son de base).
 4. Elige el «Color» y, si quieres, el «Prefijo del folio» (hasta 8 letras; vacío = se arma solo con el nombre). El prefijo queda fijo en cuanto el tipo tiene su primer caso.
 5. Marca «Visible en el portal del cliente» si debe salir en el formulario público del portal (solo aplica a Soporte).
 6. Marca «Maneja ITIL» si quieres las columnas ITIL (13 estados, 6 etapas); sin marcar trae 5 etapas simples. Se pueden cambiar después.

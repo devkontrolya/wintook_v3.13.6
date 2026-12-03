@@ -42,6 +42,8 @@
    cobrables solo aparecen donde hay qué cobrar (`BillableHours.applies_to?` / `in_use?`: tarifa del cliente, producto
    de tarifa o póliza con horas), y «Horas por cobrar» sale en el menú con la capacidad virtual `hourly_billing`.
    Quedan 3 módulos: Taller, Venta en ruta y reparto, Despacho contable.
+   La clase Orden de trabajo (bandera `case_work_order`) también es de base, como Proyectos (misma migración
+   20261209110000).
 
 ## Método para un giro nuevo
 

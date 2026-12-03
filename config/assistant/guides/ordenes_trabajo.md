@@ -11,7 +11,7 @@ reviewed: 2026-12-03
 Una orden de trabajo es un trabajo planeado para un cliente: tiene técnico (su responsable), dirección, visitas, horas, materiales y, al final, un reporte de servicio con la conformidad de quien recibió. Lo común a todos los casos está en la guía de casos.
 
 ## Dónde está
-- Servicio › Casos, clase Órdenes (si tu cuenta tiene órdenes de trabajo).
+- Servicio › Casos, clase Órdenes (de base: vienen para todas las cuentas).
 - En la orden: «Más ▾› Reporte de servicio» junta todo el trabajo de campo y los datos de la orden.
 - El técnico la trabaja desde el celular en Inicio › Mis visitas.
 - Si el cliente trae el equipo al taller (autos, montacargas, computadoras), la orden se crea al recibirlo: se recibe en [[workshop_reception]] (guía «Taller»).

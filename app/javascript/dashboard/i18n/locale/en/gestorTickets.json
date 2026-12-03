@@ -329,7 +329,6 @@
       "FIELDS": {
         "email": "Email",
         "phone": "Phone",
-        "company": "Company",
         "city": "City",
         "identifier": "Identifier",
         "custom": "Attributes",
@@ -3446,7 +3445,7 @@
       "moneda": "Currency code, e.g. MXN",
       "moneda_nombre": "Currency name (Catalogs › Organizations › Currencies), e.g. Peso mexicano",
       "vendedor": "Seller name",
-      "vendedor_telefono": "Seller mobile (Settings › Agents)",
+      "vendedor_telefono": "Seller mobile (Settings › Users)",
       "vendedor_correo": "Seller email",
       "empresa": "Your company's legal name"
     },
@@ -3503,7 +3502,7 @@
         "OVERRIDE": "Change data only in this format (empty = company data)",
         "SHOW_NAME": "Show the company name (turn off if your logo or banner already includes it)",
         "SELLER": "Salesperson (next to the number)",
-        "SELLER_HINT": "The phone is the one set for the user in Settings › Agents.",
+        "SELLER_HINT": "The phone is the one set for the user in Settings › Users.",
         "QUOTE": "Quote details (under the number and date)",
         "QUOTE_HINT": "The payment term is the one chosen in the quote (Catalogs › Sales conditions); if it has none, it is not shown."
       },
@@ -3589,7 +3588,7 @@
           "client": "Custom text (up to 3 lines), e.g. Name, signature and stamp of the legal representative"
         },
         "TEXT_HINT": "You can use: {list}",
-        "ACCEPTED_HINT": "If the client accepts online, their signature and the name they typed appear (instead of the main name), with the date below. The seller's mobile is the one in Settings › Agents.",
+        "ACCEPTED_HINT": "If the client accepts online, their signature and the name they typed appear (instead of the main name), with the date below. The seller's mobile is the one in Settings › Users.",
         "TITLE": "Signatures",
         "HINT": "Seller signature line and customer acceptance (with their signature if accepted online).",
         "seller": "Seller signature",

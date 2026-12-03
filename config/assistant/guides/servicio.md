@@ -12,7 +12,7 @@ Servicio › Casos junta lo que se atiende a los clientes después de la venta. 
 - Soporte: tickets de clientes, con SLA (tiempos de respuesta y resolución).
 - Órdenes: trabajo planeado, con técnico, visitas y horas (ver la guía de órdenes de trabajo).
 - Proyectos: trabajo por fases, con fecha objetivo, presupuesto y avance (ver [[proyectos]]).
-Soporte y Proyectos vienen para todas las cuentas; Órdenes sale si tu cuenta tiene órdenes de trabajo. Lo común a todos los casos (crear, pestañas, cerrar, reabrir) está en la guía de casos.
+Soporte, Proyectos y Órdenes vienen para todas las cuentas. Lo común a todos los casos (crear, pestañas, cerrar, reabrir) está en la guía de casos.
 
 ## Dónde está
 - Servicio › Casos: arriba eliges la «Clase de caso» (Soporte, Órdenes, Proyectos) y la «Forma de ver»: Lista, Tablero o Dashboard.
