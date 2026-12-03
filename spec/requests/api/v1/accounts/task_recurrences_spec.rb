@@ -154,6 +154,19 @@ RSpec.describe 'Task recurrences' do
       end
     end
 
+    it 'las de un caso se listan para quien ve el caso (de quien sea) y la tarea dice de qué serie salió' do
+      soporte = CaseType.create!(account: account, name: 'Soporte', color: '#3b82f6')
+      ticket = CaseTicket.create!(account: account, title: 'Grúa 12', contact: contact, case_type: soporte)
+      rec = recurrence(case_ticket: ticket, unit: 'week', weekdays: [1], starts_on: Date.current + 30)
+      recurrence(title: 'Otra sin caso')
+      get api, params: { case_ticket_id: ticket.id }, headers: beto.create_new_auth_token
+      expect(response.parsed_body['task_recurrences'].pluck('title')).to eq(['Llamar a Grúas'])
+
+      CaseTask.create!(account: account, case_ticket: ticket, title: 'Llamar a Grúas', task_recurrence: rec, assignee: ana)
+      get "/api/v1/accounts/#{account.id}/case_tickets/#{ticket.id}/tasks", headers: ana.create_new_auth_token
+      expect(response.parsed_body['case_tasks'].first['task_recurrence_id']).to eq(rec.id)
+    end
+
     it 'las estadísticas: a tiempo, tarde, pendientes y no hechas' do
       rec = recurrence(missed_count: 2)
       CaseTask.create!(account: account, title: 'a', task_recurrence: rec, due_at: 1.day.from_now, status: :done, assignee: ana)

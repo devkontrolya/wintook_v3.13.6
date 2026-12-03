@@ -7,6 +7,7 @@ pages: [recurring_tasks, tasks, my_day]
 sources:
   - app/javascript/dashboard/views/gestorTickets/recurring/*.vue
   - app/javascript/dashboard/components/recurrence/*.vue
+  - app/javascript/dashboard/components/contacts/CaseTicket/CaseRecurrences.vue
   - app/javascript/dashboard/views/gestorTickets/tasks/QuickTaskModal.vue
   - app/services/task_recurrences/*.rb
   - app/controllers/api/v1/accounts/task_recurrences_controller.rb
@@ -32,6 +33,8 @@ Para un seguimiento fijo que hace una persona (no un agente IA): una tarea que d
 
 ### Dentro de un caso
 En el caso, pestaña de tareas › «Nueva tarea»: llena la tarea como siempre y marca «Se repite» (solo al crearla y si la hace tu equipo, no el cliente). La primera sale el día «Programada para» (o hoy) y las siguientes salen solas, ligadas a ese caso, con su responsable, prioridad y duración. Si el caso se cierra o se cancela, deja de repetirse.
+
+Arriba de las tareas del caso sale el recuadro «Se repiten» con cada una: cada cuánto, la próxima fecha y el responsable, aunque hoy no toque ninguna. Quien la programó, su responsable o quien ve toda la agenda la puede «Pausar», «Reanudar» o «Terminar» desde ahí (al terminarla, las tareas que ya salieron se quedan). Las tareas que salieron de una repetición llevan 🔁; al pasar el mouse dice cada cuánto se repite.
 
 ### Qué pasa cada vez que toca
 - Ese día sale la tarea en el Mi día del responsable, con la etiqueta «Se repite».

@@ -885,6 +885,18 @@
       "TOAST_COMPLETED_MEETINGS": "Tarea «{task}» completada · {count} tarea(s) agendada(s) cancelada(s)",
       "MEETINGS_BEYOND_DUE": "{count} tarea(s) agendada(s) después del vencimiento",
       "MILESTONE": "Hito",
+      "RECURRING": {
+        "TITLE": "Se repiten",
+        "NEXT": "Próxima: {date}",
+        "PAUSED": "En pausa",
+        "PAUSE": "Pausar",
+        "RESUME": "Reanudar",
+        "END": "Terminar",
+        "END_CONFIRM": "¿Terminar «{title}»? Ya no se crearán más; las tareas que ya salieron se quedan.",
+        "ERROR": "No se pudo cambiar.",
+        "FROM": "Se repite: {when}",
+        "FROM_ENDED": "Salió de una tarea que se repetía"
+      },
       "MILESTONE_LABEL": "Es un hito del proyecto",
       "MILESTONE_HINT": "Cuenta para el avance del proyecto.",
       "MY_DAY": {

@@ -882,6 +882,18 @@
       "TOAST_COMPLETED_MEETINGS": "Task \"{task}\" completed · {count} scheduled task(s) cancelled",
       "MEETINGS_BEYOND_DUE": "{count} scheduled task(s) after the due date",
       "MILESTONE": "Milestone",
+      "RECURRING": {
+        "TITLE": "Repeating",
+        "NEXT": "Next: {date}",
+        "PAUSED": "Paused",
+        "PAUSE": "Pause",
+        "RESUME": "Resume",
+        "END": "End",
+        "END_CONFIRM": "End «{title}»? No more will be created; the tasks already created stay.",
+        "ERROR": "Could not change it.",
+        "FROM": "Repeats: {when}",
+        "FROM_ENDED": "Came from a task that used to repeat"
+      },
       "MILESTONE_LABEL": "This is a project milestone",
       "MILESTONE_HINT": "It counts toward the project progress.",
       "MY_DAY": {

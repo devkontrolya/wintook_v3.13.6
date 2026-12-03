@@ -27,6 +27,7 @@ import ClientTaskEntries from 'dashboard/components/clientPortal/ClientTaskEntri
 import CancelItemModal from 'dashboard/components/cancel/CancelItemModal.vue'; // cancelar con motivo
 import TaskRecurrencesAPI from 'dashboard/api/taskRecurrences'; // tareas que se repiten
 import RecurrenceFields from 'dashboard/components/recurrence/RecurrenceFields.vue';
+import CaseRecurrences from './CaseRecurrences.vue'; // recuadro «Se repiten» del caso
 import {
   defaultRecurrence,
   caseRecurrencePayload,
@@ -56,6 +57,7 @@ export default {
   name: 'TicketTasks',
   components: {
     RecurrenceFields,
+    CaseRecurrences,
     VeTable,
     TableFooter,
     WootMessageEditor,
@@ -82,6 +84,8 @@ export default {
   },
   data() {
     return {
+      // Las series de este caso (CaseRecurrences): para el 🔁 de la tabla.
+      caseRecurrences: [],
       // «Se repite» (solo al crear): la tarea sale sola cada cierto tiempo, ligada a este caso.
       repeats: false,
       recurrence: defaultRecurrence(),
@@ -289,6 +293,14 @@ export default {
                 title={row.title}
               >
                 {this.clientChip(row)}
+                {row.task_recurrence_id ? (
+                  <span
+                    class="mr-1 text-woot-500"
+                    title={this.recurrenceTitle(row)}
+                  >
+                    🔁
+                  </span>
+                ) : null}
                 {row.milestone ? (
                   <span class="mr-1.5 px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300 no-underline inline-block">
                     {this.$t('CASE_TICKETS.TASKS.MILESTONE')}
@@ -938,6 +950,17 @@ export default {
       this.showModal = true;
       this.$nextTick(() => this.$refs.titleInput?.focus());
     },
+    // 🔁: «Se repite cada …» de la serie de la que salió la tarea.
+    recurrenceTitle(row) {
+      const rec = this.caseRecurrences.find(
+        r => r.id === row.task_recurrence_id
+      );
+      return rec
+        ? this.$t('CASE_TICKETS.TASKS.RECURRING.FROM', {
+            when: describeRecurrence(rec, this),
+          })
+        : this.$t('CASE_TICKETS.TASKS.RECURRING.FROM_ENDED');
+    },
     // Tarea que se repite en este caso: se programa (TaskRecurrence) y la primera sale hoy si toca.
     async createRecurring(title) {
       const start =
@@ -967,6 +990,7 @@ export default {
         );
         this.showModal = false;
         await this.load();
+        this.$refs.recurrences?.load();
         this.$emit('saved');
       } catch (e) {
         useAlert(
@@ -1233,6 +1257,12 @@ export default {
   <div
     class="flex flex-col min-h-0 p-4 bg-white border rounded-lg dark:bg-slate-800 border-slate-75 dark:border-slate-700"
   >
+    <!-- Las tareas que se repiten de este caso (aunque hoy no toque ninguna). -->
+    <CaseRecurrences
+      ref="recurrences"
+      :ticket-id="ticketId"
+      @loaded="caseRecurrences = $event"
+    />
     <!-- Plan Actividad del caso — sin renglón de título ni buscador: el botón
          «Nueva tarea» está junto a las sub-pestañas de Pendientes (TicketDetail). -->
     <div v-if="isLoading && !tasks.length" class="py-2 text-sm text-slate-400">
