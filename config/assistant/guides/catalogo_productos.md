@@ -5,7 +5,7 @@ areas: [sales, service]
 keywords: [moneda, monedas, catalogo de monedas, dolares, usd, kit, kits, componentes, juego, paquete de productos, lista de precios, listas de precios, mayoreo, precio por lista, por catalogar, catalogar, ieps, impuestos adicionales, estatus, de baja, suspendido, ventas suspendidas, compras suspendidas, inventariable, unidad de compra, contenido, peso, notas internas, nombre repetido, catalogo, productos, producto, servicios, servicio, refaccion, refacciones, precio, precio de venta, costo, margen, clave, sku, categoria, subcategoria, categorias, unidad, unidades de medida, impuesto, impuestos, iva, iva 16, iva 8, frontera, iva 0, exento, impuesto por omision, precio con iva, precio incluye iva, duracion, duracion del servicio, minutos, retencion, retenciones, retencion de iva, retencion de isr, isr, resico, fletes, persona moral, clave sat, parametros, moneda, importar, exportar, csv, lista de precios, desactivar, inactivo, alta de producto, borrar producto, eliminar producto]
 pages: [catalog, quotes, contracts]
 sources: [app/services/catalog_currencies.rb, app/models/concerns/catalog_item_zeus.rb, app/models/catalog_item_component.rb, app/models/catalog_item_price.rb, app/services/catalog_items/zeus_parts.rb, app/javascript/dashboard/views/gestorTickets/catalog/*.vue, app/javascript/dashboard/api/catalogItems.js, app/controllers/api/v1/accounts/catalog_items_controller.rb, app/controllers/api/v1/accounts/catalog_parameters_controller.rb, app/models/catalog_item.rb, app/models/concerns/catalog_item_parameters.rb, app/models/catalog_category.rb, app/models/catalog_unit.rb, app/models/tax_rate.rb, app/services/catalog_parameters.rb, app/services/quotes/withholdings.rb]
-reviewed: 2026-12-02
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
 El catálogo es la lista de lo que vende tu empresa (productos y servicios) y de las refacciones que usa el técnico, con su precio. Se da de alta una vez y se usa en las cotizaciones, las órdenes de trabajo y los contratos.
@@ -49,7 +49,7 @@ El catálogo es la lista de lo que vende tu empresa (productos y servicios) y de
 
 ### Precios por lista (pestaña «Listas de precios»)
 1. En la pestaña «Listas de precios» da de alta las listas (por ejemplo Mayoreo, Distribuidor). Las cambia el Administrador. Son las mismas listas de CRM Zeus.
-2. Abre un producto y, en «Precios e impuestos» › «Precio por lista», pon su precio en cada lista. Vacío = usa el precio de venta.
+2. Abre un producto y, en «Precios e impuestos» › «Precio por lista», agrega un renglón por lista con «Agregar precio»: elige la lista, escribe su precio y su moneda; la ✕ lo quita. Puede tener varias listas, un precio por lista. Al dar de alta se propone la lista predeterminada. Sin precio en una lista usa el precio de venta. Si ya usa todas, «Dar de alta otra lista» te lleva a la pestaña «Listas de precios».
 3. En la cotización se elige la «Lista de precios»: las partidas del catálogo toman el precio de esa lista (o el de venta si el producto no tiene precio en ella). Si cambias la lista, las partidas del catálogo se vuelven a poner con el precio de la nueva.
 4. Si el producto tiene marcado «El precio ya incluye el impuesto», el precio de la lista también se toma con impuesto incluido.
 5. Junto a cada precio de lista hay una moneda: «Igual» usa la del producto, o elige otra (por ejemplo la lista de exportación en USD).

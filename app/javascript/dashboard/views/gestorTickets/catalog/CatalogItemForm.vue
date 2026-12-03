@@ -49,7 +49,7 @@ export default {
     defaultCurrency: { type: String, default: 'MXN' },
     showCost: { type: Boolean, default: true },
   },
-  emits: ['close', 'saved'],
+  emits: ['close', 'saved', 'goPriceLists'],
   data() {
     // image: la foto que eligió (se sube al guardar); dropImage: quitar la que tenía.
     return {
@@ -76,9 +76,18 @@ export default {
     uncatalogued() {
       return this.isEdit && this.item.catalog_status === 'uncatalogued';
     },
+    // Como CRM Zeus: un renglón por precio (lista · precio · moneda); un precio por lista.
     priceLists() {
       return (this.params.price_lists || []).filter(
-        list => list.active || this.form.prices[list.id]
+        list => list.active || this.usedPriceLists.includes(list.id)
+      );
+    },
+    usedPriceLists() {
+      return this.form.prices.map(row => row.price_list_id);
+    },
+    allListsUsed() {
+      return this.priceLists.every(list =>
+        this.usedPriceLists.includes(list.id)
       );
     },
     // Monedas del catálogo con clave ISO: las activas y la que ya tiene el producto.
@@ -150,17 +159,14 @@ export default {
   },
   methods: {
     fromItem(item) {
-      const prices = {};
-      const priceCurrencies = {};
-      (item.prices || []).forEach(row => {
-        prices[row.price_list_id] = row.price;
-        priceCurrencies[row.price_list_id] = row.currency_id || null;
-      });
       return {
         ...this.blank(),
         ...item,
-        prices,
-        priceCurrencies,
+        prices: (item.prices || []).map(row => ({
+          price_list_id: row.price_list_id,
+          price: row.price,
+          currency_id: row.currency_id || null,
+        })),
         extra_tax_rate_ids: item.extra_tax_rate_ids || [],
         components: (item.components || []).map(row => ({
           component_id: row.catalog_item_id,
@@ -227,18 +233,38 @@ export default {
             units_editable: row.units_editable,
           }))
         : [];
-      payload.prices = (this.params.price_lists || [])
+      payload.prices = form.prices
         .filter(
-          list => form.prices[list.id] !== '' && form.prices[list.id] != null
+          row => row.price_list_id && row.price !== '' && row.price != null
         )
-        .map(list => ({
-          price_list_id: list.id,
-          price: form.prices[list.id],
-          currency_id: form.priceCurrencies[list.id] || null,
+        .map(row => ({
+          price_list_id: row.price_list_id,
+          price: row.price,
+          currency_id: row.currency_id || null,
         }));
-      delete payload.priceCurrencies;
       delete payload.currency; // el código lo pone el servidor con la moneda elegida
       return payload;
+    },
+    defaultPriceRows() {
+      const list = (this.params.price_lists || []).find(
+        row => row.is_default && row.active
+      );
+      return list
+        ? [{ price_list_id: list.id, price: '', currency_id: null }]
+        : [];
+    },
+    addPrice() {
+      const free = this.priceLists.find(
+        list => !this.usedPriceLists.includes(list.id)
+      );
+      this.form.prices.push({
+        price_list_id: free ? free.id : '',
+        price: '',
+        currency_id: null,
+      });
+    },
+    removePrice(index) {
+      this.form.prices.splice(index, 1);
     },
     pickImage(event) {
       const [file] = event.target.files || [];
@@ -272,7 +298,6 @@ export default {
         currency: this.defaultCurrency,
         // Migración CRM Zeus: la moneda del catálogo de monedas (la predeterminada al crear).
         currency_id: this.defaultCurrencyId(),
-        priceCurrencies: {},
         cost: '',
         duration_minutes: '',
         description: '',
@@ -281,7 +306,8 @@ export default {
         suspension_reason: '',
         notes: '',
         extra_tax_rate_ids: [],
-        prices: {},
+        // Al dar de alta se propone la lista predeterminada (como CRM Zeus).
+        prices: this.defaultPriceRows(),
         is_stockable: true,
         purchase_unit: '',
         purchase_unit_content: 1,
@@ -625,44 +651,98 @@ export default {
           </div>
           <div class="flex flex-col gap-1 mb-4">
             <span>{{ $t('CATALOG.ZEUS.PRICE_LISTS') }}</span>
-            <p v-if="!priceLists.length" class="mb-0 text-xs text-slate-500">
-              {{ $t('CATALOG.ZEUS.PRICE_LISTS_NONE') }}
-            </p>
-            <div v-else class="grid grid-cols-1 gap-x-4 sm:grid-cols-3">
-              <label v-for="list in priceLists" :key="list.id">
-                {{ list.name }}
-                <span class="flex gap-1">
-                  <input
-                    v-model="form.prices[list.id]"
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    class="flex-1 min-w-0"
-                    :placeholder="form.price"
-                  />
-                  <select
-                    v-model="form.priceCurrencies[list.id]"
-                    v-tooltip="$t('CATALOG.ZEUS.PRICE_CURRENCY')"
-                    class="!w-24"
-                  >
-                    <option :value="null">
-                      {{ $t('CATALOG.ZEUS.PRICE_CURRENCY_SAME') }}
-                    </option>
-                    <option
-                      v-for="option in currencyOptions"
-                      :key="option.id"
-                      :value="option.id"
-                    >
-                      {{ option.iso_code }}
-                    </option>
-                  </select>
-                </span>
-              </label>
-            </div>
-            <span
-              v-if="priceLists.length"
-              class="text-xs text-slate-500 dark:text-slate-400"
+            <p
+              v-if="!form.prices.length"
+              class="mb-0 text-xs text-slate-500 dark:text-slate-400"
             >
+              {{ $t('CATALOG.ZEUS.NO_PRICES') }}
+            </p>
+            <div
+              v-for="(row, index) in form.prices"
+              :key="index"
+              class="grid items-center grid-cols-[2fr_1fr_6rem_auto] gap-2"
+            >
+              <select v-model="row.price_list_id" class="!mb-0">
+                <option value="" disabled>
+                  {{ $t('CATALOG.ZEUS.PICK_LIST') }}
+                </option>
+                <option
+                  v-for="list in priceLists"
+                  :key="list.id"
+                  :value="list.id"
+                  :disabled="
+                    list.id !== row.price_list_id &&
+                    usedPriceLists.includes(list.id)
+                  "
+                >
+                  {{ list.name }}
+                </option>
+              </select>
+              <input
+                v-model="row.price"
+                type="number"
+                min="0"
+                step="0.01"
+                class="!mb-0 text-right"
+                :placeholder="form.price"
+              />
+              <select
+                v-model="row.currency_id"
+                v-tooltip="$t('CATALOG.ZEUS.PRICE_CURRENCY')"
+                class="!mb-0"
+              >
+                <option :value="null">
+                  {{ $t('CATALOG.ZEUS.PRICE_CURRENCY_SAME') }}
+                </option>
+                <option
+                  v-for="option in currencyOptions"
+                  :key="option.id"
+                  :value="option.id"
+                >
+                  {{ option.iso_code }}
+                </option>
+              </select>
+              <woot-button
+                type="button"
+                size="tiny"
+                variant="clear"
+                color-scheme="alert"
+                icon="dismiss"
+                :title="$t('CATALOG.ZEUS.REMOVE_PRICE')"
+                @click="removePrice(index)"
+              />
+            </div>
+            <div class="flex flex-wrap items-center gap-3 mt-1">
+              <woot-button
+                type="button"
+                size="small"
+                variant="smooth"
+                color-scheme="secondary"
+                icon="add"
+                :disabled="allListsUsed"
+                @click="addPrice"
+              >
+                {{ $t('CATALOG.ZEUS.ADD_PRICE') }}
+              </woot-button>
+              <span
+                v-if="allListsUsed"
+                class="text-xs text-slate-500 dark:text-slate-400"
+              >
+                {{
+                  priceLists.length
+                    ? $t('CATALOG.ZEUS.ALL_LISTS_USED')
+                    : $t('CATALOG.ZEUS.PRICE_LISTS_NONE')
+                }}
+                <button
+                  type="button"
+                  class="p-0 text-woot-600 hover:underline"
+                  @click="$emit('goPriceLists')"
+                >
+                  {{ $t('CATALOG.ZEUS.GO_TO_LISTS') }}
+                </button>
+              </span>
+            </div>
+            <span class="text-xs text-slate-500 dark:text-slate-400">
               {{ $t('CATALOG.ZEUS.PRICE_LISTS_HINT') }}
             </span>
           </div>

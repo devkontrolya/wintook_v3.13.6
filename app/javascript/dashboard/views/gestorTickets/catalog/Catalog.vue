@@ -106,6 +106,11 @@ export default {
     this.fetchParams();
   },
   methods: {
+    // Desde el producto: «Dar de alta otra lista» lleva a la pestaña «Listas de precios».
+    goPriceLists() {
+      this.showForm = false;
+      this.tab = 'price_lists';
+    },
     reload() {
       this.page = 1;
       this.fetch();
@@ -458,6 +463,7 @@ export default {
       :show-cost="showCost"
       @close="showForm = false"
       @saved="onSaved"
+      @go-price-lists="goPriceLists"
     />
   </div>
 </template>
