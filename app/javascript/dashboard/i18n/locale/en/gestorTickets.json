@@ -3369,6 +3369,8 @@
         "date": "Date",
         "payment_term": "Payment terms"
       },
+      "HEADER_BLOCK_OFF": "The Header block is off: it does not appear on any page.",
+      "FOOTER_BLOCK_OFF": "The Footer block is off: it does not appear on any page (the page number does, if checked).",
       "HEADER_HEIGHT": "Header height on each page",
       "HEIGHT_AUTO": "Automatic (from the logo and data)",
       "HEIGHT_MM": "{mm} mm",
@@ -3400,6 +3402,30 @@
     },
     "NO_PDF": "This server cannot generate PDFs yet: the customer will use Print. wkhtmltopdf must be installed.",
     "VARIABLES": "You can use: {list}",
+    "VARIABLES_INSERT": "Insert a field (click; it goes where the cursor is):",
+    "VARIABLE_GROUPS": {
+      "CLIENT": "Client",
+      "QUOTE": "Quote",
+      "AMOUNTS": "Amounts",
+      "SELLER": "Seller",
+      "COMPANY": "Company",
+      "OTHER": "Other"
+    },
+    "VARIABLE_HINTS": {
+      "cliente": "Contact name",
+      "empresa_cliente": "Client's company",
+      "folio": "Number, e.g. COT-0010",
+      "vigencia": "Valid until, e.g. 15/12/2026",
+      "condicion_pago": "Payment terms, e.g. Net 30",
+      "total": "Total with tax (minus withholdings), e.g. $1,953.33 MXN",
+      "total_letra": "Total in words, e.g. MIL NOVECIENTOS CINCUENTA Y TRES PESOS 33/100 M.N.",
+      "moneda": "Currency code, e.g. MXN",
+      "moneda_nombre": "Currency name (Catalogs › Organizations › Currencies), e.g. Peso mexicano",
+      "vendedor": "Seller name",
+      "vendedor_telefono": "Seller mobile (Settings › Agents)",
+      "vendedor_correo": "Seller email",
+      "empresa": "Your company's legal name"
+    },
     "ALIGN": {
       "TITLE": "Alignment",
       "left": "Left",
@@ -3514,6 +3540,32 @@
         "PLACEHOLDER": "Bank: …\nAccount: …\nCLABE: …"
       },
       "signatures": {
+        "SPACE": "Space to sign (above the lines, the same for both)",
+        "SPACES": {
+          "normal": "Normal (as always)",
+          "small": "Small (1.5 cm)",
+          "medium": "Medium (2.5 cm)",
+          "large": "Large (3.5 cm)",
+          "xlarge": "Extra large (5 cm)"
+        },
+        "CLIENT_NAME": "Main name",
+        "CLIENT_NAMES": {
+          "acceptance": "«Signature of acceptance» (as always)",
+          "contact": "Contact name",
+          "organization": "Client name (company)",
+          "both": "Contact and company (two lines)"
+        },
+        "LINES": "Below the line",
+        "FIELDS": {
+          "seller": { "name": "Name", "phone": "Mobile", "email": "Email", "company": "Company" },
+          "client": { "tax_id": "Tax ID", "phone": "Phone", "email": "Email" }
+        },
+        "TEXT_PLACEHOLDER": {
+          "seller": "Custom text (up to 3 lines), e.g. Sales executive",
+          "client": "Custom text (up to 3 lines), e.g. Name, signature and stamp of the legal representative"
+        },
+        "TEXT_HINT": "You can use: {list}",
+        "ACCEPTED_HINT": "If the client accepts online, their signature and the name they typed appear (instead of the main name), with the date below. The seller's mobile is the one in Settings › Agents.",
         "TITLE": "Signatures",
         "HINT": "Seller signature line and customer acceptance (with their signature if accepted online).",
         "seller": "Seller signature",
@@ -3897,6 +3949,7 @@
       "CONTACT_SEARCH": "Search customer by name, phone or email",
       "ASSIGNEE": "Assignee",
       "CURRENCY": "Currency",
+      "CURRENCY_DEFAULT": "Default ({code})",
       "VALID_UNTIL": "Valid until",
       "OPPORTUNITY": "Opportunity",
       "ORIGIN": "From",
