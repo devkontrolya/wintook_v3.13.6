@@ -69,7 +69,7 @@ export default {
     tab() {
       const { view } = this.$route.query;
       let { tab } = this.$route.query;
-      if (tab === 'tasks' && (!view || view === 'my_day')) tab = 'my_day';
+      if (tab === 'tasks' && view === 'my_day') tab = 'my_day';
       return this.hasCases && TABS.includes(tab) ? tab : 'summary';
     },
     tabIndex() {
