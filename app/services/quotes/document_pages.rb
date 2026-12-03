@@ -71,8 +71,8 @@ module Quotes::DocumentPages
   def signatures_mm
     return 0 unless signatures_in_region?
 
-    SIGNATURES_MM + (signature_lines_count * LINE_MM) +
-      (client_signature? && @quote.accepted_signature.present? ? SIGNATURE_IMAGE_MM : 0)
+    above = signature_space_mm || (client_signature? && @quote.accepted_signature.present? ? SIGNATURE_IMAGE_MM : 0)
+    SIGNATURES_MM + (signature_lines_count * LINE_MM) + above
   end
 
   def footer_lines

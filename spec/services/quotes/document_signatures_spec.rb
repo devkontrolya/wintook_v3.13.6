@@ -68,6 +68,29 @@ RSpec.describe Quotes::DocumentSignatures do
     expect(long.margin_bottom_mm - short.margin_bottom_mm).to eq(5 * 5)
   end
 
+  describe 'espacio para firmar' do
+    it 'normal como siempre; con tamaño, el mismo alto arriba de las dos líneas' do
+      expect(doc.signature_space_mm).to be_nil
+      expect(html(doc)).not_to include('mm;')
+      spaced = html(doc({ space: 'large' }))
+      expect(spaced.scan('<div style="height: 35mm;"></div>').size).to eq(2)
+    end
+
+    it 'la firma en línea va dentro del espacio, pegada a la línea' do
+      quote.accepted_signature = 'data:image/png;base64,AAAA'
+      spaced = html(doc({ space: 'medium' }))
+      expect(spaced).to include('<div style="height: 25mm; text-align: center;">', '<div style="height: 10mm;"></div>')
+      expect(html(doc)).to include('style="height: 56px;"')
+    end
+
+    it 'al pie de las hojas aparta el espacio; solo acepta los tamaños conocidos' do
+      pages = { signatures: 'all', page_numbers: false }
+      normal = doc({}, pages: pages, paged: true)
+      expect(doc({ space: 'xlarge' }, pages: pages, paged: true).margin_bottom_mm - normal.margin_bottom_mm).to eq(50)
+      expect(doc({ space: 'enorme' }).config['signatures']['space']).to eq('normal')
+    end
+  end
+
   describe 'Encabezado y Pie apagados en el PDF por hojas' do
     let(:all_blocks) { QuoteFormat::BLOCKS.map { |key| { key: key, on: true } } }
 

@@ -3537,6 +3537,14 @@
         "PLACEHOLDER": "Bank: …\nAccount: …\nCLABE: …"
       },
       "signatures": {
+        "SPACE": "Space to sign (above the lines, the same for both)",
+        "SPACES": {
+          "normal": "Normal (as always)",
+          "small": "Small (1.5 cm)",
+          "medium": "Medium (2.5 cm)",
+          "large": "Large (3.5 cm)",
+          "xlarge": "Extra large (5 cm)"
+        },
         "CLIENT_NAME": "Main name",
         "CLIENT_NAMES": {
           "acceptance": "«Signature of acceptance» (as always)",

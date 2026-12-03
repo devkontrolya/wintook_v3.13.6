@@ -11,16 +11,25 @@
   <% lines_html = lambda do |lines|
        safe_join(lines.map { |text, main| main ? h(text) : tag.span(text, class: 'q-small q-muted') }, tag.br)
      end %>
-  <%# Las líneas de firma a la misma altura: se alinean arriba y, si el cliente ya firmó en línea, el vendedor aparta
-      el mismo alto que su imagen. %>
+  <%# Las líneas de firma a la misma altura: se alinean arriba y las dos apartan el mismo espacio para firmar. Normal:
+      solo el alto de la firma en línea del cliente, si ya la hay; con espacio (signature_space_mm), esos mm, y la firma
+      en línea va dentro, pegada a la línea. %>
   <% signed = client_sign && doc.quote.accepted_signature.present? %>
+  <% space = doc.signature_space_mm %>
+  <% space_style = space ? "height: #{space}mm;" : ('height: 56px;' if signed) %>
   <% seller_html = capture do %>
-    <% if signed %><div style="height: 56px;"></div><% end %>
+    <% if space_style %><div style="<%= space_style %>"></div><% end %>
     <div class="q-sign"><%= lines_html.call(doc.seller_signature_lines) %></div>
   <% end if seller %>
   <% client_html = capture do %>
-    <% if signed %>
+    <% if signed && space %>
+      <div style="<%= space_style %> text-align: center;">
+        <div style="height: <%= space - 15 %>mm;"></div><img src="<%= doc.quote.accepted_signature %>" alt="" style="display: block; height: 15mm; margin: 0 auto;" />
+      </div>
+    <% elsif signed %>
       <div style="text-align: center;"><img src="<%= doc.quote.accepted_signature %>" alt="" style="height: 56px;" /></div>
+    <% elsif space %>
+      <div style="<%= space_style %>"></div>
     <% end %>
     <div class="q-sign"><%= lines_html.call(doc.client_signature_lines) %></div>
   <% end if client_sign %>

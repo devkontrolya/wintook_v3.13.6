@@ -3548,6 +3548,14 @@
         "PLACEHOLDER": "Banco: …\nCuenta: …\nCLABE: …"
       },
       "signatures": {
+        "SPACE": "Espacio para firmar (arriba de las líneas, igual en las dos)",
+        "SPACES": {
+          "normal": "Normal (como siempre)",
+          "small": "Chico (1.5 cm)",
+          "medium": "Mediano (2.5 cm)",
+          "large": "Grande (3.5 cm)",
+          "xlarge": "Muy grande (5 cm)"
+        },
         "CLIENT_NAME": "Nombre principal",
         "CLIENT_NAMES": {
           "acceptance": "«Firma de aceptación» (como siempre)",

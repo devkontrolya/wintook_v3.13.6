@@ -22,6 +22,9 @@ module Quotes::DocumentSignatures
     with_main(client_name_lines) + extra.map { |text| [text, false] } + custom_lines('client_text')
   end
 
+  # Los mm para firmar arriba de las líneas (nil = normal, como siempre: sin espacio extra salvo la firma en línea).
+  def signature_space_mm = QuoteFormat::SIGNATURE_SPACE_MM[config.dig('signatures', 'space')]
+
   # El mayor número de renglones bajo la línea de las firmas que salen (para el espacio al pie de las hojas).
   def signature_lines_count
     [(seller_signature_lines.size if seller_signature?), (client_signature_lines.size if client_signature?)].compact.max || 0

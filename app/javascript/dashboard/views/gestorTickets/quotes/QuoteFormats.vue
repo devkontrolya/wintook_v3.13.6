@@ -28,6 +28,8 @@ const SIGNATURE_OPTIONS = {
   sellerFields: ['name', 'phone', 'email', 'company'],
   clientNames: ['acceptance', 'contact', 'organization', 'both'],
   clientFields: ['tax_id', 'phone', 'email'],
+  // Espacio para firmar arriba de las líneas (QuoteFormat::SIGNATURE_SPACES).
+  spaces: ['normal', 'small', 'medium', 'large', 'xlarge'],
 };
 const TEXT_BLOCKS = ['intro', 'terms', 'bank', 'footer'];
 // Columnas calculadas: ejemplos listos para agregar (la etiqueta sale de BLOCKS.items.PRESETS).
@@ -1353,6 +1355,26 @@ export default {
                         />
                       </template>
                     </div>
+                    <label class="block">
+                      <span class="fmt-label">
+                        {{ t('BLOCKS.signatures.SPACE') }}
+                      </span>
+                      <select
+                        :value="settings.signatures.space || 'normal'"
+                        class="!mb-0 text-sm"
+                        @change="
+                          setOption('signatures', 'space', $event.target.value)
+                        "
+                      >
+                        <option
+                          v-for="space in signatureOptions.spaces"
+                          :key="space"
+                          :value="space"
+                        >
+                          {{ t(`BLOCKS.signatures.SPACES.${space}`) }}
+                        </option>
+                      </select>
+                    </label>
                     <span class="fmt-hint">
                       {{ t('BLOCKS.signatures.ACCEPTED_HINT') }}
                     </span>
