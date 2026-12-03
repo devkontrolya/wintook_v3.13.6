@@ -142,13 +142,15 @@ export default {
       presenceTimer: null,
       showTransitionMenu: false,
       showMoreTabs: false, // Plan Actividad del caso (P3) — menú «Más ▾»
-      pendingView: 'tasks', // P3 — sub-pestaña de Pendientes: 'tasks' | 'meetings'
+      pendingView: 'tasks', // P3 — sub-pestaña de Pendientes: 'tasks' | 'meetings' | 'recurring'
       activityTick: 0, // P4 — sube al guardar una tarea: la Actividad se recarga
       showPriorityMenu: false, // @tickets_cases P1 — prioridad inline
       showDueMenu: false, // @tickets_cases P4 — vencimiento inline
       dueDraft: '', // valor del input datetime-local
       taskCount: 0, // @tickets_cases P4 — total de tareas (badge del tab)
       taskPending: 0, // las que faltan: «Tareas 1/3»
+      recurringCount: 0, // «Tareas que se repiten»: las que ya salieron en este caso
+      recurringPending: 0,
       noteCount: 0, // @tickets_cases — total de notas internas (badge del tab)
       showContactPanel: false, // @tickets_cases — ficha del contacto abierta
       meetingCount: 0, // @tickets_cases F2 — total de reuniones (badge del tab)
@@ -495,7 +497,7 @@ export default {
         key: 'pending',
         label: this.$t('CASE_TICKETS.DETAIL_TABS.PENDING'),
         // «Pendientes» cuenta solo lo que falta (tareas y tareas agendadas por hacer).
-        count: this.taskPending + this.meetingPending,
+        count: this.taskPending + this.meetingPending + this.recurringPending,
       });
       // Casos vinculados (duplicado, padre/hijo, la orden o el proyecto que nació de
       // aquí…), como «Casos del proyecto» en los proyectos, que ya tienen la suya.
@@ -605,6 +607,13 @@ export default {
           label: this.$t('CASE_TICKETS.DETAIL_TABS.MEETINGS'),
           count: this.meetingCount,
           pending: this.meetingPending,
+        },
+        {
+          key: 'recurring',
+          icon: 'arrow-clockwise',
+          label: this.$t('CASE_TICKETS.DETAIL_TABS.RECURRING'),
+          count: this.recurringCount,
+          pending: this.recurringPending,
         },
       ];
     },
@@ -923,8 +932,7 @@ export default {
     },
     // Plan-Plantilla-Tareas-Etapa — al cambiar de etapa nacen tareas nuevas.
     stageColumnId(now, before) {
-      if (before !== undefined && now !== before)
-        this.$refs.ticketTasks?.load();
+      if (before !== undefined && now !== before) this.reloadTasks();
     },
     ticketId() {
       // Cambiar de ticket es abrir un ticket: vuelve a Actividad.
@@ -1047,7 +1055,7 @@ export default {
       if (Number(proposal.payload?.case_id) !== Number(this.ticketId)) return;
       this.reloadEvents();
       this.activityTick += 1;
-      this.$refs.ticketTasks?.load?.();
+      this.reloadTasks();
       this.$refs.ticketMeetings?.load?.();
       this.$refs.ticketNotes?.load?.();
     },
@@ -1116,7 +1124,12 @@ export default {
     // como nota). Se recargan como al confirmar algo de Dali.
     onNotesChanged() {
       this.reloadEvents();
+      this.reloadTasks();
+    },
+    // Las dos listas de tareas del caso: las normales y las que se repiten.
+    reloadTasks() {
       this.$refs.ticketTasks?.load?.();
+      this.$refs.ticketRecurring?.load?.();
     },
     onTasksSaved() {
       this.refetch();
@@ -1129,11 +1142,11 @@ export default {
       if (!info || Number(info.caseId) !== Number(this.ticketId)) return;
       this.reloadEvents();
       this.activityTick += 1;
-      this.$refs.ticketTasks?.load?.();
+      this.reloadTasks();
     },
     onMeetingsChanged() {
       this.reloadEvents();
-      this.$refs.ticketTasks?.load?.();
+      this.reloadTasks();
       this.$refs.ticketNotes?.load?.();
     },
     // @tickets_cases — clic afuera (v-on-clickaway): cada bloque cierra solo lo suyo. Si
@@ -2034,8 +2047,15 @@ export default {
     // salta a la pestaña Reuniones y abre el modal ya atado a esa tarea.
     // Tareas agendadas › «Ver la tarea»: va a Tareas y la abre.
     openTaskFromMeeting(task) {
+      const recurring = this.$refs.ticketRecurring?.tasks?.some(
+        t => t.id === task.id
+      );
       this.activeDetailTab = 'tasks';
-      this.$nextTick(() => this.$refs.ticketTasks?.openTaskById(task.id));
+      this.$nextTick(() => {
+        if (recurring) this.pendingView = 'recurring';
+        const list = recurring ? 'ticketRecurring' : 'ticketTasks';
+        this.$refs[list]?.openTaskById(task.id);
+      });
     },
     openMeetingForTask(task) {
       this.activeDetailTab = 'meetings';
@@ -3651,15 +3671,19 @@ export default {
           size="small"
           icon="add"
           @click="
-            pendingView === 'tasks'
-              ? $refs.ticketTasks.openCreate()
-              : $refs.ticketMeetings.openCreate()
+            pendingView === 'meetings'
+              ? $refs.ticketMeetings.openCreate()
+              : $refs[
+                  pendingView === 'recurring'
+                    ? 'ticketRecurring'
+                    : 'ticketTasks'
+                ].openCreate()
           "
         >
           {{
-            pendingView === 'tasks'
-              ? $t('CASE_TICKETS.TASKS.ADD')
-              : $t('CASE_TICKETS.MEETINGS.ADD_NEW')
+            pendingView === 'meetings'
+              ? $t('CASE_TICKETS.MEETINGS.ADD_NEW')
+              : $t('CASE_TICKETS.TASKS.ADD')
           }}
         </woot-button>
       </div>
@@ -3674,10 +3698,38 @@ export default {
         :is-frozen="isFrozen"
         :allow-milestones="isProject"
         urgent-first
+        only="single"
         class="flex-none"
         @saved="onTasksSaved"
+        @recurringSaved="$refs.ticketRecurring && $refs.ticketRecurring.load()"
         @count="taskCount = $event"
         @pending="taskPending = $event"
+        @addNote="openNoteForTask"
+        @viewNotes="openNotesForTask"
+        @addMeeting="openMeetingForTask"
+        @viewMeetings="openMeetingsForTask"
+        @meetingsChanged="
+          $refs.ticketMeetings && $refs.ticketMeetings.refresh()
+        "
+      />
+
+      <!-- ════ Tareas que se repiten: sus series arriba y las tareas que ya salieron (se quitan de «Tareas») ════ -->
+      <TicketTasks
+        ref="ticketRecurring"
+        :key="`recurring-${ticket.id}`"
+        :class="{
+          'case-tab-hidden':
+            currentTabKey !== 'pending' || pendingView !== 'recurring',
+        }"
+        :ticket-id="ticket.id"
+        :is-frozen="isFrozen"
+        :allow-milestones="isProject"
+        urgent-first
+        only="recurring"
+        class="flex-none"
+        @saved="onTasksSaved"
+        @count="recurringCount = $event"
+        @pending="recurringPending = $event"
         @addNote="openNoteForTask"
         @viewNotes="openNotesForTask"
         @addMeeting="openMeetingForTask"

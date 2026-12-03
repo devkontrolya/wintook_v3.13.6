@@ -668,6 +668,7 @@
       "JOURNEY": "Avance",
       "AI": "Dali",
       "MEETINGS": "Tareas agendadas",
+      "RECURRING": "Tareas que se repiten",
       "CONCEPTS": "Reporte de servicio",
       "PROJECT": "Proyecto",
       "PROJECT_CASES": "Casos del proyecto",
@@ -895,7 +896,9 @@
         "END_CONFIRM": "¿Terminar «{title}»? Ya no se crearán más; las tareas que ya salieron se quedan.",
         "ERROR": "No se pudo cambiar.",
         "FROM": "Se repite: {when}",
-        "FROM_ENDED": "Salió de una tarea que se repetía"
+        "FROM_ENDED": "Salió de una tarea que se repetía",
+        "NO_PENDING": "Hoy no hay ninguna pendiente: la siguiente sale sola en su fecha.",
+        "EMPTY": "Este caso no tiene tareas que se repiten. Crea una con «Nueva tarea»."
       },
       "MILESTONE_LABEL": "Es un hito del proyecto",
       "MILESTONE_HINT": "Cuenta para el avance del proyecto.",

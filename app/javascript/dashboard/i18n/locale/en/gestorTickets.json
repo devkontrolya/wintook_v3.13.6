@@ -665,6 +665,7 @@
       "JOURNEY": "Progress",
       "AI": "Dali",
       "MEETINGS": "Scheduled tasks",
+      "RECURRING": "Repeating tasks",
       "CONCEPTS": "Service report",
       "PROJECT": "Project",
       "PROJECT_CASES": "Project cases",
@@ -892,7 +893,9 @@
         "END_CONFIRM": "End «{title}»? No more will be created; the tasks already created stay.",
         "ERROR": "Could not change it.",
         "FROM": "Repeats: {when}",
-        "FROM_ENDED": "Came from a task that used to repeat"
+        "FROM_ENDED": "Came from a task that used to repeat",
+        "NO_PENDING": "Nothing pending today: the next one is created on its date.",
+        "EMPTY": "This case has no repeating tasks. Create one with «New task»."
       },
       "MILESTONE_LABEL": "This is a project milestone",
       "MILESTONE_HINT": "It counts toward the project progress.",

@@ -81,6 +81,9 @@ export default {
     // Plan Actividad del caso (P3) — en «Pendientes» del caso, sin orden elegido:
     // primero las pendientes, la más atrasada arriba; luego las concluidas.
     urgentFirst: { type: Boolean, default: false },
+    // Pendientes del caso: 'single' = sin las que se repiten; 'recurring' = solo las que se repiten (con sus series
+    // arriba y «Se repite» ya marcado al crear). Vacío = todas.
+    only: { type: String, default: '' },
   },
   data() {
     return {
@@ -738,7 +741,12 @@ export default {
       this.isLoading = true;
       try {
         const { data } = await CaseTasksAPI.getAll(this.ticketId);
-        this.tasks = data.case_tasks || [];
+        const all = data.case_tasks || [];
+        if (this.only === 'single')
+          this.tasks = all.filter(t => !t.task_recurrence_id);
+        else if (this.only === 'recurring')
+          this.tasks = all.filter(t => t.task_recurrence_id);
+        else this.tasks = all;
         this.stagePlan = data.stage_plan || { current: null, upcoming: [] };
       } finally {
         this.isLoading = false;
@@ -944,11 +952,18 @@ export default {
         requester_id: '',
         requester_locked: true,
       };
-      this.repeats = false;
+      this.repeats = this.only === 'recurring';
       this.recurrence = defaultRecurrence();
       this.resetAi();
       this.showModal = true;
       this.$nextTick(() => this.$refs.titleInput?.focus());
+    },
+    // Mensaje sin tareas: en «Tareas que se repiten» dice si hay series o cómo crear una.
+    emptyText() {
+      if (this.only !== 'recurring') return this.$t('CASE_TICKETS.TASKS.EMPTY');
+      return this.caseRecurrences.length
+        ? this.$t('CASE_TICKETS.TASKS.RECURRING.NO_PENDING')
+        : this.$t('CASE_TICKETS.TASKS.RECURRING.EMPTY');
     },
     // 🔁: «Se repite cada …» de la serie de la que salió la tarea.
     recurrenceTitle(row) {
@@ -991,6 +1006,7 @@ export default {
         this.showModal = false;
         await this.load();
         this.$refs.recurrences?.load();
+        this.$emit('recurringSaved');
         this.$emit('saved');
       } catch (e) {
         useAlert(
@@ -1259,6 +1275,7 @@ export default {
   >
     <!-- Las tareas que se repiten de este caso (aunque hoy no toque ninguna). -->
     <CaseRecurrences
+      v-if="only !== 'single'"
       ref="recurrences"
       :ticket-id="ticketId"
       @loaded="caseRecurrences = $event"
@@ -1272,7 +1289,7 @@ export default {
       v-else-if="!tasks.length"
       class="py-2 text-sm text-slate-400 dark:text-slate-500"
     >
-      {{ $t('CASE_TICKETS.TASKS.EMPTY') }}
+      {{ emptyText() }}
     </div>
     <div
       v-else-if="!sortedTasks.length"
