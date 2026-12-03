@@ -8,7 +8,7 @@ sources: [app/javascript/dashboard/routes/dashboard/settings/businessProfile/Bus
 reviewed: 2026-12-03
 ---
 ## Para qué sirve
-- Prender los módulos que usa tu empresa (taller, servicio en campo, venta en ruta, despacho contable, servicios profesionales) y ocultar lo que no usas.
+- Prender los módulos que usa tu empresa (taller, venta en ruta, despacho contable, servicios profesionales) y ocultar lo que no usas.
 - Ahí también está «Cómo habla tu empresa» (datos del negocio y voz de los agentes).
 - Y lo que antes era «Configuración de cuenta»: el nombre, el idioma, el dominio y correo de soporte, cuándo se resuelven solas las conversaciones, el ID de la cuenta, el logo y color de la marca, y el nombre del asistente.
 - Es del Administrador.
@@ -41,7 +41,7 @@ reviewed: 2026-12-03
 
 ## Preguntas frecuentes
 - Me preguntan por el taller, la venta en ruta o las obligaciones del despacho y no lo veo: es un módulo y alguien lo apagó. El Administrador lo prende en Ajustes › Tu empresa › «Módulos».
-- ¿Por qué ya no veo «Agendar visitas» o «Equipos»? Revisa en Módulos que «Servicio en campo» o «Taller» estén prendidos. Si están prendidos y aún no lo ves, pídeselo a Kontrolya: alguna parte está apagada para tu cuenta.
+- ¿Por qué ya no veo «Equipos»? Revisa en Módulos que «Taller» esté prendido. Las visitas de los técnicos («Agendar visitas»), los mantenimientos programados y el portal de servicio son de base: siempre están. Si están prendidos y aún no lo ves, pídeselo a Kontrolya: alguna parte está apagada para tu cuenta.
 - ¿Dónde elijo a qué se dedica mi empresa? Ya no se elige: prende en «Módulos» lo que usas.
 - Entré por una liga y dice «Esta parte está apagada»: su módulo está apagado. El Administrador lo prende en Ajustes › Tu empresa › Módulos; nada se borró.
 - ¿Por qué no puedo apagar Cobranza o Contratos? Son de base: van siempre.

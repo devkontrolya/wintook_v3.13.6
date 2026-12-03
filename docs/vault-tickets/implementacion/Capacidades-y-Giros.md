@@ -35,7 +35,10 @@
    solo la apaga Kontrolya desde el súper administrador («Partes de los módulos»); las cuentas de antes conservan
    las partes que habían apagado. Toda capacidad que se apaga debe ser de un módulo; si no, es **general**.
    C-PROY (Proyectos) pasó a general (bandera `case_project` prendida para todos, migración 20261209110000) y
-   C-TALLER-INT va con el módulo Taller.
+   C-TALLER-INT va con el módulo Taller. Se quitó el módulo «Servicio en campo»: C-CAMPO, C-MANT y C-PORT son
+   generales (las visitas de los técnicos y los mantenimientos van en Servicio; el portal lo usan visitas, taller y
+   «Calificar al cerrar»). Quedan 4 módulos: Taller, Venta en ruta y reparto, Despacho contable, Servicios
+   profesionales.
 
 ## Método para un giro nuevo
 

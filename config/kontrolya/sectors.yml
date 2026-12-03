@@ -35,9 +35,6 @@ technical_service:
   selectable: true
   capabilities:
     equipment: base
-    portals: base
-    field: optional
-    maintenance: optional
     included: optional
     billable_hours: optional
     workshop: optional

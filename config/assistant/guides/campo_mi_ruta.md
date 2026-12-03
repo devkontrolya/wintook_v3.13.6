@@ -14,11 +14,11 @@ reviewed: 2026-12-03
 ## Para qué sirve
 Mis visitas es la pantalla para el celular de quien sale a visitar clientes: técnicos con órdenes de trabajo y vendedores con visitas de su agenda. Muestra las visitas del día en orden de hora y permite avisar que vas en camino, marcar tu llegada y terminar con el reporte, sin el menú completo de la plataforma.
 - La tienen todos los que tienen Agenda. Las visitas a clientes de la agenda (una tarea agendada marcada como visita, p. ej. la del vendedor) salen siempre.
-- Las órdenes de trabajo de los técnicos y la pestaña «Mis trabajos» salen solo con el módulo «Servicio en campo» prendido (Ajustes › Tu empresa › Módulos).
+- Las órdenes de trabajo de los técnicos y la pestaña «Mis trabajos» vienen para todas las cuentas (son de base).
 
 ## Dónde está
 - Inicio › Mis visitas. Ábrela en el navegador del celular; puedes agregarla a la pantalla de inicio como si fuera una app.
-- Tiene dos pestañas: «Mis visitas» (las visitas del día) y «Mis trabajos» (las órdenes que ya terminaste; solo con «Servicio en campo»).
+- Tiene dos pestañas: «Mis visitas» (las visitas del día) y «Mis trabajos» (las órdenes que ya terminaste).
 - Arriba a la izquierda, «Ir a Kontrolya» te regresa a la pantalla de la que llegaste (o a Inicio si entraste por un enlace). Dentro de una visita ese botón dice «Mis visitas» o «Mis trabajos» y te regresa a la lista.
 - Desde Dali en el teléfono: el botón «Mis visitas» de arriba abre esta pantalla, y «Volver a Dali» te regresa.
 

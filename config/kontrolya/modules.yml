@@ -14,12 +14,6 @@ workshop:
   for: Talleres, servicio técnico y flotillas
   capabilities: [equipment, workshop, workshop_internal]
   trial_days: 30
-field_service:
-  name: Servicio en campo
-  about: Visitas y órdenes de trabajo en el domicilio del cliente, mantenimientos programados y portal de servicio.
-  for: Instaladores, aire acondicionado, mantenimiento
-  capabilities: [field, maintenance, portals]
-  trial_days: 30
 route_sales:
   name: Venta en ruta y reparto
   about: Ruta del vendedor, pedidos, repartos con la liga del chofer y liquidación, y control de viáticos.

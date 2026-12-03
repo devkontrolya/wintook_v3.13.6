@@ -60,7 +60,7 @@ RSpec.describe Kontrolya::Capabilities do
     caps = account.capabilities
     expect(caps.on?(:obligations)).to be(true)
     expect(caps.on?(:equipment)).to be(false)
-    expect(caps.on?(:field)).to be(false)
+    expect(caps.on?(:field)).to be(true) # de base desde 2026-12-03: no se apaga
     expect(caps.source(:obligations)).to eq('company')
     expect(account.capability?(:workshop)).to be(false) # necesita Equipos
   end

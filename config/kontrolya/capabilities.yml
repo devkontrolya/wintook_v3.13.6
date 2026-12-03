@@ -45,11 +45,13 @@ field:
   name: Servicio en campo
   about: "Para técnicos: órdenes de trabajo con visita al cliente, «Agendar visitas» para repartir su día, «Mis trabajos» y reporte con firma. Las visitas a clientes de la agenda (vendedores) y «Mis visitas» funcionan sin esta capacidad."
   status: ready
+  general: true # 2026-12-03: de base (era el módulo «Servicio en campo»); las visitas de los técnicos son parte de Servicio
 maintenance:
   code: C-MANT
   name: Mantenimientos programados
   about: Mantenimientos que se repiten por fecha o por uso del equipo.
   status: ready
+  general: true # 2026-12-03: de base, en Servicio con soporte, órdenes de trabajo y proyectos
 contracts:
   code: C-CONTR
   name: Contratos y pólizas
@@ -73,6 +75,7 @@ portals:
   name: Portal de servicio
   about: La liga donde el cliente sigue su orden, ve el reporte y califica.
   status: ready
+  general: true # 2026-12-03: de base; la usan las visitas, el taller y «Calificar al cerrar»
 time:
   code: C-TIEMPO
   name: Tiempo dedicado
