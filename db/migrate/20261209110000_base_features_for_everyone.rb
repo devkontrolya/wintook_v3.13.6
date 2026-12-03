@@ -1,13 +1,16 @@
 # frozen_string_literal: true
 
-# 2026-12-03: lo de base viene prendido para TODAS las cuentas (las que ya existen y las nuevas):
-# Proyectos y Órdenes de trabajo, los casos (Inicio, Servicio, Cotizaciones, Agenda…), Oportunidades, la Agenda
-# (calendario), la base de conocimiento, las plantillas de WhatsApp y su coexistencia, Instagram y Telegram.
-# Las cuentas nuevas lo toman de ACCOUNT_LEVEL_FEATURE_DEFAULTS (config/features.yml ya las trae prendidas).
-# No incluye erp_connection (integración que se configura con el sistema del cliente).
+# 2026-12-03: todo lo que es función viene prendido para TODAS las cuentas (las que ya existen y las nuevas): casos,
+# oportunidades, órdenes, proyectos, agenda, base de conocimiento, WhatsApp (plantillas, coexistencia, llamadas),
+# todos los canales, vista de bandeja, responder citando, etc. Las cuentas nuevas lo toman de
+# ACCOUNT_LEVEL_FEATURE_DEFAULTS (config/features.yml ya las trae prendidas).
 class BaseFeaturesForEveryone < ActiveRecord::Migration[7.0]
-  FLAGS = %w[case_project case_work_order case_management case_commercial google_calendar knowledge_base_config
-             whatsapp_templates whatsapp_coexistence channel_instagram channel_telegram].freeze
+  # 2026-12-03 (más tarde): todas las de config/features.yml, menos las que esconden cosas a los agentes, las de pago
+  # de Chatwoot y la conexión con el sistema administrativo (se configura).
+  EXCLUDED = %w[hide_all_chats_for_agent hide_contacts_for_agent hide_filters_for_agent hide_unassigned_for_agent
+                hide_all_inbox_for_agent disable_branding audit_logs response_bot sla help_center_embedding_search
+                custom_roles erp_connection].freeze
+  FLAGS = (YAML.safe_load(Rails.root.join('config/features.yml').read).pluck('name') - EXCLUDED).freeze
 
   def up
     Account.find_each do |account|
