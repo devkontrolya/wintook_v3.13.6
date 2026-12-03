@@ -19,10 +19,10 @@ El catálogo es la lista de lo que vende tu empresa (productos y servicios) y de
 ### Dar de alta un producto o servicio
 1. Entra a Catálogos › Productos y servicios.
 2. Pulsa «Producto o servicio».
-3. El formulario tiene cuatro pestañas, de lo más usado a lo menos: «General», «Impuestos», «Compra y peso» y «Kit». En «General» escribe el «Nombre» (obligatorio; no se puede repetir, sin importar mayúsculas). La «Clave» es opcional, sirve para buscar e importar y no se puede repetir.
+3. El formulario tiene cuatro pestañas, de lo más usado a lo menos: «General», «Impuestos», «Compra y peso» y «Kit». En «General» escribe el «Nombre» (obligatorio; no se puede repetir, sin importar mayúsculas). La «Clave» es opcional, sirve para buscar e importar y no se puede repetir. Debajo va la «Descripción» (la ve el cliente).
 4. Marca «Inventariable» si es un producto o refacción que se guarda en almacén; sin marcar es un servicio (como en CRM Zeus, ya no se elige «Tipo»: Kontrolya lo pone solo). Elige la «Unidad» y la «Categoría» de sus listas (se dan de alta en la pestaña «Parámetros»).
 5. En «Precio por lista», el primer renglón es la lista predeterminada («Precio de lista»): su precio y su moneda son el precio del producto (el que usan cotizaciones, contratos y Dali) y es obligatorio. Con «Agregar precio» le das precio en otras listas. Marca «El precio ya incluye el impuesto» solo si tu precio es con IVA (viene sin marcar): al cotizar se separa el impuesto para que el total sea ese precio.
-6. Abajo, en «General»: «Descripción» (la ve el cliente), «Duración (minutos)» si no es inventariable (si «Atención a clientes» agenda citas de servicio, la cita ocupa ese tiempo), la «Foto», el «Estatus» (viene en «Activo») y al final «Notas internas» (solo las ve el equipo).
+6. Abajo, en «General»: «Duración (minutos)» si no es inventariable (si «Atención a clientes» agenda citas de servicio, la cita ocupa ese tiempo), la «Foto», el «Estatus» (viene en «Activo») y al final «Notas internas» (solo las ve el equipo).
 7. En «Impuestos»: el «Impuesto» (deja «Por omisión (…)» o elige otro, por ejemplo IVA 0 % o Exento), los «Impuestos adicionales» (como IEPS), las «Retenciones» (se restan en la cotización solo si el cliente es persona moral) y la «Clave SAT». En «Compra y peso»: el «Costo» (opcional, para ver el margen), la unidad de compra, su contenido y el peso.
 8. Pulsa «Guardar».
 

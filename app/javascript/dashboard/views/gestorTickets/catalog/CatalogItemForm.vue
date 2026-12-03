@@ -436,11 +436,12 @@ export default {
             <label>
               {{ $t('CATALOG.FORM.SKU') }}
               <input v-model="form.sku" type="text" />
-              <span class="text-xs text-slate-500 dark:text-slate-400">{{
-                $t('CATALOG.FORM.SKU_HINT')
-              }}</span>
             </label>
           </div>
+          <label>
+            {{ $t('CATALOG.FORM.DESCRIPTION') }}
+            <textarea v-model="form.description" rows="3" />
+          </label>
           <label class="flex items-start gap-2 mb-4">
             <input
               v-model="form.is_stockable"
@@ -604,10 +605,6 @@ export default {
                 {{ $t('CATALOG.FORM_EXTRA.PRICE_INCLUDES_TAX_HINT') }}
               </span>
             </span>
-          </label>
-          <label>
-            {{ $t('CATALOG.FORM.DESCRIPTION') }}
-            <textarea v-model="form.description" rows="3" />
           </label>
           <label v-if="!form.is_stockable" class="block sm:w-1/3">
             {{ $t('CATALOG.FORM.DURATION') }}
