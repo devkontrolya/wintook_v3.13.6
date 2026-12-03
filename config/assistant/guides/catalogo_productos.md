@@ -2,9 +2,9 @@
 key: catalogo_productos
 title: Catálogo de productos y servicios
 areas: [sales, service]
-keywords: [moneda, monedas, catalogo de monedas, dolares, usd, kit, kits, componentes, juego, paquete de productos, lista de precios, listas de precios, mayoreo, precio por lista, por catalogar, catalogar, ieps, impuestos adicionales, estatus, de baja, suspendido, ventas suspendidas, compras suspendidas, inventariable, unidad de compra, contenido, peso, notas internas, nombre repetido, catalogo, productos, producto, servicios, servicio, refaccion, refacciones, precio, precio de venta, costo, margen, clave, sku, categoria, subcategoria, categorias, unidad, unidades de medida, impuesto, impuestos, iva, iva 16, iva 8, frontera, iva 0, exento, impuesto por omision, precio con iva, precio incluye iva, duracion, duracion del servicio, minutos, retencion, retenciones, retencion de iva, retencion de isr, isr, resico, fletes, persona moral, clave sat, parametros, moneda, importar, exportar, csv, lista de precios, desactivar, inactivo, alta de producto, borrar producto, eliminar producto]
-pages: [catalog, quotes, contracts]
-sources: [app/services/catalog_items/csv_fields.rb, app/javascript/dashboard/views/gestorTickets/catalog/ProductCatalogs.vue, app/services/catalog_currencies.rb, app/services/catalog_price_lists.rb, app/models/concerns/catalog_item_zeus.rb, app/models/catalog_item_component.rb, app/models/catalog_item_price.rb, app/services/catalog_items/zeus_parts.rb, app/javascript/dashboard/views/gestorTickets/catalog/*.vue, app/javascript/dashboard/api/catalogItems.js, app/controllers/api/v1/accounts/catalog_items_controller.rb, app/controllers/api/v1/accounts/catalog_parameters_controller.rb, app/models/catalog_item.rb, app/models/concerns/catalog_item_parameters.rb, app/models/catalog_category.rb, app/models/catalog_unit.rb, app/models/tax_rate.rb, app/services/catalog_parameters.rb, app/services/quotes/withholdings.rb]
+keywords: [moneda, monedas, catalogo de monedas, dolares, usd, kit, kits, componentes, juego, paquete de productos, lista de precios, listas de precios, mayoreo, precio por lista, por catalogar, catalogar, ieps, impuestos adicionales, estatus, de baja, suspendido, ventas suspendidas, compras suspendidas, inventariable, unidad de compra, contenido, peso, notas internas, nombre repetido, catalogo, productos, producto, servicios, servicio, refaccion, refacciones, precio, precio de venta, costo, margen, clave, sku, categoria, subcategoria, categorias, unidad, unidades de medida, impuesto, impuestos, iva, iva 16, iva 8, frontera, iva 0, exento, impuesto por omision, precio con iva, precio incluye iva, duracion, duracion del servicio, minutos, retencion, retenciones, retencion de iva, retencion de isr, isr, resico, fletes, persona moral, clave sat, parametros, moneda, importar, exportar, csv, lista de precios, desactivar, inactivo, alta de producto, borrar producto, eliminar producto, catalogos para productos y servicios, precio de lista, lista predeterminada, el precio ya incluye el impuesto, compra y peso, contenido de la unidad de compra, peso por unidad, componentes del kit]
+pages: [catalog, product_catalogs, quotes, contracts]
+sources: [app/services/catalog_items/csv_fields.rb, app/services/catalog_items/csv_row.rb, app/services/catalog_items/csv_import.rb, app/javascript/dashboard/views/gestorTickets/catalog/ProductCatalogs.vue, app/services/catalog_currencies.rb, app/services/catalog_price_lists.rb, app/models/concerns/catalog_item_zeus.rb, app/models/catalog_item_component.rb, app/models/catalog_item_price.rb, app/services/catalog_items/zeus_parts.rb, app/javascript/dashboard/views/gestorTickets/catalog/*.vue, app/javascript/dashboard/api/catalogItems.js, app/controllers/api/v1/accounts/catalog_items_controller.rb, app/controllers/api/v1/accounts/catalog_parameters_controller.rb, app/models/catalog_item.rb, app/models/concerns/catalog_item_parameters.rb, app/models/catalog_category.rb, app/models/catalog_unit.rb, app/models/tax_rate.rb, app/services/catalog_parameters.rb, app/services/quotes/withholdings.rb]
 reviewed: 2026-12-03
 ---
 ## Para qué sirve
@@ -69,7 +69,7 @@ El catálogo es la lista de lo que vende tu empresa (productos y servicios) y de
 4. Al cotizarlo sale una sola partida con el precio del kit y, debajo, «Incluye:» con sus componentes (sin precio) multiplicados por la cantidad del kit. En el PDF y la liga del cliente también sale desglosado.
 
 ### Compra y peso
-En la pestaña «Compra y peso»: «Inventariable» (lleva existencias; los servicios vienen sin marcar), la «Unidad de compra» (cómo lo compras: caja, rollo…), su «Contenido» (una caja con 12 piezas = 12) y el «Peso por unidad (kg)». Son datos de referencia que también usa la sincronización con el sistema administrativo.
+En la pestaña «Compra y peso»: el «Costo» (opcional; solo con «Ver montos»), la «Unidad de compra» (cómo lo compras: caja, rollo…), su «Contenido de la unidad de compra» (una caja con 12 piezas = 12) y el «Peso por unidad (kg)». Son datos de referencia que también usa la sincronización con el sistema administrativo. «Inventariable» ya no está aquí: va en «General», junto a «Duración (min)».
 
 ### Por catalogar
 1. En una cotización, una partida que no es del catálogo (escrita con «Usar «…» sin catálogo») trae la casilla «Dar de alta en el catálogo (por catalogar)».
@@ -92,7 +92,9 @@ En la pestaña «Compra y peso»: «Inventariable» (lleva existencias; los serv
 - Al importar, una celda vacía no borra el dato: para quitar algo, hazlo desde el formulario.
 - El nombre no se puede repetir: si en el CSV pones una clave nueva con un nombre que ya existe, esa fila marca error.
 - En el CSV la «moneda» va con su clave (MXN, USD); si esa moneda no está en el catálogo, se crea.
-- El CSV no trae el estatus fino, los kits, los precios por lista ni los impuestos adicionales: esos se capturan en el formulario. En «activo», «no» lo da de baja.
+- En el CSV los componentes de un kit van en «componentes»; el componente debe existir en el catálogo (por clave o nombre) y un kit no puede llevar otro kit.
+- La columna «precio <lista>» lleva el nombre de la lista de precios (sin importar mayúsculas) y su precio toma la moneda del producto. Una columna de una lista que no existe se ignora: las listas se dan de alta en Catálogos › Catálogos para productos y servicios › «Listas de precios», no desde el CSV.
+- Al importar «componentes» se reemplazan los que tenía el kit.
 - Un kit no puede llevar otro kit.
 
 ## Dudas frecuentes

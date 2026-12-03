@@ -2,7 +2,7 @@
 key: agenda
 title: Agenda, tareas y reportes
 areas: [agenda]
-keywords: [mis visitas, agendar visitas, agenda, agendar, agendar tarea, agendo, como agendo, tarea, tareas, mi dia, dia de, dia de otro, ver el dia de, mi dia de otro usuario, supervisar, mi orden de hoy, pasar a manana, completar, concluir, hecho hoy, tarea agendada, cita, llamada, visita, reporte, reporte de cierre, reportar actividad, reportar avance, avance, ver reportes, historial, historial de la tarea, ver historial, tiempo dedicado, minutos, horas, llegadas, mi ruta, puntaje de tareas, mias, no asignadas, vencidas, programada, cancelar, cancelar tarea, cancelar cita, motivo de cancelacion, reabrir, sin responsable, sin asignar, borrar tarea, no puedo borrar, reprogramar, solicitante, prioridad, duracion estimada, programada para, plan de mi dia, siguiente, exportar csv, evidencia, buscar tarea, participantes, participas, invitar compañero, con quien voy, no puedo ir, ocupado a esa hora]
+keywords: [mis visitas, inicio, mi resumen, tareas que se repiten, serie, quien la hace, del cliente, agendar visitas, agenda, agendar, agendar tarea, agendo, como agendo, tarea, tareas, mi dia, dia de, dia de otro, ver el dia de, mi dia de otro usuario, supervisar, mi orden de hoy, pasar a manana, completar, concluir, hecho hoy, tarea agendada, cita, llamada, visita, reporte, reporte de cierre, reportar actividad, reportar avance, avance, ver reportes, historial, historial de la tarea, ver historial, tiempo dedicado, minutos, horas, llegadas, mi ruta, puntaje de tareas, mias, no asignadas, vencidas, programada, cancelar, cancelar tarea, cancelar cita, motivo de cancelacion, reabrir, sin responsable, sin asignar, borrar tarea, no puedo borrar, reprogramar, solicitante, prioridad, duracion estimada, programada para, plan de mi dia, siguiente, exportar csv, evidencia, buscar tarea, participantes, participas, invitar compañero, con quien voy, no puedo ir, ocupado a esa hora]
 pages: [tasks, agenda, my_day, calendar, task_reports, field_route, task_outcomes, task_scoring, case]
 sources:
   - app/javascript/dashboard/views/gestorTickets/Tasks.vue
@@ -15,6 +15,8 @@ sources:
   - app/controllers/api/v1/accounts/task_histories_controller.rb
   - app/javascript/dashboard/components/agenda/ParticipantsPicker.vue
   - app/services/cases/meetings/participants.rb
+  - app/javascript/dashboard/views/gestorTickets/home/MySummary.vue
+  - app/javascript/dashboard/components/contacts/CaseTicket/TicketTasks.vue
 reviewed: 2026-12-03
 ---
 ## Para qué sirve
@@ -26,6 +28,7 @@ La Agenda junta todo lo que tienes que hacer: tareas (con fecha, sin hora) y tar
 - Inicio › Agenda (el calendario, si tu empresa lo tiene; también el atajo «Calendario» de arriba): ver la guía del calendario.
 - Inicio › Reportes: pestañas Reportes y Llegadas.
 - Inicio › Mis visitas: la pantalla para celular de quien sale a visitas.
+- Dentro de un caso, pestaña «Pendientes»: tres sub-pestañas, «Tareas», «Tareas agendadas» y «Tareas que se repiten» (las que se repiten ya no salen en «Tareas»).
 
 ## Cómo se hace
 ### Trabajar Mi día
@@ -44,8 +47,8 @@ La Agenda junta todo lo que tienes que hacer: tareas (con fecha, sin hora) y tar
 4. Para regresar a tu día elige «Mío»; al recargar la página vuelves al tuyo.
 
 ### Ver y filtrar tareas
-1. Usa las pestañas Mías, No asignadas o Todas.
-2. Filtra por estado (Pendientes, Completadas, Todos los estados), por tipo (Todas, No agendadas, Agendadas), por tipo de caso («Todos los tipos»), por vencimiento (Cualquier fecha, Vencidas, Vencen hoy, Esta semana) y por solicitante («Solicitante: todos»); en Todas, también por responsable («Responsable: todos»).
+1. Entra a Inicio › Mi resumen › Tareas y usa las pestañas Mías, No asignadas o Todas («Que se repiten» tiene su propia lista: guía [[tareas_que_se_repiten]]).
+2. Filtra por estado (Pendientes, Completadas, Todos los estados), por tipo (Todas, No agendadas, Agendadas), por tipo de caso («Todos los tipos»), por vencimiento (Cualquier fecha, Vencidas, Vencen hoy, Esta semana), por quién la hace («Quién la hace: todas», «Las nuestras», «Del cliente») y por solicitante («Solicitante: todos»); en Todas, también por responsable («Responsable: todos»).
 3. Busca en «Buscar en el título o la descripción…». El botón de flechas («Actualizar») recarga la lista sin perder los filtros. Cada pestaña recuerda sus filtros.
 4. La tabla muestra Folio (T001…), Caso, Tarea, Prioridad, Solicitante, Responsable, Vence, Programada y Estado (con «Completar» en las pendientes). Un clic en una tarea la abre para editarla; si está concluida, cancelada o su caso está cerrado, se abre en modo lectura («Ver tarea»). Un clic en una tarea agendada abre su caso.
 5. Si nada coincide sale «No hay tareas que coincidan con los filtros.».
@@ -113,7 +116,7 @@ Cancelar es «ya no se va a hacer»; no es completarla (eso pide el reporte) ni 
 
 ### Agendar una tarea o pasarla a la agenda
 Son dos cosas distintas:
-1. «Agendar tarea» (dentro del caso): le pones día y hora para trabajarla y la tarea se queda. Puedes agendarla varias veces, o de golpe con «Serie» (por ejemplo, todos los martes 4 semanas). Cada una queda ligada a la tarea; «Ver historial» (filtro Agendadas) las muestra.
+1. «Agendar tarea» (dentro del caso): le pones día y hora para trabajarla y la tarea se queda. Puedes agendarla varias veces, o de golpe con «Serie» (por ejemplo, todos los martes 4 semanas): pone todas las fechas en la agenda de una vez, hasta 100. Cada una queda ligada a la tarea; «Ver historial» (filtro Agendadas) las muestra.
 2. «Pasar a la agenda»: la tarea deja de ser tarea y se vuelve una sola tarea agendada, con el tiempo que ya tenía reportado. Ya trae el título, la descripción y la duración estimada; eliges día, hora y lugar. Solo sale en tareas pendientes que no tienen tareas agendadas y que no son obligatorias, de la etapa ni del cliente (esas solo se agendan).
 3. Al revés, una tarea agendada pasa a tarea sin hora con «Pasar a tarea (sin hora)», en su menú dentro del caso o en el calendario al abrirla. Se quita de la agenda y de Google Calendar y queda como tarea con fecha límite ese mismo día, el organizador como responsable y lo que duraba como tiempo estimado. Si tiene cliente, puedes avisarle que se quita la cita. Si era la sesión de una tarea, no se crea otra: queda esa tarea. Si es de una serie, solo esa vez sale de la agenda. No se puede si ya se hizo, se canceló o ya marcaron «voy en camino».
 4. Queda en la actividad del caso («Tarea ↔ agenda»). También se lo puedes pedir a Dali: «pasa a la agenda la tarea de llamar a Mario, el jueves a las 10» o «la visita de mañana quítala de la agenda y déjala como tarea».

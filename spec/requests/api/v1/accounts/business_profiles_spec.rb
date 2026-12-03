@@ -100,13 +100,13 @@ RSpec.describe 'Business profile API' do
     expect(caps['obligations']['on']).to be(true)
   end
 
-  it 'módulos sin cobro de licencias: el administrador los prende y apaga; no hay prueba' do
+  it 'módulos sin cobro de licencias: vienen prendidos, el administrador los apaga; no hay prueba' do
     account.update!(custom_attributes: { 'kontrolya' => { 'sector' => 'general', 'modules' => {} } })
     get url, headers: admin.create_new_auth_token, as: :json
     expect(response.parsed_body).to include('module_licensing' => false)
-    expect(response.parsed_body['modules'].find { |m| m['key'] == 'workshop' }).to include('state' => 'active', 'enabled' => false,
+    expect(response.parsed_body['modules'].find { |m| m['key'] == 'workshop' }).to include('state' => 'active', 'enabled' => true,
                                                                                            'can_trial' => false)
-    post "#{url}/toggle_module", params: { module: 'workshop', enabled: true }, headers: admin.create_new_auth_token, as: :json
-    expect(caps['workshop']['on']).to be(true)
+    post "#{url}/toggle_module", params: { module: 'workshop', enabled: false }, headers: admin.create_new_auth_token, as: :json
+    expect(caps['workshop']['on']).to be(false)
   end
 end

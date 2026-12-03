@@ -670,6 +670,7 @@
     "LOAD_ERROR": "No se pudo cargar.",
     "CANCEL": "Cancelar",
     "TABS": {
+      "general": "General",
       "datos": "Datos",
       "marca": "Marca",
       "sector": "A qué se dedica",
@@ -677,7 +678,7 @@
       "capacidades": "Capacidades",
       "voz": "Cómo habla tu empresa",
       "interno": "Uso interno",
-      "asistente": "Asistente"
+      "asistente": "Asistente Dali"
     },
     "SECTOR": {
       "TITLE": "¿A qué se dedica tu empresa?",
@@ -702,10 +703,11 @@
     },
     "OFF": {
       "TITLE": "Esta parte está apagada",
-      "NAMED": "«{name}» está apagada para tu empresa. Se prende en Ajustes › Tu empresa › Capacidades; no se borró nada.",
-      "GENERIC": "Esta parte de Kontrolya está apagada para tu empresa. No se borró nada.",
-      "TURN_ON": "Prenderla en Tu empresa",
-      "ASK_ADMIN": "Pídele a un administrador que la prenda en Ajustes › Tu empresa › Capacidades."
+      "NAMED": "«{name}» es parte del módulo «{module}», que está apagado para tu empresa. Se prende en Ajustes › Tu empresa › Módulos; no se borró nada.",
+      "ASK_ADMIN": "Pídele a un administrador que prenda el módulo en Ajustes › Tu empresa › Módulos.",
+      "TURN_ON": "Prender el módulo",
+      "NAMED_KONTROLYA": "«{name}» está apagada para tu cuenta. Para prenderla, pídeselo a Kontrolya; no se borró nada.",
+      "GENERIC": "Esta parte de Kontrolya está apagada para tu empresa. No se borró nada."
     },
     "INTERNAL": {
       "TITLE": "¿Cuáles organizaciones son tu empresa?",
@@ -723,7 +725,7 @@
       "CODE_OK": "Listo: el módulo quedó activado.",
       "EXPIRING": "Vence el {until}: pide a Kontrolya renovarlo.",
       "HINT": "Tu plan incluye lo de todos los giros. Los módulos son paquetes que se contratan aparte; puedes probar cada uno gratis una vez.",
-      "HINT_FREE": "Prende los módulos que usa tu empresa: sus opciones aparecen en el menú. Apagarlos solo las oculta a todo el equipo; no se borra nada.",
+      "HINT_FREE": "Todos los módulos vienen prendidos: sus opciones aparecen en el menú. Apaga los que tu empresa no usa; apagarlos solo los oculta a todo el equipo, no se borra nada.",
       "TRY": "Probar {days} días",
       "TRIAL_CONFIRM": "¿Probar «{name}» {trial_days} días? Al terminar se apaga solo; lo que captures se queda.",
       "TRIAL_STARTED": "Listo: ya puedes usar «{name}». Sus opciones aparecen en el menú.",

@@ -24,13 +24,16 @@ RSpec.describe Kontrolya::Capabilities do
     keys.each { |key| expect(described_class.new(account).on?(key)).to be_in([true, false]) }
   end
 
-  it 'una cuenta de antes queda en General con todo prendido (salvo lo que pide bandera)' do
+  it 'una cuenta de antes queda en General con todo prendido; Proyectos es de base (2026-12-03) salvo que Kontrolya quite su bandera' do
     caps = described_class.new(account)
     expect(caps.sector_key).to eq('general')
     expect(caps.on?(:workshop)).to be(true)
-    expect(caps.on?(:projects)).to be(false)
+    expect(described_class.general?(:projects)).to be(true)
+    expect(Kontrolya::Modules.module_of(:projects)).to be_nil
     account.enable_features!('case_project')
     expect(described_class.new(account.reload).on?(:projects)).to be(true)
+    account.disable_features!('case_project')
+    expect(described_class.new(account.reload).on?(:projects)).to be(false)
   end
 
   it 'las generales van en cualquier sector y no se apagan; los sectores solo listan las suyas' do
@@ -47,9 +50,9 @@ RSpec.describe Kontrolya::Capabilities do
     profile('sector' => 'trading')
     expect(account.capability?(:workshop)).to be(true) # cuenta de antes: módulos abiertos
     profile('sector' => 'technical_service', 'modules' => {})
-    expect(account.capability?(:equipment)).to be(false) # cuenta nueva: módulos apagados
-    Kontrolya::Modules.new(account).set_enabled!(:workshop, true)
-    expect(account.reload.capability?(:equipment)).to be(true)
+    expect(account.capability?(:equipment)).to be(true) # cuenta nueva: módulos prendidos
+    Kontrolya::Modules.new(account).set_enabled!(:workshop, false)
+    expect(account.reload.capability?(:equipment)).to be(false)
   end
 
   it 'lo que decide la empresa manda; las dependencias apagadas apagan' do
@@ -57,7 +60,7 @@ RSpec.describe Kontrolya::Capabilities do
     caps = account.capabilities
     expect(caps.on?(:obligations)).to be(true)
     expect(caps.on?(:equipment)).to be(false)
-    expect(caps.on?(:field)).to be(false)
+    expect(caps.on?(:field)).to be(true) # de base desde 2026-12-03: no se apaga
     expect(caps.source(:obligations)).to eq('company')
     expect(account.capability?(:workshop)).to be(false) # necesita Equipos
   end
@@ -85,12 +88,12 @@ RSpec.describe Kontrolya::Capabilities do
     expect(rows['quotes'][:beta]).to be(false)
   end
 
-  it 'una cuenta nueva arranca solo con lo incluido para todos (módulos apagados) y ya no elige sector' do
+  it 'una cuenta nueva trae todos los módulos prendidos y ya no elige sector' do
     fresh = Account.create!(name: 'Recién creada')
     caps = described_class.new(fresh)
     expect(caps.sector_pending?).to be(false)
-    expect(caps.enabled).to match_array(described_class.keys.select { |key| described_class.general?(key) && caps.on?(key) })
-    expect(caps.on?(:workshop)).to be(false)
+    expect(caps.on?(:workshop)).to be(true)
+    expect(Kontrolya::Modules.new(fresh).reviewed?).to be(false)
   end
 
   it 'la migración guarda como elección de la empresa lo que su sector prendía (nada cambia)' do

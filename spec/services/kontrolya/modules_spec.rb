@@ -33,7 +33,7 @@ RSpec.describe Kontrolya::Modules do
     expect([on?(:route_sales), on?(:workshop)]).to eq([true, false])
   end
 
-  it 'sin el módulo la capacidad no prende aunque se pida; la prueba la prende, se usa una vez y vence sola' do
+  it 'con cobro de licencias, sin licencia no prende; la prueba la prende, se usa una vez y vence sola' do
     with_licensing
     profile('sector' => 'general', 'modules' => {})
     expect(on?(:workshop)).to be(false)
@@ -87,13 +87,21 @@ RSpec.describe Kontrolya::Modules do
     end
   end
 
-  it 'sin cobro de licencias (hoy): todos tienen licencia, nacen apagados y el Administrador los prende o los apaga' do
+  it 'Taller de uso interno va con el módulo Taller: prendido con él, apagado con él' do
+    profile('sector' => 'general', 'modules' => {})
+    expect(on?(:workshop_internal)).to be(true)
+    described_class.new(account).set_enabled!(:workshop, false)
+    expect(on?(:workshop_internal)).to be(false)
+  end
+
+  it 'sin cobro de licencias (hoy): todos con licencia y prendidos; el Administrador los apaga o los prende' do
     profile('sector' => 'general', 'modules' => {})
     modules = described_class.new(account)
-    expect([modules.state(:workshop), modules.enabled?(:workshop), on?(:workshop)]).to eq(['active', false, false])
+    expect([modules.state(:workshop), modules.enabled?(:workshop), on?(:workshop)]).to eq(['active', true, true])
     expect(modules.as_json.find { |m| m[:key] == 'workshop' }[:can_trial]).to be(false)
-    modules.set_enabled!(:workshop, true)
-    expect(on?(:workshop)).to be(true)
+    modules.set_enabled!(:workshop, false)
+    expect(on?(:workshop)).to be(false)
+    expect(described_class.new(account.reload).reviewed?).to be(true)
     expect { described_class.new(account.reload).start_trial!(:workshop, nil) }.to raise_error(ArgumentError)
   end
 end

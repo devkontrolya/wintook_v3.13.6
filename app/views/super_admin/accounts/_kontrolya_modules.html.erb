@@ -45,4 +45,29 @@
       <% end %>
     </tbody>
   </table>
+
+  <%# El cliente solo prende o apaga módulos (2026-12-03). Aquí Kontrolya apaga una parte suelta si un cliente lo pide;
+      las cuentas de antes conservan las partes que habían apagado. %>
+  <% caps = Kontrolya::Capabilities.new(page.resource) %>
+  <h3>Partes de los módulos</h3>
+  <table>
+    <thead><tr><th>Parte</th><th>Módulo</th><th>Ahora</th><th>Cambiar</th></tr></thead>
+    <tbody>
+      <% Kontrolya::Capabilities.switchable_keys.each do |key| %>
+        <% off = caps.overrides[key] == false %>
+        <tr>
+          <td><%= Kontrolya::Capabilities::CATALOG.dig(key, 'name') %></td>
+          <td><%= Kontrolya::Modules::CATALOG.dig(Kontrolya::Modules.module_of(key).to_s, 'name') %></td>
+          <td><%= caps.on?(key) ? 'Prendida' : 'Apagada' %><%= ' (apagada a mano)' if off %></td>
+          <td>
+            <%= form_with url: set_capability_super_admin_account_path(page.resource), method: :post, local: true do %>
+              <%= hidden_field_tag :capability, key %>
+              <%= select_tag :capability_value, options_for_select([['Como el módulo', 'module'], ['Apagada', 'off']], off ? 'off' : 'module') %>
+              <%= submit_tag 'Guardar' %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
 </section>

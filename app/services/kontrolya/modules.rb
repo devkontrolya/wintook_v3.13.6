@@ -44,8 +44,11 @@ class Kontrolya::Modules
   end
 
   def licensed?(key) = LICENSED.include?(state(key))
-  # Sin registro: apagado (cuenta nueva); con registro, prendido salvo que el Administrador lo apague.
-  def enabled?(key) = legacy? || (saved.key?(key.to_s) && saved.dig(key.to_s, 'enabled') != false)
+  # Prendido salvo que el Administrador lo apague (2026-12-03: todos vienen prendidos).
+  def enabled?(key) = legacy? || saved.dig(key.to_s, 'enabled') != false
+
+  # El Administrador ya revisó sus módulos (prendió o apagó alguno): paso de Mi capacitación.
+  def reviewed? = legacy? || saved.any?
   def open?(key) = licensed?(key) && enabled?(key)
 
   def until_date(key)
@@ -106,13 +109,17 @@ class Kontrolya::Modules
     found['module']
   end
 
-  # Las cuentas de antes: activo todo módulo del que ya tenían alguna capacidad prendida.
+  # Las cuentas de antes: prendido todo módulo del que ya tenían alguna capacidad prendida; los demás, apagados
+  # (para que no les aparezca nada nuevo).
   def grandfather!
     return unless legacy?
 
     capabilities = Kontrolya::Capabilities.new(@account, ignore_modules: true, by_sector: true)
-    used = CATALOG.select { |_key, mod| Array(mod['capabilities']).any? { |cap| capabilities.on?(cap) } }.keys
-    store('modules' => used.index_with { { 'status' => 'active', 'at' => Time.current.iso8601, 'grandfathered' => true } })
+    modules = CATALOG.to_h do |key, mod|
+      used = Array(mod['capabilities']).any? { |cap| capabilities.on?(cap) }
+      [key, { 'status' => 'active', 'enabled' => used, 'at' => Time.current.iso8601, 'grandfathered' => true }]
+    end
+    store('modules' => modules)
   end
 
   def as_json(*)

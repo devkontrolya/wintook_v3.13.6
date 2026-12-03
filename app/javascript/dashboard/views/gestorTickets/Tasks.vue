@@ -1485,10 +1485,7 @@ export default {
             :show-badge="false"
           />
         </woot-tabs>
-        <div
-          v-if="!isRecurring && !searchInFilters"
-          class="relative w-full mb-1 sm:w-72"
-        >
+        <div v-if="!searchInFilters" class="relative w-full mb-1 sm:w-72">
           <fluent-icon
             icon="search"
             size="16"
@@ -1686,7 +1683,7 @@ export default {
     </div>
 
     <!-- «Que se repiten»: la lista de tareas fijas, con su botón y Mías/Todas. -->
-    <RecurringTasks v-if="isRecurring" embedded />
+    <RecurringTasks v-if="isRecurring" embedded :search="filters.q" />
     <!-- Loading inicial -->
     <div
       v-else-if="isFetching && !tasks.length"

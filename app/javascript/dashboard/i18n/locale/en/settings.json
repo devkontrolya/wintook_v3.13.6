@@ -670,6 +670,7 @@
     "LOAD_ERROR": "Could not load.",
     "CANCEL": "Cancel",
     "TABS": {
+      "general": "General",
       "datos": "Details",
       "marca": "Brand",
       "sector": "What it does",
@@ -677,7 +678,7 @@
       "capacidades": "Capabilities",
       "voz": "How your company talks",
       "interno": "Internal use",
-      "asistente": "Assistant"
+      "asistente": "Dali assistant"
     },
     "SECTOR": {
       "TITLE": "What does your company do?",
@@ -702,10 +703,11 @@
     },
     "OFF": {
       "TITLE": "This part is turned off",
-      "NAMED": "«{name}» is turned off for your company. Turn it on in Settings › Your company › Capabilities; nothing was deleted.",
-      "GENERIC": "This part of Kontrolya is turned off for your company. Nothing was deleted.",
-      "TURN_ON": "Turn it on in Your company",
-      "ASK_ADMIN": "Ask an administrator to turn it on in Settings › Your company › Capabilities."
+      "NAMED": "«{name}» is part of the «{module}» module, which is off for your company. Turn it on in Settings › Your company › Modules; nothing was deleted.",
+      "ASK_ADMIN": "Ask an administrator to turn the module on in Settings › Your company › Modules.",
+      "TURN_ON": "Turn the module on",
+      "NAMED_KONTROLYA": "«{name}» is off for your account. Ask Kontrolya to turn it on; nothing was deleted.",
+      "GENERIC": "This part of Kontrolya is turned off for your company. Nothing was deleted."
     },
     "INTERNAL": {
       "TITLE": "Which organizations are your company?",
@@ -723,7 +725,7 @@
       "CODE_OK": "Done: the module is active.",
       "EXPIRING": "Expires on {until}: ask Kontrolya to renew it.",
       "HINT": "Your plan includes what every business uses. Modules are add-on packages; you can try each one for free once.",
-      "HINT_FREE": "Turn on the modules your company uses: their options show up in the menu. Turning them off only hides them for the whole team; nothing is deleted.",
+      "HINT_FREE": "Every module comes on: its options show up in the menu. Turn off the ones your company does not use; that only hides them for the whole team, nothing is deleted.",
       "TRY": "Try {days} days",
       "TRIAL_CONFIRM": "Try «{name}» for {trial_days} days? It turns off by itself at the end; what you capture stays.",
       "TRIAL_STARTED": "Done: «{name}» is ready. Its options are in the menu.",

@@ -1652,6 +1652,7 @@ Rails.application.routes.draw do
         post :reset_cache, on: :member
         post :set_module, on: :member # Módulos de Kontrolya
         post :module_code, on: :member
+        post :set_capability, on: :member # una parte suelta de un módulo (el cliente solo ve módulos)
       end
       resources :users, only: [:index, :new, :create, :show, :edit, :update, :destroy] do
         delete :avatar, on: :member, action: :destroy_avatar
