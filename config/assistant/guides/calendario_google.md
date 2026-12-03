@@ -9,20 +9,20 @@ sources:
   - app/javascript/dashboard/components/GoogleCalendar/*.vue
   - app/controllers/api/v1/accounts/agenda_items_controller.rb
   - app/controllers/api/v1/accounts/google_calendar/*.rb
-reviewed: 2026-12-02
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
-Agenda › Calendario muestra tus tareas agendadas (las que tienen hora) en una vista de semana, mes o agenda. Si conectas tu cuenta de Google, también ves tus eventos de Google y lo que agendes aquí aparece allá.
+Calendario (arriba, junto a Buscar) muestra tus tareas agendadas (las que tienen hora) en una vista de semana, mes o agenda. Si conectas tu cuenta de Google, también ves tus eventos de Google y lo que agendes aquí aparece allá.
 
 ## Dónde está
-Agenda › Calendario. Solo aparece si tu empresa tiene el calendario activado.
+Calendario (arriba, junto a Buscar). Solo aparece si tu empresa tiene el calendario activado.
 - Arriba: «Nueva tarea agendada» y los botones de Google («Conectar cuenta de Google», o ya conectado «Enviar mi agenda», «Reconectar» y «Desconectar»).
 - En medio, el calendario con «Semana», «Mes» y «Agenda» (lista), las flechas y «Hoy». Abre en la semana.
 - A la derecha, tres secciones que se abren con un clic: «Próximos eventos», «Mis calendarios» y «Disponibilidad del equipo».
 
 ## Cómo se hace
 ### Conectar tu Google Calendar
-1. Entra a Agenda › Calendario.
+1. Entra a Calendario (arriba, junto a Buscar).
 2. Pulsa «Conectar cuenta de Google». Se abre una ventana de Google.
 3. Elige tu cuenta y acepta los permisos (leer y crear eventos, manejar tus calendarios y ver tu disponibilidad).
 4. Al terminar, arriba dice «Conectado como» y tu correo. Sin Google, arriba dice «Sin Google conectado: lo que agendes queda solo en Kontrolya.».
@@ -59,7 +59,7 @@ Arrastra el evento a otro horario en el calendario. Si es una tarea agendada, el
 
 ## Qué se sincroniza y qué no
 - Una tarea agendada (con hora) creada aquí, en el calendario, en la barra de arriba, en un caso o con el asistente, va al Google Calendar de su responsable, si él lo conectó, con su liga de Google Meet.
-- Las tareas sin hora no van a Google: se quedan en Agenda › Tareas.
+- Las tareas sin hora no van a Google: se quedan en Inicio › Mi resumen › Tareas.
 - Un evento creado directo en Google se ve en el calendario, pero no se vuelve tarea hasta que lo abres y le pones contacto.
 - Los eventos de todo el día se quedan solo en Google: no se vuelven tareas.
 - Si en Google cambias la fecha u hora de una tarea agendada, o la cancelas, el cambio se refleja aquí.

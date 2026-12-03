@@ -206,7 +206,15 @@ export const routes = [
     path: frontendURL('accounts/:accountId/tickets/tasks'),
     name: 'gestorTickets_tasks',
     meta: { permissions: ['administrator', 'agent'] },
-    component: () => import('../../../views/gestorTickets/Tasks.vue'),
+    // 2026-12-03: las tareas viven en Inicio › Mi resumen › Tareas; ?tab= (my_day, mine, recurring…) pasa a ?view=.
+    redirect: to => {
+      const { tab, ...query } = to.query;
+      return {
+        name: 'my_summary',
+        params: to.params,
+        query: { ...query, tab: 'tasks', view: tab || 'my_day' },
+      };
+    },
   },
   {
     path: frontendURL('accounts/:accountId/tickets/rules'),

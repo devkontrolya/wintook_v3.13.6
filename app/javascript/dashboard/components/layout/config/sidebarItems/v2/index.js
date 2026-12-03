@@ -378,14 +378,15 @@ export const primaryMenuV2 = (accountId, route) => {
       toState: url('dashboard'),
       toStateName: 'home',
     },
-    // Sin casos, Agenda es el calendario; sin calendario, las tareas.
+    // 2026-12-03: las tareas pasaron a Inicio › Mi resumen › Tareas y el calendario a los accesos de arriba;
+    // Agenda abre Reportes. Sin casos, Agenda es el calendario.
     {
       icon: 'calendar',
       key: 'agenda',
       label: 'AGENDA',
       featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
-      toState: url('tickets/tasks?tab=my_day'),
-      toStateName: 'gestorTickets_tasks',
+      toState: url('tickets/task-reports'),
+      toStateName: 'gestorTickets_task_reports',
       alternatives: [
         {
           featureFlag: FEATURE_FLAGS.GOOGLE_CALENDAR,
@@ -923,31 +924,13 @@ const catalogos = accountId => ({
   menuItems: catalogGroups(accountId),
 });
 
-// Una sola opción de Tareas (Mi día | Mías | Que se repiten | No asignadas | Todas van
-// adentro) que abre en Mi día; el calendario; reportes y llegadas; y la ruta de campo.
+// Agenda: reportes y llegadas, y la ruta de campo. Las tareas están en Inicio › Mi resumen › Tareas y el
+// calendario en los accesos de arriba (2026-12-03).
 const agenda = accountId => ({
   parentNav: 'agenda',
-  routes: [
-    'gestorTickets_tasks',
-    'gestorTickets_task_reports',
-    'gestorTickets_recurring_tasks',
-    'google_calendar',
-  ],
+  // El calendario (accesos de arriba) sigue marcando Agenda en el menú.
+  routes: ['gestorTickets_task_reports', 'google_calendar'],
   menuItems: [
-    {
-      icon: 'checkmark-circle',
-      label: 'TASKS_V2',
-      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
-      toState: frontendURL(`accounts/${accountId}/tickets/tasks?tab=my_day`),
-      toStateName: 'gestorTickets_tasks',
-    },
-    {
-      icon: 'calendar',
-      label: 'CALENDAR',
-      featureFlag: FEATURE_FLAGS.GOOGLE_CALENDAR,
-      toState: frontendURL(`accounts/${accountId}/google-calendar`),
-      toStateName: 'google_calendar',
-    },
     // Reportes de cierre y llegadas, en dos pestañas.
     {
       icon: 'clipboard',

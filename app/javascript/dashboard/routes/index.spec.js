@@ -94,10 +94,10 @@ describe('#landingRoute', () => {
     });
   });
 
-  it('respeta la preferencia: Mi día abre la pestaña, Conversaciones no redirige', () => {
+  it('respeta la preferencia: Mi día abre Mi resumen › Tareas, Conversaciones no redirige', () => {
     expect(landingRoute(home, start, user('my_day'))).toEqual({
-      name: 'gestorTickets_tasks',
-      query: { tab: 'my_day' },
+      name: 'my_summary',
+      query: { tab: 'tasks' },
       params: { accountId: 1 },
     });
     expect(landingRoute(home, start, user('conversations'))).toBeNull();

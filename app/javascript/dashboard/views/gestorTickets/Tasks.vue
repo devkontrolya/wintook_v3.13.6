@@ -140,6 +140,10 @@ export default {
     // título, «Nueva tarea» ni las pestañas Mías / No asignadas / Todas, y sin
     // cambiar la pestaña que Agenda › Tareas recuerda.
     embedded: { type: Boolean, default: false },
+    // Inicio › Mi resumen › Tareas (2026-12-03): incrustada pero con sus pestañas (Mi día · Mías · Que se repiten ·
+    // No asignadas · Todas); startTab, la que abre (?view= de la dirección).
+    withTabs: { type: Boolean, default: false },
+    startTab: { type: String, default: '' },
   },
   data() {
     return {
@@ -684,8 +688,8 @@ export default {
     // que este agente dejó puestos la última vez.
     this.restoreFilters();
     // «Mi resumen» → «Ver todo» abre directo en una pestaña (?tab=my_day).
-    const { tab } = this.$route.query || {};
-    if (this.embedded) this.quickFilter = 'my_day';
+    const tab = this.withTabs ? this.startTab : (this.$route.query || {}).tab;
+    if (this.embedded && !this.withTabs) this.quickFilter = 'my_day';
     else if (this.quickFilters.some(f => f.key === tab)) this.quickFilter = tab;
     if (!this.quickFilters.some(f => f.key === this.quickFilter)) {
       this.quickFilter = 'my_day';
@@ -748,7 +752,10 @@ export default {
       // Incrustada en Mi resumen no cambia la pestaña que recuerda Agenda › Tareas.
       const saved = LocalStorage.get(this.prefsKey()) || {};
       LocalStorage.set(this.prefsKey(), {
-        quickFilter: this.embedded ? saved.quickFilter : this.quickFilter,
+        quickFilter:
+          this.embedded && !this.withTabs
+            ? saved.quickFilter
+            : this.quickFilter,
         sortBy: this.sortBy,
         sortOrder: this.sortOrder,
         tabs,
@@ -1457,7 +1464,7 @@ export default {
         :class="{ 'justify-end': embedded }"
       >
         <woot-tabs
-          v-if="!embedded"
+          v-if="!embedded || withTabs"
           class="min-w-0"
           :index="activeQuickTabIndex"
           @change="onQuickTabChange"

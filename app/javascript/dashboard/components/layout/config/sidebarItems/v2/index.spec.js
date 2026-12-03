@@ -334,15 +334,13 @@ describe('Menú v2', () => {
     );
   });
 
-  it('Agenda: Tareas (abre en Mi día; «Que se repiten» es pestaña), Calendario, Reportes y Ruta de campo', () => {
-    const agenda = menuFor(route('gestorTickets_tasks'));
+  it('Agenda: Reportes y Ruta de campo (las tareas en Mi resumen, el calendario arriba)', () => {
+    const agenda = menuFor(route('gestorTickets_task_reports'));
     expect(agenda.menuItems.map(i => i.label)).toEqual([
-      'TASKS_V2',
-      'CALENDAR',
       'TASK_REPORTS',
       'FIELD_ROUTE',
     ]);
-    expect(agenda.menuItems[0].toState).toContain('tickets/tasks?tab=my_day');
+    expect(menuFor(route('google_calendar')).parentNav).toBe('agenda');
     // El puntaje de tareas de «Mi día» es una regla: va en Ajustes, como opción
     // propia (fuera de Casos y etapas) y justo antes de ese grupo.
     expect(menuFor(route('gestorTickets_task_settings')).parentNav).toBe(
@@ -359,7 +357,7 @@ describe('Menú v2', () => {
     );
     const primary = primaryMenuV2(ACCOUNT, route('home'));
     expect(primary.find(i => i.key === 'agenda').toState).toContain(
-      'tab=my_day'
+      'tickets/task-reports'
     );
   });
 
@@ -474,7 +472,9 @@ describe('Menú v2', () => {
     expect(menuFor(route('gestorTickets_business_summary')).parentNav).toBe(
       'inicio'
     );
-    expect(menuFor(route('gestorTickets_tasks')).parentNav).toBe('agenda');
+    expect(menuFor(route('gestorTickets_task_reports')).parentNav).toBe(
+      'agenda'
+    );
     expect(menuFor(route('google_calendar')).parentNav).toBe('agenda');
     expect(menuFor(route('inbox_view')).parentNav).toBe('conversations');
   });

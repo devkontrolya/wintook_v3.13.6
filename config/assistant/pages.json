@@ -15,10 +15,10 @@
     "unattended": { "path": "unattended/conversations", "label": "Conversaciones › No atendidas" },
     "inbox_view": { "path": "inbox-view", "label": "Conversaciones › Vista de bandeja" },
 
-    "agenda": { "path": "tickets/tasks?tab=my_day", "label": "Agenda › Tareas" },
-    "tasks": { "path": "tickets/tasks", "label": "Agenda › Tareas" },
-    "calendar": { "path": "google-calendar", "label": "Agenda › Calendario" },
-    "recurring_tasks": { "path": "tickets/tasks?tab=recurring", "label": "Agenda › Tareas › Que se repiten" },
+    "agenda": { "path": "start?tab=tasks", "label": "Inicio › Mi resumen › Tareas" },
+    "tasks": { "path": "start?tab=tasks", "label": "Inicio › Mi resumen › Tareas" },
+    "calendar": { "path": "google-calendar", "label": "Calendario (arriba, junto a Buscar)" },
+    "recurring_tasks": { "path": "start?tab=tasks&view=recurring", "label": "Inicio › Mi resumen › Tareas › Que se repiten" },
     "task_reports": { "path": "tickets/task-reports", "label": "Agenda › Reportes" },
     "field_route": { "path": "campo", "label": "Agenda › Mis visitas" },
 

@@ -6,7 +6,7 @@ category: Agentes IA
 keywords: [atencion a prospectos, su cuenta, armar la cuenta, cuanto llevo, agregar a la cuenta, citas de servicio, duracion del servicio, varias citas, cita para otra persona, prospectos, calificar, preguntas para calificar, temperatura, caliente, tibio, frio, objeciones, esta caro, datos obligatorios, agendar cita, cita, horarios, reconectar google, cotizar, cotizacion, seguimiento, recordatorios, plantillas, 24 horas, tu empresa, que sabe, productos y precios, catalogo, descartar, pasar a una persona, ya es cliente, bienvenida, anuncios, como le va]
 pages: [ready_agents, ai_agents]
 sources: [app/javascript/dashboard/views/readyAgents/ReadyAgentModal.vue, app/services/motor2/functions/prospects.rb]
-reviewed: 2026-12-02
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
 El agente que atiende a la gente nueva que escribe (de anuncios, la página o campañas): contesta dudas, califica con tus preguntas, marca la temperatura, recomienda productos, cotiza, agenda citas y pasa al vendedor.
@@ -51,7 +51,7 @@ Agentes IA › Agentes listos: «Editar» en el agente (o crea uno nuevo). Lo co
 5. Cuando elige uno («10», «el primero», «el de John» también cuentan: el agente entiende cuál), agenda la cita y le confirma día, hora, con quién, dónde (y, en citas de servicio, total y duración): queda en la Agenda con su contacto y en el Google de quien la atiende (si el contacto tiene correo, le llega la invitación). La conversación se le asigna a esa persona, se le pone la etiqueta «interesado», deja una nota y el embudo pasa a «Cita».
 6. Puede agendar varias citas en la misma plática: otro servicio, otro día o para otra persona («una cita para mi esposa»: le pregunta su nombre y la cita sale a nombre de ella). Si después quiere mover o cancelar, el agente lo hace (solo las citas que agendó en esa conversación) y, si tiene varias, le pregunta cuál. Si una persona del equipo le escribe al cliente, el agente se hace a un lado.
 7. Si el horario que eligió se acaba de ocupar, se lo dice y de una vez le ofrece otros.
-8. Si no puede entrar al calendario (Google desconectado o sin permiso), no le dice que está ocupado: le dice que en un momento alguien del equipo le confirma el horario, lo pasa a una persona y deja una nota de qué calendario hay que reconectar en Agenda › Calendario.
+8. Si no puede entrar al calendario (Google desconectado o sin permiso), no le dice que está ocupado: le dice que en un momento alguien del equipo le confirma el horario, lo pasa a una persona y deja una nota de qué calendario hay que reconectar en Calendario (arriba, junto a Buscar).
 9. En el chat de prueba ves los horarios reales, pero no agenda nada.
 
 ### Qué hace con cada prospecto
