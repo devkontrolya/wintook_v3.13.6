@@ -535,6 +535,14 @@ const inicio = accountId => ({
       toState: frontendURL(`accounts/${accountId}/start`),
       toStateName: 'my_summary',
     },
+    // La agenda (calendario) en su lugar fijo, debajo de Mi resumen; arriba sigue el atajo «Calendario».
+    {
+      icon: 'calendar',
+      label: 'AGENDA',
+      featureFlag: FEATURE_FLAGS.GOOGLE_CALENDAR,
+      toState: frontendURL(`accounts/${accountId}/google-calendar`),
+      toStateName: 'google_calendar',
+    },
     // Plan-Trabajo-Campo R2 — «Mis visitas» (pantalla para celular). Sin «Trabajo en campo» solo las visitas a
     // clientes de la agenda (vendedores); con ella, además las órdenes de los técnicos.
     {

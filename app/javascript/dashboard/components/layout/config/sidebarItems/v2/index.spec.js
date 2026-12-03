@@ -444,6 +444,7 @@ describe('Menú v2', () => {
     const inicio = menuFor(route('my_summary'));
     expect(inicio.menuItems.map(i => i.label)).toEqual([
       'MY_SUMMARY',
+      'AGENDA',
       'FIELD_ROUTE',
       'MY_BUSINESS',
       'TASK_REPORTS',

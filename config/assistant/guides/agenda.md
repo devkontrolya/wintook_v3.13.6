@@ -23,7 +23,7 @@ La Agenda junta todo lo que tienes que hacer: tareas (con fecha, sin hora) y tar
 ## Dónde está
 - Inicio › Mi resumen › «Mi día»: tus pendientes de hoy en el orden sugerido. Ya no hay «Agenda» en el menú principal.
 - Inicio › Mi resumen › «Tareas»: pestañas Mías, Que se repiten, No asignadas y Todas. «Que se repiten» lista las tareas fijas (guía [[tareas_que_se_repiten]]). Para crear una, «Tarea» en la barra de arriba.
-- «Calendario», en los accesos de arriba junto a «Buscar» (si tu empresa lo tiene): ver la guía del calendario.
+- Inicio › Agenda (el calendario, si tu empresa lo tiene; también el atajo «Calendario» de arriba): ver la guía del calendario.
 - Inicio › Reportes: pestañas Reportes y Llegadas.
 - Inicio › Mis visitas: la pantalla para celular de quien sale a visitas.
 

@@ -12,17 +12,17 @@ sources:
 reviewed: 2026-12-03
 ---
 ## Para qué sirve
-Calendario (arriba, junto a Buscar) muestra tus tareas agendadas (las que tienen hora) en una vista de semana, mes o agenda. Si conectas tu cuenta de Google, también ves tus eventos de Google y lo que agendes aquí aparece allá.
+Inicio › Agenda (o el atajo «Calendario» de arriba) muestra tus tareas agendadas (las que tienen hora) en una vista de semana, mes o agenda. Si conectas tu cuenta de Google, también ves tus eventos de Google y lo que agendes aquí aparece allá.
 
 ## Dónde está
-Calendario (arriba, junto a Buscar). Solo aparece si tu empresa tiene el calendario activado.
+Inicio › Agenda (o el atajo «Calendario» de arriba). Solo aparece si tu empresa tiene el calendario activado.
 - Arriba: «Nueva tarea agendada» y los botones de Google («Conectar cuenta de Google», o ya conectado «Enviar mi agenda», «Reconectar» y «Desconectar»).
 - En medio, el calendario con «Semana», «Mes» y «Agenda» (lista), las flechas y «Hoy». Abre en la semana.
 - A la derecha, tres secciones que se abren con un clic: «Próximos eventos», «Mis calendarios» y «Disponibilidad del equipo».
 
 ## Cómo se hace
 ### Conectar tu Google Calendar
-1. Entra a Calendario (arriba, junto a Buscar).
+1. Entra a Inicio › Agenda (o el atajo «Calendario» de arriba).
 2. Pulsa «Conectar cuenta de Google». Se abre una ventana de Google.
 3. Elige tu cuenta y acepta los permisos (leer y crear eventos, manejar tus calendarios y ver tu disponibilidad).
 4. Al terminar, arriba dice «Conectado como» y tu correo. Sin Google, arriba dice «Sin Google conectado: lo que agendes queda solo en Kontrolya.».

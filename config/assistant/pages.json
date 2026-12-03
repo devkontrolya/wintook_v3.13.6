@@ -17,7 +17,7 @@
 
     "agenda": { "path": "start?tab=my_day", "label": "Inicio › Mi resumen › Mi día" },
     "tasks": { "path": "start?tab=tasks", "label": "Inicio › Mi resumen › Tareas" },
-    "calendar": { "path": "google-calendar", "label": "Calendario (arriba, junto a Buscar)" },
+    "calendar": { "path": "google-calendar", "label": "Inicio › Agenda" },
     "recurring_tasks": { "path": "start?tab=tasks&view=recurring", "label": "Inicio › Mi resumen › Tareas › Que se repiten" },
     "task_reports": { "path": "tickets/task-reports", "label": "Inicio › Reportes" },
     "field_route": { "path": "campo", "label": "Inicio › Mis visitas" },
