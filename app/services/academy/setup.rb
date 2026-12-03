@@ -27,11 +27,8 @@ class Academy::Setup
   # ── La cuenta ──────────────────────────────────────────────────────────────
   def company? = @account.brand_logo.attached?
 
-  # Ya prendió algún módulo (2026-12-03: ya no se elige sector; una cuenta nueva arranca sin módulos).
-  def sector?
-    modules = Kontrolya::Modules.new(@account)
-    modules.legacy? || Kontrolya::Modules.keys.any? { |key| modules.enabled?(key) }
-  end
+  # Ya revisó sus módulos (2026-12-03: vienen prendidos; apaga los que no usa o dice «Así está bien»).
+  def sector? = Kontrolya::Modules.new(@account).reviewed?
 
   def whatsapp? = whatsapp_inboxes.exists?
 

@@ -42,12 +42,12 @@ modules:
       - key: sector
         kind: setup
         level: required
-        title: Prende los módulos que usa tu empresa
-        text: En Ajustes › Tu empresa › «Módulos» prende lo que usa tu empresa (taller, servicio en campo, venta en ruta, despacho contable o servicios profesionales). Una cuenta nueva trae solo lo incluido para todos; si no necesitas ninguno, márcalo con «Así está bien».
+        title: Revisa los módulos de tu empresa
+        text: En Ajustes › Tu empresa › «Módulos» vienen prendidos todos (taller, servicio en campo, venta en ruta, despacho contable y servicios profesionales). Apaga los que tu empresa no usa para que no salgan en el menú; si los quieres todos, márcalo con «Así está bien».
         page: business_modules
         check: sector
         confirm: Así está bien
-        hint: Todavía no prendes ningún módulo.
+        hint: Todavía no revisas los módulos.
       - key: whatsapp
         kind: setup
         level: required

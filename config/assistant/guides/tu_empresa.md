@@ -25,8 +25,8 @@ reviewed: 2026-12-03
 ### Prender o apagar un módulo
 1. Ajustes › Tu empresa › «Módulos» (solo el Administrador de la cuenta).
 2. Todo lo de «Incluidas para todos» (cotizaciones, agenda, cobranza, contratos, renovaciones, clientes, campañas, Dali…) ya viene. Los módulos son paquetes para ciertos giros: «Taller», «Servicio en campo», «Venta en ruta y reparto», «Despacho contable» y «Servicios profesionales».
-3. Cada módulo dice para quién es y qué incluye. Marca su casilla «Prendido» y sus opciones aparecen en el menú para todo el equipo.
-4. Desmárcala para apagarlo: sus opciones se ocultan a todo el equipo, pero no se borra nada; al prenderlo otra vez todo sigue ahí.
+3. Cada módulo dice para quién es y qué incluye. Todos vienen prendidos: sus opciones aparecen en el menú para todo el equipo.
+4. Desmarca la casilla «Prendido» de los que no usas para apagarlos: sus opciones se ocultan a todo el equipo, pero no se borra nada; al prenderlo otra vez todo sigue ahí.
 
 ### Prender o apagar una parte de un módulo
 1. Ajustes › Tu empresa › «Capacidades».
@@ -46,10 +46,10 @@ reviewed: 2026-12-03
 - Apagar solo oculta: no se borra ningún dato. Al prenderlo otra vez todo sigue ahí.
 - Algunas partes las activa Kontrolya (dice «Se activa con Kontrolya»), por ejemplo Proyectos.
 - Las cuentas de antes se quedaron con lo que tenían prendido (los módulos que ya usaban, prendidos).
-- Una cuenta nueva arranca solo con lo «Incluido para todos» y los módulos apagados, para no llenarse de opciones. Prender los módulos que usa es un paso de Mi capacitación › Configura tu cuenta.
+- Una cuenta nueva trae todos los módulos prendidos; el Administrador apaga los que no usa para que no salgan en el menú. Revisarlos es un paso de Mi capacitación › Configura tu cuenta.
 
 ## Preguntas frecuentes
-- Me preguntan por el taller, la venta en ruta o las obligaciones del despacho y no lo veo: es un módulo. El Administrador lo prende en Ajustes › Tu empresa › «Módulos».
+- Me preguntan por el taller, la venta en ruta o las obligaciones del despacho y no lo veo: es un módulo y alguien lo apagó. El Administrador lo prende en Ajustes › Tu empresa › «Módulos».
 - ¿Por qué ya no veo «Agendar visitas» o «Equipos»? Revisa en Módulos que «Servicio en campo» o «Taller» estén prendidos, y en Capacidades sus partes.
 - ¿Dónde elijo a qué se dedica mi empresa? Ya no se elige: prende en «Módulos» lo que usas.
 - Entré por una liga y dice «Esta parte está apagada»: esa capacidad o su módulo está apagado. El administrador lo prende en Ajustes › Tu empresa; nada se borró.
