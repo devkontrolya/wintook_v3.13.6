@@ -13,7 +13,7 @@ reviewed: 2026-12-03
 
 ## Dónde está
 ### Ajustes
-- «Configuración de Cuenta»: nombre, idioma, «ID de la cuenta», «Marca de la empresa» y «Asistente Dali» (hoy están en Ajustes › Tu empresa; ver abajo).
+- «Configuración de Cuenta»: nombre, idioma, «ID de la cuenta», el logo y los colores y «Asistente Dali» (hoy están en Ajustes › Tu empresa, pestañas «General» y «Asistente Dali»; ver abajo).
 - «Usuarios» y «Roles»: quién entra y qué ve cada rol. Detalle en la guía usuarios_roles.
 - «Equipos», «Bandejas de Entrada» e «Integraciones»: los canales, quién los atiende y las conexiones con otras herramientas. Detalle en la guía bandejas_integraciones.
 - «Facturación»: tu plan y licencias (solo en la versión en la nube).
@@ -53,7 +53,7 @@ Los embudos de contactos se configuran en Ajustes (guía embudo_contactos).
 Más abajo, «ID de la cuenta» muestra el número de tu cuenta, que se usa para conectar otro sistema por la API.
 
 ### Poner el logo y el color de la empresa
-1. En Ajustes › Configuración de Cuenta baja a «Marca de la empresa».
+1. En Ajustes › Tu empresa › «General», baja a «Logo y colores».
 2. «Subir logo» (o «Cambiar logo»): PNG, JPG, SVG o WebP de hasta 2 MB, mejor cuadrado. «Quitar logo» lo borra.
 3. En «Color de la empresa» elige: «Predeterminado», «Cálido», «Bosque», «Índigo», «Sepia», «Alto contraste», «Violeta», «Turquesa», «Rosa» o «Grafito».
 Se guarda al momento. El logo sale arriba del menú y el color es el de todo el equipo; cada quien puede elegir otro en su perfil (guía mi_perfil).

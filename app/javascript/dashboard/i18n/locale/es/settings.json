@@ -670,6 +670,7 @@
     "LOAD_ERROR": "No se pudo cargar.",
     "CANCEL": "Cancelar",
     "TABS": {
+      "general": "General",
       "datos": "Datos",
       "marca": "Marca",
       "sector": "A qué se dedica",

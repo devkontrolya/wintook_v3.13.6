@@ -108,7 +108,7 @@
     "contact_funnels": { "path": "settings/kanban", "label": "Ajustes › Embudos de contactos" },
 
     "settings": { "path": "settings", "label": "Ajustes" },
-    "account_settings": { "path": "settings/business?section=datos", "label": "Ajustes › Tu empresa › Datos" },
+    "account_settings": { "path": "settings/business?section=general", "label": "Ajustes › Tu empresa › General" },
     "users": { "path": "settings/agents/list", "label": "Ajustes › Usuarios" },
     "roles": { "path": "settings/roles/list", "label": "Ajustes › Roles" },
     "teams": { "path": "settings/teams/list", "label": "Ajustes › Equipos" },

@@ -21,8 +21,7 @@ import AccountSettings from '../account/Index.vue';
 const T = 'BUSINESS_PROFILE';
 // Orden (2026-12-01, al juntar «Configuración de cuenta»): lo de la cuenta primero, el Asistente al final.
 const SECTIONS = [
-  'datos',
-  'marca',
+  'general', // 2026-12-03: «Datos» y «Marca» juntas (Cuenta + Logo y colores)
   // 2026-12-03: sin «A qué se dedica» (el sector ya no decide; vuelve como receta por giro).
   'modulos', // 2026-12-03: sin «Capacidades»; el cliente solo prende o apaga módulos (Kontrolya::Modules)
   'voz',
@@ -30,7 +29,9 @@ const SECTIONS = [
   'asistente',
 ];
 // Las partes de «Configuración de cuenta» (account/Index.vue `section`).
-const ACCOUNT_PARTS = { datos: 'data', marca: 'brand', asistente: 'assistant' };
+const ACCOUNT_PARTS = { general: 'general', asistente: 'assistant' };
+// Ligas viejas a pestañas que ya no existen.
+const SECTION_ALIASES = { datos: 'general', marca: 'general' };
 
 // Lo que trae un sector (sus base y opcionales; las generales van en todos), con lo que se suma marcado.
 export const sectorBrings = (capabilities, sector) => {
@@ -50,7 +51,8 @@ export default {
   name: 'BusinessProfile',
   components: { CompanyVoice, OrganizationPicker, AccountSettings },
   data() {
-    const section = this.$route?.query?.section;
+    const asked = this.$route?.query?.section;
+    const section = SECTION_ALIASES[asked] || asked;
     return {
       moduleCode: '', // Módulos: el código de activación de Kontrolya
       section: SECTIONS.includes(section) ? section : SECTIONS[0],

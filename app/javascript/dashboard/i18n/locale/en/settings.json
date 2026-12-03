@@ -670,6 +670,7 @@
     "LOAD_ERROR": "Could not load.",
     "CANCEL": "Cancel",
     "TABS": {
+      "general": "General",
       "datos": "Details",
       "marca": "Brand",
       "sector": "What it does",
