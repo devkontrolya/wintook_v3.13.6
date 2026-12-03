@@ -26,9 +26,9 @@ reviewed: 2026-12-03
 El menú de Catálogos empieza con «Productos y servicios», suelto arriba, y sigue con cuatro grupos que se abren y se cierran. Al entrar a Catálogos el grupo «Ventas» sale abierto y al entrar a una lista se abre su grupo; abrir un grupo no cierra los demás. Cada quien ve solo las listas que su permiso y las capacidades de la cuenta dejan abrir, y un grupo sin ninguna no sale.
 - Arriba, «Productos y servicios»: lo que vendes, con precio. Detalle en la guía catalogo_productos.
 - Ventas:
+  - «Catálogos para organización»: las listas de la organización (tipo de cliente, calificación, giro, origen, zona, cobrador), las monedas y las ubicaciones.
   - «Catálogos para productos y servicios»: categorías, unidades de medida, impuestos, retenciones, listas de precios y monedas del producto (a la izquierda la lista, a la derecha el elegido).
   - «Condiciones de venta»: las condiciones de pago (con parcialidades) y las condiciones generales de las cotizaciones.
-  - «Catálogos para organización»: las listas de la organización (tipo de cliente, calificación, giro, origen, zona, cobrador), las monedas y las ubicaciones.
   - «Tipos de contrato»: los servicios recurrentes que se contratan. Detalle en la guía contratos.
   - «Rutas y flotilla» (solo con Venta en ruta): rutas, camiones y choferes.
 - Casos y servicio:

@@ -201,9 +201,9 @@ describe('Menú v2', () => {
       [
         'CATALOG_GROUP_SALES',
         [
+          'ORGANIZATION_CATALOGS',
           'PRODUCT_CATALOGS',
           'SALES_CONDITIONS',
-          'ORGANIZATION_CATALOGS',
           'CONTRACT_TYPES',
           'ROUTE_FLEET',
         ],

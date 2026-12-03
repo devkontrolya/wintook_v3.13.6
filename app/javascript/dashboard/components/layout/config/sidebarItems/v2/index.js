@@ -191,9 +191,9 @@ const CATALOG_GROUPS = [
     label: 'CATALOG_GROUP_SALES',
     defaultOpen: true,
     items: [
+      'organization_catalogs',
       'product_catalogs',
       'sales_conditions',
-      'organization_catalogs',
       'contract_types',
       'route_fleet',
     ],
