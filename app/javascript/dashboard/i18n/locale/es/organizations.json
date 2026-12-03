@@ -185,9 +185,11 @@
         "customer_on_quote_accepted": "cotización aceptada"
       }
     },
+    "EXPORT": "Exportar",
+    "EXPORT_ERROR": "No se pudo exportar.",
     "TEMPLATE": "Plantilla CSV",
     "IMPORT": "Importar",
-    "IMPORT_HELP": "Columnas: id, nombre, tipo (empresa o publico_en_general), etapa (prospecto o cliente), rfc, giro, sitio_web, dominio_correo, telefono, direccion, responsable (correo), notas, contactos (correos o teléfonos separados por «;»). Se busca por id, RFC o nombre: si existe se actualiza.",
+    "IMPORT_HELP": "Las columnas de «Exportar» o de la plantilla: id, nombre, clave, tipo (empresa o publico_en_general), etapa (prospecto o cliente), estatus (activo, credito_suspendido, ventas_suspendidas, moroso, baja), razón social, rfc, tipo_cliente, calificacion, giro, origen, zona (por nombre; se crean si no existen), teléfono y correos, el domicilio principal por partes (calle … ciudad, estado, pais), responsable (correo), cobrador, condicion_pago y moneda (deben existir), limite_credito, cobra_impuestos y retiene_impuestos (si/no), notas y contactos (correos o teléfonos separados por «;»). Con id se actualiza esa; sin id se busca por RFC o nombre. Lo vacío deja lo que tenía.",
     "IMPORT_DONE": "Importación lista: {created} nuevas y {updated} actualizadas",
     "IMPORT_ERRORS": "{count} filas con error. Primera: renglón {line}, {error}",
     "ASSISTANT": {

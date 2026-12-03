@@ -29,7 +29,7 @@ class Api::V1::Accounts::OrganizationsController < Api::V1::Accounts::BaseContro
               status suspended_on suspension_reason respect_seller customer_type_id rating_id industry_id origin_id zone_id
               collector_id].freeze
 
-  before_action :set_organization, except: %i[index create suggestions apply_suggestions template import metrics
+  before_action :set_organization, except: %i[index create suggestions apply_suggestions template import export metrics
                                               change_preview change_contact]
   before_action :set_contact, only: %i[add_contact remove_contact]
 
@@ -90,6 +90,11 @@ class Api::V1::Accounts::OrganizationsController < Api::V1::Accounts::BaseContro
 
   def template
     send_data Organizations::CsvImport::COLUMNS.to_csv, filename: 'organizaciones.csv', type: 'text/csv'
+  end
+
+  # Las de la pestaña y búsqueda actuales, con las mismas columnas que acepta «Importar».
+  def export
+    send_data "\uFEFF#{Organizations::CsvExport.new(filtered).call}", filename: 'organizaciones.csv', type: 'text/csv'
   end
 
   def import

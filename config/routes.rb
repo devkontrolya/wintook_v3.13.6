@@ -124,6 +124,7 @@ Rails.application.routes.draw do
               get :change_preview
               post :change_contact
               get :template
+              get :export
               post :import
             end
             # Migración CRM Zeus F2 — domicilio y consignatarios de la organización

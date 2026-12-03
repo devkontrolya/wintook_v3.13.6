@@ -13,6 +13,7 @@ sources:
   - app/javascript/dashboard/i18n/locale/es/organizations.json
   - app/controllers/api/v1/accounts/organizations_controller.rb
   - app/models/organization.rb
+  - app/services/organizations/csv_fields.rb
   - app/services/organizations/*.rb
   - app/controllers/api/v1/accounts/organization_addresses_controller.rb
 reviewed: 2026-12-02
@@ -72,10 +73,12 @@ Una organización es la empresa (o el público en general) detrás de tus contac
 2. Propone organizaciones para los contactos sin organización: «Por el dominio de su correo» o «Cliente sin empresa (tiene contrato u oportunidad ganada)» (como Público en general). Si la organización «ya existe», se ligan a ella.
 3. Quita o corrige lo que no quieras y pulsa «Aplicar». Nada cambia antes. Si no hay nada que proponer, te lo dice.
 
-### Importar desde CSV
-1. Pulsa «Plantilla CSV» para bajar las columnas, llénala y súbela con «Importar».
-2. Columnas: id, nombre, tipo (empresa o publico_en_general), etapa (prospecto o cliente), rfc, giro, sitio_web, dominio_correo, telefono, direccion, responsable (su correo), notas y contactos (correos o teléfonos separados por «;»).
-3. Si ya existe (por id, RFC o nombre) se actualiza. Al terminar te dice cuántas nuevas y cuántas actualizadas, y la primera fila con error.
+### Exportar e importar (CSV)
+1. «Exportar» baja las organizaciones de la pestaña y búsqueda que tengas (Todas, Prospectos o Clientes) con todas sus columnas. «Plantilla CSV» baja solo los títulos de las columnas.
+2. Corrige o llena en Excel, guárdalo como CSV UTF-8 y súbelo con «Importar». Son las mismas columnas en los dos sentidos: id, nombre, clave, tipo (empresa o publico_en_general), etapa (prospecto o cliente), estatus (activo, credito_suspendido, ventas_suspendidas, moroso, baja), fecha_suspension, motivo_suspension, razon_social, rfc, tipo_cliente, calificacion, giro, origen, zona, telefono, correo, correo_facturas, sitio_web, dominio_correo, el domicilio principal por partes (calle, num_exterior, num_interior, colonia, poblacion, codigo_postal, ciudad, estado, pais), responsable (su correo), respetar_vendedor, cobrador, condicion_pago, moneda (clave, como MXN), limite_credito, uso_cfdi, forma_pago_sat, cobra_impuestos, retiene_impuestos (si/no), notas y contactos (correos o teléfonos separados por «;»).
+3. Con «id» se actualiza esa organización; sin «id» se busca por RFC o nombre y, si no existe, se crea (como prospecto, salvo que «etapa» diga cliente). Lo vacío deja lo que ya tenía.
+4. Tipo de cliente, calificación, giro, origen, zona y cobrador van por nombre: si no existe en el catálogo, se crea. La condición de pago y la moneda deben existir. La ciudad se busca en su estado (por nombre o abreviatura) y, si no existe, se da de alta; el estado debe existir. Solo se toca el domicilio principal, no los consignatarios.
+5. Al terminar te dice cuántas nuevas y cuántas actualizadas, y cada renglón con error y por qué; los renglones buenos se guardan.
 
 ### Uso interno
 - Las organizaciones que son tu empresa (sucursales, áreas) llevan la etiqueta «Uso interno» en la lista, en su ficha y en sus casos. Se marcan en Ajustes › Tu empresa › «Uso interno» (no aquí). Ver [[tu_empresa]].

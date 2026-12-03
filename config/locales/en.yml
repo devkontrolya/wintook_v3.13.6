@@ -1163,6 +1163,9 @@ en:
       owner_not_found: 'There is no user with the email «%{value}»'
       contact_not_found: 'Contact «%{value}» not found'
       contact_elsewhere: 'Contact «%{value}» already belongs to another organization: change it from the contact'
+      invalid: 'Column «%{column}» is not valid: «%{value}»'
+      missing: '«%{value}» does not exist in «%{column}»: add it first'
+      state_required: 'The city needs the «estado» column'
   # Plan-Contratos R1
   contracts:
     errors:
