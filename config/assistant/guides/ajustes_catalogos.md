@@ -23,8 +23,8 @@ reviewed: 2026-12-03
 - «Casos y etapas» (se despliega): Reglas de automatización, Inteligencia Artificial, Parámetros de ventas, Resumen del negocio: acceso, Ajustes del módulo y Configuración de folio. Las reglas se explican en la guía reglas_automatizacion_casos.
 
 ### Catálogos
-El menú de Catálogos empieza con «Productos y servicios», suelto arriba, y sigue con cuatro grupos que se abren y se cierran. Al entrar a Catálogos el grupo «Ventas» sale abierto y al entrar a una lista se abre su grupo; abrir un grupo no cierra los demás. Cada quien ve solo las listas que su permiso y las capacidades de la cuenta dejan abrir, y un grupo sin ninguna no sale.
-- Arriba, «Productos y servicios»: lo que vendes, con precio. Detalle en la guía catalogo_productos.
+El menú de Catálogos empieza con «Productos y servicios» y «Respuestas Predefinidas», sueltos arriba, y sigue con cuatro grupos que se abren y se cierran. Al entrar a Catálogos el grupo «Ventas» sale abierto y al entrar a una lista se abre su grupo; abrir un grupo no cierra los demás. Cada quien ve solo las listas que su permiso y las capacidades de la cuenta dejan abrir, y un grupo sin ninguna no sale.
+- Arriba, sueltos: «Productos y servicios» (lo que vendes, con precio; guía catalogo_productos) y debajo «Respuestas Predefinidas» (los textos listos para contestar; guía respuestas_plantillas).
 - Ventas:
   - «Catálogos para organización»: las listas de la organización (tipo de cliente, calificación, giro, origen, zona, cobrador), las monedas y las ubicaciones.
   - «Catálogos para productos y servicios»: categorías, unidades de medida, impuestos, retenciones, listas de precios y monedas del producto (a la izquierda la lista, a la derecha el elegido).
@@ -37,7 +37,7 @@ El menú de Catálogos empieza con «Productos y servicios», suelto arriba, y s
   - «Resultados de tareas»: las opciones del reporte de cierre de una tarea, si el tiempo dedicado es obligatorio y los «Motivos de cancelación».
   - «Tipos de equipo» (solo con Taller) y «Tipos de obligación» (solo con Obligaciones).
 - Comunicación:
-  - «Plantillas de WhatsApp» y «Respuestas Predefinidas»: las plantillas aprobadas para escribir por WhatsApp y los textos listos para contestar. Detalle en la guía respuestas_plantillas.
+  - «Plantillas de WhatsApp»: las plantillas aprobadas para escribir por WhatsApp. Detalle en la guía respuestas_plantillas.
   - «Plantillas de seguimiento»: las recetas del Seguimiento IA.
 - Otros:
   - «Etiquetas» y «Atributos Personalizados»: para clasificar conversaciones y contactos, y los campos extra que quieras guardar.

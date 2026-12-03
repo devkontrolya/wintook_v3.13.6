@@ -183,7 +183,8 @@ const caseSettingsItems = (accountId, names, labels = {}) =>
 // 2026-12-02: en 4 grupos plegables por para qué se usan (Ventas · Casos y servicio ·
 // Comunicación · Datos generales). Un grupo sin opciones visibles no sale.
 // 2026-12-03: «Productos y servicios» va arriba, fuera de los grupos, y al entrar a Catálogos «Ventas» sale abierto.
-const CATALOG_TOP = ['gestorTickets_catalog'];
+// 2026-12-03: también «Respuestas predefinidas», suelta debajo de Productos y servicios.
+const CATALOG_TOP = ['gestorTickets_catalog', 'canned_list'];
 const CATALOG_GROUPS = [
   {
     key: 'sales',
@@ -216,7 +217,7 @@ const CATALOG_GROUPS = [
     key: 'communication',
     icon: 'chat-multiple',
     label: 'CATALOG_GROUP_COMMUNICATION',
-    items: ['whatsapp_templates_index', 'canned_list', 'follow_up_presets'],
+    items: ['whatsapp_templates_index', 'follow_up_presets'],
   },
   {
     key: 'data',

@@ -191,8 +191,9 @@ describe('Menú v2', () => {
     expect(catalogos.parentNav).toBe('catalogos');
     // «Productos y servicios» arriba, suelto; luego 4 grupos plegables (Ventas abierto por omisión);
     // cada opción se filtra por permiso/capacidad en Secondary.
-    const [productos, ...grupos] = catalogos.menuItems;
+    const [productos, predefinidas, ...grupos] = catalogos.menuItems;
     expect(productos.toStateName).toBe('gestorTickets_catalog');
+    expect(predefinidas.toStateName).toBe('canned_list');
     expect(grupos.every(g => g.collapsible && g.childrenByAccess)).toBe(true);
     expect(grupos.filter(g => g.defaultOpen).map(g => g.label)).toEqual([
       'CATALOG_GROUP_SALES',
@@ -222,7 +223,7 @@ describe('Menú v2', () => {
       ],
       [
         'CATALOG_GROUP_COMMUNICATION',
-        ['WHATSAPP_TEMPLATES', 'CANNED_RESPONSES', 'FOLLOW_UP_PRESETS'],
+        ['WHATSAPP_TEMPLATES', 'FOLLOW_UP_PRESETS'],
       ],
       ['CATALOG_GROUP_DATA', ['LABELS', 'CUSTOM_ATTRIBUTES']],
     ]);
@@ -277,9 +278,10 @@ describe('Menú v2', () => {
       i => i.key === 'catalogos'
     );
     expect(primary.toStateName).toBe('gestorTickets_catalog');
-    expect(primary.alternatives.map(a => a.toStateName)).toEqual(
-      opciones.map(i => i.toStateName)
-    );
+    expect(primary.alternatives.map(a => a.toStateName)).toEqual([
+      'canned_list',
+      ...opciones.map(i => i.toStateName),
+    ]);
   });
 
   it('Servicio: casos, recibir equipo (con taller), equipos, agendar rutas y mantenimientos', () => {
