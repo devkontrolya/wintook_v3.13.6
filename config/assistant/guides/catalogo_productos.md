@@ -54,7 +54,7 @@ El catálogo es la lista de lo que vende tu empresa (productos y servicios) y de
 5. Junto a cada precio de lista hay una moneda: «Igual» usa la del producto, o elige otra (por ejemplo la lista de exportación en USD).
 
 ### Monedas (pestaña «Monedas»)
-1. Es el catálogo de monedas de CRM Zeus: nombre, clave ISO (MXN, USD…), símbolo, importe con letra, si es la local, tipo de cambio fijo y cuál es la predeterminada. Lo cambia el Administrador; también está en Catálogos › Organizaciones.
+1. Es el catálogo de monedas de CRM Zeus: nombre, clave ISO (MXN, USD…), símbolo, importe con letra, si es la local, tipo de cambio fijo y cuál es la predeterminada. Lo cambia el Administrador; también está en Catálogos › Catálogos para organización.
 2. Una cuenta sin monedas recibe sola la suya (Peso mexicano · MXN, local y predeterminada).
 3. En el producto solo se pueden elegir las que tienen clave ISO: sin ella la cotización no sabe en qué moneda va.
 

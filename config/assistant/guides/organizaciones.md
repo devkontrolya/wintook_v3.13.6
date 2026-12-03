@@ -25,7 +25,7 @@ Una organización es la empresa (o el público en general) detrás de tus contac
 - Columnas de la lista: «Nombre» (con el tipo y el giro), «Etapa», «RFC», «Contactos» (cuántos tiene) y «Responsable». Salen 50 por página; pulsa una para abrirla.
 - La página de cada organización: a la izquierda «Datos» (Razón social, Clave, RFC, Estatus si no está activa, Giro, Tipo de cliente, Calificación, Zona, Cobrador, Límite de crédito, Correo, Sitio web, Dominio de correo, Teléfono, Dirección (el domicilio principal), Responsable, «Prospecto desde», «Cliente desde» y Notas; solo salen los que tienen algo) y su «Portal del cliente»; a la derecha 6 pestañas por área, cada una con sus partes: «Contactos (N)» (abre aquí); «Domicilios» (el domicilio y los consignatarios); «Ventas» (Oportunidades, Cotizaciones, Contratos); «Servicio» (Casos, Equipos, Tareas); «Obligaciones» (Obligaciones y documentos, Pagos del cliente, Vencimientos; solo con su capacidad) y «Bitácora» (cambios de etapa y contactos que llegaron o se fueron). Lo elegido queda en la dirección, así que una liga puede abrir directo una parte.
 - En la ficha del contacto, el bloque «Organización».
-- Las listas de la organización (Tipo de cliente, Calificación, Giro, Origen, Zona, Cobrador), las monedas y los países y estados: Catálogos › Organizaciones (las cambia el Administrador).
+- Las listas de la organización (Tipo de cliente, Calificación, Giro, Origen, Zona, Cobrador), las monedas y los países y estados: Catálogos › Catálogos para organización (las cambia el Administrador).
 
 ## Cómo se hace
 ### Crear una organización

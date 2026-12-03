@@ -27,7 +27,7 @@ El menú de Catálogos va en cuatro grupos que se abren y se cierran; al entrar 
 - Ventas:
   - «Productos y servicios»: lo que vendes, con precio. Detalle en la guía catalogo_productos.
   - «Condiciones de venta»: las condiciones de pago (con parcialidades) y las condiciones generales de las cotizaciones.
-  - «Organizaciones»: las listas de la organización (tipo de cliente, calificación, giro, origen, zona, cobrador), las monedas y las ubicaciones.
+  - «Catálogos para organización»: las listas de la organización (tipo de cliente, calificación, giro, origen, zona, cobrador), las monedas y las ubicaciones.
   - «Tipos de contrato»: los servicios recurrentes que se contratan. Detalle en la guía contratos.
   - «Rutas y flotilla» (solo con Venta en ruta): rutas, camiones y choferes.
 - Casos y servicio:
@@ -103,7 +103,7 @@ Si un resultado tiene motivos activos, al marcar la oportunidad hay que elegir u
 4. Pulsa «Guardar». En la lista se ven debajo del nombre.
 
 ### Listas de organizaciones, monedas y ubicaciones
-1. Entra a Catálogos › Organizaciones (las cambia el Administrador; los demás solo las consultan).
+1. Entra a Catálogos › Catálogos para organización (las cambia el Administrador; los demás solo las consultan).
 2. A la izquierda eliges la lista: Tipo de cliente, Calificación, Giro, Origen, Zona, Cobrador, Monedas, Países o Estados (por país). Las ciudades se agregan al capturar un domicilio.
 3. Agrega, edita, marca la predeterminada (se propone al crear una organización) o desactiva la que ya no uses (lo que ya se usa no se borra).
 
