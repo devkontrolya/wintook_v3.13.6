@@ -5,6 +5,7 @@
   Autónomo (usa caseTasks API).
 -->
 <script>
+import { localDateISO } from 'dashboard/helper/localDate';
 import { mapGetters } from 'vuex';
 import { dueDateInput, dueToIso, formatDueDay } from 'dashboard/helper/taskDue'; // vence: solo fecha
 import { useAlert } from 'dashboard/composables';
@@ -33,6 +34,8 @@ import {
   defaultRecurrence,
   caseRecurrencePayload,
   describeRecurrence,
+  firstOutText,
+  weekdayFollowsDate,
 } from 'dashboard/components/recurrence/recurrence';
 import {
   ESTIMATE_OPTIONS,
@@ -580,6 +583,11 @@ export default {
     // Si elige a alguien con el aviso abierto, el aviso sobra.
     'form.assignee_id'(value) {
       if (value) this.askUnassigned = false;
+    },
+    // Se repite cada semana: el día sigue a «Programada para» (antes quedaba el de hoy y la primera se brincaba días).
+    'form.planned_on'(date) {
+      if (!this.isEditing)
+        this.recurrence = weekdayFollowsDate(this.recurrence, date);
     },
     ticketId() {
       this.currentPage = 1;
@@ -1145,8 +1153,7 @@ export default {
     },
     // Tarea que se repite en este caso: se programa (TaskRecurrence) y la primera sale hoy si toca.
     async createRecurring(title) {
-      const start =
-        this.form.planned_on || new Date().toISOString().slice(0, 10);
+      const start = this.form.planned_on || localDateISO();
       if (
         this.recurrence.mode === 'fixed' &&
         this.recurrence.unit === 'week' &&
@@ -1157,7 +1164,7 @@ export default {
       }
       this.isSaving = true;
       try {
-        await TaskRecurrencesAPI.create(
+        const { data } = await TaskRecurrencesAPI.create(
           caseRecurrencePayload(
             { ...this.form, title },
             this.recurrence,
@@ -1168,6 +1175,7 @@ export default {
         useAlert(
           this.$t('CASE_TICKETS.TASKS.MODAL.REPEATS_SAVED', {
             when: describeRecurrence(this.recurrence, this),
+            first: firstOutText(data && data.task_recurrence, this),
           })
         );
         this.showModal = false;

@@ -787,7 +787,7 @@
         "PLANNED_LABEL": "Planned for",
         "PLANNED_AFTER_DUE": "After the due date: it will be late.",
         "REPEATS": "Repeats",
-        "REPEATS_SAVED": "Done: it repeats {when}.",
+        "REPEATS_SAVED": "Done: it repeats {when}. {first}",
         "REPEATS_ERROR": "Could not schedule the task."
       },
       "INBOX": {
@@ -4421,7 +4421,9 @@
     "TEXT_AFTER": "{every} {unit} after doing it",
     "STARTS": "Starts",
     "WEEKDAYS_REQUIRED": "Pick at least one weekday.",
-    "CREATED": "Done: it will repeat {text}",
+    "CREATED": "Done: it will repeat {text}. {first}",
+    "FIRST_TODAY": "The first one is already created (today).",
+    "FIRST_ON": "The first one comes out on {date}.",
     "MINE": "Mine",
     "ALL": "All",
     "NEW": "New recurring task",
