@@ -663,7 +663,7 @@
   },
   "BUSINESS_PROFILE": {
     "HEADER": "Tu empresa",
-    "INTRO": "Todo de tu empresa en un lugar: sus datos y su marca, a qué se dedica, qué partes de Kontrolya usas, cómo habla con tus clientes y su asistente. Lo que apagues solo se oculta: no se borra nada.",
+    "INTRO": "Todo de tu empresa en un lugar: sus datos y su marca, los módulos y partes de Kontrolya que usas, cómo habla con tus clientes y su asistente. Lo que apagues solo se oculta: no se borra nada.",
     "LOADING": "Cargando…",
     "SAVED": "Guardado.",
     "SAVE_ERROR": "No se pudo guardar.",
@@ -723,6 +723,7 @@
       "CODE_OK": "Listo: el módulo quedó activado.",
       "EXPIRING": "Vence el {until}: pide a Kontrolya renovarlo.",
       "HINT": "Tu plan incluye lo de todos los giros. Los módulos son paquetes que se contratan aparte; puedes probar cada uno gratis una vez.",
+      "HINT_FREE": "Prende los módulos que usa tu empresa: sus opciones aparecen en el menú. Apagarlos solo las oculta a todo el equipo; no se borra nada.",
       "TRY": "Probar {days} días",
       "TRIAL_CONFIRM": "¿Probar «{name}» {trial_days} días? Al terminar se apaga solo; lo que captures se queda.",
       "TRIAL_STARTED": "Listo: ya puedes usar «{name}». Sus opciones aparecen en el menú.",

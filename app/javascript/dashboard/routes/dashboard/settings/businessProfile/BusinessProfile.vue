@@ -23,7 +23,7 @@ const T = 'BUSINESS_PROFILE';
 const SECTIONS = [
   'datos',
   'marca',
-  'sector',
+  // 2026-12-03: sin «A qué se dedica» (el sector ya no decide; vuelve como receta por giro).
   'modulos',
   'capacidades',
   'voz',
@@ -570,10 +570,15 @@ export default {
         data-test="modules"
       >
         <p class="m-0 text-sm text-slate-500 dark:text-slate-400">
-          {{ t('MODULES.HINT') }}
+          {{
+            profile.module_licensing
+              ? t('MODULES.HINT')
+              : t('MODULES.HINT_FREE')
+          }}
         </p>
         <!-- El código de activación que da Kontrolya -->
         <form
+          v-if="profile.module_licensing"
           class="flex flex-wrap items-center gap-2"
           @submit.prevent="redeem"
         >
@@ -606,6 +611,7 @@ export default {
             >
               {{ mod.name }}
               <span
+                v-if="profile.module_licensing"
                 class="ml-2 px-2 py-0.5 text-xs font-medium rounded-full"
                 :class="{
                   'bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-300':

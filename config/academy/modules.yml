@@ -42,11 +42,12 @@ modules:
       - key: sector
         kind: setup
         level: required
-        title: Elige a qué se dedica tu empresa
-        text: En Ajustes › Tu empresa › «A qué se dedica» elige tu giro. Una cuenta nueva trae solo lo incluido para todos; al elegirlo se prende lo que más te sirve (taller, obligaciones, venta en ruta…) y después puedes prender más en Capacidades.
-        page: business_sector
+        title: Prende los módulos que usa tu empresa
+        text: En Ajustes › Tu empresa › «Módulos» prende lo que usa tu empresa (taller, servicio en campo, venta en ruta, despacho contable o servicios profesionales). Una cuenta nueva trae solo lo incluido para todos; si no necesitas ninguno, márcalo con «Así está bien».
+        page: business_modules
         check: sector
-        hint: Todavía no eliges a qué se dedica tu empresa.
+        confirm: Así está bien
+        hint: Todavía no prendes ningún módulo.
       - key: whatsapp
         kind: setup
         level: required

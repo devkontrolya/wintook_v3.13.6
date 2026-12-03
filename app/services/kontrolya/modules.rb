@@ -16,6 +16,10 @@ class Kontrolya::Modules
   LICENSED = %w[active trial].freeze
 
   def self.keys = CATALOG.keys
+
+  # Cobro de licencias (2026-12-03: apagado; todos los pueden usar y solo los prende o apaga el Administrador). Al
+  # prenderlo (KONTROLYA_MODULE_LICENSING=true) vuelven la prueba, el código de activación y los vencimientos.
+  def self.licensing? = ENV.fetch('KONTROLYA_MODULE_LICENSING', 'false') == 'true'
   def self.module_of(capability) = BY_CAPABILITY[capability.to_s]
 
   def initialize(account)
@@ -30,7 +34,7 @@ class Kontrolya::Modules
 
   # Licencia: active (de Kontrolya) · trial (prueba vigente) · expired (venció) · off (no tiene).
   def state(key)
-    return 'active' if legacy?
+    return 'active' if legacy? || !self.class.licensing?
 
     entry = saved[key.to_s].to_h
     return 'off' if entry.blank?
@@ -40,7 +44,8 @@ class Kontrolya::Modules
   end
 
   def licensed?(key) = LICENSED.include?(state(key))
-  def enabled?(key) = legacy? || saved.dig(key.to_s, 'enabled') != false
+  # Sin registro: apagado (cuenta nueva); con registro, prendido salvo que el Administrador lo apague.
+  def enabled?(key) = legacy? || (saved.key?(key.to_s) && saved.dig(key.to_s, 'enabled') != false)
   def open?(key) = licensed?(key) && enabled?(key)
 
   def until_date(key)
@@ -51,7 +56,7 @@ class Kontrolya::Modules
   # El cliente activa la prueba una vez; si ya la probó o ya lo tiene, no.
   def start_trial!(key, user)
     key = known!(key)
-    raise ArgumentError, I18n.t('kontrolya.modules.trial_used') if saved.key?(key) || legacy?
+    raise ArgumentError, I18n.t('kontrolya.modules.trial_used') if !self.class.licensing? || saved.key?(key) || legacy?
 
     write(key, 'status' => 'trial', 'until' => (Date.current + CATALOG.dig(key, 'trial_days').to_i).iso8601, 'by' => user&.id)
   end
@@ -62,7 +67,8 @@ class Kontrolya::Modules
     grandfather!
     raise ArgumentError, I18n.t('kontrolya.modules.not_licensed') unless licensed?(key)
 
-    write(key, saved[key].merge('enabled' => enabled ? true : false))
+    entry = saved[key] || { 'status' => 'active', 'free' => true } # sin cobro de licencias: libre
+    write(key, entry.merge('enabled' => enabled ? true : false))
   end
 
   # Kontrolya (súper administrador): licencia (sin fecha o hasta until), prueba (con días) o sin licencia.
@@ -104,7 +110,7 @@ class Kontrolya::Modules
   def grandfather!
     return unless legacy?
 
-    capabilities = Kontrolya::Capabilities.new(@account, ignore_modules: true)
+    capabilities = Kontrolya::Capabilities.new(@account, ignore_modules: true, by_sector: true)
     used = CATALOG.select { |_key, mod| Array(mod['capabilities']).any? { |cap| capabilities.on?(cap) } }.keys
     store('modules' => used.index_with { { 'status' => 'active', 'at' => Time.current.iso8601, 'grandfathered' => true } })
   end
@@ -113,7 +119,7 @@ class Kontrolya::Modules
     CATALOG.map do |key, mod|
       { key: key, name: mod['name'], about: mod['about'], for: mod['for'], capabilities: Array(mod['capabilities']),
         trial_days: mod['trial_days'], state: state(key), until: until_date(key)&.iso8601, enabled: enabled?(key),
-        can_trial: !legacy? && !saved.key?(key), expiring: expiring?(key) }
+        can_trial: self.class.licensing? && !legacy? && !saved.key?(key), expiring: expiring?(key) }
     end
   end
 

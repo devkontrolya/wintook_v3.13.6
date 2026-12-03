@@ -663,7 +663,7 @@
   },
   "BUSINESS_PROFILE": {
     "HEADER": "Your company",
-    "INTRO": "Everything about your company in one place: details and brand, what it does, which parts of Kontrolya you use, how it talks to customers and its assistant. Whatever you turn off is only hidden: nothing is deleted.",
+    "INTRO": "Everything about your company in one place: details and brand, the modules and parts of Kontrolya you use, how it talks to customers and its assistant. Whatever you turn off is only hidden: nothing is deleted.",
     "LOADING": "Loading…",
     "SAVED": "Saved.",
     "SAVE_ERROR": "Could not save.",
@@ -723,6 +723,7 @@
       "CODE_OK": "Done: the module is active.",
       "EXPIRING": "Expires on {until}: ask Kontrolya to renew it.",
       "HINT": "Your plan includes what every business uses. Modules are add-on packages; you can try each one for free once.",
+      "HINT_FREE": "Turn on the modules your company uses: their options show up in the menu. Turning them off only hides them for the whole team; nothing is deleted.",
       "TRY": "Try {days} days",
       "TRIAL_CONFIRM": "Try «{name}» for {trial_days} days? It turns off by itself at the end; what you capture stays.",
       "TRIAL_STARTED": "Done: «{name}» is ready. Its options are in the menu.",

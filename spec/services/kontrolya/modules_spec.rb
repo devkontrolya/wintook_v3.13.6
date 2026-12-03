@@ -13,6 +13,9 @@ RSpec.describe Kontrolya::Modules do
 
   def on?(key) = Kontrolya::Capabilities.new(account.reload).on?(key)
 
+  # La prueba, el código y los vencimientos solo existen con el cobro de licencias prendido.
+  def with_licensing = allow(described_class).to receive(:licensing?).and_return(true)
+
   it 'el catálogo es válido: cada capacidad existe, no es general y está en un solo módulo' do
     caps = Kontrolya::Capabilities::CATALOG
     all = described_class::CATALOG.values.flat_map { |mod| mod['capabilities'] }
@@ -26,12 +29,12 @@ RSpec.describe Kontrolya::Modules do
     expect(described_class.new(account).state(:workshop)).to eq('active')
     described_class.new(account).grandfather!
     modules = described_class.new(account.reload)
-    expect(modules.state(:route_sales)).to eq('active')
-    expect(modules.state(:workshop)).to eq('off')
-    expect(on?(:route_sales)).to be(true)
+    expect([modules.enabled?(:route_sales), modules.enabled?(:workshop)]).to eq([true, false])
+    expect([on?(:route_sales), on?(:workshop)]).to eq([true, false])
   end
 
   it 'sin el módulo la capacidad no prende aunque se pida; la prueba la prende, se usa una vez y vence sola' do
+    with_licensing
     profile('sector' => 'general', 'modules' => {})
     expect(on?(:workshop)).to be(false)
     modules = described_class.new(account)
@@ -47,6 +50,7 @@ RSpec.describe Kontrolya::Modules do
   end
 
   it 'Kontrolya lo activa (sin vencimiento) o lo apaga sin borrar nada' do
+    with_licensing
     profile('sector' => 'general', 'modules' => {})
     described_class.new(account).set!(:accounting_office, 'active')
     expect(on?(:obligations)).to be(true)
@@ -55,6 +59,7 @@ RSpec.describe Kontrolya::Modules do
   end
 
   it 'con licencia el administrador lo apaga y lo prende; sin licencia no' do
+    with_licensing
     profile('sector' => 'general', 'modules' => {})
     expect { described_class.new(account).set_enabled!(:workshop, true) }.to raise_error(ArgumentError)
     described_class.new(account).start_trial!(:workshop, nil)
@@ -66,6 +71,7 @@ RSpec.describe Kontrolya::Modules do
   end
 
   it 'el código de Kontrolya da la licencia una sola vez, solo en su cuenta, y con fecha vence' do
+    with_licensing
     profile('sector' => 'general', 'modules' => {})
     code = described_class.new(account).generate_code!(:route_sales, until_date: Date.current + 365)
     other = create(:account)
@@ -79,5 +85,15 @@ RSpec.describe Kontrolya::Modules do
       expect(described_class.new(account.reload).state(:route_sales)).to eq('expired')
       expect(on?(:route_sales)).to be(false)
     end
+  end
+
+  it 'sin cobro de licencias (hoy): todos tienen licencia, nacen apagados y el Administrador los prende o los apaga' do
+    profile('sector' => 'general', 'modules' => {})
+    modules = described_class.new(account)
+    expect([modules.state(:workshop), modules.enabled?(:workshop), on?(:workshop)]).to eq(['active', false, false])
+    expect(modules.as_json.find { |m| m[:key] == 'workshop' }[:can_trial]).to be(false)
+    modules.set_enabled!(:workshop, true)
+    expect(on?(:workshop)).to be(true)
+    expect { described_class.new(account.reload).start_trial!(:workshop, nil) }.to raise_error(ArgumentError)
   end
 end

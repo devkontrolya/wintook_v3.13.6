@@ -19,7 +19,6 @@ describe('BusinessProfile — pestañas', () => {
     expect(wrapper.vm.sections.map(s => s.key)).toEqual([
       'datos',
       'marca',
-      'sector',
       'modulos',
       'capacidades',
       'voz',

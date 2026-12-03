@@ -43,28 +43,23 @@ RSpec.describe Kontrolya::Capabilities do
     expect(caps.source(:collections)).to eq('general')
   end
 
-  it 'el sector recomienda: base siempre, optional prendida, available y lo que no trae apagado' do
-    profile('sector' => 'technical_service')
-    caps = account.capabilities
-    expect(caps.on?(:equipment)).to be(true)
-    expect(caps.on?(:field)).to be(true)
-    expect(caps.on?(:projects)).to be(false)
-    expect(caps.on?(:obligations)).to be(false)
+  it 'el sector ya no decide (2026-12-03): sin elección de la empresa va prendida; con módulo apagado, no' do
     profile('sector' => 'trading')
-    expect(account.capability?(:workshop)).to be(false)
+    expect(account.capability?(:workshop)).to be(true) # cuenta de antes: módulos abiertos
+    profile('sector' => 'technical_service', 'modules' => {})
+    expect(account.capability?(:equipment)).to be(false) # cuenta nueva: módulos apagados
+    Kontrolya::Modules.new(account).set_enabled!(:workshop, true)
+    expect(account.reload.capability?(:equipment)).to be(true)
   end
 
-  it 'lo que decide la empresa manda, salvo las base; las dependencias apagadas apagan' do
-    profile('sector' => 'technical_service',
-            'capabilities' => { 'obligations' => true, 'equipment' => false, 'field' => false })
+  it 'lo que decide la empresa manda; las dependencias apagadas apagan' do
+    profile('sector' => 'technical_service', 'capabilities' => { 'obligations' => true, 'equipment' => false, 'field' => false })
     caps = account.capabilities
     expect(caps.on?(:obligations)).to be(true)
-    expect(caps.on?(:equipment)).to be(true)
+    expect(caps.on?(:equipment)).to be(false)
     expect(caps.on?(:field)).to be(false)
     expect(caps.source(:obligations)).to eq('company')
-
-    profile('sector' => 'general', 'capabilities' => { 'client_documents' => true, 'equipment' => false })
-    expect(account.capability?(:workshop)).to be(false)
+    expect(account.capability?(:workshop)).to be(false) # necesita Equipos
   end
 
   it 'el taller solo está activo con la capacidad prendida y su tipo de caso' do
@@ -76,7 +71,7 @@ RSpec.describe Kontrolya::Capabilities do
   end
 
   it 'Pagos del cliente va siempre con Obligaciones: no sale en la lista ni se prende sola' do
-    profile('sector' => 'trading')
+    profile('sector' => 'trading', 'capabilities' => { 'obligations' => false })
     expect(account.capabilities.on?(:client_payments)).to be(false)
     expect(account.capabilities.as_json[:capabilities].pluck(:key)).not_to include('client_payments')
     profile('sector' => 'trading', 'capabilities' => { 'obligations' => true, 'client_tasks' => true })
@@ -90,16 +85,21 @@ RSpec.describe Kontrolya::Capabilities do
     expect(rows['quotes'][:beta]).to be(false)
   end
 
-  it 'una cuenta nueva arranca solo con lo incluido para todos, hasta que elige su sector' do
+  it 'una cuenta nueva arranca solo con lo incluido para todos (módulos apagados) y ya no elige sector' do
     fresh = Account.create!(name: 'Recién creada')
     caps = described_class.new(fresh)
-    expect(caps.sector_pending?).to be(true)
+    expect(caps.sector_pending?).to be(false)
     expect(caps.enabled).to match_array(described_class.keys.select { |key| described_class.general?(key) && caps.on?(key) })
     expect(caps.on?(:workshop)).to be(false)
-    expect(caps.as_json[:sectors].pluck(:key)).not_to include('starter')
+  end
 
-    fresh.update!(custom_attributes: fresh.custom_attributes.merge('kontrolya' => { 'sector' => 'professional_services' }))
-    expect(described_class.new(fresh.reload).on?(:obligations)).to be(true)
+  it 'la migración guarda como elección de la empresa lo que su sector prendía (nada cambia)' do
+    profile('sector' => 'technical_service')
+    before = described_class.new(account, ignore_modules: true, by_sector: true)
+    expect([before.on?(:equipment), before.on?(:obligations)]).to eq([true, false])
+    chosen = described_class.switchable_keys.index_with { |key| before.send(:chosen?, key) }
+    profile('sector' => 'technical_service', 'capabilities' => chosen)
+    expect([account.capability?(:equipment), account.capability?(:obligations)]).to eq([true, false])
   end
 
   it 'las cuentas de antes (sin nada guardado) siguen en General, con todo' do

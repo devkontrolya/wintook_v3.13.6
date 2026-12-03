@@ -30,7 +30,7 @@
     "quote_formats": { "path": "tickets/quotes/formats", "label": "Ajustes › Formatos de cotización" },
     "demo_kits": { "path": "settings/demo-kits", "label": "Opciones ocultas (Ctrl+Shift+H) › Demostraciones" },
     "business_profile": { "path": "settings/business", "label": "Ajustes › Tu empresa" },
-    "business_sector": { "path": "settings/business?section=sector", "label": "Ajustes › Tu empresa › A qué se dedica" },
+    "business_modules": { "path": "settings/business?section=modulos", "label": "Ajustes › Tu empresa › Módulos" },
     "obligations_board": { "path": "tickets/obligations", "label": "Clientes › Obligaciones" },
     "follow_up_presets": { "path": "tracking-dashboard/follow-up-templates", "label": "Catálogos › Plantillas de seguimiento" },
     "client_payments": { "path": "tickets/client-payments", "label": "Clientes › Obligaciones › Pagos del cliente" },
