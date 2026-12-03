@@ -79,7 +79,8 @@ export default {
     // Acordeón del menú secundario: `toState` del único grupo colapsable
     // abierto (null = todos plegados).
     return {
-      openGroup: null,
+      // Grupos plegables abiertos (varios a la vez).
+      openGroup: [],
       caseSettingsRequested: false, // @tickets_cases
       // Grupo de bandejas abierto (acordeón): '' = aún no elige → el primero;
       // null = todos cerrados.
@@ -96,17 +97,20 @@ export default {
       handler: 'openGroupOfCurrentInbox',
     },
     inboxes: 'openGroupOfCurrentInbox',
-    // Menú v2: al estar en una pantalla de un grupo plegable, el grupo se abre.
+    // Menú v2: al estar en una pantalla de un grupo plegable, el grupo se abre. En una que no es de ningún
+    // grupo (Catálogos › Productos y servicios, arriba) se abre el grupo marcado defaultOpen (Ventas).
     '$route.name': {
       immediate: true,
       handler(name) {
         const items = (this.menuConfig && this.menuConfig.menuItems) || [];
-        const group = items.find(
-          item =>
-            item.collapsible &&
-            (item.children || []).some(child => child.toStateName === name)
-        );
-        if (group) this.openGroup = group.toState;
+        const group =
+          items.find(
+            item =>
+              item.collapsible &&
+              (item.children || []).some(child => child.toStateName === name)
+          ) || items.find(item => item.collapsible && item.defaultOpen);
+        if (group && !this.openGroup.includes(group.toState))
+          this.openGroup = [...this.openGroup, group.toState];
       },
     },
     menuConfig: {
@@ -582,7 +586,10 @@ export default {
       if (inbox) this.openInboxGroup = inboxGroupFor(inbox);
     },
     onToggleGroup(groupId) {
-      this.openGroup = groupId;
+      if (!groupId) return;
+      this.openGroup = this.openGroup.includes(groupId)
+        ? this.openGroup.filter(id => id !== groupId)
+        : [...this.openGroup, groupId];
     },
     showAddLabelPopup() {
       this.$emit('addLabel');

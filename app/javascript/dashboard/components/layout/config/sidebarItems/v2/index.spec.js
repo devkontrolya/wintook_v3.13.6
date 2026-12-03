@@ -185,14 +185,18 @@ describe('Menú v2', () => {
   it('Catálogos: las listas que se usan en todo el sistema', () => {
     const catalogos = menuFor(route('labels_list'));
     expect(catalogos.parentNav).toBe('catalogos');
-    // En 4 grupos plegables; cada opción se filtra por permiso/capacidad en Secondary.
-    const grupos = catalogos.menuItems;
+    // «Productos y servicios» arriba, suelto; luego 4 grupos plegables (Ventas abierto por omisión);
+    // cada opción se filtra por permiso/capacidad en Secondary.
+    const [productos, ...grupos] = catalogos.menuItems;
+    expect(productos.toStateName).toBe('gestorTickets_catalog');
     expect(grupos.every(g => g.collapsible && g.childrenByAccess)).toBe(true);
+    expect(grupos.filter(g => g.defaultOpen).map(g => g.label)).toEqual([
+      'CATALOG_GROUP_SALES',
+    ]);
     expect(grupos.map(g => [g.label, g.children.map(c => c.label)])).toEqual([
       [
         'CATALOG_GROUP_SALES',
         [
-          'CATALOG_PRODUCTS',
           'PRODUCT_CATALOGS',
           'SALES_CONDITIONS',
           'ORGANIZATION_CATALOGS',
@@ -270,7 +274,7 @@ describe('Menú v2', () => {
     );
     expect(primary.toStateName).toBe('gestorTickets_catalog');
     expect(primary.alternatives.map(a => a.toStateName)).toEqual(
-      opciones.slice(1).map(i => i.toStateName)
+      opciones.map(i => i.toStateName)
     );
   });
 

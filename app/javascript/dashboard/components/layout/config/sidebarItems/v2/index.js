@@ -181,13 +181,15 @@ const caseSettingsItems = (accountId, names, labels = {}) =>
 // permiso deja abrir (Secondary filtra por ruta).
 // 2026-12-02: en 4 grupos plegables por para qué se usan (Ventas · Casos y servicio ·
 // Comunicación · Datos generales). Un grupo sin opciones visibles no sale.
+// 2026-12-03: «Productos y servicios» va arriba, fuera de los grupos, y al entrar a Catálogos «Ventas» sale abierto.
+const CATALOG_TOP = ['gestorTickets_catalog'];
 const CATALOG_GROUPS = [
   {
     key: 'sales',
     icon: 'briefcase',
     label: 'CATALOG_GROUP_SALES',
+    defaultOpen: true,
     items: [
-      'gestorTickets_catalog',
       'product_catalogs',
       'sales_conditions',
       'organization_catalogs',
@@ -222,7 +224,10 @@ const CATALOG_GROUPS = [
     items: ['labels_list', 'attributes_list'],
   },
 ];
-const CATALOG_ORDER = CATALOG_GROUPS.flatMap(group => group.items);
+const CATALOG_ORDER = [
+  ...CATALOG_TOP,
+  ...CATALOG_GROUPS.flatMap(group => group.items),
+];
 const byCatalogOrder = (a, b) =>
   CATALOG_ORDER.indexOf(a.toStateName) - CATALOG_ORDER.indexOf(b.toStateName);
 
@@ -313,11 +318,13 @@ const catalogItems = accountId => {
 // Secondary las filtra una por una (`childrenByAccess`) y quita el grupo que queda vacío.
 const catalogGroups = accountId => {
   const items = catalogItems(accountId);
-  return CATALOG_GROUPS.map(group => ({
+  const top = items.filter(item => CATALOG_TOP.includes(item.toStateName));
+  const groups = CATALOG_GROUPS.map(group => ({
     icon: group.icon,
     label: group.label,
     hasSubMenu: true,
     collapsible: true,
+    defaultOpen: !!group.defaultOpen,
     childrenByAccess: true,
     toState: `catalog_group_${group.key}`,
     toStateName: group.items[0],
@@ -329,6 +336,7 @@ const catalogGroups = accountId => {
         translate: true,
       })),
   }));
+  return [...top, ...groups];
 };
 
 // Una sola opción por área para sus casos: adentro se elige la forma de ver
