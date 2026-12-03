@@ -442,19 +442,37 @@ export default {
             {{ $t('CATALOG.FORM.DESCRIPTION') }}
             <textarea v-model="form.description" rows="3" />
           </label>
-          <label class="flex items-start gap-2 mb-4">
-            <input
-              v-model="form.is_stockable"
-              type="checkbox"
-              class="m-0 mt-1"
-            />
-            <span>
-              {{ $t('CATALOG.ZEUS.IS_STOCKABLE') }}
-              <span class="block text-xs text-slate-500 dark:text-slate-400">
-                {{ $t('CATALOG.ZEUS.IS_STOCKABLE_HINT') }}
+          <!-- Inventariable y, si es servicio, su duración en el mismo renglón -->
+          <div class="flex flex-wrap items-start gap-x-6 gap-y-2 mb-4">
+            <label class="flex items-start flex-1 min-w-0 gap-2 mb-0">
+              <input
+                v-model="form.is_stockable"
+                type="checkbox"
+                class="m-0 mt-1"
+              />
+              <span>
+                {{ $t('CATALOG.ZEUS.IS_STOCKABLE') }}
+                <span class="block text-xs text-slate-500 dark:text-slate-400">
+                  {{ $t('CATALOG.ZEUS.IS_STOCKABLE_HINT') }}
+                </span>
               </span>
-            </span>
-          </label>
+            </label>
+            <label
+              v-if="!form.is_stockable"
+              v-tooltip="$t('CATALOG.FORM.DURATION_HINT')"
+              class="flex items-center flex-shrink-0 gap-2 mb-0"
+            >
+              {{ $t('CATALOG.FORM.DURATION_SHORT') }}
+              <input
+                v-model="form.duration_minutes"
+                type="number"
+                min="5"
+                max="720"
+                step="5"
+                class="!mb-0 !w-20"
+              />
+            </label>
+          </div>
           <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
             <label>
               {{ $t('CATALOG.FORM.UNIT') }}
@@ -605,19 +623,6 @@ export default {
                 {{ $t('CATALOG.FORM_EXTRA.PRICE_INCLUDES_TAX_HINT') }}
               </span>
             </span>
-          </label>
-          <label v-if="!form.is_stockable" class="block sm:w-1/3">
-            {{ $t('CATALOG.FORM.DURATION') }}
-            <input
-              v-model="form.duration_minutes"
-              type="number"
-              min="5"
-              max="720"
-              step="5"
-            />
-            <span class="text-xs text-slate-500 dark:text-slate-400">{{
-              $t('CATALOG.FORM.DURATION_HINT')
-            }}</span>
           </label>
           <div class="flex flex-col gap-1">
             <span>{{ $t('CATALOG.FORM.IMAGE') }}</span>
