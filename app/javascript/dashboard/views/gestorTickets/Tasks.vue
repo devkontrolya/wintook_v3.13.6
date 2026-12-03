@@ -250,7 +250,8 @@ export default {
         f => allowed.includes(f.key) && !(this.withTabs && f.key === 'my_day')
       );
     },
-    // Mi día incrustado (Mi resumen, sin pestañas): el buscador va junto a los filtros, no en su propio renglón.
+    // Mi día en Mi resumen (sin pestañas): el buscador va al inicio del renglón de los filtros. En Tareas va
+    // pegado a las pestañas (los filtros ya llenan su renglón).
     searchInFilters() {
       return this.embedded && !this.withTabs;
     },
@@ -1467,8 +1468,8 @@ export default {
       <!-- Pestañas a la izquierda y el buscador a la derecha, en un renglón. -->
       <div
         v-if="!searchInFilters"
-        class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2"
-        :class="{ 'justify-end': embedded }"
+        class="flex flex-wrap items-end gap-x-4 gap-y-2"
+        :class="withTabs ? 'justify-start' : 'justify-between'"
       >
         <woot-tabs
           v-if="!embedded || withTabs"
