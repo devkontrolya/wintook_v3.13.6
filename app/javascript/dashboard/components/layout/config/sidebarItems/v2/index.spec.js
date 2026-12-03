@@ -441,15 +441,15 @@ describe('Menú v2', () => {
     const inicio = menuFor(route('my_summary'));
     expect(inicio.menuItems.map(i => i.label)).toEqual([
       'MY_SUMMARY',
+      'FIELD_ROUTE',
       'MY_BUSINESS',
       'TASK_REPORTS',
-      'FIELD_ROUTE',
       'ACADEMY',
       'AGENT_TESTER',
     ]);
     expect(
       inicio.menuItems.filter(i => i.area === 'agenda').map(i => i.toStateName)
-    ).toEqual(['gestorTickets_task_reports', 'field_route']);
+    ).toEqual(['field_route', 'gestorTickets_task_reports']);
     expect(menuFor(route('academy')).parentNav).toBe('inicio');
     // Probar agentes es de Inicio: cualquier usuario entra (ve los agentes «En prueba»).
     expect(menuFor(route('agent_tester')).parentNav).toBe('inicio');

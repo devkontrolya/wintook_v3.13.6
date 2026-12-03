@@ -508,6 +508,16 @@ const inicio = accountId => ({
       toState: frontendURL(`accounts/${accountId}/start`),
       toStateName: 'my_summary',
     },
+    // Plan-Trabajo-Campo R2 — «Mis visitas» (pantalla para celular). Sin «Trabajo en campo» solo las visitas a
+    // clientes de la agenda (vendedores); con ella, además las órdenes de los técnicos.
+    {
+      icon: 'location',
+      label: 'FIELD_ROUTE',
+      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
+      area: 'agenda',
+      toState: frontendURL(`accounts/${accountId}/campo`),
+      toStateName: 'field_route',
+    },
     {
       icon: 'briefcase',
       label: 'MY_BUSINESS',
@@ -525,16 +535,6 @@ const inicio = accountId => ({
       area: 'agenda',
       toState: frontendURL(`accounts/${accountId}/tickets/task-reports`),
       toStateName: 'gestorTickets_task_reports',
-    },
-    // Plan-Trabajo-Campo R2 — «Mis visitas» (pantalla para celular). Sin «Trabajo en campo» solo las visitas a
-    // clientes de la agenda (vendedores); con ella, además las órdenes de los técnicos.
-    {
-      icon: 'location',
-      label: 'FIELD_ROUTE',
-      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
-      area: 'agenda',
-      toState: frontendURL(`accounts/${accountId}/campo`),
-      toStateName: 'field_route',
     },
     // Academia Kontrolya: lecciones y ejercicios que la plataforma revisa sola.
     {
