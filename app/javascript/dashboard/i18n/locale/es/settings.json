@@ -713,6 +713,15 @@
       "EMPTY": "Aún no marcas ninguna. Búscala arriba (primero dala de alta en Clientes › Organizaciones)."
     },
     "MODULES": {
+      "ON": "Prendido",
+      "OFF": "Apagado",
+      "TURNED_ON": "«{name}» prendido: sus opciones regresan al menú.",
+      "TURNED_OFF": "«{name}» apagado: sus opciones se ocultan; no se borra nada.",
+      "CODE_LABEL": "¿Tienes un código de Kontrolya?",
+      "CODE_PLACEHOLDER": "KYA-XXXX-XXXX-XXXX",
+      "CODE_BUTTON": "Activar",
+      "CODE_OK": "Listo: el módulo quedó activado.",
+      "EXPIRING": "Vence el {until}: pide a Kontrolya renovarlo.",
       "HINT": "Tu plan incluye lo de todos los giros. Los módulos son paquetes que se contratan aparte; puedes probar cada uno gratis una vez.",
       "TRY": "Probar {days} días",
       "TRIAL_CONFIRM": "¿Probar «{name}» {trial_days} días? Al terminar se apaga solo; lo que captures se queda.",
@@ -722,7 +731,9 @@
       "INCLUDES": "Incluye: {list}",
       "ASK": "Para seguir usándolo, pide a Kontrolya que lo active.",
       "STATES": {
-        "active": "Activo",
+        "active": "Con licencia",
+        "active_until": "Con licencia hasta {until}",
+        "disabled": "Apagado",
         "trial": "En prueba hasta {until}",
         "expired": "Prueba terminada ({until})",
         "off": "Disponible"

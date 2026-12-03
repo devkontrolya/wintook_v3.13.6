@@ -1,17 +1,19 @@
 # frozen_string_literal: true
 
-# Módulos de Kontrolya (2026-12-03): paquetes comerciales de capacidades (config/kontrolya/modules.yml). Cada cuenta
-# guarda su estado en accounts.custom_attributes['kontrolya']['modules']:
-#   { 'workshop' => { 'status' => 'active' | 'trial', 'until' => '2027-01-02', 'by' => user_id, 'at' => iso8601 } }
-# Activo: lo activó Kontrolya (súper administrador). Prueba: la activa el cliente una vez (trial_days) y se apaga sola al
-# vencer. Apagar un módulo solo oculta: los datos se quedan. Las cuentas de antes quedaron con lo que ya usaban
-# (migración 20261208140000).
+# Módulos de Kontrolya (2026-12-03): paquetes comerciales de capacidades (config/kontrolya/modules.yml). Dos cosas:
+#   licencia  — el derecho a usarlo: prueba (el cliente la activa una vez, vence sola) o licencia que da Kontrolya
+#               (con código de activación o desde el súper administrador; sin vencimiento o hasta una fecha)
+#   prendido  — con licencia, el Administrador de la cuenta lo prende o lo apaga cuando quiera (apagar solo oculta)
+# Se guarda en accounts.custom_attributes['kontrolya']:
+#   'modules'      { 'workshop' => { 'status' => 'active' | 'trial', 'until' => '2027-01-02' | nil, 'enabled' => false } }
+#   'module_codes' [{ 'digest', 'module', 'until', 'used_at' }]  (el código solo se ve una vez, al generarlo)
+# Las cuentas de antes (sin 'modules') tienen todos (migración 20261208140000 deja los que usaban).
 #
-#   Kontrolya::Modules.new(account).open?(:workshop)        activo o en prueba vigente
-#   Kontrolya::Modules.module_of(:route_sales)               'route_sales' (el módulo de esa capacidad)
+#   Kontrolya::Modules.new(account).open?(:workshop)   con licencia vigente y prendido
 class Kontrolya::Modules
   CATALOG = YAML.safe_load(Rails.root.join('config/kontrolya/modules.yml').read).freeze
   BY_CAPABILITY = CATALOG.flat_map { |key, mod| Array(mod['capabilities']).map { |cap| [cap, key] } }.to_h.freeze
+  LICENSED = %w[active trial].freeze
 
   def self.keys = CATALOG.keys
   def self.module_of(capability) = BY_CAPABILITY[capability.to_s]
@@ -26,43 +28,76 @@ class Kontrolya::Modules
   # Las cuentas de antes (sin 'modules' guardado) tienen todos los módulos, como siempre.
   def legacy? = !kontrolya.key?('modules')
 
+  # Licencia: active (de Kontrolya) · trial (prueba vigente) · expired (venció) · off (no tiene).
   def state(key)
     return 'active' if legacy?
 
     entry = saved[key.to_s].to_h
     return 'off' if entry.blank?
-    return 'active' if entry['status'] == 'active'
+    return 'expired' if until_date(key) && Date.current > until_date(key)
 
-    trial_until(key) && Date.current <= trial_until(key) ? 'trial' : 'expired'
+    entry['status'] == 'active' ? 'active' : 'trial'
   end
 
-  def open?(key) = %w[active trial].include?(state(key))
+  def licensed?(key) = LICENSED.include?(state(key))
+  def enabled?(key) = legacy? || saved.dig(key.to_s, 'enabled') != false
+  def open?(key) = licensed?(key) && enabled?(key)
 
-  def trial_until(key)
+  def until_date(key)
     value = saved.dig(key.to_s, 'until')
     value.present? ? Date.parse(value) : nil
   end
 
-  # El cliente la activa una vez; si ya la probó o ya lo tiene, no.
+  # El cliente activa la prueba una vez; si ya la probó o ya lo tiene, no.
   def start_trial!(key, user)
-    key = key.to_s
-    raise ArgumentError, I18n.t('kontrolya.modules.unknown') unless CATALOG.key?(key)
-    raise ArgumentError, I18n.t('kontrolya.modules.trial_used') if saved.key?(key)
+    key = known!(key)
+    raise ArgumentError, I18n.t('kontrolya.modules.trial_used') if saved.key?(key) || legacy?
 
-    days = CATALOG.dig(key, 'trial_days').to_i
-    write(key, 'status' => 'trial', 'until' => (Date.current + days).iso8601, 'by' => user&.id)
+    write(key, 'status' => 'trial', 'until' => (Date.current + CATALOG.dig(key, 'trial_days').to_i).iso8601, 'by' => user&.id)
   end
 
-  # Kontrolya (súper administrador): activo, prueba (con días) o apagado.
-  def set!(key, status, days: nil)
-    key = key.to_s
-    raise ArgumentError, I18n.t('kontrolya.modules.unknown') unless CATALOG.key?(key)
+  # El Administrador de la cuenta lo prende o lo apaga (solo con licencia vigente).
+  def set_enabled!(key, enabled)
+    key = known!(key)
+    grandfather!
+    raise ArgumentError, I18n.t('kontrolya.modules.not_licensed') unless licensed?(key)
 
+    write(key, saved[key].merge('enabled' => enabled ? true : false))
+  end
+
+  # Kontrolya (súper administrador): licencia (sin fecha o hasta until), prueba (con días) o sin licencia.
+  def set!(key, status, days: nil, until_date: nil)
+    key = known!(key)
+    grandfather!
     case status.to_s
-    when 'active' then write(key, 'status' => 'active')
+    when 'active' then write(key, 'status' => 'active', 'until' => until_date&.iso8601)
     when 'trial' then write(key, 'status' => 'trial', 'until' => (Date.current + (days || CATALOG.dig(key, 'trial_days')).to_i).iso8601)
     else write(key, nil)
     end
+  end
+
+  # Kontrolya genera un código de un solo uso para esta cuenta; regresa el código (solo se ve aquí).
+  def generate_code!(key, until_date: nil)
+    key = known!(key)
+    code = "KYA-#{SecureRandom.alphanumeric(4).upcase}-#{SecureRandom.alphanumeric(4).upcase}-#{SecureRandom.alphanumeric(4).upcase}"
+    codes = kontrolya['module_codes'].to_a + [{ 'digest' => digest(code), 'module' => key, 'until' => until_date&.iso8601,
+                                                'at' => Time.current.iso8601 }]
+    store('module_codes' => codes)
+    code
+  end
+
+  # El Administrador escribe el código: queda con licencia de ese módulo (prendido). Regresa la clave del módulo.
+  def redeem!(code, user)
+    codes = kontrolya['module_codes'].to_a
+    found = codes.find { |c| c['digest'] == digest(code.to_s.strip.upcase) && c['used_at'].blank? }
+    raise ArgumentError, I18n.t('kontrolya.modules.bad_code') unless found
+
+    grandfather!
+    found['used_at'] = Time.current.iso8601
+    found['by'] = user&.id
+    store('module_codes' => codes)
+    write(found['module'], 'status' => 'active', 'until' => found['until'], 'enabled' => true, 'by' => user&.id)
+    found['module']
   end
 
   # Las cuentas de antes: activo todo módulo del que ya tenían alguna capacidad prendida.
@@ -71,28 +106,40 @@ class Kontrolya::Modules
 
     capabilities = Kontrolya::Capabilities.new(@account, ignore_modules: true)
     used = CATALOG.select { |_key, mod| Array(mod['capabilities']).any? { |cap| capabilities.on?(cap) } }.keys
-    store(used.index_with { { 'status' => 'active', 'at' => Time.current.iso8601, 'grandfathered' => true } })
+    store('modules' => used.index_with { { 'status' => 'active', 'at' => Time.current.iso8601, 'grandfathered' => true } })
   end
 
   def as_json(*)
     CATALOG.map do |key, mod|
       { key: key, name: mod['name'], about: mod['about'], for: mod['for'], capabilities: Array(mod['capabilities']),
-        trial_days: mod['trial_days'], state: state(key), until: trial_until(key)&.iso8601,
-        can_trial: !legacy? && !saved.key?(key) }
+        trial_days: mod['trial_days'], state: state(key), until: until_date(key)&.iso8601, enabled: enabled?(key),
+        can_trial: !legacy? && !saved.key?(key), expiring: expiring?(key) }
     end
   end
 
   private
 
+  def known!(key)
+    key = key.to_s
+    raise ArgumentError, I18n.t('kontrolya.modules.unknown') unless CATALOG.key?(key)
+
+    key
+  end
+
+  # Vence en 7 días o menos (para avisar en Módulos).
+  def expiring?(key) = licensed?(key) && until_date(key).present? && until_date(key) <= Date.current + 7
+
+  def digest(code) = Digest::SHA256.hexdigest("#{@account.id}:#{code}")
+
   def write(key, entry)
     modules = saved.dup
     entry ? modules[key] = entry.merge('at' => Time.current.iso8601) : modules.delete(key)
-    store(modules)
+    store('modules' => modules)
   end
 
-  def store(modules)
+  def store(changes)
     attrs = @account.custom_attributes.to_h
-    kontrolya = attrs[Kontrolya::Capabilities::KEY].to_h.merge('modules' => modules)
+    kontrolya = attrs[Kontrolya::Capabilities::KEY].to_h.merge(changes)
     @account.update!(custom_attributes: attrs.merge(Kontrolya::Capabilities::KEY => kontrolya))
   end
 end

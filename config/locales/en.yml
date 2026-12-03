@@ -626,6 +626,8 @@ en:
     modules:
       unknown: 'That module does not exist'
       trial_used: 'You already tried or have this module: ask Kontrolya'
+      not_licensed: 'That module has no license: try it or activate it with a code'
+      bad_code: 'The code is not valid, was already used or belongs to another account'
   catalog_items:
     not_found: 'Product or service not found'
     import:

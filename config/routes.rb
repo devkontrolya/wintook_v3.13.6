@@ -809,6 +809,8 @@ Rails.application.routes.draw do
           # Ajustes › Tu empresa: sector y capacidades (Plan-Organizador-Sectores)
           resource :business_profile, only: [:show, :update] do
             post :start_trial # Módulos: probar un módulo (Kontrolya::Modules)
+            post :toggle_module # prenderlo o apagarlo (con licencia)
+            post :redeem_code # activarlo con el código de Kontrolya
           end
           # Venta en ruta y reparto (capacidad :route_sales)
           resource :fleet, only: [], controller: 'fleet' do
@@ -1643,6 +1645,7 @@ Rails.application.routes.draw do
         post :seed, on: :member
         post :reset_cache, on: :member
         post :set_module, on: :member # Módulos de Kontrolya
+        post :module_code, on: :member
       end
       resources :users, only: [:index, :new, :create, :show, :edit, :update, :destroy] do
         delete :avatar, on: :member, action: :destroy_avatar

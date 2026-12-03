@@ -53,4 +53,31 @@ RSpec.describe Kontrolya::Modules do
     described_class.new(account.reload).set!(:accounting_office, 'off')
     expect(on?(:obligations)).to be(false)
   end
+
+  it 'con licencia el administrador lo apaga y lo prende; sin licencia no' do
+    profile('sector' => 'general', 'modules' => {})
+    expect { described_class.new(account).set_enabled!(:workshop, true) }.to raise_error(ArgumentError)
+    described_class.new(account).start_trial!(:workshop, nil)
+    described_class.new(account.reload).set_enabled!(:workshop, false)
+    expect(on?(:workshop)).to be(false)
+    expect(described_class.new(account.reload).state(:workshop)).to eq('trial')
+    described_class.new(account.reload).set_enabled!(:workshop, true)
+    expect(on?(:workshop)).to be(true)
+  end
+
+  it 'el código de Kontrolya da la licencia una sola vez, solo en su cuenta, y con fecha vence' do
+    profile('sector' => 'general', 'modules' => {})
+    code = described_class.new(account).generate_code!(:route_sales, until_date: Date.current + 365)
+    other = create(:account)
+    other.update!(custom_attributes: { 'kontrolya' => { 'sector' => 'general', 'modules' => {} } })
+    expect { described_class.new(other).redeem!(code, nil) }.to raise_error(ArgumentError)
+
+    expect(described_class.new(account.reload).redeem!(code.downcase, nil)).to eq('route_sales')
+    expect(on?(:route_sales)).to be(true)
+    expect { described_class.new(account.reload).redeem!(code, nil) }.to raise_error(ArgumentError)
+    travel_to 366.days.from_now do
+      expect(described_class.new(account.reload).state(:route_sales)).to eq('expired')
+      expect(on?(:route_sales)).to be(false)
+    end
+  end
 end

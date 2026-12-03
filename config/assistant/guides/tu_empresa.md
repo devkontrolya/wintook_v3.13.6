@@ -28,11 +28,12 @@ reviewed: 2026-12-03
 4. Pulsa «Elegir este sector». Si ya tenías otro sector, lo que tenías prendido se queda; si no lo usas, apágalo en «Capacidades».
 
 ### Módulos (lo que se contrata aparte)
-1. Ajustes › Tu empresa › «Módulos». Tu plan incluye todo lo de «Incluidas para todos»; los módulos son paquetes que se contratan aparte: «Taller», «Servicio en campo», «Venta en ruta y reparto», «Despacho contable» y «Servicios profesionales».
-2. Cada módulo dice para quién es, qué incluye y su estado: «Activo», «En prueba hasta …», «Prueba terminada» o «Disponible».
-3. El administrador puede probar cada módulo gratis una vez con «Probar 30 días»: se prende al momento y sus opciones salen en el menú. Al terminar la prueba se apaga solo; lo que capturaste se queda.
-4. Para seguir usándolo después de la prueba, pide a Kontrolya que lo active.
-5. Las capacidades de un módulo que no tienes salen en «Capacidades» con «Es parte del módulo …» y no se pueden prender hasta activarlo o probarlo.
+1. Ajustes › Tu empresa › «Módulos» (solo el Administrador de la cuenta). Tu plan incluye todo lo de «Incluidas para todos»; los módulos son paquetes que se contratan aparte: «Taller», «Servicio en campo», «Venta en ruta y reparto», «Despacho contable» y «Servicios profesionales».
+2. Cada módulo dice para quién es, qué incluye y su estado: «Disponible», «En prueba hasta …», «Con licencia» (o «Con licencia hasta …»), «Apagado» o «Prueba terminada».
+3. Para probarlo: «Probar 30 días» (una vez por módulo). Se prende al momento y sus opciones salen en el menú; al terminar se apaga solo y lo capturado se queda.
+4. Para tenerlo: Kontrolya te da un código de activación (KYA-…). Escríbelo en «¿Tienes un código de Kontrolya?» y pulsa «Activar». El código sirve una sola vez y solo para tu cuenta; puede ser sin vencimiento o hasta una fecha (unos días antes de vencer avisa «Vence el …»).
+5. Con licencia o en prueba, el Administrador lo prende o lo apaga con su casilla «Prendido / Apagado». Apagarlo oculta sus opciones a todo el equipo sin borrar nada; prenderlo las regresa.
+6. Las capacidades de un módulo que no tienes salen en «Capacidades» con «Es parte del módulo …» y no se pueden prender hasta activarlo o probarlo.
 
 ### Prender o apagar una parte
 1. Ajustes › Tu empresa › «Capacidades».

@@ -611,6 +611,8 @@ es:
     modules:
       unknown: 'Ese módulo no existe'
       trial_used: 'Ya probaste o ya tienes este módulo: pídelo a Kontrolya'
+      not_licensed: 'Ese módulo no tiene licencia: pruébalo o actívalo con un código'
+      bad_code: 'El código no es válido, ya se usó o es de otra cuenta'
   catalog_items:
     not_found: 'Producto o servicio no encontrado'
     import:

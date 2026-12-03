@@ -92,4 +92,18 @@ RSpec.describe 'Business profile API' do
     post "#{url}/start_trial", params: { module: 'workshop' }, headers: admin.create_new_auth_token, as: :json
     expect(response).to have_http_status(:unprocessable_entity)
   end
+
+  it 'módulos: el administrador activa con código, lo apaga y lo prende' do
+    account.update!(custom_attributes: { 'kontrolya' => { 'sector' => 'general', 'modules' => {} } })
+    code = Kontrolya::Modules.new(account).generate_code!(:accounting_office)
+    post "#{url}/redeem_code", params: { code: 'KYA-MALO' }, headers: admin.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:unprocessable_entity)
+    post "#{url}/redeem_code", params: { code: code }, headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body['modules'].find { |m| m['key'] == 'accounting_office' }).to include('state' => 'active', 'enabled' => true)
+
+    post "#{url}/toggle_module", params: { module: 'accounting_office', enabled: false }, headers: admin.create_new_auth_token, as: :json
+    expect(caps['obligations']['on']).to be(false)
+    post "#{url}/toggle_module", params: { module: 'accounting_office', enabled: true }, headers: admin.create_new_auth_token, as: :json
+    expect(caps['obligations']['on']).to be(true)
+  end
 end

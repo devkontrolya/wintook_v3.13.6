@@ -713,6 +713,15 @@
       "EMPTY": "None marked yet. Search it above (first add it in Clients › Organizations)."
     },
     "MODULES": {
+      "ON": "On",
+      "OFF": "Off",
+      "TURNED_ON": "«{name}» is on: its options are back in the menu.",
+      "TURNED_OFF": "«{name}» is off: its options are hidden; nothing is deleted.",
+      "CODE_LABEL": "Do you have a Kontrolya code?",
+      "CODE_PLACEHOLDER": "KYA-XXXX-XXXX-XXXX",
+      "CODE_BUTTON": "Activate",
+      "CODE_OK": "Done: the module is active.",
+      "EXPIRING": "Expires on {until}: ask Kontrolya to renew it.",
       "HINT": "Your plan includes what every business uses. Modules are add-on packages; you can try each one for free once.",
       "TRY": "Try {days} days",
       "TRIAL_CONFIRM": "Try «{name}» for {trial_days} days? It turns off by itself at the end; what you capture stays.",
@@ -722,7 +731,9 @@
       "INCLUDES": "Includes: {list}",
       "ASK": "To keep using it, ask Kontrolya to activate it.",
       "STATES": {
-        "active": "Active",
+        "active": "Licensed",
+        "active_until": "Licensed until {until}",
+        "disabled": "Off",
         "trial": "On trial until {until}",
         "expired": "Trial ended ({until})",
         "off": "Available"

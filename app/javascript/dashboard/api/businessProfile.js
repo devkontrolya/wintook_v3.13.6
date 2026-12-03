@@ -20,6 +20,19 @@ class BusinessProfileAPI extends ApiClient {
   startTrial(moduleKey) {
     return axios.post(`${this.url}/start_trial`, { module: moduleKey });
   }
+
+  // Prender o apagar un módulo con licencia.
+  toggleModule(moduleKey, enabled) {
+    return axios.post(`${this.url}/toggle_module`, {
+      module: moduleKey,
+      enabled,
+    });
+  }
+
+  // Activar un módulo con el código que da Kontrolya.
+  redeemCode(code) {
+    return axios.post(`${this.url}/redeem_code`, { code });
+  }
 }
 
 export default new BusinessProfileAPI();

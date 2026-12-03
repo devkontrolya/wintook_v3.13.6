@@ -50,13 +50,24 @@ class SuperAdmin::AccountsController < SuperAdmin::ApplicationController
     # rubocop:enable Rails/I18nLocaleTexts
   end
 
-  # Módulos de Kontrolya: activo, prueba (con días) o apagado (Kontrolya::Modules).
+  # Módulos de Kontrolya: licencia (sin fecha o hasta), prueba (con días) o sin licencia (Kontrolya::Modules).
   def set_module
     Kontrolya::Modules.new(requested_resource).set!(params[:module_key], params[:module_status],
-                                                    days: params[:module_days].presence&.to_i)
+                                                    days: params[:module_days].presence&.to_i, until_date: module_until)
     # rubocop:disable Rails/I18nLocaleTexts
     redirect_back(fallback_location: [namespace, requested_resource], notice: 'Módulo actualizado')
     # rubocop:enable Rails/I18nLocaleTexts
+  rescue ArgumentError => e
+    redirect_back(fallback_location: [namespace, requested_resource], alert: e.message)
+  end
+
+  # Código de activación de un solo uso para esta cuenta (se muestra una vez).
+  def module_code
+    key = params[:module_key].to_s
+    code = Kontrolya::Modules.new(requested_resource).generate_code!(key, until_date: module_until)
+    flash[:module_code] = code
+    flash[:module_name] = Kontrolya::Modules::CATALOG.dig(key, 'name')
+    redirect_back(fallback_location: [namespace, requested_resource])
   rescue ArgumentError => e
     redirect_back(fallback_location: [namespace, requested_resource], alert: e.message)
   end
@@ -76,4 +87,8 @@ class SuperAdmin::AccountsController < SuperAdmin::ApplicationController
     redirect_back(fallback_location: [namespace, requested_resource], notice: 'Account deletion is in progress.')
     # rubocop:enable Rails/I18nLocaleTexts
   end
+
+  private
+
+  def module_until = params[:module_until].present? ? Date.parse(params[:module_until]) : nil
 end
