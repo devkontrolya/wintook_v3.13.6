@@ -68,6 +68,23 @@ RSpec.describe 'Catalog Items API · campos de CRM Zeus' do
     expect(response).to have_http_status(:unprocessable_entity)
   end
 
+  it 'como en Zeus, el precio del producto es el de la lista predeterminada (y lo que se crea sin listas deja su renglón)' do
+    default = CatalogPriceLists.default_for(account)
+    expect(default).to have_attributes(name: 'Precio de lista', is_default: true)
+
+    post url, params: { catalog_item: { name: 'Bomba', prices: [{ price_list_id: default.id, price: 1200 },
+                                                                { price_list_id: list.id, price: 1000 }] } },
+              headers: admin.create_new_auth_token, as: :json
+    bomba = CatalogItem.find(response.parsed_body.dig('catalog_item', 'id'))
+    expect(bomba.price).to eq(1200)
+    expect(bomba.list_prices.pluck(:price_list_id)).to contain_exactly(default.id, list.id)
+
+    sin_listas = account.catalog_items.create!(name: 'Válvula', price: 300)
+    expect(sin_listas.list_prices.find_by(price_list_id: default.id).price).to eq(300)
+    sin_listas.update!(price: 350)
+    expect(sin_listas.list_prices.find_by(price_list_id: default.id).price).to eq(350)
+  end
+
   it 'un kit no puede llevar otro kit' do
     kit = item(name: 'Kit A', is_kit: true)
     post url, params: { catalog_item: { name: 'Kit B', is_kit: true, components: [{ component_id: kit.id, quantity: 1 }] } },

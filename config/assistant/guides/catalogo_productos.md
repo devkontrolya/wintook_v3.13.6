@@ -4,7 +4,7 @@ title: Catálogo de productos y servicios
 areas: [sales, service]
 keywords: [moneda, monedas, catalogo de monedas, dolares, usd, kit, kits, componentes, juego, paquete de productos, lista de precios, listas de precios, mayoreo, precio por lista, por catalogar, catalogar, ieps, impuestos adicionales, estatus, de baja, suspendido, ventas suspendidas, compras suspendidas, inventariable, unidad de compra, contenido, peso, notas internas, nombre repetido, catalogo, productos, producto, servicios, servicio, refaccion, refacciones, precio, precio de venta, costo, margen, clave, sku, categoria, subcategoria, categorias, unidad, unidades de medida, impuesto, impuestos, iva, iva 16, iva 8, frontera, iva 0, exento, impuesto por omision, precio con iva, precio incluye iva, duracion, duracion del servicio, minutos, retencion, retenciones, retencion de iva, retencion de isr, isr, resico, fletes, persona moral, clave sat, parametros, moneda, importar, exportar, csv, lista de precios, desactivar, inactivo, alta de producto, borrar producto, eliminar producto]
 pages: [catalog, quotes, contracts]
-sources: [app/services/catalog_currencies.rb, app/models/concerns/catalog_item_zeus.rb, app/models/catalog_item_component.rb, app/models/catalog_item_price.rb, app/services/catalog_items/zeus_parts.rb, app/javascript/dashboard/views/gestorTickets/catalog/*.vue, app/javascript/dashboard/api/catalogItems.js, app/controllers/api/v1/accounts/catalog_items_controller.rb, app/controllers/api/v1/accounts/catalog_parameters_controller.rb, app/models/catalog_item.rb, app/models/concerns/catalog_item_parameters.rb, app/models/catalog_category.rb, app/models/catalog_unit.rb, app/models/tax_rate.rb, app/services/catalog_parameters.rb, app/services/quotes/withholdings.rb]
+sources: [app/services/catalog_currencies.rb, app/services/catalog_price_lists.rb, app/models/concerns/catalog_item_zeus.rb, app/models/catalog_item_component.rb, app/models/catalog_item_price.rb, app/services/catalog_items/zeus_parts.rb, app/javascript/dashboard/views/gestorTickets/catalog/*.vue, app/javascript/dashboard/api/catalogItems.js, app/controllers/api/v1/accounts/catalog_items_controller.rb, app/controllers/api/v1/accounts/catalog_parameters_controller.rb, app/models/catalog_item.rb, app/models/concerns/catalog_item_parameters.rb, app/models/catalog_category.rb, app/models/catalog_unit.rb, app/models/tax_rate.rb, app/services/catalog_parameters.rb, app/services/quotes/withholdings.rb]
 reviewed: 2026-12-03
 ---
 ## Para qué sirve
@@ -21,7 +21,7 @@ El catálogo es la lista de lo que vende tu empresa (productos y servicios) y de
 2. Pulsa «Producto o servicio».
 3. El formulario tiene cuatro pestañas: «General», «Precios e impuestos», «Compra y peso» y «Kit». En «General» escribe el «Nombre» (obligatorio; no se puede repetir, sin importar mayúsculas). La «Clave» es opcional, sirve para buscar e importar y no se puede repetir.
 4. Elige el «Tipo»: «Servicio» (viene marcado), «Producto» o «Refacción». Si quieres, elige la «Categoría» y la «Unidad» de sus listas (se dan de alta en la pestaña «Parámetros»).
-5. En «Precios e impuestos» pon el «Precio de venta» y elige la «Moneda» de la lista (viene la predeterminada; las monedas se dan de alta en la pestaña «Monedas»). El «Costo» es opcional y sirve para ver el margen.
+5. En «Precios e impuestos» › «Precio por lista», el primer renglón es la lista predeterminada («Precio de lista»): su precio y su moneda son el precio del producto (el que usan cotizaciones, contratos y Dali) y es obligatorio. Ya no hay «Precio de venta» aparte. El «Costo» (opcional, para ver el margen) está en la pestaña «Compra y peso».
 6. En un servicio sale «Duración (minutos)» (opcional): si «Atención a clientes» agenda citas de servicio, la cita ocupa ese tiempo en la agenda (con varios servicios, la suma).
 6. En «Impuesto» deja «Por omisión (…)» o elige otro (por ejemplo IVA 0 % para alimentos o Exento). Marca «El precio ya incluye el impuesto» si tu precio de venta es con IVA: al cotizar se separa el impuesto para que el total sea ese precio. En «Retenciones» marca las que lleva (por ejemplo Ret. IVA 10.67 % y Ret. ISR 10 % en un servicio profesional): en la cotización se restan solo si el cliente es persona moral. La «Clave SAT de producto o servicio» es opcional.
 7. En «General» agrega una «Descripción» si hace falta (la ve el cliente) y, si quieres, «Notas internas» (solo las ve el equipo). El «Estatus» viene en «Activo».
@@ -29,7 +29,7 @@ El catálogo es la lista de lo que vende tu empresa (productos y servicios) y de
 
 ### Cambiar un precio o un dato
 1. Haz clic en el renglón del producto: se abre «Editar producto o servicio».
-2. Cambia el «Precio de venta» (o lo que necesites) y pulsa «Guardar».
+2. Cambia el precio de la lista predeterminada en «Precios e impuestos» (o lo que necesites) y pulsa «Guardar».
 3. Los contratos que tienen marcado «Usar el precio del producto» se actualizan solos. Las cotizaciones ya hechas no cambian: guardan el precio con el que se cotizó.
 
 ### Categorías, impuestos y unidades (pestaña «Parámetros»)
@@ -49,7 +49,7 @@ El catálogo es la lista de lo que vende tu empresa (productos y servicios) y de
 
 ### Precios por lista (pestaña «Listas de precios»)
 1. En la pestaña «Listas de precios» da de alta las listas (por ejemplo Mayoreo, Distribuidor). Las cambia el Administrador. Son las mismas listas de CRM Zeus.
-2. Abre un producto y, en «Precios e impuestos» › «Precio por lista», agrega un renglón por lista con «Agregar precio»: elige la lista, escribe su precio y su moneda; la ✕ lo quita. Puede tener varias listas, un precio por lista. Al dar de alta se propone la lista predeterminada. Sin precio en una lista usa el precio de venta. Si ya usa todas, «Dar de alta otra lista» te lleva a la pestaña «Listas de precios».
+2. Abre un producto y, en «Precios e impuestos» › «Precio por lista», agrega un renglón por lista con «Agregar precio»: elige la lista, escribe su precio y su moneda; la ✕ lo quita (la predeterminada no se quita). Puede tener varias listas, un precio por lista. Sin precio en una lista usa el de la predeterminada. Cada cuenta tiene su lista predeterminada; si no tenía, se creó «Precio de lista» con el precio que ya tenía cada producto. Si ya usa todas, «Dar de alta otra lista» te lleva a la pestaña «Listas de precios».
 3. En la cotización se elige la «Lista de precios»: las partidas del catálogo toman el precio de esa lista (o el de venta si el producto no tiene precio en ella). Si cambias la lista, las partidas del catálogo se vuelven a poner con el precio de la nueva.
 4. Si el producto tiene marcado «El precio ya incluye el impuesto», el precio de la lista también se toma con impuesto incluido.
 5. Junto a cada precio de lista hay una moneda: «Igual» usa la del producto, o elige otra (por ejemplo la lista de exportación en USD).

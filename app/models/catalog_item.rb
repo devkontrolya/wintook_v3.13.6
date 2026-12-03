@@ -80,9 +80,11 @@ class CatalogItem < ApplicationRecord
   enum kind: { product: 0, service: 1, part: 2 }
 
   before_validation :normalize
+  after_update :update_contract_prices, if: -> { saved_change_to_price? || saved_change_to_currency? }
+  # Migración CRM Zeus: el precio es el de la lista predeterminada (CatalogPriceLists); su renglón queda al día.
+  after_save :sync_default_list_price, if: -> { saved_change_to_price? || saved_change_to_currency_id? }
   include CatalogItemParameters
   include CatalogItemZeus # Migración CRM Zeus: estatus, por catalogar, kits, listas de precios, impuestos adicionales
-  after_update :update_contract_prices, if: -> { saved_change_to_price? || saved_change_to_currency? }
 
   validates :name, presence: true, length: { maximum: 200 }
   validates :sku, uniqueness: { scope: :account_id }, allow_nil: true
@@ -133,4 +135,6 @@ class CatalogItem < ApplicationRecord
     errors.add(:image, 'debe ser PNG, JPG o WEBP') unless IMAGE_TYPES.include?(image.blob.content_type)
     errors.add(:image, 'debe pesar menos de 5 MB') if image.blob.byte_size > MAX_IMAGE
   end
+
+  def sync_default_list_price = CatalogPriceLists.sync_item!(self)
 end
