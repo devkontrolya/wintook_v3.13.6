@@ -9,6 +9,7 @@
 -->
 <script>
 import { mapGetters } from 'vuex';
+import { getUserAccess } from 'dashboard/helper/accessHelper';
 import CaseTasksAPI from 'dashboard/api/caseTasks';
 import MySummaryAPI from 'dashboard/api/mySummary';
 import { localDay, visibleReasons } from 'dashboard/helper/caseTaskPriority';
@@ -68,6 +69,22 @@ export default {
     },
     tabIndex() {
       return TABS.indexOf(this.tab);
+    },
+    // «Mario Duarte · mduarte@… · Administrador · Cuenta: Acme Inc».
+    whoAmI() {
+      const user = this.currentUser || {};
+      const access = getUserAccess(user, this.accountId);
+      const roleKey = (access.role || 'administrator').toUpperCase();
+      const role = this.$t(`ACCESS_ROLES.ROLES.${roleKey}`);
+      const account = this.getAccount(this.accountId)?.name;
+      return [
+        user.name,
+        user.email,
+        role,
+        account && this.t('WHO_ACCOUNT', { name: account }),
+      ]
+        .filter(Boolean)
+        .join(' · ');
     },
     greeting() {
       const h = new Date().getHours();
@@ -235,6 +252,13 @@ export default {
           </h1>
           <p class="m-0 text-sm text-slate-500 dark:text-slate-400">
             {{ t('SUBTITLE') }}
+          </p>
+          <!-- Con quién entraste: nombre, correo, rol y cuenta (2026-12-03). -->
+          <p
+            class="m-0 mt-1 text-xs text-slate-500 dark:text-slate-400"
+            data-test="who-am-i"
+          >
+            {{ whoAmI }}
           </p>
         </div>
       </header>

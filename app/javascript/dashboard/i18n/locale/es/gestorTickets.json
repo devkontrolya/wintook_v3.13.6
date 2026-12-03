@@ -3268,6 +3268,7 @@
       "BUSINESS_SUMMARY": "Resumen del negocio",
       "LOADING": "Cargando tu resumen…",
       "TAB_SUMMARY": "Resumen",
+      "WHO_ACCOUNT": "Cuenta: {name}",
       "TAB_MY_DAY": "Mi día",
       "TAB_TASKS": "Tareas",
       "TAB_NOTIFICATIONS": "Notificaciones",

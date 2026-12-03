@@ -23,7 +23,7 @@ Inicio es tu punto de partida: te dice qué tienes que hacer hoy, qué te avisar
 
 ## Cómo se hace
 ### Ver Mi resumen
-1. Entra a Inicio › Mi resumen. Arriba sale tu saludo («Buenos días, …»), «Esto es lo que tienes para hoy.» y sus pestañas: «Resumen», «Mi día», «Tareas», «Notificaciones» y «Reglas de uso».
+1. Entra a Inicio › Mi resumen. Arriba sale tu saludo («Buenos días, …»), «Esto es lo que tienes para hoy.», una línea con quién entró (nombre, correo, rol y cuenta) y sus pestañas: «Resumen», «Mi día», «Tareas», «Notificaciones» y «Reglas de uso».
 2. En «Resumen» salen estos bloques:
    - «Lo más urgente de Mi día»: tus 5 tareas más urgentes, con su folio y el motivo (vencida, vence hoy…). Si no tienes, dice «No tienes tareas pendientes. ¡Bien!».
    - «Agenda de hoy»: tus tareas agendadas de hoy con su hora (solo si tienes).
