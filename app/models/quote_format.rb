@@ -34,7 +34,8 @@
 #   totals   IVA desglosado, retenciones una por una, total con letra · labels: { renglón => nombre propio }
 #   signatures  firma del vendedor y del cliente (seller/client) y qué dice cada una bajo la línea: seller_fields
 #            (nombre, celular, correo, empresa), client_name (Firma de aceptación, contacto, empresa del cliente o
-#            ambos), client_fields (RFC, teléfono, correo) y seller_text/client_text (hasta 3 renglones, con variables)
+#            ambos), client_fields (RFC, teléfono, correo) y seller_text/client_text (hasta 3 renglones, con variables);
+#            space: el espacio para firmar arriba de las líneas (SIGNATURE_SPACES)
 #   pages    hojas del PDF: header/footer/signatures (PAGE_HEADERS/PAGE_FOOTERS/PAGE_SIGNATURES), page_numbers, repeat_table_header,
 #            header_height, reduced_fields, page_footer_fields y page_footer_text (con variables)
 # Los datos de la empresa salen de case_settings.company_profile (Quotes::Company). Lo que no esté en settings
@@ -86,6 +87,9 @@ class QuoteFormat < ApplicationRecord
   CLIENT_SIGNATURE_FIELDS = %w[tax_id phone email].freeze
   SIGNATURE_TEXT_LINES = 3
   SIGNATURE_LINE_MAX = 120
+  # Espacio para firmar arriba de las dos líneas (el mismo para ambas): normal = como siempre; los demás, en mm.
+  SIGNATURE_SPACES = %w[normal small medium large xlarge].freeze
+  SIGNATURE_SPACE_MM = { 'small' => 15, 'medium' => 25, 'large' => 35, 'xlarge' => 50 }.freeze
 
   DEFAULTS = {
     'brand' => { 'color' => '#4f46e5', 'font' => 'Inter', 'paper' => 'letter', 'logo_position' => 'left', 'logo_size' => 'medium' },
@@ -99,7 +103,7 @@ class QuoteFormat < ApplicationRecord
     'terms' => { 'text' => '' },
     'bank' => { 'text' => '' },
     'signatures' => { 'seller' => false, 'client' => true, 'seller_fields' => %w[name company], 'seller_text' => '',
-                      'client_name' => 'acceptance', 'client_fields' => [], 'client_text' => '' },
+                      'client_name' => 'acceptance', 'client_fields' => [], 'client_text' => '', 'space' => 'normal' },
     'footer' => { 'text' => '' },
     'pages' => { 'header' => 'first', 'footer' => 'end', 'signatures' => 'in_place', 'page_numbers' => true,
                  'repeat_table_header' => true,
