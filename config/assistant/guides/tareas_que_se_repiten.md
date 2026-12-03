@@ -19,7 +19,7 @@ Para un seguimiento fijo que hace una persona (no un agente IA): una tarea que d
 
 ## Dónde está
 - Para crearla: «Tarea» (barra de arriba), «Nueva tarea» en Agenda o «Nueva tarea» dentro de un caso, marcando «Se repite».
-- Para verlas todas: Inicio › Mi resumen › Tareas, pestaña «Que se repiten» (entre «Mías» y «No asignadas»).
+- Para verlas todas: Inicio › Mi resumen › Tareas, pestaña «Que se repiten» (entre «Mías» y «No asignadas»). Arriba a la derecha está el buscador (título, descripción, caso o cliente y responsable) y, si ves las de todo el equipo, el combo «Mías / Todas».
 
 ## Cómo se hace
 ### Crear una tarea que se repite
