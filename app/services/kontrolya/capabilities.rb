@@ -2,7 +2,7 @@
 
 # 2026-12-03: el sector ya NO decide nada (queda guardado para las recetas por giro de después). Prendida = general,
 # o lo que eligió la empresa (sin elección: prendida), dentro de un módulo prendido (Kontrolya::Modules). La
-# migración 20261208150000 dejó como elección de la empresa lo que su sector le prendía, para que nada cambie.
+# migración 20261208140000 dejó como elección de la empresa lo que su sector le prendía, para que nada cambie.
 # Antes — Plan-Organizador-Sectores, Fase 0 — juntaba las capas:
 #   0. las generales (general: true en capabilities.yml): para todos, en cualquier sector, no se apagan
 #   1. lo que decidió la empresa (Ajustes › Tu empresa › Capacidades)
