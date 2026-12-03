@@ -272,7 +272,9 @@ export default {
     </div>
     <!-- Migración CRM Zeus: las monedas (el mismo catálogo de CRM Zeus y de la organización) -->
     <div v-if="tab === 'currencies'" class="flex-1 overflow-auto">
+      <!-- key: las dos pestañas usan el mismo componente; sin key Vue lo reusa y se quedaba con el primer catálogo -->
       <CrmZeusCatalogs
+        key="currencies"
         :only="['currencies']"
         :title="$t('CATALOG.ZEUS.CURRENCY_TAB')"
       />
@@ -280,6 +282,7 @@ export default {
     <!-- Migración CRM Zeus: las listas de precios (las mismas de CRM Zeus) -->
     <div v-if="tab === 'price_lists'" class="flex-1 overflow-auto">
       <CrmZeusCatalogs
+        key="price_list"
         :only="['price_list']"
         :title="$t('CATALOG.ZEUS.LIST_PRICE_TAB')"
       />
