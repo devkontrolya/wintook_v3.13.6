@@ -114,6 +114,19 @@ export default {
     },
     async downloadTemplate() {
       const { data } = await OrganizationsAPI.template();
+      this.saveCsv(data);
+    },
+    // Exportar: lo de la pestaña y búsqueda actuales (se corrige en Excel y se vuelve a importar).
+    async exportCsv() {
+      try {
+        const { q, stage, kind } = this.filters;
+        const { data } = await OrganizationsAPI.exportCsv({ q, stage, kind });
+        this.saveCsv(data);
+      } catch {
+        useAlert(this.$t('ORGANIZATIONS.EXPORT_ERROR'));
+      }
+    },
+    saveCsv(data) {
       const url = URL.createObjectURL(data);
       const link = document.createElement('a');
       link.href = url;
@@ -188,6 +201,15 @@ export default {
           color-scheme="secondary"
           size="small"
           icon="arrow-download"
+          @click="exportCsv"
+        >
+          {{ $t('ORGANIZATIONS.EXPORT') }}
+        </woot-button>
+        <woot-button
+          variant="smooth"
+          color-scheme="secondary"
+          size="small"
+          icon="document"
           @click="downloadTemplate"
         >
           {{ $t('ORGANIZATIONS.TEMPLATE') }}

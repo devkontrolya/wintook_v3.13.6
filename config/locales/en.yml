@@ -622,10 +622,18 @@ en:
     not_found: 'Not found in the list.'
     in_use: 'It is in use: deactivate it so it is no longer offered.'
     default_tax: 'It is the default tax: mark another one before deleting it.'
+  kontrolya:
+    modules:
+      unknown: 'That module does not exist'
+      trial_used: 'You already tried or have this module: ask Kontrolya'
+      not_licensed: 'That module has no license: try it or activate it with a code'
+      bad_code: 'The code is not valid, was already used or belongs to another account'
   catalog_items:
     not_found: 'Product or service not found'
     import:
       no_file: 'Attach the catalog CSV file.'
+      invalid: 'Column «%{column}» is not valid: «%{value}»'
+      component_not_found: 'Component «%{value}» was not found (by key or name)'
     image:
       invalid: 'The photo must be PNG, JPG or WEBP up to 5 MB.'
   case_tasks:
@@ -1163,6 +1171,9 @@ en:
       owner_not_found: 'There is no user with the email «%{value}»'
       contact_not_found: 'Contact «%{value}» not found'
       contact_elsewhere: 'Contact «%{value}» already belongs to another organization: change it from the contact'
+      invalid: 'Column «%{column}» is not valid: «%{value}»'
+      missing: '«%{value}» does not exist in «%{column}»: add it first'
+      state_required: 'The city needs the «estado» column'
   # Plan-Contratos R1
   contracts:
     errors:

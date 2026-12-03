@@ -82,6 +82,8 @@ export default {
       picked: null,
       busy: false,
       summary: null,
+      // Confirmación de «Convertir a cliente» / «Regresar a prospecto»
+      confirmStage: false,
     };
   },
   computed: {
@@ -250,7 +252,9 @@ export default {
         this.busy = false;
       }
     },
+    // Se confirma antes de cambiar la etapa (queda en la bitácora).
     changeStage() {
+      this.confirmStage = false;
       const stage = this.isCustomer ? 'prospect' : 'customer';
       this.run(() => OrganizationsAPI.changeStage(this.organizationId, stage));
     },
@@ -390,12 +394,12 @@ export default {
             :color-scheme="isCustomer ? 'secondary' : 'success'"
             :variant="isCustomer ? 'smooth' : 'solid'"
             :is-loading="busy"
-            @click="changeStage"
+            @click="confirmStage = true"
           >
             {{
               isCustomer
                 ? $t('ORGANIZATIONS.BACK_TO_PROSPECT')
-                : $t('ORGANIZATIONS.MARK_CUSTOMER')
+                : $t('ORGANIZATIONS.CONVERT_CUSTOMER')
             }}
           </woot-button>
           <woot-button
@@ -608,6 +612,43 @@ export default {
         @close="showForm = false"
         @saved="onSaved"
       />
+      <woot-modal
+        v-if="confirmStage"
+        show
+        :on-close="() => (confirmStage = false)"
+      >
+        <woot-modal-header
+          :header-title="
+            isCustomer
+              ? $t('ORGANIZATIONS.BACK_TO_PROSPECT')
+              : $t('ORGANIZATIONS.CONVERT_CUSTOMER')
+          "
+          :header-content="
+            $t(
+              isCustomer
+                ? 'ORGANIZATIONS.STAGE_CONFIRM.TO_PROSPECT'
+                : 'ORGANIZATIONS.STAGE_CONFIRM.TO_CUSTOMER',
+              { name: organization.name }
+            )
+          "
+        />
+        <div class="flex justify-end gap-2 px-8 pb-6">
+          <woot-button variant="clear" @click="confirmStage = false">
+            {{ $t('ORGANIZATIONS.STAGE_CONFIRM.CANCEL') }}
+          </woot-button>
+          <woot-button
+            :color-scheme="isCustomer ? 'primary' : 'success'"
+            :is-loading="busy"
+            @click="changeStage"
+          >
+            {{
+              isCustomer
+                ? $t('ORGANIZATIONS.STAGE_CONFIRM.YES_PROSPECT')
+                : $t('ORGANIZATIONS.STAGE_CONFIRM.YES_CUSTOMER')
+            }}
+          </woot-button>
+        </div>
+      </woot-modal>
     </template>
   </div>
 </template>

@@ -19,7 +19,7 @@ export const routesWithPermissions = buildPermissionsFromRouter(routes);
 // llevando a Conversaciones: solo cuenta la primera navegación.
 const LANDING_PAGES = {
   summary: { name: 'my_summary' },
-  my_day: { name: 'gestorTickets_tasks', query: { tab: 'my_day' } },
+  my_day: { name: 'my_summary', query: { tab: 'my_day' } },
   conversations: null,
 };
 

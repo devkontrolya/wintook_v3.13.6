@@ -43,6 +43,12 @@ export const canDo = (access, action) =>
 
 // Servicio › Despacho: asigna a otra persona y ve todo Servicio o Ventas
 // (igual que FieldDispatchController#check_dispatcher).
+// Presupuesto de ventas (2026-12-03): Administrador y Ventas en «Todo» o «Ver» (Supervisor) ven el de todos en
+// Ventas › Presupuesto; los demás (Vendedor, Técnico, Consulta), solo el suyo en Inicio › Mi presupuesto.
+export const seesAllBudget = access =>
+  ['all', 'view'].includes(areaLevel(access, 'sales'));
+export const seesOwnBudget = access => !seesAllBudget(access);
+
 export const canDispatch = access =>
   canDo(access, 'reassign') &&
   ['service', 'sales'].some(area =>

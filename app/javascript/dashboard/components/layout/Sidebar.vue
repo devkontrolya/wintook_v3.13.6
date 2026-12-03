@@ -75,6 +75,14 @@ export default {
       // CrmZeus — su botón está oculto; Ctrl+L equivale a darle clic. El acceso
       // lo sigue cuidando el área de Ventas (areaRedirect en routeHelpers).
       // Abre en Artículos: las organizaciones viejas de Zeus están ocultas.
+      // Opciones ocultas (Demostraciones…): no tienen botón; Ctrl+Shift+H las abre.
+      'Control+Shift+KeyH': {
+        allowOnFocusedInput: true,
+        action: e => {
+          e.preventDefault();
+          navigateToRoute('demo_kits');
+        },
+      },
       'Control+KeyL': {
         allowOnFocusedInput: true,
         action: e => {

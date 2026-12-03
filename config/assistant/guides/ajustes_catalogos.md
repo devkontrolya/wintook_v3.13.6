@@ -5,7 +5,7 @@ areas: [settings]
 keywords: [ajustes, demostraciones, demo, armar una demo, kit de demo, importar demo, exportar demo, limpiar demo, configuracion, configuracion de cuenta, nombre de la cuenta, idioma, idioma del sitio, id de la cuenta, logo, marca, color de la empresa, nombre del asistente, modelo de openai, modelos de ia, que modelo usa, resolver automaticamente, facturacion, plan, licencias, catalogo, catalogos, etiquetas, crear etiqueta, atributos personalizados, campo extra, respuestas predefinidas, plantillas de whatsapp, productos y servicios, motivos de cierre, ganada, perdida, pospuesta, cancelada, resultados de tareas, tiempo dedicado, motivos de cancelacion, embudos de contactos, tipos de caso, clasificaciones, politicas sla, tipos de contrato, datos propios, puntaje de tareas, pesos, restaurar de fabrica, casos y etapas, folio]
 pages: [settings, demo_kits, catalog, account_settings, users, roles, teams, inboxes, integrations, billing, case_types, close_reasons, task_outcomes, labels, custom_attributes, canned_responses, whatsapp_templates, contact_funnels, contract_types, sla_policies, classifications, case_rules, task_scoring, sales_conditions, organization_catalogs]
 sources: [app/javascript/dashboard/components/layout/config/sidebarItems/v2/index.js, app/javascript/dashboard/routes/dashboard/settings/account/*.vue, app/javascript/dashboard/routes/dashboard/settings/billing/**/*.vue, app/javascript/dashboard/routes/dashboard/settings/labels/*.vue, app/javascript/dashboard/routes/dashboard/settings/attributes/*.vue, app/javascript/dashboard/views/gestorTickets/OutcomeReasonsConfig.vue, app/javascript/dashboard/views/gestorTickets/commercial/OutcomeReasons.vue, app/javascript/dashboard/views/gestorTickets/TaskOutcomesConfig.vue, app/javascript/dashboard/views/gestorTickets/TaskPriorityConfig.vue, app/javascript/dashboard/views/contracts/ContractTypes.vue, app/javascript/dashboard/i18n/locale/es/generalSettings.json, app/javascript/dashboard/i18n/locale/es/labelsMgmt.json, app/javascript/dashboard/i18n/locale/es/attributesMgmt.json]
-reviewed: 2026-12-02
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
 - Ajustes: la configuración de la cuenta y quién entra y cómo trabaja. Es del Administrador.
@@ -19,15 +19,16 @@ reviewed: 2026-12-02
 - «Facturación»: tu plan y licencias (solo en la versión en la nube).
 - «Reglas de uso»: qué se revisa a cada usuario (pestaña «Reglas a auditar», guía [[reglas_de_uso]]) y cómo se ordena «Mi día» (pestaña «Puntaje de tareas»).
 - «Formatos de cotización»: cómo se ven la cotización que abre el cliente y su PDF (bloques, logo, datos de tu empresa, datos bancarios); puedes tener varios y elegir uno por omisión. Detalle en la guía [[cotizaciones]].
-- «Demostraciones» (solo administradores): armar una demo en minutos (ver abajo).
+- «Demostraciones» ya no sale en el menú: es una opción oculta que se abre con Ctrl+Shift+H (solo administradores; ver abajo).
 - «Casos y etapas» (se despliega): Reglas de automatización, Inteligencia Artificial, Parámetros de ventas, Resumen del negocio: acceso, Ajustes del módulo y Configuración de folio. Las reglas se explican en la guía reglas_automatizacion_casos.
 
 ### Catálogos
-El menú de Catálogos va en cuatro grupos que se abren y se cierran; al entrar a una lista se abre su grupo. Cada quien ve solo las listas que su permiso y las capacidades de la cuenta dejan abrir, y un grupo sin ninguna no sale.
+El menú de Catálogos empieza con «Productos y servicios» y «Respuestas Predefinidas», sueltos arriba, y sigue con cuatro grupos que se abren y se cierran. Al entrar a Catálogos el grupo «Ventas» sale abierto y al entrar a una lista se abre su grupo; abrir un grupo no cierra los demás. Cada quien ve solo las listas que su permiso y las capacidades de la cuenta dejan abrir, y un grupo sin ninguna no sale.
+- Arriba, sueltos: «Productos y servicios» (lo que vendes, con precio; guía catalogo_productos) y debajo «Respuestas Predefinidas» (los textos listos para contestar; guía respuestas_plantillas).
 - Ventas:
-  - «Productos y servicios»: lo que vendes, con precio. Detalle en la guía catalogo_productos.
+  - «Catálogos para organización»: las listas de la organización (tipo de cliente, calificación, giro, origen, zona, cobrador), las monedas y las ubicaciones.
+  - «Catálogos para productos y servicios»: categorías, unidades de medida, impuestos, retenciones, listas de precios y monedas del producto (a la izquierda la lista, a la derecha el elegido).
   - «Condiciones de venta»: las condiciones de pago (con parcialidades) y las condiciones generales de las cotizaciones.
-  - «Organizaciones»: las listas de la organización (tipo de cliente, calificación, giro, origen, zona, cobrador), las monedas y las ubicaciones.
   - «Tipos de contrato»: los servicios recurrentes que se contratan. Detalle en la guía contratos.
   - «Rutas y flotilla» (solo con Venta en ruta): rutas, camiones y choferes.
 - Casos y servicio:
@@ -36,9 +37,9 @@ El menú de Catálogos va en cuatro grupos que se abren y se cierran; al entrar 
   - «Resultados de tareas»: las opciones del reporte de cierre de una tarea, si el tiempo dedicado es obligatorio y los «Motivos de cancelación».
   - «Tipos de equipo» (solo con Taller) y «Tipos de obligación» (solo con Obligaciones).
 - Comunicación:
-  - «Plantillas de WhatsApp» y «Respuestas Predefinidas»: las plantillas aprobadas para escribir por WhatsApp y los textos listos para contestar. Detalle en la guía respuestas_plantillas.
+  - «Plantillas de WhatsApp»: las plantillas aprobadas para escribir por WhatsApp. Detalle en la guía respuestas_plantillas.
   - «Plantillas de seguimiento»: las recetas del Seguimiento IA.
-- Datos generales:
+- Otros:
   - «Etiquetas» y «Atributos Personalizados»: para clasificar conversaciones y contactos, y los campos extra que quieras guardar.
 
 Los embudos de contactos se configuran en Ajustes (guía embudo_contactos).
@@ -103,7 +104,7 @@ Si un resultado tiene motivos activos, al marcar la oportunidad hay que elegir u
 4. Pulsa «Guardar». En la lista se ven debajo del nombre.
 
 ### Listas de organizaciones, monedas y ubicaciones
-1. Entra a Catálogos › Organizaciones (las cambia el Administrador; los demás solo las consultan).
+1. Entra a Catálogos › Catálogos para organización (las cambia el Administrador; los demás solo las consultan).
 2. A la izquierda eliges la lista: Tipo de cliente, Calificación, Giro, Origen, Zona, Cobrador, Monedas, Países o Estados (por país). Las ciudades se agregan al capturar un domicilio.
 3. Agrega, edita, marca la predeterminada (se propone al crear una organización) o desactiva la que ya no uses (lo que ya se usa no se borra).
 
@@ -114,7 +115,7 @@ Si un resultado tiene motivos activos, al marcar la oportunidad hay que elegir u
 4. Pulsa «Guardar». «Restaurar de fábrica» regresa los valores de fábrica (luego guarda). Valores permitidos: de -100 a 200.
 5. «Avisar «Nueva urgente» desde este puntaje» decide desde cuántos puntos se avisa una tarea urgente nueva.
 
-### Armar una demostración (Ajustes › Demostraciones)
+### Armar una demostración (opción oculta: Ctrl+Shift+H › Demostraciones)
 1. En «Importar una demo» elige una demo que trae Kontrolya (por ejemplo «Estética Bella Luz»: agente de Atención a clientes, 16 servicios con precio y duración, chat de la página) o «Subir un archivo .json» que exportaste de otra cuenta.
 2. Revisa qué va a crear y elige quién de tu cuenta va en cada lugar (quien atiende las citas o a quien el agente le pasa la plática; para agendar, alguien con Google conectado) y la bandeja (un chat de página nuevo o una que ya tengas).
 3. «Crear la demo». Si ya existe un producto con la misma clave o un agente con el mismo nombre, se actualiza (no se duplica).

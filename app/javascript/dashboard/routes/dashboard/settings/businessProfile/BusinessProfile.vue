@@ -23,7 +23,8 @@ const T = 'BUSINESS_PROFILE';
 const SECTIONS = [
   'datos',
   'marca',
-  'sector',
+  // 2026-12-03: sin «A qué se dedica» (el sector ya no decide; vuelve como receta por giro).
+  'modulos',
   'capacidades',
   'voz',
   'interno',
@@ -52,6 +53,7 @@ export default {
   data() {
     const section = this.$route?.query?.section;
     return {
+      moduleCode: '', // Módulos: el código de activación de Kontrolya
       section: SECTIONS.includes(section) ? section : SECTIONS[0],
       loading: true,
       saving: false,
@@ -186,7 +188,71 @@ export default {
       );
     },
     fixed(cap) {
-      return cap.role === 'base' || cap.role === 'general' || cap.locked;
+      return (
+        cap.role === 'base' ||
+        cap.role === 'general' ||
+        cap.locked ||
+        (cap.module && !cap.module_open)
+      );
+    },
+    moduleName(key) {
+      const mod = (this.profile.modules || []).find(m => m.key === key);
+      return mod ? mod.name : key;
+    },
+    // Módulos: la prueba la activa el administrador una vez; se apaga sola al vencer.
+    async startTrial(mod) {
+      // eslint-disable-next-line no-alert
+      if (!window.confirm(this.t('MODULES.TRIAL_CONFIRM', mod))) return;
+      this.saving = true;
+      try {
+        const { data } = await BusinessProfileAPI.startTrial(mod.key);
+        this.profile = data;
+        useAlert(this.t('MODULES.TRIAL_STARTED', { name: mod.name }));
+      } catch (error) {
+        useAlert(error?.response?.data?.error || this.t('MODULES.ERROR'));
+      } finally {
+        this.saving = false;
+      }
+    },
+    moduleState(mod) {
+      if (['active', 'trial'].includes(mod.state) && !mod.enabled)
+        return this.t('MODULES.STATES.disabled');
+      const key =
+        mod.state === 'active' && mod.until ? 'active_until' : mod.state;
+      return this.t(`MODULES.STATES.${key}`, { until: mod.until || '' });
+    },
+    licensed(mod) {
+      return ['active', 'trial'].includes(mod.state);
+    },
+    async moduleCall(request, message) {
+      this.saving = true;
+      try {
+        const { data } = await request();
+        this.profile = data;
+        useAlert(message);
+        return true;
+      } catch (error) {
+        useAlert(error?.response?.data?.error || this.t('MODULES.ERROR'));
+        return false;
+      } finally {
+        this.saving = false;
+      }
+    },
+    toggleModule(mod) {
+      const enabled = !mod.enabled;
+      this.moduleCall(
+        () => BusinessProfileAPI.toggleModule(mod.key, enabled),
+        this.t(enabled ? 'MODULES.TURNED_ON' : 'MODULES.TURNED_OFF', mod)
+      );
+    },
+    async redeem() {
+      const code = this.moduleCode.trim();
+      if (!code) return;
+      const ok = await this.moduleCall(
+        () => BusinessProfileAPI.redeemCode(code),
+        this.t('MODULES.CODE_OK')
+      );
+      if (ok) this.moduleCode = '';
     },
     toggle(cap) {
       if (this.fixed(cap)) return;
@@ -224,6 +290,8 @@ export default {
     },
     hint(cap) {
       if (cap.locked) return this.t('CAPS.LOCKED');
+      if (cap.module && !cap.module_open)
+        return this.t('CAPS.MODULE_OFF', { name: this.moduleName(cap.module) });
       if (cap.role === 'general') return '';
       if (cap.role === 'base') return this.t('CAPS.BASE');
       if (cap.source === 'company') return this.t('CAPS.COMPANY');
@@ -493,6 +561,117 @@ export default {
             />
           </li>
         </ul>
+      </section>
+
+      <!-- Módulos: lo que se contrata aparte del plan base (Kontrolya::Modules) -->
+      <section
+        v-else-if="section === 'modulos'"
+        class="flex flex-col gap-3"
+        data-test="modules"
+      >
+        <p class="m-0 text-sm text-slate-500 dark:text-slate-400">
+          {{
+            profile.module_licensing
+              ? t('MODULES.HINT')
+              : t('MODULES.HINT_FREE')
+          }}
+        </p>
+        <!-- El código de activación que da Kontrolya -->
+        <form
+          v-if="profile.module_licensing"
+          class="flex flex-wrap items-center gap-2"
+          @submit.prevent="redeem"
+        >
+          <span class="text-sm text-slate-700 dark:text-slate-200">
+            {{ t('MODULES.CODE_LABEL') }}
+          </span>
+          <input
+            v-model="moduleCode"
+            type="text"
+            class="!mb-0 !w-64 uppercase"
+            :placeholder="t('MODULES.CODE_PLACEHOLDER')"
+          />
+          <woot-button
+            size="small"
+            :is-loading="saving"
+            :is-disabled="!moduleCode.trim()"
+          >
+            {{ t('MODULES.CODE_BUTTON') }}
+          </woot-button>
+        </form>
+        <div
+          v-for="mod in profile.modules || []"
+          :key="mod.key"
+          class="flex flex-col gap-2 p-4 border rounded-lg border-slate-200 dark:border-slate-700"
+          :data-test="`module-${mod.key}`"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span
+              class="text-base font-semibold text-slate-800 dark:text-slate-100"
+            >
+              {{ mod.name }}
+              <span
+                v-if="profile.module_licensing"
+                class="ml-2 px-2 py-0.5 text-xs font-medium rounded-full"
+                :class="{
+                  'bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-300':
+                    mod.state === 'active' && mod.enabled,
+                  'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300':
+                    mod.state === 'trial' && mod.enabled,
+                  'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300':
+                    !licensed(mod) || !mod.enabled,
+                }"
+              >
+                {{ moduleState(mod) }}
+              </span>
+            </span>
+            <woot-button
+              v-if="mod.can_trial"
+              size="small"
+              :is-loading="saving"
+              @click="startTrial(mod)"
+            >
+              {{ t('MODULES.TRY', { days: mod.trial_days }) }}
+            </woot-button>
+            <!-- Con licencia: el Administrador lo prende o lo apaga -->
+            <label
+              v-else-if="licensed(mod)"
+              class="flex items-center gap-2 !mb-0 text-sm text-slate-700 dark:text-slate-200"
+              :data-test="`module-toggle-${mod.key}`"
+            >
+              <input
+                type="checkbox"
+                class="!m-0"
+                :checked="mod.enabled"
+                :disabled="saving"
+                @change="toggleModule(mod)"
+              />
+              {{ mod.enabled ? t('MODULES.ON') : t('MODULES.OFF') }}
+            </label>
+          </div>
+          <span class="text-sm text-slate-600 dark:text-slate-300">
+            {{ mod.about }}
+          </span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">
+            {{ t('MODULES.FOR', { who: mod.for }) }} ·
+            {{
+              t('MODULES.INCLUDES', {
+                list: mod.capabilities.map(capName).join(', '),
+              })
+            }}
+          </span>
+          <span v-if="mod.expiring" class="text-xs text-amber-700">
+            {{ t('MODULES.EXPIRING', { until: mod.until }) }}
+          </span>
+          <span
+            v-if="
+              mod.state === 'expired' || (!mod.can_trial && mod.state === 'off')
+            "
+            class="text-xs text-amber-700"
+          >
+            {{ t('MODULES.ASK') }}
+          </span>
+        </div>
       </section>
 
       <!-- Capacidades -->

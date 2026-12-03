@@ -10,7 +10,7 @@ sources:
   - app/controllers/api/v1/accounts/academy_controller.rb
   - app/javascript/dashboard/views/academy/*.vue
   - app/javascript/dashboard/views/gestorTickets/home/MySummary.vue
-reviewed: 2026-11-14
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
 Para aprender Kontrolya haciendo. Cada módulo tiene lecciones cortas y ejercicios; la plataforma revisa sola si ya hiciste cada ejercicio, con lo que de verdad hay en la cuenta. No se palomea a mano.
@@ -19,7 +19,7 @@ Para aprender Kontrolya haciendo. Cada módulo tiene lecciones cortas y ejercici
 - Inicio › Mi capacitación. Arriba ves cuántos pasos llevas de todos; abajo, tu Cliente de práctica y los módulos.
 - Ves los módulos de las áreas de tu rol: Conversaciones, Contactos y organizaciones, y Casos y seguimiento. El que dice «Sigue con» es el primero que no terminaste.
 - Los administradores ven primero «Configura tu cuenta»; todos ven «Tu perfil».
-- En Inicio › Mi resumen, el botón «Mi capacitación» con tu avance (por ejemplo «Mi capacitación 5/35») te trae aquí.
+- En el menú de Inicio, la opción «Mi capacitación» te trae aquí.
 
 ## Cómo se hace
 ### Una lección

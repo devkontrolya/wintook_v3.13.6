@@ -27,8 +27,11 @@ class Academy::Setup
   # ── La cuenta ──────────────────────────────────────────────────────────────
   def company? = @account.brand_logo.attached?
 
-  # Ya eligió a qué se dedica (una cuenta nueva arranca en «Por elegir», solo con lo incluido para todos).
-  def sector? = !Kontrolya::Capabilities.new(@account).sector_pending?
+  # Ya prendió algún módulo (2026-12-03: ya no se elige sector; una cuenta nueva arranca sin módulos).
+  def sector?
+    modules = Kontrolya::Modules.new(@account)
+    modules.legacy? || Kontrolya::Modules.keys.any? { |key| modules.enabled?(key) }
+  end
 
   def whatsapp? = whatsapp_inboxes.exists?
 

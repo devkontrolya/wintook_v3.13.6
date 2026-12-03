@@ -11,7 +11,7 @@ sources:
   - app/controllers/api/v1/accounts/assistant_controller.rb
   - app/javascript/dashboard/routes/dashboard/settings/account/AccountAssistantSettings.vue
   - app/javascript/dashboard/routes/dashboard/settings/profile/DaliOnPhone.vue
-reviewed: 2026-11-25
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
 El asistente (se llama Dali, o el nombre que le puso tu empresa) es el ayudante de quien trabaja en la plataforma: le pides las cosas con tus palabras, escritas o dictadas, y él consulta, registra y te deja listo lo que hay que hacer.
@@ -96,8 +96,8 @@ Su alcance, por área (con un ejemplo de cómo pedirlo):
 - ¿Dali atiende solo a mis clientes? No: te deja la respuesta lista y tú la mandas. Para que un agente atienda solo una bandeja, usa Agentes IA › Agentes listos.
 - Le pedí «contéstale» y me preguntó «¿A cuál?»: pasa cuando su mensaje anterior listó varias conversaciones (por ejemplo «¿Qué tengo pendiente?») y no dijiste a quién. Dile el nombre o el número («contéstale a Andrés», «la #3»). La tarjeta «Responder» dice arriba, en grande, a quién va: revísalo antes de «Enviar».
 - ¿Cómo sabe si hablo de alguien de mi equipo o de un cliente? Por tus palabras: «usuario», «compañero», «del equipo», «vendedor», «técnico», a quien le asignas la tarea o de quien pides el día es del equipo; «cliente», «contacto», «prospecto» o «la empresa…» es un cliente. Si solo dices el nombre («agrégale una tarea a Ana»), la tarea es para esa persona: si está en tu equipo, queda como responsable (la tarjeta lo muestra antes de confirmar); si no, la busca entre tus clientes.
-- ¿«Mi día» de Dali es igual al de la página? Sí: si preguntas por un día (hoy, mañana o ayer), Dali usa la misma lista que Agenda › Tareas › Mi día y la tarjeta del Resumen. Muestra solo las citas que siguen agendadas, primero «Mi orden de hoy» y luego por prioridad, y no muestra lo que pasaste a otro día. Te enseña las primeras 10 tareas y te dice cuántas más hay. Si preguntas por varios días (la semana), te da las citas agendadas y las tareas que vencen o que pasaste a un día de ese rango.
-- ¿Puedo ver el día de otra persona? Sí, si tu rol ve la Agenda de todos: pregúntale «¿qué tiene hoy Ana?» o, en Agenda › Tareas › Mi día, elige a la persona en «Día de:». Con «solo lo suyo» solo ves tu día.
+- ¿«Mi día» de Dali es igual al de la página? Sí: si preguntas por un día (hoy, mañana o ayer), Dali usa la misma lista que Inicio › Mi resumen › Mi día y la tarjeta del Resumen. Muestra solo las citas que siguen agendadas, primero «Mi orden de hoy» y luego por prioridad, y no muestra lo que pasaste a otro día. Te enseña las primeras 10 tareas y te dice cuántas más hay. Si preguntas por varios días (la semana), te da las citas agendadas y las tareas que vencen o que pasaste a un día de ese rango.
+- ¿Puedo ver el día de otra persona? Sí, si tu rol ve la Agenda de todos: pregúntale «¿qué tiene hoy Ana?» o, en Inicio › Mi resumen › Mi día, elige a la persona en «Día de:». Con «solo lo suyo» solo ves tu día.
 - Cuando me explica algo, ¿cómo llego a la pantalla? Cada pantalla que nombra (por ejemplo «Ventas › Oportunidades») sale como liga: haz clic y te lleva sin perder la plática. En el teléfono se abre en la plataforma y «Volver a Dali» te regresa. Si le dices «ábrela», la abre él.
 - «Abre mi perfil» abre tu perfil (tu usuario: nombre, foto, contraseña, avisos y Dali en el teléfono). La configuración de la empresa (nombre, idioma, marca, asistente) es «la configuración de la cuenta», en Ajustes.
 - ¿Dónde queda lo que hizo? En la actividad del caso, marcado como «vía» el asistente.

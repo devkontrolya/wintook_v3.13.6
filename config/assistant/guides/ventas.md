@@ -7,7 +7,7 @@ pages: [opportunities, contact_funnel, quotes, budget, pipeline, catalog, contac
 sources:
   - app/javascript/dashboard/components/layout/config/sidebarItems/v2/index.js
   - app/services/quotes/opportunity_sync.rb
-reviewed: 2026-11-25
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
 El área Ventas lleva al cliente desde la primera conversación hasta la venta ganada: el prospecto entra al Embudo de contactos, se convierte en oportunidad, se le manda una cotización y, al ganarse, cuenta para la meta.
@@ -16,7 +16,7 @@ El área Ventas lleva al cliente desde la primera conversación hasta la venta g
 - Ventas › Oportunidades: las ventas en curso, en Lista, Tablero o Dashboard.
 - Ventas › Embudo de contactos: las conversaciones con prospectos, antes de ser oportunidad. Los embudos se crean en Ajustes › Embudos de contactos (administrador).
 - Ventas › Cotizaciones: las propuestas con precios que se le mandan al cliente (también desde la oportunidad, en «Más ▾» › Cotizaciones).
-- Inicio › Presupuesto: las metas de venta y su avance.
+- Ventas › Presupuesto: las metas de venta y su avance.
 - Informes › Dashboard de ventas: las cifras de la venta.
 - Catálogos › Productos y servicios: lo que vendes, con sus precios.
 

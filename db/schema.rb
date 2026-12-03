@@ -1866,13 +1866,13 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_09_100500) do
     t.bigint "characteristic_id", null: false
     t.string "name", limit: 20, null: false
     t.string "code", limit: 3
+    t.integer "position", default: 0, null: false
     t.string "erp_id"
     t.datetime "erp_synced_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "position", default: 0, null: false
-    t.index "characteristic_id, lower((name)::text)", name: "index_crm_characteristic_values_unique_name", unique: true
     t.index "characteristic_id, lower((code)::text)", name: "index_crm_characteristic_values_unique_code", unique: true, where: "(code IS NOT NULL)"
+    t.index "characteristic_id, lower((name)::text)", name: "index_crm_characteristic_values_unique_name", unique: true
     t.index ["characteristic_id", "erp_id"], name: "index_crm_characteristic_values_on_erp_id", unique: true, where: "(erp_id IS NOT NULL)"
   end
 
@@ -4451,10 +4451,10 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_09_100500) do
   add_foreign_key "crm_quotes", "crm_organizations", column: "organization_id"
   add_foreign_key "crm_quotes", "crm_payment_terms", column: "payment_term_id", on_delete: :nullify
   add_foreign_key "crm_quotes", "crm_sellers", column: "seller_id", on_delete: :nullify
+  add_foreign_key "crm_quotes", "crm_warehouses", column: "warehouse_id"
   add_foreign_key "crm_quotes", "users", column: "created_by_id", on_delete: :nullify
   add_foreign_key "crm_quotes", "users", column: "status_changed_by_id", on_delete: :nullify
   add_foreign_key "crm_quotes", "users", column: "updated_by_id", on_delete: :nullify
-  add_foreign_key "crm_quotes", "crm_warehouses", column: "warehouse_id"
   add_foreign_key "crm_sellers", "accounts"
   add_foreign_key "crm_sellers", "users", on_delete: :nullify
   add_foreign_key "crm_settings", "accounts"

@@ -15,20 +15,21 @@ sources:
   - app/controllers/api/v1/accounts/task_histories_controller.rb
   - app/javascript/dashboard/components/agenda/ParticipantsPicker.vue
   - app/services/cases/meetings/participants.rb
-reviewed: 2026-12-02
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
 La Agenda junta todo lo que tienes que hacer: tareas (con fecha, sin hora) y tareas agendadas (con hora: llamadas, reuniones, visitas), y lo que ya se hizo, con su reporte.
 
 ## Dónde está
-- Agenda › Tareas: pestañas Mi día, Mías, Que se repiten, No asignadas y Todas. Abre en Mi día. «Que se repiten» lista las tareas fijas (guía [[tareas_que_se_repiten]]). Mi día también está en Inicio › Mi resumen. Arriba a la derecha, el botón «Nueva tarea».
-- Agenda › Calendario (si tu empresa lo tiene): ver la guía del calendario.
-- Agenda › Reportes: pestañas Reportes y Llegadas.
-- Agenda › Mis visitas: la pantalla para celular de quien sale a visitas.
+- Inicio › Mi resumen › «Mi día»: tus pendientes de hoy en el orden sugerido. Ya no hay «Agenda» en el menú principal.
+- Inicio › Mi resumen › «Tareas»: pestañas Mías, Que se repiten, No asignadas y Todas. «Que se repiten» lista las tareas fijas (guía [[tareas_que_se_repiten]]). Para crear una, «Tarea» en la barra de arriba.
+- Inicio › Agenda (el calendario, si tu empresa lo tiene; también el atajo «Calendario» de arriba): ver la guía del calendario.
+- Inicio › Reportes: pestañas Reportes y Llegadas.
+- Inicio › Mis visitas: la pantalla para celular de quien sale a visitas.
 
 ## Cómo se hace
 ### Trabajar Mi día
-1. Entra a Agenda › Tareas › Mi día. Arriba ves «Para hoy: N tareas» (o «Nada vence hoy»), su tiempo estimado, cuántas no tienen estimado, cuántas pendientes hay en total y cuántas están programadas para después. Puedes filtrar por tipo de caso («Todos los tipos»).
+1. Entra a Inicio › Mi resumen › Mi día. Arriba ves «Para hoy: N tareas» (o «Nada vence hoy»), su tiempo estimado, cuántas no tienen estimado, cuántas pendientes hay en total y cuántas están programadas para después. Puedes filtrar por tipo de caso («Todos los tipos»).
 2. «Sugeridas por prioridad» trae tus pendientes ordenadas por un puntaje, con el motivo de su lugar (vencida, vence hoy, SLA en riesgo, visita hoy, caso en espera…).
 3. Arma «Mi orden de hoy»: arrastra tareas ahí o pulsa la flecha ↑ («Agregar a mi orden de hoy») y reordénalas arrastrando; «Quitar de mi orden de hoy» la saca. La primera queda como «Siguiente».
 4. La tarea «Siguiente» trae los botones «Completar», «Reportar avance», «Ver historial», «Abrir caso» (si tiene caso) y «Pasar a mañana» (la programa para el día siguiente). En las demás, un clic abre la tarea para editarla y el ícono de reloj abre su historial.
@@ -37,7 +38,7 @@ La Agenda junta todo lo que tienes que hacer: tareas (con fecha, sin hora) y tar
 7. Si quedaron tareas programadas sin hacer, sale un aviso con «Pasarlas a hoy» o «Ignorar». Si llega una urgente después de armar tu día, te avisa con «Subir al inicio».
 
 ### Ver el Mi día de otra persona
-1. En Agenda › Tareas › Mi día, junto a «Actualizar», elige a la persona en «Día de:» («Mío» es el tuyo). Solo sale si tu rol ve la Agenda de todos (Administrador, Supervisor).
+1. En Inicio › Mi resumen › Mi día, junto a «Actualizar», elige a la persona en «Día de:» («Mío» es el tuyo). Solo sale si tu rol ve la Agenda de todos (Administrador, Supervisor).
 2. Ves su día tal como lo ve ella: sus pendientes en el orden sugerido, «Su orden de hoy», su agenda de hoy y lo que hizo hoy. Arriba dice «Estás viendo el día de …».
 3. Es solo para ver: no puedes armarle ni cambiarle su orden, pasar sus tareas a mañana, completarlas ni reportar su avance. Puedes abrir cada tarea, su caso y su historial.
 4. Para regresar a tu día elige «Mío»; al recargar la página vuelves al tuyo.
@@ -56,7 +57,7 @@ La Agenda junta todo lo que tienes que hacer: tareas (con fecha, sin hora) y tar
 4. Pulsa «Guardar». Si el caso está cerrado no se puede modificar: reábrelo primero.
 
 ### Crear una tarea
-1. Pulsa «Nueva tarea» en Agenda › Tareas, o «Tarea» en la barra de arriba.
+1. Pulsa «Nueva tarea» en Inicio › Mi resumen › Tareas, o «Tarea» en la barra de arriba.
 2. Llena «Qué hay que hacer» y, si quieres, «Descripción (opcional)», «Responsable», «Fecha programada», «Hora (opcional)» y «Fecha de vencimiento».
 3. Sin hora es una tarea. Con hora es una tarea agendada: va al calendario y, si el responsable conectó Google, a su Google Calendar.
 4. Para una visita marca «Es una visita al cliente» (pide fecha y hora; la dirección es opcional).
@@ -66,20 +67,20 @@ La Agenda junta todo lo que tienes que hacer: tareas (con fecha, sin hora) y tar
 ### Concluir con reporte
 1. Pulsa «Completar» en la tarea. Se abre el «Reporte de cierre».
 2. Escribe «Qué se hizo», el Tiempo dedicado, el Resultado y, si quieres, evidencia (hasta 5 archivos).
-3. Pulsa «Concluir». El reporte queda en Agenda › Reportes, en la ficha del cliente y, si tiene caso, en su actividad; el tiempo suma a las horas del caso.
+3. Pulsa «Concluir». El reporte queda en Inicio › Reportes, en la ficha del cliente y, si tiene caso, en su actividad; el tiempo suma a las horas del caso.
 4. El tiempo que te propone es lo estimado de la tarea menos lo que ya reportaste en sus avances.
 5. También puedes concluirla desde «Editar»: elige el estado «Concluida» y guarda; el formulario se cierra y aparece el reporte de cierre. Si cierras el reporte sin mandarlo, el formulario regresa con lo que escribiste.
 6. Si el reporte se mandó pero la tarea no se pudo concluir (por ejemplo, se cayó la conexión), vuelve a pulsar «Completar»: ya no te pide el reporte, usa el que mandaste. Si lo vuelves a llenar, se reemplaza el anterior; nunca quedan dos.
 
 ### Reportar avance de una tarea (sin completarla)
 Para lo que hiciste en una tarea que sigue pendiente (una llamada, una parte del trabajo).
-1. En el menú ⋮ de la tarea pulsa «Reportar avance» (dentro del caso o en Agenda › Tareas); en Mi día es el botón «Reportar avance» de la tarea. También desde «Reportar actividad» de la barra de arriba: elige el cliente y su caso, y en «Tarea (opcional)» la tarea.
+1. En el menú ⋮ de la tarea pulsa «Reportar avance» (dentro del caso o en Inicio › Mi resumen › Tareas); en Mi día es el botón «Reportar avance» de la tarea. También desde «Reportar actividad» de la barra de arriba: elige el cliente y su caso, y en «Tarea (opcional)» la tarea.
 2. Escribe «Qué se hizo», ajusta fecha y hora, el tiempo dedicado y, si quieres, resultado y evidencia. Pulsa «Guardar avance».
-3. La tarea sigue pendiente. El avance es un reporte, no una nota: sale en el historial de la tarea (filtro Reportes, con el tiempo reportado contra lo estimado), en Agenda › Reportes como «Avance», en la ficha del cliente y en la actividad del caso; su tiempo suma ya a las horas del caso. No sale en la pestaña Notas.
+3. La tarea sigue pendiente. El avance es un reporte, no una nota: sale en el historial de la tarea (filtro Reportes, con el tiempo reportado contra lo estimado), en Inicio › Reportes como «Avance», en la ficha del cliente y en la actividad del caso; su tiempo suma ya a las horas del caso. No sale en la pestaña Notas.
 4. También se lo puedes pedir a Dali: «reporta avance de la T003: llamé al proveedor, 20 minutos».
 
 ### Guardar una tarea sin responsable
-Al guardar una tarea (dentro del caso o al editarla en Agenda › Tareas) con «— Sin asignar —», te pregunta antes: «La tarea no tiene responsable: no le aparecerá a nadie en su Mi día. ¿Guardarla sin asignar?». «Elegir responsable» te regresa a la lista de responsables; «Guardar sin asignar» la guarda así. Si la tarea ya estaba sin responsable, o es una tarea del cliente, no pregunta.
+Al guardar una tarea (dentro del caso o al editarla en Inicio › Mi resumen › Tareas) con «— Sin asignar —», te pregunta antes: «La tarea no tiene responsable: no le aparecerá a nadie en su Mi día. ¿Guardarla sin asignar?». «Elegir responsable» te regresa a la lista de responsables; «Guardar sin asignar» la guarda así. Si la tarea ya estaba sin responsable, o es una tarea del cliente, no pregunta.
 
 ### El menú de cada tarea
 Son los tres puntos ⋮ al final de la fila; siempre se ven, aunque la tabla se mueva de lado. Arriba van las acciones, solo las que se pueden hacer según el estado:
@@ -90,7 +91,7 @@ Son los tres puntos ⋮ al final de la fila; siempre se ven, aunque la tabla se 
 ### Historial de la tarea
 1. Ábrelo con «Ver historial» en el menú ⋮ de la tarea, con un clic en su folio (T004) dentro del caso, con el botón «Ver historial» en Mi día, o con un clic en la tarea en la ficha del contacto (también las tareas sin caso).
 2. Arriba: estado, responsable, vence, programada y el tiempo reportado contra lo estimado («1 h 30 min de 2 h estimado»), y el caso o el cliente.
-3. Botones (con la tarea pendiente): «Reportar avance», «Agregar nota», «Agendar» y «Completar». En la ficha del contacto solo «Reportar avance». En una tarea del cliente no sale «Reportar avance». En Agenda › Tareas, «Agendar» te lleva al caso para agendarla; si no tiene caso, abre «Pasar a la agenda».
+3. Botones (con la tarea pendiente): «Reportar avance», «Agregar nota», «Agendar» y «Completar». En la ficha del contacto solo «Reportar avance». En una tarea del cliente no sale «Reportar avance». En Inicio › Mi resumen › Tareas, «Agendar» te lleva al caso para agendarla; si no tiene caso, abre «Pasar a la agenda».
 4. Abajo, por día, todo lo que pasó: se creó, cambios de vencimiento, notas, reportes de avance y de cierre (con tiempo, resultado y evidencia), sus tareas agendadas (agendada, movida, realizada, no asistió o cancelada, con su reporte), lo que hizo el cliente en su portal y si se completó, canceló o reabrió.
 5. Filtros: Todo, Notas, Reportes, Agendadas, Cliente y Cambios, con cuántos hay de cada uno.
 6. También se lo puedes pedir a Dali: «¿cómo va la T004?».
@@ -133,13 +134,13 @@ Pulsa «Reportar actividad» en la barra de arriba: Título, «Qué se hizo», f
 Los reportes (cierre, avance y actividad) salen en la actividad del caso como reporte, con su ícono; la pestaña Notas es solo para las notas escritas.
 
 ### Revisar lo hecho
-1. Entra a Agenda › Reportes y filtra por persona («Todas las personas») y fechas (Desde, Hasta).
+1. Entra a Inicio › Reportes y filtra por persona («Todas las personas») y fechas (Desde, Hasta).
 2. Reportes: las tareas concluidas, avances y actividades, con su tipo (Tarea, Tarea agendada, Orden de trabajo, Actividad o Avance), resultado, tiempo dedicado (contra lo estimado), evidencia, llegada, cliente y caso. Arriba sale el «Tiempo total» y, si hay varias personas, cuánto lleva cada una. En una orden de trabajo, «Ver reporte de servicio» lo abre. «Ver más» trae los siguientes.
 3. Llegadas: una tabla con Cuándo, Quién, Cliente, Visita y Ubicación («Sin ubicación» si no se tomó); «Exportar CSV» las descarga.
 
 ## Dudas frecuentes
-- ¿Cómo agendo una tarea? Agendar es ponerle día y hora para que entre al calendario. Hay tres caminos: (1) una nueva: «Nueva tarea» en Agenda › Tareas (o «Tarea» en la barra de arriba) y llena «Fecha programada» y «Hora (opcional)»; con hora queda agendada; (2) una que ya existe y tiene caso: en el caso, menú de la tarea › «Agendar tarea» (día y hora; se puede repetir o hacer «Serie»); (3) una que ya existe sin caso: «Pasar a la agenda» (eliges día, hora y lugar). También se lo puedes pedir a Dali: «agéndame llamar a Mario el jueves a las 10».
-- ¿Una tarea fija que se vuelva a crear cada semana o cada mes? Marca «Se repite» al crearla; se ven en Agenda › Tareas, pestaña «Que se repiten» (guía [[tareas_que_se_repiten]]).
+- ¿Cómo agendo una tarea? Agendar es ponerle día y hora para que entre al calendario. Hay tres caminos: (1) una nueva: «Nueva tarea» en Inicio › Mi resumen › Tareas (o «Tarea» en la barra de arriba) y llena «Fecha programada» y «Hora (opcional)»; con hora queda agendada; (2) una que ya existe y tiene caso: en el caso, menú de la tarea › «Agendar tarea» (día y hora; se puede repetir o hacer «Serie»); (3) una que ya existe sin caso: «Pasar a la agenda» (eliges día, hora y lugar). También se lo puedes pedir a Dali: «agéndame llamar a Mario el jueves a las 10».
+- ¿Una tarea fija que se vuelva a crear cada semana o cada mes? Marca «Se repite» al crearla; se ven en Inicio › Mi resumen › Tareas, pestaña «Que se repiten» (guía [[tareas_que_se_repiten]]).
 - ¿Por qué el vencimiento de una tarea no tiene hora? Una tarea sin agendar no entra al calendario: su vencimiento es solo el día y vence al final de ese día. Si necesitas una hora exacta (cita, llamada, visita), es una tarea agendada: usa «Agendar tarea» o «Pasar a la agenda».
 - ¿Es obligatorio el tiempo dedicado? Por omisión sí. El administrador lo cambia en Catálogos › Resultados de tareas («Exigir el tiempo dedicado en los reportes»); ahí también da de alta los resultados.
 - ¿Cómo marco si el tiempo se cobra? Con la capacidad «Horas cobrables» sale «¿Cómo se cobra este tiempo?» (póliza, cobrable o interno). Detalle en la guía [[horas_cobrables]].

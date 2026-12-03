@@ -76,4 +76,28 @@ RSpec.describe 'Super Admin accounts API', type: :request do
       end
     end
   end
+
+  describe 'Módulos de Kontrolya' do
+    it 'muestra los módulos y Kontrolya activa uno' do
+      account.update!(custom_attributes: { 'kontrolya' => { 'sector' => 'general', 'modules' => {} } })
+      sign_in(super_admin, scope: :super_admin)
+      get "/super_admin/accounts/#{account.id}"
+      expect(response.body).to include('Módulos', 'Taller', 'Apagado')
+
+      sign_in(super_admin, scope: :super_admin)
+      post "/super_admin/accounts/#{account.id}/set_module", params: { module_key: 'workshop', module_status: 'active' }
+      expect(Kontrolya::Modules.new(account.reload).state(:workshop)).to eq('active')
+      expect(account.capability?(:workshop)).to be(true)
+    end
+
+    it 'genera un código de activación (se muestra una vez) que el administrador canjea' do
+      account.update!(custom_attributes: { 'kontrolya' => { 'sector' => 'general', 'modules' => {} } })
+      sign_in(super_admin, scope: :super_admin)
+      post "/super_admin/accounts/#{account.id}/module_code", params: { module_key: 'route_sales', module_until: '2030-01-01' }
+      code = flash[:module_code]
+      expect(code).to match(/\AKYA-/)
+      expect(Kontrolya::Modules.new(account.reload).redeem!(code, nil)).to eq('route_sales')
+      expect(Kontrolya::Modules.new(account.reload).until_date(:route_sales)).to eq(Date.new(2030, 1, 1))
+    end
+  end
 end

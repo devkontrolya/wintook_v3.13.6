@@ -77,7 +77,7 @@ En «Revisar y lanzar», a la derecha:
 - El objetivo: lo lograron, no esta vez, aceptan la próxima y no quieren que les escribamos, con su etiqueta.
 - Por toque, salidas (con los omitidos y su motivo), ventas, y por tipo: confirmaron y no van en Invitar; en Ofrecer y Reactivar les interesó, pasaron al relevo, con cita, lo lograron y ventas ganadas; en Recordar pagaron y sin pagar con lo que falta por cobrar; promedio y bajas en Encuesta. Cada número abre su lista.
 - «Resumir con IA» y «Siguiente campaña con…» (los que no leyeron, no contestaron, dieron clic, les interesó o dijeron que no).
-- Arriba: Modificar (si está Guardada), Pausar o Reanudar, Terminar, Duplicar y Actualizar. En la lista, cada campaña tiene su botón «Duplicar» (hace una copia Guardada con todo, también sus archivos) y se filtran con «Con Vendedor IA» / «Clásicas».
+- Arriba: Modificar (si está Guardada), Pausar o Reanudar, Terminar, Duplicar y Actualizar. En la lista, cada campaña tiene su botón «Duplicar» (hace una copia Guardada con todo, también sus archivos; antes pregunta «¿Por dónde sale la copia?», WhatsApp o Correo, y la bandeja. Si cambias de canal, lo del canal anterior queda guardado sin usarse y el asistente avisa qué falta: el asunto y los correos, o las plantillas de cada toque. Una campaña con lista subida solo puede salir por correo) y se filtran con «Con Vendedor IA» / «Clásicas».
 
 ### Campañas clásicas (Motor 1.0)
 Ya no se crean campañas nuevas con el Motor 1.0: «Agregar campaña» siempre es con Vendedor IA (Motor 2.0). Las clásicas que ya existen siguen en la lista (filtro «Clásicas (Motor 1.0)»), con sus resultados, y se pueden pausar, reanudar o terminar como siempre.

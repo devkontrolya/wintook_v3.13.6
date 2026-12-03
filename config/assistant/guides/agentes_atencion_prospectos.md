@@ -6,7 +6,7 @@ category: Agentes IA
 keywords: [atencion a prospectos, su cuenta, armar la cuenta, cuanto llevo, agregar a la cuenta, citas de servicio, duracion del servicio, varias citas, cita para otra persona, prospectos, calificar, preguntas para calificar, temperatura, caliente, tibio, frio, objeciones, esta caro, datos obligatorios, agendar cita, cita, horarios, reconectar google, cotizar, cotizacion, seguimiento, recordatorios, plantillas, 24 horas, tu empresa, que sabe, productos y precios, catalogo, descartar, pasar a una persona, ya es cliente, bienvenida, anuncios, como le va]
 pages: [ready_agents, ai_agents]
 sources: [app/javascript/dashboard/views/readyAgents/ReadyAgentModal.vue, app/services/motor2/functions/prospects.rb]
-reviewed: 2026-11-27
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
 El agente que atiende a la gente nueva que escribe (de anuncios, la página o campañas): contesta dudas, califica con tus preguntas, marca la temperatura, recomienda productos, cotiza, agenda citas y pasa al vendedor.
@@ -39,7 +39,7 @@ Agentes IA › Agentes listos: «Editar» en el agente (o crea uno nuevo). Lo co
 - Etiquetas (los tres agentes): cada conversación queda con etiquetas de cómo la catalogó la IA. Prospectos: #calificado, #descartado, #cita, #canalizada, #recomendado, #cotizacion (además de «interesado» y la temperatura). Vendedor de campaña: #le-interesa, #no-le-interesa, #confirmo-asistencia, #encuesta.
 - Plazo para escribirle y recordatorio de la cita (los tres agentes, en «Seguimiento» o «Al calificar»): al pasarlo a una persona, si nadie le escribe a tiempo, nota con @mención y luego aviso a administradores; y, si agenda citas, el recordatorio un día antes y «¿otro horario?» si no llegó.
 - Objeciones frecuentes: lo que suelen decir para frenar la compra («está caro», «lo voy a pensar») y cómo contestarlo. Usa la idea con sus palabras y no inventa descuentos.
-- Al calificar: qué hace (pasarlo a una persona, agendarle una cita, crearle la oportunidad o solo juntar sus datos), a quién se lo pasa (persona o equipo), los datos que debe juntar antes (nombre, correo, empresa, ciudad: si falta uno, se lo pide antes de pasarlo o de ofrecerle horarios) y qué hacer con quien ya es cliente. Con «¿En cuánto tiempo le debe escribir alguien?» (1, 2, 4 u 8 h hábiles), si nadie le escribe a tiempo deja una nota con @mención al vendedor y, al triple del tiempo, avisa a los administradores. Con citas, «Le recuerda su cita» le escribe un día antes (o 2 h antes si es el mismo día) y, si marcan la cita como «no llegó», le ofrece otro horario; si ya pasaron 24 h, con la plantilla que elijas.
+- Al calificar: qué hace (pasarlo a una persona, agendarle una cita, crearle la oportunidad o solo juntar sus datos), a quién se lo pasa (persona o equipo), los datos que debe juntar antes (nombre, correo, empresa, ciudad: si falta uno, se lo pide antes de pasarlo o de ofrecerle horarios; la empresa que dice se liga a su organización y, si no existe, la crea como prospecto y deja una nota para revisarla) y qué hacer con quien ya es cliente. Con «¿En cuánto tiempo le debe escribir alguien?» (1, 2, 4 u 8 h hábiles), si nadie le escribe a tiempo deja una nota con @mención al vendedor y, al triple del tiempo, avisa a los administradores. Con citas, «Le recuerda su cita» le escribe un día antes (o 2 h antes si es el mismo día) y, si marcan la cita como «no llegó», le ofrece otro horario; si ya pasaron 24 h, con la plantilla que elijas.
 - Indicaciones: algo más que deba saber o hacer, en tus palabras. Si contradice lo anterior, gana esto. Aquí también queda lo que corrige el entrenador del Probador de agentes.
 
 ### Agendarle una cita
@@ -51,7 +51,7 @@ Agentes IA › Agentes listos: «Editar» en el agente (o crea uno nuevo). Lo co
 5. Cuando elige uno («10», «el primero», «el de John» también cuentan: el agente entiende cuál), agenda la cita y le confirma día, hora, con quién, dónde (y, en citas de servicio, total y duración): queda en la Agenda con su contacto y en el Google de quien la atiende (si el contacto tiene correo, le llega la invitación). La conversación se le asigna a esa persona, se le pone la etiqueta «interesado», deja una nota y el embudo pasa a «Cita».
 6. Puede agendar varias citas en la misma plática: otro servicio, otro día o para otra persona («una cita para mi esposa»: le pregunta su nombre y la cita sale a nombre de ella). Si después quiere mover o cancelar, el agente lo hace (solo las citas que agendó en esa conversación) y, si tiene varias, le pregunta cuál. Si una persona del equipo le escribe al cliente, el agente se hace a un lado.
 7. Si el horario que eligió se acaba de ocupar, se lo dice y de una vez le ofrece otros.
-8. Si no puede entrar al calendario (Google desconectado o sin permiso), no le dice que está ocupado: le dice que en un momento alguien del equipo le confirma el horario, lo pasa a una persona y deja una nota de qué calendario hay que reconectar en Agenda › Calendario.
+8. Si no puede entrar al calendario (Google desconectado o sin permiso), no le dice que está ocupado: le dice que en un momento alguien del equipo le confirma el horario, lo pasa a una persona y deja una nota de qué calendario hay que reconectar en Inicio › Agenda.
 9. En el chat de prueba ves los horarios reales, pero no agenda nada.
 
 ### Qué hace con cada prospecto

@@ -308,7 +308,7 @@
     "CATALOG_GROUP_SALES": "Ventas",
     "CATALOG_GROUP_SERVICE": "Casos y servicio",
     "CATALOG_GROUP_COMMUNICATION": "Comunicación",
-    "CATALOG_GROUP_DATA": "Datos generales",
+    "CATALOG_GROUP_DATA": "Otros",
     "CATALOG_PRODUCTS": "Productos y servicios",
     "CATALOG_CLASSIFICATIONS": "Clasificaciones",
     "CATALOG_SLA_POLICIES": "Políticas SLA",
@@ -330,6 +330,7 @@
     "ACADEMY": "Mi capacitación",
     "MY_BUSINESS": "Mi negocio",
     "SALES_BUDGET": "Presupuesto",
+    "MY_SALES_BUDGET": "Mi presupuesto",
     "INBOX_VIEW_V2": "Vista de bandeja",
     "CONTACT_FUNNEL": "Embudo de contactos",
     "OPPORTUNITIES": "Oportunidades",
@@ -400,7 +401,8 @@
     "CONTRACT_TYPES": "Tipos de contrato",
     "OBLIGATION_TYPES": "Tipos de obligación",
     "SALES_CONDITIONS": "Condiciones de venta",
-    "ORGANIZATION_CATALOGS": "Organizaciones",
+    "PRODUCT_CATALOGS": "Catálogos para productos y servicios",
+    "ORGANIZATION_CATALOGS": "Catálogos para organización",
     "FOLLOW_UP_PRESETS": "Plantillas de seguimiento",
     "OBLIGATIONS": "Obligaciones",
     "CLIENT_PAYMENTS": "Pagos de clientes",
@@ -522,6 +524,7 @@
     "SHOW_MENU": "Mostrar el menú",
     "HIDE_MENU": "Ocultar el menú",
     "DEMO_KITS": "Demostraciones",
+    "HIDDEN_TOOLS": "Opciones ocultas",
     "EQUIPMENT_TYPES": "Taller tipos equipo",
     "WORKSHOP_RECEPTION": "Recibir equipo",
     "BUSINESS_PROFILE": "Tu empresa",
@@ -660,7 +663,7 @@
   },
   "BUSINESS_PROFILE": {
     "HEADER": "Tu empresa",
-    "INTRO": "Todo de tu empresa en un lugar: sus datos y su marca, a qué se dedica, qué partes de Kontrolya usas, cómo habla con tus clientes y su asistente. Lo que apagues solo se oculta: no se borra nada.",
+    "INTRO": "Todo de tu empresa en un lugar: sus datos y su marca, los módulos y partes de Kontrolya que usas, cómo habla con tus clientes y su asistente. Lo que apagues solo se oculta: no se borra nada.",
     "LOADING": "Cargando…",
     "SAVED": "Guardado.",
     "SAVE_ERROR": "No se pudo guardar.",
@@ -670,6 +673,7 @@
       "datos": "Datos",
       "marca": "Marca",
       "sector": "A qué se dedica",
+      "modulos": "Módulos",
       "capacidades": "Capacidades",
       "voz": "Cómo habla tu empresa",
       "interno": "Uso interno",
@@ -708,6 +712,34 @@
       "HINT": "Tu empresa, sus sucursales o áreas. Quedan fuera de ventas, cobranza, campañas y embudo, los agentes de IA no tratan a sus contactos como clientes y, con «Taller de uso interno», sus equipos se atienden sin avisos al cliente ni cotización. En Clientes se ven con la etiqueta «Uso interno».",
       "EMPTY": "Aún no marcas ninguna. Búscala arriba (primero dala de alta en Clientes › Organizaciones)."
     },
+    "MODULES": {
+      "ON": "Prendido",
+      "OFF": "Apagado",
+      "TURNED_ON": "«{name}» prendido: sus opciones regresan al menú.",
+      "TURNED_OFF": "«{name}» apagado: sus opciones se ocultan; no se borra nada.",
+      "CODE_LABEL": "¿Tienes un código de Kontrolya?",
+      "CODE_PLACEHOLDER": "KYA-XXXX-XXXX-XXXX",
+      "CODE_BUTTON": "Activar",
+      "CODE_OK": "Listo: el módulo quedó activado.",
+      "EXPIRING": "Vence el {until}: pide a Kontrolya renovarlo.",
+      "HINT": "Tu plan incluye lo de todos los giros. Los módulos son paquetes que se contratan aparte; puedes probar cada uno gratis una vez.",
+      "HINT_FREE": "Prende los módulos que usa tu empresa: sus opciones aparecen en el menú. Apagarlos solo las oculta a todo el equipo; no se borra nada.",
+      "TRY": "Probar {days} días",
+      "TRIAL_CONFIRM": "¿Probar «{name}» {trial_days} días? Al terminar se apaga solo; lo que captures se queda.",
+      "TRIAL_STARTED": "Listo: ya puedes usar «{name}». Sus opciones aparecen en el menú.",
+      "ERROR": "No se pudo activar la prueba.",
+      "FOR": "Para: {who}",
+      "INCLUDES": "Incluye: {list}",
+      "ASK": "Para seguir usándolo, pide a Kontrolya que lo active.",
+      "STATES": {
+        "active": "Con licencia",
+        "active_until": "Con licencia hasta {until}",
+        "disabled": "Apagado",
+        "trial": "En prueba hasta {until}",
+        "expired": "Prueba terminada ({until})",
+        "off": "Disponible"
+      }
+    },
     "CAPS": {
       "GENERAL": "Incluidas para todos",
       "GENERAL_HINT": "Van prendidas en cualquier sector: cotización, agenda, cobranza, clientes, informes y campañas.",
@@ -721,7 +753,8 @@
       "CUSTOM_HINT": "Palomeadas las que tienes prendidas. Marca o desmarca las que quieras; las de tu sector vienen marcadas.",
       "FROM_SECTOR": "De tu sector",
       "BETA": "Beta",
-      "BETA_HINT": "Es nueva: ya se puede usar y la seguimos afinando con lo que nos digas."
+      "BETA_HINT": "Es nueva: ya se puede usar y la seguimos afinando con lo que nos digas.",
+      "MODULE_OFF": "Es parte del módulo «{name}»: actívalo o pruébalo en la pestaña Módulos."
     }
   }
 }
