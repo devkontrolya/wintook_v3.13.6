@@ -41,7 +41,7 @@ Cada tipo tiene: nombre y plural, por qué se identifica, medidor de uso (ningun
 - Los avisos salen por WhatsApp si el cliente escribió en las últimas 24 horas; si no, queda una nota en la orden para avisarle a mano.
 
 ## Taller de uso interno (los equipos de tu empresa)
-- Prende «Taller de uso interno» en Ajustes › Tu empresa › Capacidades y marca tu empresa en Ajustes › Tu empresa › «Uso interno».
+- «Taller de uso interno» viene con el módulo Taller (Ajustes › Tu empresa › Módulos); solo marca tu empresa en Ajustes › Tu empresa › «Uso interno».
 - Recibe sus equipos igual que los de un cliente, eligiendo como cliente a un contacto de tu empresa: misma recepción, órdenes, etapas, refacciones y mantenimientos por fecha o por uso.
 - No se le manda ningún aviso ni la encuesta: en la orden queda la nota «Uso interno». No necesita cotización: pásala de etapa tú.
 - En Servicio › Equipos, el filtro «De clientes / Uso interno» y la columna «Gastado» (refacciones + horas de trabajo × el costo por hora de Informes › Rentabilidad; al pasar el mouse ves el detalle).

@@ -93,7 +93,7 @@ es:
     reject_reason: "Escribe por qué se rechaza."
   # Plan-Organizador-Sectores §8 — capacidad apagada (RequiresCapability)
   capabilities:
-    turned_off: "«%{name}» está apagada en Ajustes › Tu empresa › Capacidades."
+    turned_off: "«%{name}» está apagada: el Administrador prende su módulo en Ajustes › Tu empresa › Módulos."
   hello: "Hola mundo"
   messages:
     reset_password_success: '¡Genial! La solicitud de restablecimiento de contraseña ha sido exitosa. Revisa tu correo para ver las instrucciones.'

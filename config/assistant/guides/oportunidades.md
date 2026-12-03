@@ -55,7 +55,7 @@ Una oportunidad es una venta en curso con un cliente: lleva monto, probabilidad 
 2. Escribe el motivo y confirma con «Reabrir caso».
 
 ### Pedir al proveedor lo que vendiste
-Solo si tu empresa tiene prendida «Pedido al proveedor» (Ajustes › Tu empresa › Capacidades, ver [[tu_empresa]]).
+Viene para todas las cuentas («Pedido al proveedor» es de base).
 1. En la oportunidad, pestaña «Pedidos al proveedor».
 2. Llena qué se pide, cantidad, proveedor, costo unitario y la fecha estimada de llegada, y pulsa «Agregar pedido».
 3. Arriba ves lo vendido sin impuestos (de la cotización ganada), el costo de los pedidos y el margen.

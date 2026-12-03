@@ -11,7 +11,7 @@ reviewed: 2026-12-01
 Llevar los gastos de quienes salen (vendedores y choferes): gasolina, casetas, comida, hospedaje, estacionamiento, refacciones en ruta. Cada gasto con su ticket se revisa, se aprueba o rechaza y se reembolsa; también se dan anticipos de viaje que se comprueban con los gastos.
 
 ## Dónde está
-- Ventas › «Control de viáticos» ([[travel_expenses]]). Sale si la capacidad «Control de viáticos» está prendida en Ajustes › Tu empresa › Capacidades.
+- Ventas › «Control de viáticos» ([[travel_expenses]]). Sale si el módulo «Venta en ruta y reparto» está prendido en Ajustes › Tu empresa › Módulos.
 - Los choferes no son usuarios: son contactos de tu empresa (la organización marcada en Ajustes › Tu empresa › «Uso interno»). Ver [[tu_empresa]].
 
 ## Quién hace qué
@@ -44,5 +44,5 @@ Llevar los gastos de quienes salen (vendedores y choferes): gasolina, casetas, c
 
 ## Preguntas frecuentes
 - ¿Necesito factura? No: basta el ticket; la factura es opcional.
-- ¿Por qué no veo «Control de viáticos»? Prende la capacidad en Ajustes › Tu empresa › Capacidades.
+- ¿Por qué no veo «Control de viáticos»? Prende el módulo «Venta en ruta y reparto» en Ajustes › Tu empresa › Módulos.
 - ¿Por qué no aparece un chofer en «A nombre de»? Debe ser contacto de una organización de uso interno, y solo el capturista lo ve.

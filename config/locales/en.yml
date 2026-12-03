@@ -106,7 +106,7 @@ en:
     reject_reason: "Write why it is rejected."
   # Plan-Organizador-Sectores §8 — capacidad apagada (RequiresCapability)
   capabilities:
-    turned_off: "«%{name}» is turned off in Settings › Your company › Capabilities."
+    turned_off: "«%{name}» is turned off: the Administrator turns its module on in Settings › Your company › Modules."
   hello: "Hello world"
   messages:
     reset_password_success: Woot! Request for password reset is successful. Check your mail for instructions.

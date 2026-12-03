@@ -20,7 +20,6 @@ describe('BusinessProfile — pestañas', () => {
       'datos',
       'marca',
       'modulos',
-      'capacidades',
       'voz',
       'interno',
       'asistente',
@@ -31,6 +30,8 @@ describe('BusinessProfile — pestañas', () => {
   it('Marca y Asistente muestran su parte de la configuración de la cuenta', () => {
     expect(mountProfile('marca').vm.accountPart).toBe('brand');
     expect(mountProfile('asistente').vm.accountPart).toBe('assistant');
-    expect(mountProfile('capacidades').vm.accountPart).toBe('');
+    expect(mountProfile('modulos').vm.accountPart).toBe('');
+    // «Capacidades» ya no existe (2026-12-03): una liga vieja abre en Datos.
+    expect(mountProfile('capacidades').vm.section).toBe('datos');
   });
 });

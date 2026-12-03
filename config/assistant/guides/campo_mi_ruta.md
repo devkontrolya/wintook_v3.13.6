@@ -14,7 +14,7 @@ reviewed: 2026-12-03
 ## Para qué sirve
 Mis visitas es la pantalla para el celular de quien sale a visitar clientes: técnicos con órdenes de trabajo y vendedores con visitas de su agenda. Muestra las visitas del día en orden de hora y permite avisar que vas en camino, marcar tu llegada y terminar con el reporte, sin el menú completo de la plataforma.
 - La tienen todos los que tienen Agenda. Las visitas a clientes de la agenda (una tarea agendada marcada como visita, p. ej. la del vendedor) salen siempre.
-- Las órdenes de trabajo de los técnicos y la pestaña «Mis trabajos» salen solo con la capacidad «Servicio en campo» (Ajustes › Tu empresa › Capacidades).
+- Las órdenes de trabajo de los técnicos y la pestaña «Mis trabajos» salen solo con el módulo «Servicio en campo» prendido (Ajustes › Tu empresa › Módulos).
 
 ## Dónde está
 - Inicio › Mis visitas. Ábrela en el navegador del celular; puedes agregarla a la pantalla de inicio como si fuera una app.

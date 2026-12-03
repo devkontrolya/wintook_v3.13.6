@@ -10,7 +10,7 @@ reviewed: 2026-12-01
 ## Para qué sirve
 - Avisarle al cliente qué tiene que pagar (sus impuestos, cuotas, derechos) con su fecha límite y lo que necesita para pagarlo (línea de captura o un archivo).
 - Que el cliente lo pague y te suba su comprobante desde su portal, y tú lo confirmes o se lo regreses.
-- Va siempre junto con las obligaciones: se prende con «Obligaciones, pagos del cliente y vencimientos» en Ajustes › Tu empresa › Capacidades ([[obligaciones]]).
+- Va siempre junto con las obligaciones: viene con el módulo «Despacho contable» (Ajustes › Tu empresa › Módulos, ver [[obligaciones]]).
 - No es tu cobranza: es lo que el cliente le paga a un tercero (SAT, IMSS, municipio). Lo que te pagan a ti va en [[cobranza]].
 
 ## Dónde está

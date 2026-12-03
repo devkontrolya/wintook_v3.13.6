@@ -10,7 +10,7 @@ reviewed: 2026-11-29
 ## Para qué sirve
 - Saber qué tiempo dedicado se le cobra a cada cliente, con su tarifa, y convertirlo en cotización.
 - Ver en los proyectos las horas reales contra las estimadas y el presupuesto, con aviso antes de pasarse.
-- Es la capacidad «Horas cobrables» (Ajustes › Tu empresa › Capacidades). Sin ella no se ve nada de esto.
+- Viene con el módulo «Servicios profesionales» (Ajustes › Tu empresa › Módulos). Sin él no se ve nada de esto.
 
 ## Dónde está
 - Ventas › «Horas por cobrar» ([[billable_hours]]).

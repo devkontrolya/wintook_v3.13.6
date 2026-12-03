@@ -10,11 +10,11 @@ reviewed: 2026-11-29
 ## Para qué sirve
 - Al resolver o cerrar un caso de Soporte o una Orden de trabajo, Kontrolya le manda al cliente un mensaje con su liga para calificar el servicio de 1 a 5 estrellas y dejar un comentario.
 - En Informes › Calificaciones ([[case_ratings]]) ves el promedio del mes por técnico, por tipo de caso y por cliente, cuántas se pidieron y los comentarios.
-- Es la capacidad «Calificar al cerrar»: se prende o apaga en Ajustes › Tu empresa › Capacidades ([[business_profile]]).
+- «Calificar al cerrar» viene para todas las cuentas.
 
 ## Cómo se hace
 ### Que se pida sola
-1. Prende «Calificar al cerrar» en Ajustes › Tu empresa › Capacidades (en Servicio técnico viene prendida).
+1. Ya viene prendido para todas las cuentas.
 2. Al resolver o cerrar el caso, el mensaje sale por la conversación del caso (o la más reciente del cliente). En el taller se pide al entregar el equipo (caso cerrado).
 3. El cliente abre su liga, elige las estrellas, escribe si quiere un comentario y pulsa enviar. La calificación queda en el caso.
 

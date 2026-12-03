@@ -84,6 +84,7 @@ projects:
   name: Proyectos
   about: "Trabajos de una sola vez por fases (una auditoría, una constitución de empresa, una obra), con fecha objetivo, presupuesto y avance."
   status: ready
+  general: true # 2026-12-03: de base para todos (antes en el módulo Servicios profesionales)
   flag: case_project
 events:
   code: C-EVENT

@@ -24,8 +24,7 @@ const SECTIONS = [
   'datos',
   'marca',
   // 2026-12-03: sin «A qué se dedica» (el sector ya no decide; vuelve como receta por giro).
-  'modulos',
-  'capacidades',
+  'modulos', // 2026-12-03: sin «Capacidades»; el cliente solo prende o apaga módulos (Kontrolya::Modules)
   'voz',
   'interno',
   'asistente',
@@ -672,90 +671,6 @@ export default {
           >
             {{ t('MODULES.ASK') }}
           </span>
-        </div>
-      </section>
-
-      <!-- Capacidades -->
-      <section v-else class="flex flex-col gap-5">
-        <p class="m-0 text-sm text-slate-500 dark:text-slate-400">
-          {{ t('CAPS.HINT', { sector: current ? current.name : '' }) }}
-        </p>
-        <div
-          v-for="group in [
-            { key: 'GENERAL', list: general },
-            { key: 'CUSTOM', list: custom },
-          ]"
-          v-show="group.list.length"
-          :key="group.key"
-          class="flex flex-col gap-2"
-        >
-          <h3
-            class="m-0 text-sm font-semibold text-slate-800 dark:text-slate-100"
-          >
-            {{ t(`CAPS.${group.key}`) }}
-          </h3>
-          <p class="m-0 text-xs text-slate-500 dark:text-slate-400">
-            {{ t(`CAPS.${group.key}_HINT`) }}
-          </p>
-          <div
-            v-for="cap in group.list"
-            :key="cap.key"
-            class="flex items-start gap-3 p-3 border rounded-lg border-slate-200 dark:border-slate-700"
-            :data-test="`cap-${cap.key}`"
-          >
-            <input
-              type="checkbox"
-              class="mt-1"
-              :checked="cap.on"
-              :disabled="saving || fixed(cap)"
-              @change="toggle(cap)"
-            />
-            <div class="flex flex-col flex-1 gap-0.5">
-              <span
-                class="text-sm font-medium text-slate-800 dark:text-slate-100"
-              >
-                {{ cap.name }}
-                <span
-                  v-if="cap.beta"
-                  class="ml-1 px-1.5 py-0.5 text-xs font-medium rounded bg-amber-50 text-amber-700 dark:bg-amber-800/40 dark:text-amber-200"
-                  :title="t('CAPS.BETA_HINT')"
-                  :data-test="`cap-beta-${cap.key}`"
-                >
-                  {{ t('CAPS.BETA') }}
-                </span>
-                <span
-                  v-if="fromSector(cap)"
-                  class="ml-1 px-1.5 py-0.5 text-xs font-normal rounded bg-woot-50 text-woot-700 dark:bg-woot-800/40 dark:text-woot-200"
-                >
-                  {{ t('CAPS.FROM_SECTOR') }}
-                </span>
-              </span>
-              <span class="text-xs text-slate-500 dark:text-slate-400">
-                {{ cap.about }}
-              </span>
-              <span
-                v-if="cap.depends.length"
-                class="text-xs text-slate-500 dark:text-slate-400"
-              >
-                {{
-                  t('CAPS.DEPENDS', {
-                    list: cap.depends.map(capName).join(', '),
-                  })
-                }}
-              </span>
-              <span v-if="hint(cap)" class="text-xs text-amber-700">
-                {{ hint(cap) }}
-                <button
-                  v-if="cap.source === 'company'"
-                  type="button"
-                  class="ml-1 underline bg-transparent text-woot-600"
-                  @click="reset(cap)"
-                >
-                  {{ t('CAPS.RESET') }}
-                </button>
-              </span>
-            </div>
-          </div>
         </div>
       </section>
     </div>

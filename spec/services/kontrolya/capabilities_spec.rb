@@ -24,13 +24,16 @@ RSpec.describe Kontrolya::Capabilities do
     keys.each { |key| expect(described_class.new(account).on?(key)).to be_in([true, false]) }
   end
 
-  it 'una cuenta de antes queda en General con todo prendido (salvo lo que pide bandera)' do
+  it 'una cuenta de antes queda en General con todo prendido; Proyectos es de base (2026-12-03) salvo que Kontrolya quite su bandera' do
     caps = described_class.new(account)
     expect(caps.sector_key).to eq('general')
     expect(caps.on?(:workshop)).to be(true)
-    expect(caps.on?(:projects)).to be(false)
+    expect(described_class.general?(:projects)).to be(true)
+    expect(Kontrolya::Modules.module_of(:projects)).to be_nil
     account.enable_features!('case_project')
     expect(described_class.new(account.reload).on?(:projects)).to be(true)
+    account.disable_features!('case_project')
+    expect(described_class.new(account.reload).on?(:projects)).to be(false)
   end
 
   it 'las generales van en cualquier sector y no se apagan; los sectores solo listan las suyas' do

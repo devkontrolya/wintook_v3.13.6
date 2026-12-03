@@ -10,7 +10,7 @@ reviewed: 2026-12-01
 ## Para qué sirve
 - Llevar el calendario de lo que presentas por cada cliente (declaraciones, DIOT, IMSS…) y ver de un vistazo qué está hecho, qué falta y qué ya venció.
 - Pedirle al cliente cada mes los documentos que te manda (estados de cuenta, facturas, nómina) en su portal, con recordatorios.
-- Pensado para despachos contables y de servicios profesionales. Se prende en Ajustes › Tu empresa › Capacidades: «Obligaciones, pagos del cliente y vencimientos» y «Pedir documentos al cliente».
+- Pensado para despachos contables y de servicios profesionales. Viene con el módulo «Despacho contable» (Ajustes › Tu empresa › Módulos): obligaciones, pagos del cliente y vencimientos, y pedir documentos al cliente.
 - Junto con cada obligación, lo que el cliente tiene que pagar (su línea de captura) en la pestaña «Pagos del cliente» ([[pagos_clientes]]).
 - Y lo que se le vence (e.firma, sello digital CSD, poder notarial, licencias) en la pestaña «Vencimientos», con avisos antes de que venza.
 
@@ -60,5 +60,5 @@ reviewed: 2026-12-01
 
 ## Preguntas frecuentes
 - ¿Puedo preguntarle a Dali? Sí: «¿qué obligaciones vencen esta semana?» o «¿qué me falta presentar?».
-- ¿Por qué no veo Obligaciones en el menú? Prende «Obligaciones, pagos del cliente y vencimientos» en Ajustes › Tu empresa › Capacidades.
+- ¿Por qué no veo Obligaciones en el menú? Prende el módulo «Despacho contable» en Ajustes › Tu empresa › Módulos.
 - ¿Y los pagos del cliente? Van siempre con las obligaciones: son la pestaña «Pagos del cliente».

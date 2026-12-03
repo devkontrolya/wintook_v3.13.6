@@ -56,7 +56,7 @@ Un contrato es lo que un cliente paga o renueva cada cierto tiempo: monitoreos, 
 4. Con la columna «id» se actualiza ese contrato en vez de crear otro.
 
 ### Renovaciones automáticas
-Necesita la capacidad «Renovaciones» prendida en Ajustes › Tu empresa › Capacidades ([[tu_empresa]]).
+Viene para todas las cuentas («Renovaciones» es de base).
 1. En Catálogos › Tipos de contrato abre el tipo. En «Renovaciones» pon los «Días de aviso antes del fin (separados por coma)» (por omisión 60, 30, 7).
 2. Elige qué pasa: «Crear una tarea al responsable en cada aviso», «Crear la oportunidad de renovación con su cotización» y «Mandarle la cotización al cliente por su conversación».
 3. Cada mañana, a los contratos activos con plazo que ya entran en un día de aviso: en el primer aviso se crea la oportunidad «Renovación: …» con su cotización (el producto del contrato con su precio de hoy y la cantidad; sin producto, el concepto y el precio del contrato) y se le manda al cliente por su conversación más reciente. En cada aviso le queda una tarea al «Responsable» (si no hay, al responsable del contacto o a un administrador).

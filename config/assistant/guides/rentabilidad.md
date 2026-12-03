@@ -9,7 +9,7 @@ reviewed: 2026-11-29
 ---
 ## Para qué sirve
 - Ver cuánto te deja cada cliente: lo que paga contra lo que te cuesta atenderlo, para saber a quién subirle la iguala.
-- Requiere la capacidad «Rentabilidad por cliente» (Ajustes › Tu empresa › Capacidades).
+- Viene para todas las cuentas («Rentabilidad por cliente» es de base).
 
 ## Dónde está
 - Informes › «Rentabilidad» ([[profitability]]). La ven el Administrador y quien ve Informes.

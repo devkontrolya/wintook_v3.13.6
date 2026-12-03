@@ -87,6 +87,13 @@ RSpec.describe Kontrolya::Modules do
     end
   end
 
+  it 'Taller de uso interno va con el módulo Taller: prendido con él, apagado con él' do
+    profile('sector' => 'general', 'modules' => {})
+    expect(on?(:workshop_internal)).to be(true)
+    described_class.new(account).set_enabled!(:workshop, false)
+    expect(on?(:workshop_internal)).to be(false)
+  end
+
   it 'sin cobro de licencias (hoy): todos con licencia y prendidos; el Administrador los apaga o los prende' do
     profile('sector' => 'general', 'modules' => {})
     modules = described_class.new(account)

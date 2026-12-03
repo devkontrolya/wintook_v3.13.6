@@ -11,7 +11,7 @@ reviewed: 2026-12-01
 Para distribuidoras: el vendedor visita a los clientes de su ruta del día y levanta el pedido; después el camión sale con los pedidos, el chofer marca entregas y cobros desde su celular y, al regresar, se liquida.
 
 ## Dónde está
-Todo es la capacidad «Venta en ruta y reparto» (Ajustes › Tu empresa › Capacidades); al apagarla se ocultan todas sus opciones y no se borra nada.
+Todo es el módulo «Venta en ruta y reparto» (Ajustes › Tu empresa › Módulos); al apagarlo se ocultan todas sus opciones y no se borra nada.
 - Catálogos › «Rutas y flotilla» ([[route_fleet]]), en pestañas: «Rutas» ([[sales_routes]]: cada ruta con su vendedor, días y clientes en orden), «Camiones» y «Choferes» de tu empresa.
 - Ventas › «Venta en ruta»: se abre con sus tres opciones, en el orden del día:
   - «Ruta de hoy» ([[route_today]]): el día del vendedor (también el botón «Ruta de hoy» en la app de Dali).

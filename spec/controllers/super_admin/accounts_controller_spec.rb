@@ -99,5 +99,17 @@ RSpec.describe 'Super Admin accounts API', type: :request do
       expect(Kontrolya::Modules.new(account.reload).redeem!(code, nil)).to eq('route_sales')
       expect(Kontrolya::Modules.new(account.reload).until_date(:route_sales)).to eq(Date.new(2030, 1, 1))
     end
+
+    it 'apaga una parte suelta de un módulo y la regresa a «como el módulo»; las generales no' do
+      account.update!(custom_attributes: { 'kontrolya' => { 'sector' => 'general', 'modules' => {} } })
+      sign_in(super_admin, scope: :super_admin)
+      post "/super_admin/accounts/#{account.id}/set_capability", params: { capability: 'maintenance', capability_value: 'off' }
+      expect(account.reload.capability?(:maintenance)).to be(false)
+      expect(account.capability?(:field)).to be(true)
+      post "/super_admin/accounts/#{account.id}/set_capability", params: { capability: 'maintenance', capability_value: 'module' }
+      expect(account.reload.capability?(:maintenance)).to be(true)
+      post "/super_admin/accounts/#{account.id}/set_capability", params: { capability: 'quotes', capability_value: 'off' }
+      expect(account.reload.capability?(:quotes)).to be(true)
+    end
   end
 end

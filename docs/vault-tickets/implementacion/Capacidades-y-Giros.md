@@ -13,7 +13,7 @@
    sector). **Generales** (2026-11-30): todo lo de cotización, agenda, chat, cobranza, clientes/contactos, agentes,
    informes y campañas, y el catálogo de productos; van prendidas en cualquier sector y no se apagan. **Del
    sector**: lo de servicio y lo que dentro de cada área solo sirve a ciertos giros. **El sector recomienda, no amarra**:
-   lo de otro sector se prende desde Ajustes › Tu empresa › Capacidades. **El giro solo personaliza**
+   lo de otro sector se prendía desde Ajustes › Tu empresa › Capacidades (2026-12-03: ver regla 7, solo módulos). **El giro solo personaliza**
    (vocabulario, receta, qué viene prendido); no agrega capacidades.
 3. **Niveles de una capacidad**
    - **Núcleo**: la usan todos; no se apaga.
@@ -29,6 +29,13 @@
    programar.
 6. **Al llegar un giro nuevo** se revisa la columna de candidatos: lo que ya está hecho entra a su receta sin
    programar.
+7. **El cliente solo ve módulos** (2026-12-03). Las capacidades quedan como el **mapa interno**: qué opciones del menú,
+   pantallas y procesos dependen de cada módulo (`config/kontrolya/modules.yml`). En Ajustes › Tu empresa solo hay
+   «Módulos» (ya no «Capacidades»): prender uno prende todo lo que trae y apagarlo lo oculta todo. Una parte suelta
+   solo la apaga Kontrolya desde el súper administrador («Partes de los módulos»); las cuentas de antes conservan
+   las partes que habían apagado. Toda capacidad que se apaga debe ser de un módulo; si no, es **general**.
+   C-PROY (Proyectos) pasó a general (bandera `case_project` prendida para todos, migración 20261209110000) y
+   C-TALLER-INT va con el módulo Taller.
 
 ## Método para un giro nuevo
 
