@@ -17,7 +17,6 @@ import MyDayNotices from '../tasks/MyDayNotices.vue';
 import Tasks from '../Tasks.vue';
 import NotificationsView from 'dashboard/routes/dashboard/notifications/components/NotificationsView.vue';
 import UsageRulesAudit from './usageRules/UsageRulesAudit.vue';
-import AcademyAPI from 'dashboard/api/academy'; // «Mi capacitación»: su avance en el botón
 
 // Pestañas de Mi resumen, en orden. Va en la dirección (?tab=…).
 // «rules» = Reglas de uso (N-REGLAS): cómo voy, o el equipo si mi rol lo deja ver.
@@ -33,7 +32,6 @@ export default {
   components: { MyDayNotices, Tasks, NotificationsView, UsageRulesAudit },
   data() {
     return {
-      academy: null, // { done, total }
       isLoading: true,
       tasks: [],
       agenda: [],
@@ -41,12 +39,8 @@ export default {
     };
   },
   computed: {
-    academyPending() {
-      return !!this.academy && this.academy.done < this.academy.total;
-    },
     ...mapGetters({
       currentUser: 'getCurrentUser',
-      canViewBusinessSummary: 'caseTickets/getCanViewBusinessSummary',
       isFeatureEnabledonAccount: 'accounts/isFeatureEnabledonAccount',
       getAccount: 'accounts/getAccount',
       notificationMeta: 'notifications/getMeta',
@@ -122,7 +116,6 @@ export default {
   },
   mounted() {
     this.$store.dispatch('caseTickets/fetchSettings');
-    this.loadAcademy();
   },
   methods: {
     t(key, params) {
@@ -225,29 +218,13 @@ export default {
     goConversations() {
       this.$router.push({ name: 'home' });
     },
-    goBusinessSummary() {
-      this.$router.push({ name: 'gestorTickets_business_summary' });
-    },
-    // «Mi capacitación» (antes «Primeros pasos»): el botón lleva su avance.
-    async loadAcademy() {
-      try {
-        const { data } = await AcademyAPI.get();
-        this.academy = data.total
-          ? { done: data.done, total: data.total }
-          : null;
-      } catch {
-        this.academy = null;
-      }
-    },
-    openAcademy() {
-      this.$router.push({ name: 'academy' });
-    },
   },
 };
 </script>
 
 <template>
-  <div class="flex flex-col flex-1 min-h-0">
+  <!-- min-w-0: la tabla ancha de Tareas no ensancha la página (si no, el encabezado se recorre al cambiar de pestaña) -->
+  <div class="flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden">
     <div class="flex-shrink-0 w-full max-w-6xl px-6 pt-5 mx-auto">
       <header class="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -259,28 +236,6 @@ export default {
           <p class="m-0 text-sm text-slate-500 dark:text-slate-400">
             {{ t('SUBTITLE') }}
           </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- Mi capacitación: resaltado mientras le falten pasos -->
-          <woot-button
-            v-if="academy"
-            size="small"
-            :variant="academyPending ? 'smooth' : 'clear'"
-            :color-scheme="academyPending ? 'primary' : 'secondary'"
-            icon="book"
-            @click="openAcademy"
-          >
-            {{ t('ONBOARDING.BUTTON', academy) }}
-          </woot-button>
-          <woot-button
-            v-if="canViewBusinessSummary"
-            size="small"
-            variant="smooth"
-            icon="arrow-trending-lines"
-            @click="goBusinessSummary"
-          >
-            {{ t('BUSINESS_SUMMARY') }}
-          </woot-button>
         </div>
       </header>
       <woot-tabs

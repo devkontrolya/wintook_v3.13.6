@@ -8,13 +8,13 @@ sources:
   - config/academy/modules.yml
   - app/javascript/dashboard/views/gestorTickets/home/MySummary.vue
   - app/javascript/dashboard/views/academy/AcademyIndex.vue
-reviewed: 2026-11-14
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
 Saber por dónde empezar con Kontrolya. Los primeros pasos ahora están en Inicio › Mi capacitación (guía «Mi capacitación»): ahí cada paso se marca solo cuando ya lo hiciste.
 
 ## Dónde está
-En Inicio › Mi resumen, arriba a la derecha, el botón «Mi capacitación» con tu avance (por ejemplo «Mi capacitación 5/35»). Mientras te falten pasos se ve resaltado.
+En el menú de Inicio, la opción «Mi capacitación».
 
 ## Cómo se hace
 1. Si eres administrador, empieza por el módulo «Configura tu cuenta», en este orden: el nombre y el logo de tu empresa, conectar WhatsApp, invitar a tu equipo, darle a cada quien su rol, elegir quién atiende cada bandeja y revisar tus tipos de caso y sus etapas. Después vienen los recomendados (motivos de cierre, resultados de tareas, respuestas predefinidas, plantillas de WhatsApp, horario y productos).

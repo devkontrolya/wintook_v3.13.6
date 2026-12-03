@@ -45,7 +45,7 @@ Inicio es tu punto de partida: te dice qué tienes que hacer hoy, qué te avisar
 4. Van de 15 en 15; abajo cambias de página. Sin ninguna, dice «No hay notificaciones».
 
 ### Mi negocio
-1. Entra a Inicio › Mi negocio (o al botón «Resumen del negocio» de arriba a la derecha en Mi resumen).
+1. Entra a Inicio › Mi negocio.
 2. Es la foto de toda la empresa: «Lo que necesita tu atención», ventas, soporte, órdenes, proyectos, conversaciones y personas, comparado con el periodo anterior.
 3. Arriba a la derecha eliges el «Período»: «Este mes», «Mes pasado», «Este trimestre», «Trimestre pasado», «Este año», «Año pasado» o «Personalizado» (con «Desde» y «Hasta»).
 4. «Explícame la semana» le pide a Dali un resumen de esas cifras. El detalle está en la guía de Informes.
@@ -54,7 +54,7 @@ Inicio es tu punto de partida: te dice qué tienes que hacer hoy, qué te avisar
 Ventas › Presupuesto muestra el avance de las ventas contra la meta. Cómo se captura y se lee está en la guía de Presupuesto.
 
 ### Mi capacitación
-Inicio › Mi capacitación (o el botón «Mi capacitación N/M» arriba a la derecha en Mi resumen, resaltado mientras te falten pasos) tiene tus lecciones y ejercicios, que la plataforma revisa sola. El detalle está en la guía de la Academia.
+Inicio › Mi capacitación tiene tus lecciones y ejercicios, que la plataforma revisa sola. El detalle está en la guía de la Academia.
 
 ### Probar agentes
 Inicio › Probar agentes es para platicar como cliente con un agente IA «En prueba», sin WhatsApp, y marcar con 👎 lo que contestó mal. Solo salen los agentes que alguien puso «En prueba». El detalle está en la guía del Probador de agentes.
