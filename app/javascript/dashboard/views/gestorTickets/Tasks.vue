@@ -140,8 +140,8 @@ export default {
     // título, «Nueva tarea» ni las pestañas Mías / No asignadas / Todas, y sin
     // cambiar la pestaña que Agenda › Tareas recuerda.
     embedded: { type: Boolean, default: false },
-    // Inicio › Mi resumen › Tareas (2026-12-03): incrustada pero con sus pestañas (Mi día · Mías · Que se repiten ·
-    // No asignadas · Todas); startTab, la que abre (?view= de la dirección).
+    // Inicio › Mi resumen › Tareas (2026-12-03): incrustada pero con sus pestañas (Mías · Que se repiten ·
+    // No asignadas · Todas; Mi día es otra pestaña de Mi resumen); startTab, la que abre (?view= de la dirección).
     withTabs: { type: Boolean, default: false },
     startTab: { type: String, default: '' },
   },
@@ -246,7 +246,9 @@ export default {
         'agenda',
         TABS.map(f => f.key)
       );
-      return TABS.filter(f => allowed.includes(f.key));
+      return TABS.filter(
+        f => allowed.includes(f.key) && !(this.withTabs && f.key === 'my_day')
+      );
     },
     activeQuickTabIndex() {
       const i = this.quickFilters.findIndex(f => f.key === this.quickFilter);
@@ -692,7 +694,7 @@ export default {
     if (this.embedded && !this.withTabs) this.quickFilter = 'my_day';
     else if (this.quickFilters.some(f => f.key === tab)) this.quickFilter = tab;
     if (!this.quickFilters.some(f => f.key === this.quickFilter)) {
-      this.quickFilter = 'my_day';
+      this.quickFilter = this.quickFilters[0]?.key || 'my_day';
     }
   },
   beforeDestroy() {

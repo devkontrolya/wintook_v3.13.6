@@ -94,10 +94,10 @@ describe('#landingRoute', () => {
     });
   });
 
-  it('respeta la preferencia: Mi día abre Mi resumen › Tareas, Conversaciones no redirige', () => {
+  it('respeta la preferencia: Mi día abre Mi resumen › Mi día, Conversaciones no redirige', () => {
     expect(landingRoute(home, start, user('my_day'))).toEqual({
       name: 'my_summary',
-      query: { tab: 'tasks' },
+      query: { tab: 'my_day' },
       params: { accountId: 1 },
     });
     expect(landingRoute(home, start, user('conversations'))).toBeNull();

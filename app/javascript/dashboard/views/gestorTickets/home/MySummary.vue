@@ -21,8 +21,9 @@ import AcademyAPI from 'dashboard/api/academy'; // «Mi capacitación»: su avan
 
 // Pestañas de Mi resumen, en orden. Va en la dirección (?tab=…).
 // «rules» = Reglas de uso (N-REGLAS): cómo voy, o el equipo si mi rol lo deja ver.
-// 2026-12-03: «Mi día» pasó a «Tareas» (todo lo de Agenda › Tareas con sus pestañas); ?tab=my_day sigue abriéndola.
-const TABS = ['summary', 'tasks', 'notifications', 'rules'];
+// 2026-12-03: Mi día (pestaña principal, después de Resumen) y Tareas (lo de Agenda › Tareas: Mías, Que se repiten,
+// No asignadas, Todas).
+const TABS = ['summary', 'my_day', 'tasks', 'notifications', 'rules'];
 
 const T = 'CASE_TICKETS.HOME';
 const TOP_TASKS = 5;
@@ -66,8 +67,9 @@ export default {
     // Notificaciones la página de siempre, incrustadas. Van en la dirección
     // (?tab=my_day / ?tab=notifications) para que recargar o regresar no la pierda.
     tab() {
-      const tab =
-        this.$route.query.tab === 'my_day' ? 'tasks' : this.$route.query.tab;
+      const { view } = this.$route.query;
+      let { tab } = this.$route.query;
+      if (tab === 'tasks' && (!view || view === 'my_day')) tab = 'my_day';
       return this.hasCases && TABS.includes(tab) ? tab : 'summary';
     },
     tabIndex() {
@@ -292,23 +294,35 @@ export default {
           :name="t('TAB_SUMMARY')"
           :show-badge="false"
         />
-        <woot-tabs-item :index="1" :name="t('TAB_TASKS')" :show-badge="false" />
         <woot-tabs-item
-          :index="2"
+          :index="1"
+          :name="t('TAB_MY_DAY')"
+          :show-badge="false"
+        />
+        <woot-tabs-item :index="2" :name="t('TAB_TASKS')" :show-badge="false" />
+        <woot-tabs-item
+          :index="3"
           :name="t('TAB_NOTIFICATIONS')"
           :count="unreadNotifications"
           :show-badge="unreadNotifications > 0"
         />
-        <woot-tabs-item :index="3" :name="t('TAB_RULES')" :show-badge="false" />
+        <woot-tabs-item :index="4" :name="t('TAB_RULES')" :show-badge="false" />
       </woot-tabs>
     </div>
 
-    <!-- Tareas: la pantalla de tareas con sus pestañas (antes Agenda › Tareas); ?view= elige la de adentro. -->
+    <!-- Mi día: la de siempre. Tareas: Mías · Que se repiten · No asignadas · Todas; ?view= elige la de adentro. -->
     <Tasks
-      v-if="tab === 'tasks'"
+      v-if="tab === 'my_day'"
+      key="my_day"
+      embedded
+      class="!h-auto flex-1 min-h-0"
+    />
+    <Tasks
+      v-else-if="tab === 'tasks'"
+      key="tasks"
       embedded
       with-tabs
-      :start-tab="$route.query.view || 'my_day'"
+      :start-tab="$route.query.view || 'mine'"
       class="!h-auto flex-1 min-h-0"
     />
 

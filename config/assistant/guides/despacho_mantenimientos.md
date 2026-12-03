@@ -5,7 +5,7 @@ areas: [service]
 keywords: [mis visitas, agendar visitas, agenda de tecnicos, equipos, buscar equipo, placas, despacho, despachar, tecnicos, dia de los tecnicos, asignar tecnico, mover visita, reprogramar visita, por programar, visitas sin tecnico, choques de horario, se encima, zona, habilidades, ruta en maps, mantenimiento, mantenimientos, recurrente, preventivo, equipo, equipos, nuevo equipo, dar de baja, garantia, historial del equipo, generar ya, proxima fecha, dias de anticipacion, incluir pausados]
 pages: [dispatch, maintenance, equipment, cases, case, contact, equipment_types]
 sources: [app/javascript/dashboard/views/gestorTickets/dispatch/Dispatch.vue, app/services/field/dispatch_board.rb, app/controllers/api/v1/accounts/field_dispatch_controller.rb, app/javascript/dashboard/views/gestorTickets/maintenance/*.vue, app/javascript/dashboard/routes/dashboard/contacts/components/ContactAssetsTab.vue, app/controllers/api/v1/accounts/maintenance_plans_controller.rb, app/services/maintenance_plans/generator.rb]
-reviewed: 2026-11-14
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
 - Agendar visitas (antes «Agendar rutas», «Agenda de técnicos» y «Despacho») es el tablero del día: una columna por técnico (y por vendedor con visitas) para repartir y acomodar el trabajo en campo.
@@ -25,7 +25,7 @@ reviewed: 2026-11-14
 4. Arrastra una «Visita sin técnico» a una columna y queda asignada a ese técnico con su misma hora.
 5. Arrastra una visita a otra columna para pasársela a otro técnico: te pide la «Hora» (puedes cambiarla) y «Agendar».
 6. Doble clic en una tarjeta abre la orden; con «Volver» regresas al mismo día.
-7. Lo que repartes aquí es lo que cada técnico ve en su celular en Agenda › Mis visitas. «Ver su ruta», arriba de cada columna, abre su día tal como lo ve él; «Volver a Agendar visitas» te regresa al mismo día. «Ruta en Maps» abre el recorrido en Google Maps.
+7. Lo que repartes aquí es lo que cada técnico ve en su celular en Inicio › Mis visitas. «Ver su ruta», arriba de cada columna, abre su día tal como lo ve él; «Volver a Agendar visitas» te regresa al mismo día. «Ruta en Maps» abre el recorrido en Google Maps.
 
 ### Ver mejor el día
 1. Filtra con «Todos», «Soporte» (los técnicos) o «Ventas» (las tareas agendadas marcadas como visita, por vendedor).

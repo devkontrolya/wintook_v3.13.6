@@ -19,7 +19,7 @@ sources:
   - app/builders/v2/reports/cases/business_summary_builder.rb
   - app/policies/report_policy.rb
   - app/models/case_setting.rb
-reviewed: 2026-12-02
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
 Informes junta en un solo menú la foto del negocio, los dashboards de cada área y el detalle de cómo se atienden las conversaciones.
@@ -118,7 +118,7 @@ Al pulsar Informes en el menú principal se abre En vivo. Los dashboards de vent
 - No veo el Resumen del negocio: lo ven el Administrador y los roles con Informes; a alguien más se le da en Ajustes › Casos y etapas › Resumen del negocio: acceso (esa persona lo ve en Inicio › Mi negocio). Sin acceso sale «No tienes acceso al Resumen del negocio. Pídeselo a un administrador.».
 - ¿Por qué no sale el bloque de Órdenes o Proyectos? El Resumen solo muestra las clases de caso que tu empresa usa (que tienen al menos un tipo de caso).
 - La gráfica dice «No hemos recibido suficientes puntos de datos…»: no hay datos en ese periodo; prueba uno más largo.
-- Lo que se hizo en cada tarea no está aquí: está en Agenda › Reportes.
+- Lo que se hizo en cada tarea no está aquí: está en Inicio › Reportes.
 - Tus avisos están en Inicio › Mi resumen, pestaña «Notificaciones».
 
 ## Quién puede

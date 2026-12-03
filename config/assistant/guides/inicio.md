@@ -18,12 +18,12 @@ Inicio es tu punto de partida: te dice qué tienes que hacer hoy, qué te avisar
 
 ## Dónde está
 - Inicio, el primer ícono del menú de la izquierda. El logo de tu empresa, arriba a la izquierda, también lleva a Inicio.
-- Su menú tiene: «Mi resumen», «Mi negocio» (solo si te toca), «Mi capacitación» y «Probar agentes». «Presupuesto» está en Ventas.
+- Su menú tiene: «Mi resumen», «Mi negocio» (solo si te toca), «Reportes» y «Mis visitas» (antes en Agenda, si tienes Agenda), «Mi capacitación» y «Probar agentes». «Presupuesto» está en Ventas.
 - Si tienes avisos sin leer, el número sale sobre el ícono de Inicio y en la pestaña «Notificaciones».
 
 ## Cómo se hace
 ### Ver Mi resumen
-1. Entra a Inicio › Mi resumen. Arriba sale tu saludo («Buenos días, …»), «Esto es lo que tienes para hoy.» y sus pestañas: «Resumen», «Tareas», «Notificaciones» y «Reglas de uso».
+1. Entra a Inicio › Mi resumen. Arriba sale tu saludo («Buenos días, …»), «Esto es lo que tienes para hoy.» y sus pestañas: «Resumen», «Mi día», «Tareas», «Notificaciones» y «Reglas de uso».
 2. En «Resumen» salen estos bloques:
    - «Lo más urgente de Mi día»: tus 5 tareas más urgentes, con su folio y el motivo (vencida, vence hoy…). Si no tienes, dice «No tienes tareas pendientes. ¡Bien!».
    - «Agenda de hoy»: tus tareas agendadas de hoy con su hora (solo si tienes).
@@ -31,11 +31,11 @@ Inicio es tu punto de partida: te dice qué tienes que hacer hoy, qué te avisar
    - «Mis casos» (solo si hay algo): «Con SLA en riesgo o vencido», «Listos para pasar de etapa» (terminaron las tareas obligatorias de su etapa; algunos piden documentar antes) y «Promesas de pago de esta semana», hasta 5 de cada uno.
    - «Mi semana»: casos resueltos, tareas hechas y ventas ganadas de lunes a hoy, contra los mismos días de la semana pasada («semana pasada: N»). «ventas ganadas» solo sale si hay alguna.
 3. Haz clic en una tarea para abrir la pestaña Tareas de su caso; en una cita, un caso o una conversación para abrirlo.
-4. «Ver todo» en «Lo más urgente de Mi día» te pasa a la pestaña «Tareas» (en Mi día); en «Mis conversaciones» te lleva a Conversaciones.
+4. «Ver todo» en «Lo más urgente de Mi día» te pasa a la pestaña «Mi día»; en «Mis conversaciones» te lleva a Conversaciones.
 5. Si hay avisos importantes, arriba sale «Tienes N avisos importantes» (rojo si alguno es de peso alto). Ábrelo: clic en un aviso abre su caso o conversación; «Enterado» lo marca como leído.
 
 ### Trabajar Mi día desde Inicio
-1. Pulsa la pestaña «Tareas» (antes «Mi día» y, aparte, Agenda › Tareas). Trae sus pestañas Mi día, Mías, Que se repiten, No asignadas y Todas, y abre en Mi día: tus pendientes en el orden sugerido, «Mi orden de hoy», la agenda de hoy y «Hecho hoy».
+1. Pulsa la pestaña «Mi día» (va después de «Resumen»). Las demás vistas de tareas (Mías, Que se repiten, No asignadas y Todas) están en la pestaña «Tareas». Mi día trae tus pendientes en el orden sugerido, «Mi orden de hoy», la agenda de hoy y «Hecho hoy».
 2. Ahí puedes completar tareas o pasarlas a mañana sin salir de Inicio. Los detalles están en la guía de la Agenda.
 
 ### Revisar notificaciones
@@ -67,7 +67,7 @@ Inicio › Probar agentes es para platicar como cliente con un agente IA «En pr
 - Me dice «No tienes acceso al Resumen del negocio. Pídeselo a un administrador.»: tu rol no lo ve; el administrador te lo da en Ajustes › Casos y etapas › Resumen del negocio: acceso.
 
 ## Quién puede
-- Mi resumen, Mi día y Notificaciones: todos; cada quien ve lo suyo. Quien ve la Agenda de todos (Administrador, Supervisor) puede ver el Mi día de otra persona en Inicio › Mi resumen › Tareas › Mi día, con «Día de:».
+- Mi resumen, Mi día y Notificaciones: todos; cada quien ve lo suyo. Quien ve la Agenda de todos (Administrador, Supervisor) puede ver el Mi día de otra persona en Inicio › Mi resumen › Mi día, con «Día de:».
 - Mi negocio: el Administrador, los roles que ven todos los Informes (como Supervisor y Consulta) y las personas que el administrador autorice en Ajustes › Casos y etapas › Resumen del negocio: acceso.
 - Presupuesto: quien tiene acceso a Ventas.
 - Mi capacitación: todos; cada quien ve lo de su rol. «Configura tu cuenta» solo los administradores.

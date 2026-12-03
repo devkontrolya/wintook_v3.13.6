@@ -2,7 +2,7 @@
   "_doc": "Asistente (Dali) — pantallas que puede abrir (open_page) y ligar en sus respuestas ([[clave]]). clave → path dentro de la cuenta y label como en el menú. Lo lee Assistant::Pages. sidebarItems/v2/pagesCoverage.spec.js revisa que cada opción del menú esté aquí: al agregar una pantalla al menú, agrégala.",
   "pages": {
     "my_summary": { "path": "start", "label": "Inicio › Mi resumen" },
-    "my_day": { "path": "start?tab=my_day", "label": "Inicio › Mi día" },
+    "my_day": { "path": "start?tab=my_day", "label": "Inicio › Mi resumen › Mi día" },
     "notifications": { "path": "start?tab=notifications", "label": "Inicio › Notificaciones" },
     "business_summary": { "path": "tickets/summary", "label": "Inicio › Mi negocio" },
     "academy": { "path": "academy", "label": "Inicio › Mi capacitación" },
@@ -15,12 +15,12 @@
     "unattended": { "path": "unattended/conversations", "label": "Conversaciones › No atendidas" },
     "inbox_view": { "path": "inbox-view", "label": "Conversaciones › Vista de bandeja" },
 
-    "agenda": { "path": "start?tab=tasks", "label": "Inicio › Mi resumen › Tareas" },
+    "agenda": { "path": "start?tab=my_day", "label": "Inicio › Mi resumen › Mi día" },
     "tasks": { "path": "start?tab=tasks", "label": "Inicio › Mi resumen › Tareas" },
     "calendar": { "path": "google-calendar", "label": "Calendario (arriba, junto a Buscar)" },
     "recurring_tasks": { "path": "start?tab=tasks&view=recurring", "label": "Inicio › Mi resumen › Tareas › Que se repiten" },
-    "task_reports": { "path": "tickets/task-reports", "label": "Agenda › Reportes" },
-    "field_route": { "path": "campo", "label": "Agenda › Mis visitas" },
+    "task_reports": { "path": "tickets/task-reports", "label": "Inicio › Reportes" },
+    "field_route": { "path": "campo", "label": "Inicio › Mis visitas" },
 
     "cases": { "path": "tickets", "label": "Casos" },
     "opportunities": { "path": "tickets/commercial/board", "label": "Ventas › Oportunidades" },

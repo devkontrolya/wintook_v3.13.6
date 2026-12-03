@@ -379,23 +379,8 @@ export const primaryMenuV2 = (accountId, route) => {
       toState: url('dashboard'),
       toStateName: 'home',
     },
-    // 2026-12-03: las tareas pasaron a Inicio › Mi resumen › Tareas y el calendario a los accesos de arriba;
-    // Agenda abre Reportes. Sin casos, Agenda es el calendario.
-    {
-      icon: 'calendar',
-      key: 'agenda',
-      label: 'AGENDA',
-      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
-      toState: url('tickets/task-reports'),
-      toStateName: 'gestorTickets_task_reports',
-      alternatives: [
-        {
-          featureFlag: FEATURE_FLAGS.GOOGLE_CALENDAR,
-          toState: url('google-calendar'),
-          toStateName: 'google_calendar',
-        },
-      ],
-    },
+    // 2026-12-03: ya no hay «Agenda» en el menú principal: Mi día y Tareas son pestañas de Mi resumen, Reportes y
+    // Mis visitas están en Inicio y el calendario en los accesos de arriba.
     {
       icon: 'heart-handshake',
       key: 'ventas',
@@ -508,6 +493,10 @@ const inicio = accountId => ({
     'gestorTickets_business_summary',
     'academy',
     'agent_tester', // Probar agentes: para cualquier usuario
+    // Lo que era Agenda (2026-12-03): reportes, mis visitas y el calendario (accesos de arriba).
+    'gestorTickets_task_reports',
+    'field_route',
+    'google_calendar',
   ],
   // Las notificaciones son una pestaña de Mi resumen (?tab=notifications); su página
   // de siempre (/notifications) sigue abriendo y marca Inicio.
@@ -526,6 +515,26 @@ const inicio = accountId => ({
       toState: frontendURL(`accounts/${accountId}/tickets/summary`),
       toStateName: 'gestorTickets_business_summary',
       visibleGetter: 'caseTickets/getCanViewBusinessSummary',
+    },
+    // Antes en Agenda (2026-12-03); los ve quien tiene el área Agenda.
+    // Reportes de cierre y llegadas, en dos pestañas.
+    {
+      icon: 'clipboard',
+      label: 'TASK_REPORTS',
+      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
+      area: 'agenda',
+      toState: frontendURL(`accounts/${accountId}/tickets/task-reports`),
+      toStateName: 'gestorTickets_task_reports',
+    },
+    // Plan-Trabajo-Campo R2 — «Mis visitas» (pantalla para celular). Sin «Trabajo en campo» solo las visitas a
+    // clientes de la agenda (vendedores); con ella, además las órdenes de los técnicos.
+    {
+      icon: 'location',
+      label: 'FIELD_ROUTE',
+      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
+      area: 'agenda',
+      toState: frontendURL(`accounts/${accountId}/campo`),
+      toStateName: 'field_route',
     },
     // Academia Kontrolya: lecciones y ejercicios que la plataforma revisa sola.
     {
@@ -924,33 +933,6 @@ const catalogos = accountId => ({
   menuItems: catalogGroups(accountId),
 });
 
-// Agenda: reportes y llegadas, y la ruta de campo. Las tareas están en Inicio › Mi resumen › Tareas y el
-// calendario en los accesos de arriba (2026-12-03).
-const agenda = accountId => ({
-  parentNav: 'agenda',
-  // El calendario (accesos de arriba) sigue marcando Agenda en el menú.
-  routes: ['gestorTickets_task_reports', 'google_calendar'],
-  menuItems: [
-    // Reportes de cierre y llegadas, en dos pestañas.
-    {
-      icon: 'clipboard',
-      label: 'TASK_REPORTS',
-      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
-      toState: frontendURL(`accounts/${accountId}/tickets/task-reports`),
-      toStateName: 'gestorTickets_task_reports',
-    },
-    // Plan-Trabajo-Campo R2 — «Mis visitas» (pantalla para celular): de todos los que tienen Agenda. Sin «Trabajo en
-    // campo» solo las visitas a clientes de la agenda (vendedores); con ella, además las órdenes de los técnicos.
-    {
-      icon: 'location',
-      label: 'FIELD_ROUTE',
-      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
-      toState: frontendURL(`accounts/${accountId}/campo`),
-      toStateName: 'field_route',
-    },
-  ],
-});
-
 // Los dos menús salen del de Campañas de antes (mismos ítems, íconos y rutas) más
 // lo de IA que estaba en Ajustes. Capitán (Captain, el producto externo de
 // Chatwoot) ya no tiene acceso desde el menú: nuestros Agentes IA hacen lo mismo.
@@ -1205,7 +1187,6 @@ export const getSidebarItemsV2 = (accountId, route) => ({
     agentesIa(accountId),
     campanas(accountId),
     crmZeus(accountId),
-    agenda(accountId),
     catalogos(accountId),
     ajustes(accountId),
   ],

@@ -24,7 +24,6 @@ describe('Menú v2', () => {
     expect(primary.map(item => item.key)).toEqual([
       'inicio',
       'conversations',
-      'agenda',
       'ventas',
       'servicio',
       'crmzeus',
@@ -335,13 +334,9 @@ describe('Menú v2', () => {
     );
   });
 
-  it('Agenda: Reportes y Ruta de campo (las tareas en Mi resumen, el calendario arriba)', () => {
-    const agenda = menuFor(route('gestorTickets_task_reports'));
-    expect(agenda.menuItems.map(i => i.label)).toEqual([
-      'TASK_REPORTS',
-      'FIELD_ROUTE',
-    ]);
-    expect(menuFor(route('google_calendar')).parentNav).toBe('agenda');
+  it('Puntaje de tareas en Ajustes (ya no hay menú de Agenda en el principal)', () => {
+    const primary = primaryMenuV2(ACCOUNT, route('home'));
+    expect(primary.map(i => i.key)).not.toContain('agenda');
     // El puntaje de tareas de «Mi día» es una regla: va en Ajustes, como opción
     // propia (fuera de Casos y etapas) y justo antes de ese grupo.
     expect(menuFor(route('gestorTickets_task_settings')).parentNav).toBe(
@@ -355,10 +350,6 @@ describe('Menú v2', () => {
     const grupo = ajustes.find(i => i.label === 'CASES_AND_STAGES');
     expect(grupo.children.map(c => c.toStateName)).not.toContain(
       'gestorTickets_task_settings'
-    );
-    const primary = primaryMenuV2(ACCOUNT, route('home'));
-    expect(primary.find(i => i.key === 'agenda').toState).toContain(
-      'tickets/task-reports'
     );
   });
 
@@ -451,9 +442,14 @@ describe('Menú v2', () => {
     expect(inicio.menuItems.map(i => i.label)).toEqual([
       'MY_SUMMARY',
       'MY_BUSINESS',
+      'TASK_REPORTS',
+      'FIELD_ROUTE',
       'ACADEMY',
       'AGENT_TESTER',
     ]);
+    expect(
+      inicio.menuItems.filter(i => i.area === 'agenda').map(i => i.toStateName)
+    ).toEqual(['gestorTickets_task_reports', 'field_route']);
     expect(menuFor(route('academy')).parentNav).toBe('inicio');
     // Probar agentes es de Inicio: cualquier usuario entra (ve los agentes «En prueba»).
     expect(menuFor(route('agent_tester')).parentNav).toBe('inicio');
@@ -473,10 +469,10 @@ describe('Menú v2', () => {
     expect(menuFor(route('gestorTickets_business_summary')).parentNav).toBe(
       'inicio'
     );
-    expect(menuFor(route('gestorTickets_task_reports')).parentNav).toBe(
-      'agenda'
+    // Lo que era Agenda vive en Inicio (2026-12-03).
+    ['gestorTickets_task_reports', 'field_route', 'google_calendar'].forEach(
+      name => expect(menuFor(route(name)).parentNav).toBe('inicio')
     );
-    expect(menuFor(route('google_calendar')).parentNav).toBe('agenda');
     expect(menuFor(route('inbox_view')).parentNav).toBe('conversations');
   });
 });

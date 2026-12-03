@@ -5,7 +5,7 @@ areas: [service]
 keywords: [orden de trabajo, ordenes, crear orden, tecnico, visita, programar visita, visita vencida, visitas vencidas, por programar, programadas, en ejecucion, checklist, lista de verificacion, bitacora, fotos antes despues, horas reales, horas estimadas, cronometro, materiales, refacciones, firma, conformidad, quien recibio, reporte de servicio, enviar reporte, trabajo adicional, cotizar en sitio, tecnico externo, facturable, enviar al tecnico, equipo de la orden, metricas de ordenes, retrabajos, a la primera, tiempo cobrable, horas cobrables]
 pages: [case, cases, service_cases, quotes, dispatch, field_route, maintenance, workshop_reception]
 sources: [app/javascript/dashboard/views/gestorTickets/workOrder/*.vue, app/javascript/dashboard/views/gestorTickets/CaseTicketInternalModal.vue, app/javascript/dashboard/views/gestorTickets/Index.vue, app/javascript/dashboard/helper/caseFilters.js, app/javascript/dashboard/views/gestorTickets/typeDetail/FieldWorkTab.vue]
-reviewed: 2026-11-23
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
 Una orden de trabajo es un trabajo planeado para un cliente: tiene técnico (su responsable), dirección, visitas, horas, materiales y, al final, un reporte de servicio con la conformidad de quien recibió. Lo común a todos los casos está en la guía de casos.
@@ -13,7 +13,7 @@ Una orden de trabajo es un trabajo planeado para un cliente: tiene técnico (su 
 ## Dónde está
 - Servicio › Casos, clase Órdenes (si tu cuenta la tiene activa).
 - En la orden: «Más ▾› Reporte de servicio» junta todo el trabajo de campo y los datos de la orden.
-- El técnico la trabaja desde el celular en Agenda › Mis visitas.
+- El técnico la trabaja desde el celular en Inicio › Mis visitas.
 - Si el cliente trae el equipo al taller (autos, montacargas, computadoras), la orden se crea al recibirlo: se recibe en [[workshop_reception]] (guía «Taller»).
 
 ## Cómo se hace

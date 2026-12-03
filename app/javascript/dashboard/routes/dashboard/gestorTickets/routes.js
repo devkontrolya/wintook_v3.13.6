@@ -206,13 +206,17 @@ export const routes = [
     path: frontendURL('accounts/:accountId/tickets/tasks'),
     name: 'gestorTickets_tasks',
     meta: { permissions: ['administrator', 'agent'] },
-    // 2026-12-03: las tareas viven en Inicio › Mi resumen › Tareas; ?tab= (my_day, mine, recurring…) pasa a ?view=.
+    // 2026-12-03: las tareas viven en Inicio › Mi resumen: Mi día es su pestaña; las demás (mine, recurring…) van en
+    // la pestaña Tareas con ?view=.
     redirect: to => {
       const { tab, ...query } = to.query;
+      const view = tab && tab !== 'my_day' ? tab : null;
       return {
         name: 'my_summary',
         params: to.params,
-        query: { ...query, tab: 'tasks', view: tab || 'my_day' },
+        query: view
+          ? { ...query, tab: 'tasks', view }
+          : { ...query, tab: 'my_day' },
       };
     },
   },
