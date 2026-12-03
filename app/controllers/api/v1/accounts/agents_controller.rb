@@ -20,6 +20,7 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
     )
 
     @agent = builder.perform
+    apply_access_role(@agent) # 2026-12-03: el rol de Kontrolya (y la lista del distribuidor) desde el alta
   end
 
   # def update
@@ -96,6 +97,13 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
 
   def agent_params
     params.require(:agent).permit(allowed_agent_params)
+  end
+
+  # Al dar de alta: el rol elegido (Vendedor, Distribuidor…) sin tener que editarlo después.
+  def apply_access_role(agent)
+    account_user = agent.account_users.find_by(account: Current.account)
+    attrs = access_role_attributes
+    account_user.update!(attrs) if account_user && !account_user.administrator? && attrs.present?
   end
 
   # Plan-Roles-Permisos — el combo «Rol» manda la clave (supervisor, seller…).
