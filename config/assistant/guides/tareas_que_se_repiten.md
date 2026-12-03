@@ -7,7 +7,7 @@ pages: [recurring_tasks, tasks, my_day]
 sources:
   - app/javascript/dashboard/views/gestorTickets/recurring/*.vue
   - app/javascript/dashboard/components/recurrence/*.vue
-  - app/javascript/dashboard/components/contacts/CaseTicket/CaseRecurrences.vue
+  - app/javascript/dashboard/components/contacts/CaseTicket/CaseRecurrenceHistory.vue
   - app/javascript/dashboard/views/gestorTickets/TicketDetail.vue
   - app/javascript/dashboard/views/gestorTickets/tasks/QuickTaskModal.vue
   - app/services/task_recurrences/*.rb
@@ -35,7 +35,9 @@ Para un seguimiento fijo que hace una persona (no un agente IA): una tarea que d
 ### Dentro de un caso
 En el caso, pestaña de tareas › «Nueva tarea»: llena la tarea como siempre y marca «Se repite» (solo al crearla y si la hace tu equipo, no el cliente). La primera sale el día «Programada para» (o hoy) y las siguientes salen solas, ligadas a ese caso, con su responsable, prioridad y duración. Si el caso se cierra o se cancela, deja de repetirse.
 
-En el caso, Pendientes tiene tres pestañas: «Tareas», «Tareas agendadas» y «Tareas que se repiten». Las que se repiten van solo en la tercera, no en «Tareas»: arriba, el recuadro «Se repiten» con cada una (cada cuánto, la próxima fecha y el responsable, aunque hoy no toque ninguna) y debajo las tareas que ya salieron, con 🔁, para completarlas ahí. Quien la programó, su responsable o quien ve toda la agenda la puede «Pausar», «Reanudar» o «Terminar» desde el recuadro (al terminarla, las tareas que ya salieron se quedan). «Nueva tarea» en esa pestaña ya trae marcado «Se repite».
+En el caso, Pendientes tiene tres pestañas: «Tareas», «Tareas agendadas» y «Tareas que se repiten». Las que se repiten van solo en la tercera, no en «Tareas»: un renglón por cada una, con la columna «Se repite» (cada cuánto y la próxima). Si hoy tiene una pendiente, el renglón trae su folio y el botón «Terminar» (la termina esta vez); si no, dice «Sale el …» o «En pausa». En «Después de hacerla», mientras la de ahora siga pendiente la próxima dice «1 semana después de completar la de ahora» (aún no tiene fecha).
+- Menú ⋮ del renglón: «Reportar avance» (de la de esta vez), «Editar» (qué, quién, cada cuánto y hasta cuándo; también al presionar el renglón), «Pausar»/«Reanudar», «Eliminar» (deja de repetirse; las que ya salieron se quedan y la pendiente regresa a «Tareas») y «Ver historial» (cómo va: a tiempo, tarde, no hechas, y cada vez que salió). Editar, pausar y eliminar: quien la programó, su responsable o quien ve toda la agenda.
+- «Nueva tarea» en esa pestaña ya trae marcado «Se repite».
 
 ### Qué pasa cada vez que toca
 - Ese día sale la tarea en el Mi día del responsable, con la etiqueta «Se repite».

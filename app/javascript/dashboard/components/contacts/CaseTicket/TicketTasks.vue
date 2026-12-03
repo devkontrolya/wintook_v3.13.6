@@ -27,7 +27,8 @@ import ClientTaskEntries from 'dashboard/components/clientPortal/ClientTaskEntri
 import CancelItemModal from 'dashboard/components/cancel/CancelItemModal.vue'; // cancelar con motivo
 import TaskRecurrencesAPI from 'dashboard/api/taskRecurrences'; // tareas que se repiten
 import RecurrenceFields from 'dashboard/components/recurrence/RecurrenceFields.vue';
-import CaseRecurrences from './CaseRecurrences.vue'; // recuadro «Se repiten» del caso
+import RecurrenceEditModal from 'dashboard/views/gestorTickets/recurring/RecurrenceEditModal.vue'; // editar la serie
+import CaseRecurrenceHistory from './CaseRecurrenceHistory.vue'; // «Ver historial» de la serie
 import {
   defaultRecurrence,
   caseRecurrencePayload,
@@ -57,7 +58,8 @@ export default {
   name: 'TicketTasks',
   components: {
     RecurrenceFields,
-    CaseRecurrences,
+    RecurrenceEditModal,
+    CaseRecurrenceHistory,
     VeTable,
     TableFooter,
     WootMessageEditor,
@@ -87,8 +89,11 @@ export default {
   },
   data() {
     return {
-      // Las series de este caso (CaseRecurrences): para el 🔁 de la tabla.
+      // Las tareas que se repiten de este caso (activas o en pausa): la pestaña «Tareas que se repiten» y el 🔁.
       caseRecurrences: [],
+      seeAllRecurrences: false, // ve toda la agenda: puede editar/pausar/eliminar las de otros
+      editingSeries: null, // «Editar» de la serie
+      seriesHistory: null, // «Ver historial» de la serie
       // «Se repite» (solo al crear): la tarea sale sola cada cierto tiempo, ligada a este caso.
       repeats: false,
       recurrence: defaultRecurrence(),
@@ -204,6 +209,7 @@ export default {
     },
     // Orden por la columna activa (una sola a la vez).
     sortedTasks() {
+      if (this.only === 'recurring') return this.recurringRows;
       const [field, dir] = Object.entries(this.sortConfig)[0] || [];
       const rows = [...this.filteredTasks];
       if ((!field || !dir) && this.urgentFirst) {
@@ -212,6 +218,30 @@ export default {
       if (!field || !dir) return rows;
       const factor = dir === 'asc' ? 1 : -1;
       return rows.sort((a, b) => this.compareBy(a, b, field) * factor);
+    },
+    // «Tareas que se repiten»: un renglón por serie, con su tarea pendiente si hoy tiene (para «Terminar» y su menú);
+    // si no, un renglón de la serie sola (placeholder) que dice cuándo sale.
+    recurringRows() {
+      return this.caseRecurrences.map(rec => {
+        const pending = this.tasks
+          .filter(
+            t => t.task_recurrence_id === rec.id && t.status === 'pending'
+          )
+          .sort((a, b) => String(a.due_at).localeCompare(String(b.due_at)))[0];
+        if (pending) return { ...pending, rec };
+        return {
+          id: `rec-${rec.id}`,
+          placeholder: true,
+          sequence: null,
+          task_recurrence_id: rec.id, // para el 🔁
+          title: rec.title,
+          description: rec.description,
+          status: 'scheduled',
+          assignee: rec.assignee,
+          requester: rec.user,
+          rec,
+        };
+      });
     },
     totalPages() {
       return Math.max(1, Math.ceil(this.sortedTasks.length / this.perPage));
@@ -236,6 +266,11 @@ export default {
         bodyRowEvents: ({ row }) => ({
           click: event => {
             if (event.target.closest('button, input, a')) return;
+            // «Tareas que se repiten»: el renglón es la serie; se abre para editarla.
+            if (this.only === 'recurring') {
+              if (this.canChangeSeries(row.rec)) this.editingSeries = row.rec;
+              return;
+            }
             // Caso cerrado, o tarea concluida/cancelada: solo lectura (se reabre primero).
             if (this.isFrozen || row.status !== 'pending') this.openView(row);
             else this.openEdit(row);
@@ -246,7 +281,7 @@ export default {
     // Columnas de VeTable. Las celdas se pintan con renderBodyCell (JSX), que es
     // como lo hace Chatwoot en ContactsTable.
     columns() {
-      return [
+      const cols = [
         {
           // Consecutivo estable por ticket (T001, T002…), estilo osTicket. A su
           // izquierda, el botón "…" con el menú de acciones (misma columna).
@@ -268,10 +303,11 @@ export default {
                 )}`}
                 onClick={e => {
                   e.stopPropagation();
-                  this.historyTaskId = row.id;
+                  if (row.placeholder) this.seriesHistory = row.rec;
+                  else this.historyTaskId = row.id;
                 }}
               >
-                {this.seqLabel(row.sequence)}
+                {row.placeholder ? '—' : this.seqLabel(row.sequence)}
               </button>
             </div>
           ),
@@ -429,6 +465,14 @@ export default {
           width: 180,
           sortBy: this.sortConfig.status || '',
           renderBodyCell: ({ row }) => {
+            // La serie sin tarea pendiente hoy: cuándo sale (o en pausa).
+            if (row.placeholder) {
+              return (
+                <span class="text-xs whitespace-nowrap text-slate-500 dark:text-slate-400">
+                  {this.seriesStateLabel(row.rec)}
+                </span>
+              );
+            }
             // Cancelada (ya no se va a hacer): sin «Completar»; se reabre desde el menú.
             if (row.status === 'cancelled') {
               return (
@@ -473,7 +517,9 @@ export default {
                   title={this.$t('CASE_TICKETS.TASKS.COMPLETE_TITLE')}
                   onClick={() => this.complete(row)}
                 >
-                  {this.$t('CASE_TICKETS.TASKS.COMPLETE')}
+                  {this.only === 'recurring'
+                    ? this.$t('CASE_TICKETS.TASKS.RECURRING.FINISH')
+                    : this.$t('CASE_TICKETS.TASKS.COMPLETE')}
                 </woot-button>
               );
             }
@@ -522,6 +568,7 @@ export default {
             ),
         },
       ];
+      return this.only === 'recurring' ? this.recurringColumns(cols) : cols;
     },
     // Ancho total de las columnas: con él la tabla se mueve de lado dentro de su
     // caja y la columna de acciones queda fija a la derecha.
@@ -540,11 +587,18 @@ export default {
     },
     // @tickets_cases P4 — reporta el total al padre (badge del tab "Tareas").
     tasks() {
-      this.$emit('count', this.tasks.length);
+      // En «Tareas que se repiten» cuenta las series y las que hoy tienen tarea pendiente.
+      const recurring = this.only === 'recurring';
+      this.$emit(
+        'count',
+        recurring ? this.recurringRows.length : this.tasks.length
+      );
       // Las que faltan: la pestaña dice «pendientes/total».
       this.$emit(
         'pending',
-        this.tasks.filter(t => t.status === 'pending').length
+        recurring
+          ? this.recurringRows.filter(r => !r.placeholder).length
+          : this.tasks.filter(t => t.status === 'pending').length
       );
       // Si borrar dejó la última página vacía, retroceder para no ver un hueco.
       if (this.currentPage > this.totalPages)
@@ -740,12 +794,23 @@ export default {
       if (!this.ticketId) return;
       this.isLoading = true;
       try {
-        const { data } = await CaseTasksAPI.getAll(this.ticketId);
+        const [{ data }, recs] = await Promise.all([
+          CaseTasksAPI.getAll(this.ticketId),
+          TaskRecurrencesAPI.list({ case_ticket_id: this.ticketId }).catch(
+            () => null
+          ),
+        ]);
+        if (recs) {
+          this.caseRecurrences = recs.data.task_recurrences || [];
+          this.seeAllRecurrences = !!recs.data.see_all;
+        }
+        // Las de una serie viva van en «Tareas que se repiten»; las de una que ya se eliminó regresan a «Tareas».
+        const live = new Set(this.caseRecurrences.map(r => r.id));
         const all = data.case_tasks || [];
         if (this.only === 'single')
-          this.tasks = all.filter(t => !t.task_recurrence_id);
+          this.tasks = all.filter(t => !live.has(t.task_recurrence_id));
         else if (this.only === 'recurring')
-          this.tasks = all.filter(t => t.task_recurrence_id);
+          this.tasks = all.filter(t => live.has(t.task_recurrence_id));
         else this.tasks = all;
         this.stagePlan = data.stage_plan || { current: null, upcoming: [] };
       } finally {
@@ -960,10 +1025,112 @@ export default {
     },
     // Mensaje sin tareas: en «Tareas que se repiten» dice si hay series o cómo crear una.
     emptyText() {
-      if (this.only !== 'recurring') return this.$t('CASE_TICKETS.TASKS.EMPTY');
-      return this.caseRecurrences.length
-        ? this.$t('CASE_TICKETS.TASKS.RECURRING.NO_PENDING')
-        : this.$t('CASE_TICKETS.TASKS.RECURRING.EMPTY');
+      return this.only === 'recurring'
+        ? this.$t('CASE_TICKETS.TASKS.RECURRING.EMPTY')
+        : this.$t('CASE_TICKETS.TASKS.EMPTY');
+    },
+    // «Tareas que se repiten»: sin Prioridad ni Vence; en su lugar «Se repite» (cada cuánto y la próxima).
+    recurringColumns(cols) {
+      const repeats = {
+        field: 'rec',
+        key: 'repeats',
+        title: this.$t('CASE_TICKETS.TASKS.RECURRING.COLUMN'),
+        align: 'left',
+        width: 260,
+        renderBodyCell: ({ row }) => (
+          <div class="overflow-hidden">
+            <p class="m-0 text-sm truncate text-slate-700 dark:text-slate-200">
+              {describeRecurrence(row.rec, this)}
+            </p>
+            <p
+              class="m-0 text-xs truncate text-slate-500 dark:text-slate-400"
+              title={this.nextLabel(row.rec)}
+            >
+              {this.nextLabel(row.rec)}
+            </p>
+          </div>
+        ),
+      };
+      const out = cols.filter(c => !['priority', 'due_at'].includes(c.key));
+      out.splice(out.findIndex(c => c.key === 'title') + 1, 0, repeats);
+      return out;
+    },
+    // «Próxima: 07 dic»; en «después de hacerla» con una pendiente aún no hay fecha: se dice de qué depende.
+    nextLabel(rec) {
+      const t = this.$t.bind(this);
+      if (rec.status === 'paused')
+        return t('CASE_TICKETS.TASKS.RECURRING.PAUSED');
+      if (rec.next_on)
+        return t('CASE_TICKETS.TASKS.RECURRING.NEXT', {
+          date: formatDueDay(rec.next_on),
+        });
+      if (rec.mode === 'after_done') {
+        const every = Number(rec.every) || 1;
+        const unit = this.$tc(
+          `RECURRING_TASKS.UNIT_${rec.unit.toUpperCase()}`,
+          every
+        );
+        return t('CASE_TICKETS.TASKS.RECURRING.NEXT_AFTER_DONE', {
+          span: `${every} ${unit}`,
+        });
+      }
+      return t('CASE_TICKETS.TASKS.RECURRING.NO_NEXT');
+    },
+    // Estado de la serie sin tarea pendiente hoy.
+    seriesStateLabel(rec) {
+      if (rec.status === 'paused')
+        return this.$t('CASE_TICKETS.TASKS.RECURRING.PAUSED');
+      return rec.next_on
+        ? this.$t('CASE_TICKETS.TASKS.RECURRING.OUT_ON', {
+            date: formatDueDay(rec.next_on),
+          })
+        : '—';
+    },
+    seriesToggleIcon(rec) {
+      return rec.status === 'paused' ? 'play-circle' : 'clock';
+    },
+    // Quien la programó, su responsable o quien ve toda la agenda.
+    canChangeSeries(rec) {
+      return !!rec && !this.isFrozen && (rec.mine || this.seeAllRecurrences);
+    },
+    menuSeries(kind) {
+      const rec = this.rowMenu && this.rowMenu.row && this.rowMenu.row.rec;
+      this.closeRowMenu();
+      if (!rec) return;
+      if (kind === 'edit') this.editingSeries = rec;
+      if (kind === 'history') this.seriesHistory = rec;
+      if (kind === 'toggle')
+        this.changeSeries(() =>
+          TaskRecurrencesAPI.updateRecurrence(rec.id, {
+            status: rec.status === 'paused' ? 'active' : 'paused',
+          })
+        );
+      if (kind === 'end') {
+        // eslint-disable-next-line no-alert
+        const ok = window.confirm(
+          this.$t('CASE_TICKETS.TASKS.RECURRING.END_CONFIRM', {
+            title: rec.title,
+          })
+        );
+        if (ok) this.changeSeries(() => TaskRecurrencesAPI.end(rec.id));
+      }
+    },
+    async changeSeries(call) {
+      try {
+        await call();
+        await this.load();
+        this.$emit('recurringSaved'); // al eliminarla, su pendiente regresa a «Tareas»
+      } catch {
+        useAlert(this.$t('CASE_TICKETS.TASKS.RECURRING.ERROR'));
+      }
+    },
+    onSeriesSaved() {
+      this.editingSeries = null;
+      this.load();
+    },
+    openSeriesTask(task) {
+      this.seriesHistory = null;
+      this.historyTaskId = task.id;
     },
     // 🔁: «Se repite cada …» de la serie de la que salió la tarea.
     recurrenceTitle(row) {
@@ -1005,7 +1172,6 @@ export default {
         );
         this.showModal = false;
         await this.load();
-        this.$refs.recurrences?.load();
         this.$emit('recurringSaved');
         this.$emit('saved');
       } catch (e) {
@@ -1273,20 +1439,13 @@ export default {
   <div
     class="flex flex-col min-h-0 p-4 bg-white border rounded-lg dark:bg-slate-800 border-slate-75 dark:border-slate-700"
   >
-    <!-- Las tareas que se repiten de este caso (aunque hoy no toque ninguna). -->
-    <CaseRecurrences
-      v-if="only !== 'single'"
-      ref="recurrences"
-      :ticket-id="ticketId"
-      @loaded="caseRecurrences = $event"
-    />
     <!-- Plan Actividad del caso — sin renglón de título ni buscador: el botón
          «Nueva tarea» está junto a las sub-pestañas de Pendientes (TicketDetail). -->
     <div v-if="isLoading && !tasks.length" class="py-2 text-sm text-slate-400">
       {{ $t('CASE_TICKETS.TASKS.LOADING') }}
     </div>
     <div
-      v-else-if="!tasks.length"
+      v-else-if="!(only === 'recurring' ? recurringRows.length : tasks.length)"
       class="py-2 text-sm text-slate-400 dark:text-slate-500"
     >
       {{ emptyText() }}
@@ -1848,7 +2007,74 @@ export default {
       class="js-row-menu fixed z-[9999] w-56 p-1 bg-white border rounded-md shadow-xl dark:bg-slate-800 border-slate-50 dark:border-slate-700"
       :style="rowMenuStyle()"
     >
-      <WootDropdownMenu>
+      <!-- «Tareas que se repiten»: el renglón es la serie (y su tarea de hoy, si tiene). -->
+      <WootDropdownMenu v-if="only === 'recurring'">
+        <WootDropdownItem
+          v-if="!rowMenu.row.placeholder && canReportProgress(rowMenu.row)"
+        >
+          <woot-button
+            variant="clear"
+            color-scheme="secondary"
+            size="small"
+            icon="clipboard"
+            @click="menuReportProgress"
+          >
+            {{ $t('TASK_REPORT.PROGRESS') }}
+          </woot-button>
+        </WootDropdownItem>
+        <template v-if="canChangeSeries(rowMenu.row.rec)">
+          <WootDropdownItem>
+            <woot-button
+              variant="clear"
+              color-scheme="secondary"
+              size="small"
+              icon="edit"
+              @click="menuSeries('edit')"
+            >
+              {{ $t('CASE_TICKETS.TASKS.MENU.EDIT') }}
+            </woot-button>
+          </WootDropdownItem>
+          <WootDropdownItem>
+            <woot-button
+              variant="clear"
+              color-scheme="secondary"
+              size="small"
+              :icon="seriesToggleIcon(rowMenu.row.rec)"
+              @click="menuSeries('toggle')"
+            >
+              {{
+                rowMenu.row.rec.status === 'paused'
+                  ? $t('CASE_TICKETS.TASKS.RECURRING.RESUME')
+                  : $t('CASE_TICKETS.TASKS.RECURRING.PAUSE')
+              }}
+            </woot-button>
+          </WootDropdownItem>
+          <WootDropdownItem>
+            <woot-button
+              variant="clear"
+              color-scheme="alert"
+              size="small"
+              icon="delete"
+              @click="menuSeries('end')"
+            >
+              {{ $t('CASE_TICKETS.TASKS.DELETE') }}
+            </woot-button>
+          </WootDropdownItem>
+        </template>
+        <WootDropdownDivider />
+        <WootDropdownItem>
+          <woot-button
+            variant="clear"
+            color-scheme="secondary"
+            size="small"
+            icon="document-list-clock"
+            @click="menuSeries('history')"
+          >
+            {{ $t('TASK_HISTORY.MENU') }}
+          </woot-button>
+        </WootDropdownItem>
+      </WootDropdownMenu>
+      <WootDropdownMenu v-else>
         <!-- Avance: lo hecho sin completarla (es un reporte, no una nota). Primera opción. -->
         <WootDropdownItem v-if="canReportProgress(rowMenu.row)">
           <woot-button
@@ -1992,6 +2218,19 @@ export default {
       :actions="isFrozen ? [] : ['progress', 'note', 'schedule', 'complete']"
       @close="historyTaskId = null"
       @action="onHistoryAction"
+    />
+    <RecurrenceEditModal
+      v-if="editingSeries"
+      :recurrence="editingSeries"
+      @close="editingSeries = null"
+      @saved="onSeriesSaved"
+    />
+    <CaseRecurrenceHistory
+      v-if="seriesHistory"
+      :recurrence="seriesHistory"
+      :tasks="tasks.filter(t => t.task_recurrence_id === seriesHistory.id)"
+      @close="seriesHistory = null"
+      @openTask="openSeriesTask"
     />
   </div>
 </template>
