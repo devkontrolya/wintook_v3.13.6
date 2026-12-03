@@ -65,7 +65,7 @@ Viene para todas las cuentas («Renovaciones» es de base).
 6. No se repite: cada día de aviso se usa una vez por plazo; al renovarse empieza de cero.
 
 ### Lo incluido en la póliza (horas, casos o visitas)
-Necesita la capacidad «Lo incluido en la póliza» prendida en Ajustes › Tu empresa.
+Viene para todas las cuentas (es de base).
 1. En el tipo de contrato, en «Lo incluido en la póliza»: «Qué incluye» (horas, casos o visitas), «Cuánto» y «Por» (mes o año). Cada contrato de ese tipo lo trae; en el contrato puedes ponerle otro o dejar «Lo de su tipo».
 2. Se descuenta solo con lo que se le trabaja al cliente (sus casos y los de su organización): las horas del tiempo dedicado (menos lo marcado como cobrable o interno), los casos de servicio que abre en el periodo, o las visitas hechas de sus órdenes. El periodo anual corre desde el aniversario del contrato.
 3. El saldo se ve en la lista de contratos («Le quedan 6 de 10 h de su póliza») y arriba del detalle de cada caso del cliente (ámbar al 80 %, rojo si ya se pasó).

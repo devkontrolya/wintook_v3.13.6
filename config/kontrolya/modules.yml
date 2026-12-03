@@ -26,9 +26,3 @@ accounting_office:
   for: Contadores y despachos
   capabilities: [obligations, client_documents]
   trial_days: 30
-professional_services:
-  name: Servicios profesionales
-  about: Horas cobrables por cliente y la bolsa de horas incluida en la póliza.
-  for: Consultoras, agencias y desarrollo
-  capabilities: [billable_hours, included]
-  trial_days: 30

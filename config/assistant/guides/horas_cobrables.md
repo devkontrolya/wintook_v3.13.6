@@ -10,7 +10,8 @@ reviewed: 2026-11-29
 ## Para qué sirve
 - Saber qué tiempo dedicado se le cobra a cada cliente, con su tarifa, y convertirlo en cotización.
 - Ver en los proyectos las horas reales contra las estimadas y el presupuesto, con aviso antes de pasarse.
-- Viene con el módulo «Servicios profesionales» (Ajustes › Tu empresa › Módulos). Sin él no se ve nada de esto.
+- Viene para todas las cuentas, pero solo aparece donde hay qué cobrar: cuando el cliente tiene tarifa por hora (en su organización), la cuenta eligió un producto de tarifa o el cliente tiene una póliza con horas incluidas.
+- Mientras tanto no estorba: al reportar tiempo no se pregunta cómo se cobra y «Horas por cobrar» no sale en el menú. Ponle tarifa por hora a un cliente (Clientes › Organizaciones › editar) y aparece.
 
 ## Dónde está
 - Ventas › «Horas por cobrar» ([[billable_hours]]).
@@ -43,5 +44,6 @@ reviewed: 2026-11-29
 - Solo ven Horas por cobrar quienes ven Ventas completo (sin «solo lo suyo») y el Administrador; la tarifa de la cuenta solo la cambia el Administrador.
 
 ## Dudas frecuentes
-- ¿Por qué un cliente no sale en Horas por cobrar? Su tiempo está como póliza o interno, o es de otro mes.
+- ¿Por qué un cliente no sale en Horas por cobrar? No tiene tarifa por hora, su tiempo está como póliza o interno, o es de otro mes.
+- ¿Por qué no me pregunta si las horas son cobrables? Ese cliente no tiene tarifa por hora ni póliza con horas.
 - ¿Puedo cobrar horas pasadas? Sí: cambia su cobro a «Cobrable» y elige ese mes.

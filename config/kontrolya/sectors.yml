@@ -35,8 +35,6 @@ technical_service:
   selectable: true
   capabilities:
     equipment: base
-    included: optional
-    billable_hours: optional
     workshop: optional
     workshop_internal: available
     travel_expenses: available
@@ -51,8 +49,6 @@ professional_services:
   capabilities:
     obligations: base
     client_documents: base
-    included: optional
-    billable_hours: optional
 trading:
   code: S3
   name: Comercialización

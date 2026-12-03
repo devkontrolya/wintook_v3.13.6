@@ -706,7 +706,8 @@ const ventas = accountId => {
       {
         icon: 'clock',
         label: 'BILLABLE_HOURS',
-        capability: 'billable_hours',
+        // 2026-12-03: de base, pero sale hasta que la cuenta cobra por hora (algún cliente con tarifa o póliza con horas).
+        capability: 'hourly_billing',
         toState: frontendURL(`accounts/${accountId}/billable-hours`),
         toStateName: 'billable_hours',
       },

@@ -38,7 +38,10 @@
    C-TALLER-INT va con el módulo Taller. Se quitó el módulo «Servicio en campo»: C-CAMPO, C-MANT y C-PORT son
    generales (las visitas de los técnicos y los mantenimientos van en Servicio; el portal lo usan visitas, taller y
    «Calificar al cerrar»). Quedan 4 módulos: Taller, Venta en ruta y reparto, Despacho contable, Servicios
-   profesionales.
+   profesionales. Luego también se quitó «Servicios profesionales»: C-BOLSA y C-HORAS-COBR son generales; las horas
+   cobrables solo aparecen donde hay qué cobrar (`BillableHours.applies_to?` / `in_use?`: tarifa del cliente, producto
+   de tarifa o póliza con horas), y «Horas por cobrar» sale en el menú con la capacidad virtual `hourly_billing`.
+   Quedan 3 módulos: Taller, Venta en ruta y reparto, Despacho contable.
 
 ## Método para un giro nuevo
 

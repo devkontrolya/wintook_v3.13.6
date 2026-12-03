@@ -8,7 +8,7 @@ sources: [app/javascript/dashboard/routes/dashboard/settings/businessProfile/Bus
 reviewed: 2026-12-03
 ---
 ## Para qué sirve
-- Prender los módulos que usa tu empresa (taller, venta en ruta, despacho contable, servicios profesionales) y ocultar lo que no usas.
+- Prender los módulos que usa tu empresa (taller, venta en ruta y reparto, despacho contable) y ocultar lo que no usas.
 - Ahí también está «Cómo habla tu empresa» (datos del negocio y voz de los agentes).
 - Y lo que antes era «Configuración de cuenta»: el nombre, el idioma, el dominio y correo de soporte, cuándo se resuelven solas las conversaciones, el ID de la cuenta, el logo y color de la marca, y el nombre del asistente.
 - Es del Administrador.
@@ -23,7 +23,7 @@ reviewed: 2026-12-03
 ## Cómo se hace
 ### Prender o apagar un módulo
 1. Ajustes › Tu empresa › «Módulos» (solo el Administrador de la cuenta).
-2. Lo de base (cotizaciones, agenda, cobranza, contratos, renovaciones, proyectos, clientes, campañas, Dali…) ya viene para todos y no se apaga. Los módulos son paquetes para ciertos giros: «Taller», «Servicio en campo», «Venta en ruta y reparto», «Despacho contable» y «Servicios profesionales».
+2. Lo de base (cotizaciones, agenda, cobranza, contratos y lo incluido en la póliza, renovaciones, proyectos, visitas de los técnicos, mantenimientos, horas cobrables, clientes, campañas, Dali…) ya viene para todos y no se apaga. Los módulos son paquetes para ciertos giros: «Taller», «Venta en ruta y reparto» y «Despacho contable».
 3. Cada módulo dice para quién es y qué incluye. Todos vienen prendidos: sus opciones aparecen en el menú para todo el equipo.
 4. Desmarca la casilla «Prendido» de los que no usas para apagarlos: se oculta todo lo que trae a todo el equipo, pero no se borra nada; al prenderlo otra vez todo sigue ahí. No se apagan partes sueltas de un módulo: si un cliente lo necesita, lo hace Kontrolya.
 
