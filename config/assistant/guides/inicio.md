@@ -18,7 +18,7 @@ Inicio es tu punto de partida: te dice qué tienes que hacer hoy, qué te avisar
 
 ## Dónde está
 - Inicio, el primer ícono del menú de la izquierda. El logo de tu empresa, arriba a la izquierda, también lleva a Inicio.
-- Su menú tiene: «Mi resumen», «Mi negocio» y «Presupuesto» (estas dos solo si te tocan), «Mi capacitación» y «Probar agentes».
+- Su menú tiene: «Mi resumen», «Mi negocio» (solo si te toca), «Mi capacitación» y «Probar agentes». «Presupuesto» está en Ventas.
 - Si tienes avisos sin leer, el número sale sobre el ícono de Inicio y en la pestaña «Notificaciones».
 
 ## Cómo se hace
@@ -51,7 +51,7 @@ Inicio es tu punto de partida: te dice qué tienes que hacer hoy, qué te avisar
 4. «Explícame la semana» le pide a Dali un resumen de esas cifras. El detalle está en la guía de Informes.
 
 ### Presupuesto
-Inicio › Presupuesto muestra el avance de las ventas contra la meta. Cómo se captura y se lee está en la guía de Presupuesto.
+Ventas › Presupuesto muestra el avance de las ventas contra la meta. Cómo se captura y se lee está en la guía de Presupuesto.
 
 ### Mi capacitación
 Inicio › Mi capacitación (o el botón «Mi capacitación N/M» arriba a la derecha en Mi resumen, resaltado mientras te falten pasos) tiene tus lecciones y ejercicios, que la plataforma revisa sola. El detalle está en la guía de la Academia.

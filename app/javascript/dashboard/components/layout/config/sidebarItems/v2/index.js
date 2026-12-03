@@ -96,6 +96,7 @@ const SALES_ROUTES = [
   'gestorTickets_quotes',
   'gestorTickets_quote_new',
   'gestorTickets_quote',
+  'gestorTickets_sales_budgets', // Presupuesto (2026-12-03: de Inicio a Ventas)
 ];
 // Lo que define qué sabe y qué hace la IA, y las acciones que corren sin
 // escribirlas a mano (automatizaciones y macros): pasa de Ajustes a Agentes IA.
@@ -497,15 +498,14 @@ export const primaryMenuV2 = (accountId, route) => {
   ];
 };
 
-// Inicio: Mi resumen (con pestañas Resumen | Mi día | Notificaciones), Mi negocio y
-// Presupuesto. Los avisos sin leer salen en el ícono de Inicio y en la pestaña.
+// Inicio: Mi resumen (con pestañas Resumen | Tareas | Notificaciones | Reglas de uso) y Mi negocio
+// (Presupuesto pasó a Ventas). Los avisos sin leer salen en el ícono de Inicio y en la pestaña.
 const inicio = accountId => ({
   parentNav: 'inicio',
   routes: [
     'my_summary',
     'notifications_index',
     'gestorTickets_business_summary',
-    'gestorTickets_sales_budgets',
     'academy',
     'agent_tester', // Probar agentes: para cualquier usuario
   ],
@@ -526,15 +526,6 @@ const inicio = accountId => ({
       toState: frontendURL(`accounts/${accountId}/tickets/summary`),
       toStateName: 'gestorTickets_business_summary',
       visibleGetter: 'caseTickets/getCanViewBusinessSummary',
-    },
-    // Presupuesto de ventas: avance (todos los de Ventas) y captura (Ventas en «Todo»).
-    {
-      icon: 'arrow-trending-lines',
-      label: 'SALES_BUDGET',
-      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
-      area: 'sales',
-      toState: frontendURL(`accounts/${accountId}/tickets/budget`),
-      toStateName: 'gestorTickets_sales_budgets',
     },
     // Academia Kontrolya: lecciones y ejercicios que la plataforma revisa sola.
     {
@@ -608,6 +599,15 @@ const ventas = accountId => {
         toState: frontendURL(`accounts/${accountId}/tickets/quotes`),
         toStateName: 'gestorTickets_quotes',
         activeRoutes: ['gestorTickets_quote_new', 'gestorTickets_quote'],
+      },
+      // Presupuesto de ventas (antes en Inicio): avance (todos los de Ventas) y captura (Ventas en «Todo»).
+      {
+        icon: 'arrow-trending-lines',
+        label: 'SALES_BUDGET',
+        featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
+        area: 'sales',
+        toState: frontendURL(`accounts/${accountId}/tickets/budget`),
+        toStateName: 'gestorTickets_sales_budgets',
       },
       // Venta en ruta y reparto (2026-12-01): una opción que se abre con la ruta del vendedor, los pedidos y los
       // repartos con liquidación (en el orden del día: se levanta, se surte, se entrega).
