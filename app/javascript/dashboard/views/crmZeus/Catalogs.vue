@@ -145,6 +145,8 @@ export default {
     // Migración CRM Zeus F3: solo estos catálogos (Catálogos › Organizaciones de Kontrolya) y su título.
     only: { type: Array, default: null },
     title: { type: String, default: '' },
+    // Dentro de otra pantalla con su propio menú (Catálogos para productos y servicios): sin título ni menú lateral.
+    embedded: { type: Boolean, default: false },
   },
   data() {
     const catalogs = this.only
@@ -406,10 +408,20 @@ export default {
     class="flex flex-col flex-1 w-full h-full overflow-hidden bg-white dark:bg-slate-900"
   >
     <header
-      class="flex flex-wrap items-start justify-between gap-3 px-6 pt-5 pb-3"
+      class="flex flex-wrap items-start justify-between gap-3 pb-3"
+      :class="embedded ? '' : 'px-6 pt-5'"
     >
       <div class="max-w-2xl">
-        <h1 class="m-0 text-xl font-bold text-slate-800 dark:text-slate-100">
+        <h2
+          v-if="embedded"
+          class="m-0 text-base font-semibold text-slate-800 dark:text-slate-100"
+        >
+          {{ title || label(current) }}
+        </h2>
+        <h1
+          v-else
+          class="m-0 text-xl font-bold text-slate-800 dark:text-slate-100"
+        >
           {{ title || $t('CRM_ZEUS.CATALOGS.TITLE') }}
         </h1>
         <p class="m-0 text-sm text-slate-600 dark:text-slate-300">
@@ -430,8 +442,11 @@ export default {
       </woot-button>
     </header>
 
-    <div class="flex flex-1 min-h-0 gap-4 px-6 pb-4">
-      <nav class="flex flex-col flex-shrink-0 w-52 gap-0.5 overflow-auto">
+    <div class="flex flex-1 min-h-0 gap-4 pb-4" :class="embedded ? '' : 'px-6'">
+      <nav
+        v-if="!embedded"
+        class="flex flex-col flex-shrink-0 w-52 gap-0.5 overflow-auto"
+      >
         <div v-for="section in groupedCatalogs" :key="section.group">
           <p
             class="px-3 pt-3 pb-1 m-0 text-xs font-medium tracking-wide uppercase text-slate-400"

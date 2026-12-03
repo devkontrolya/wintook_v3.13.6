@@ -3693,6 +3693,7 @@
     "SEARCH": "Search by name or code",
     "ALL_KINDS": "All types",
     "ALL_CATEGORIES": "All categories",
+    "PRODUCT_CATALOGS": {"TITLE": "Product and service catalogs", "DESCRIPTION": "The lists you pick in each product. Categories, units, taxes and withholdings are changed by whoever edits the catalog; price lists and currencies, by the Administrator.", "SECTIONS": {"categories": "Categories", "units": "Units of measure", "transfer": "Taxes", "withholding": "Withholdings", "price_list": "Price lists", "currencies": "Currencies"}},
     "STOCK": {"ALL": "Stocked or not", "product": "Stocked", "service": "Not stocked", "COLUMN": "Stocked", "YES": "Yes", "NO": "—"},
     "ACTIVE": {
       "true": "Active",

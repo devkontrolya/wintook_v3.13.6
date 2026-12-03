@@ -133,6 +133,15 @@ export const routes = [
     component: () =>
       import('../../../views/gestorTickets/catalog/SalesConditions.vue'),
   },
+  // Migración CRM Zeus — Catálogos › Catálogos para productos y servicios (categorías, unidades, impuestos,
+  // retenciones, listas de precios y monedas; antes eran pestañas de Productos y servicios).
+  {
+    path: frontendURL('accounts/:accountId/tickets/product-catalogs'),
+    name: 'product_catalogs',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/gestorTickets/catalog/ProductCatalogs.vue'),
+  },
   // Migración CRM Zeus F3 — Catálogos › Organizaciones (listas, monedas y ubicaciones).
   {
     path: frontendURL('accounts/:accountId/tickets/organization-catalogs'),

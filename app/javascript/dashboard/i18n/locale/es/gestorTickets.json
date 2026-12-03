@@ -3704,6 +3704,7 @@
     "SEARCH": "Buscar por nombre o clave",
     "ALL_KINDS": "Todos los tipos",
     "ALL_CATEGORIES": "Todas las categorías",
+    "PRODUCT_CATALOGS": {"TITLE": "Catálogos para productos y servicios", "DESCRIPTION": "Las listas que se eligen en cada producto. Categorías, unidades, impuestos y retenciones los cambia quien edita el catálogo; listas de precios y monedas, el Administrador.", "SECTIONS": {"categories": "Categorías", "units": "Unidades de medida", "transfer": "Impuestos", "withholding": "Retenciones", "price_list": "Listas de precios", "currencies": "Monedas"}},
     "STOCK": {"ALL": "Inventariables y no", "product": "Inventariables", "service": "No inventariables", "COLUMN": "Inventariable", "YES": "Sí", "NO": "—"},
     "ACTIVE": {
       "true": "Activos",

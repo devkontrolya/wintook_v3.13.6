@@ -188,6 +188,7 @@ const CATALOG_GROUPS = [
     label: 'CATALOG_GROUP_SALES',
     items: [
       'gestorTickets_catalog',
+      'product_catalogs',
       'sales_conditions',
       'organization_catalogs',
       'contract_types',
@@ -235,6 +236,14 @@ const catalogItems = accountId => {
       featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
       toState: url('tickets/catalog'),
       toStateName: 'gestorTickets_catalog',
+    },
+    // Migración CRM Zeus — categorías, unidades, impuestos, retenciones, listas de precios y monedas del producto.
+    {
+      icon: 'library',
+      label: 'PRODUCT_CATALOGS',
+      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
+      toState: url('tickets/product-catalogs'),
+      toStateName: 'product_catalogs',
     },
     // Condiciones de venta: Condiciones de pago | Condiciones generales (pestañas; las de las cotizaciones).
     {
@@ -893,6 +902,7 @@ const catalogos = accountId => ({
     ...CATALOG_CASE_SETTINGS,
     'gestorTickets_type_detail',
     'gestorTickets_catalog',
+    'product_catalogs',
     'sales_conditions',
     'organization_catalogs',
     'workshop_equipment_types',
