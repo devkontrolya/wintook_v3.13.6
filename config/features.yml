@@ -117,7 +117,7 @@
 - name: channel_whatsapp
   enabled: true
 - name: channel_telegram
-  enabled: true # 2026-12-03: de base (migración 20261209110000)
+  enabled: true # 2026-12-03: de base (migración 20261209130000)
 - name: channel_line
   enabled: true # 2026-12-03: de base
 - name: channel_api
@@ -125,11 +125,11 @@
 - name: wavoip
   enabled: true # 2026-12-03: de base
 - name: google_calendar
-  enabled: true # 2026-12-03: de base (migración 20261209110000)
+  enabled: true # 2026-12-03: de base (migración 20261209130000)
 # @tickets_cases — Gestor de Tickets (MGCI). Off por defecto; se activa por cuenta desde el super admin.
 # IMPORTANTE: agregar SIEMPRE al final (la posición define el bit en feature_flags / FlagShihTzu).
 - name: case_management
-  enabled: true # 2026-12-03: de base (migración 20261209110000)
+  enabled: true # 2026-12-03: de base (migración 20261209130000)
 # @query_databases — Conexión ERP (bot cobrador / consultas a ERPs dentro de Base de Conocimiento).
 # Off por defecto; se activa por cuenta desde el super admin.
 # IMPORTANTE: agregar SIEMPRE al final (la posición define el bit en feature_flags / FlagShihTzu).
@@ -139,36 +139,36 @@
 # Off por defecto; se activa por cuenta desde el super admin.
 # IMPORTANTE: agregar SIEMPRE al final (la posición define el bit en feature_flags / FlagShihTzu).
 - name: whatsapp_templates
-  enabled: true # 2026-12-03: de base (migración 20261209110000)
+  enabled: true # 2026-12-03: de base (migración 20261209130000)
 # @waba_templates / coexistencia — refleja en Chatwoot los mensajes respondidos desde la
 # WhatsApp Business App (móvil) como salientes. Off por defecto; se activa por cuenta desde
 # el super admin. IMPORTANTE: agregar SIEMPRE al final (la posición define el bit FlagShihTzu).
 - name: whatsapp_coexistence
-  enabled: true # 2026-12-03: de base (migración 20261209110000)
+  enabled: true # 2026-12-03: de base (migración 20261209130000)
 # @knowledge_sources — Tab de Configuración (umbrales de búsqueda semántica) dentro de Base de
 # Conocimiento. Off por defecto; se activa por cuenta desde el super admin.
 # IMPORTANTE: agregar SIEMPRE al final (la posición define el bit en feature_flags / FlagShihTzu).
 - name: knowledge_base_config
-  enabled: true # 2026-12-03: de base (migración 20261209110000)
+  enabled: true # 2026-12-03: de base (migración 20261209130000)
 # Canal nativo de Instagram (Instagram Login), independiente de la Página de Facebook.
 # Off por defecto: nace apagado y se activa por cuenta desde el super admin cuando el
 # canal esté completo. IMPORTANTE: agregar SIEMPRE al final (la posición define el bit en
 # feature_flags / FlagShihTzu).
 - name: channel_instagram
-  enabled: true # 2026-12-03: de base (migración 20261209110000)
+  enabled: true # 2026-12-03: de base (migración 20261209130000)
 # @tickets_cases — Clase de caso «Comercial» (oportunidades: embudo, monto, ganada/perdida).
 # Off por defecto; se activa por cuenta desde el super admin. Requiere case_management.
 # IMPORTANTE: agregar SIEMPRE al final (la posición define el bit en feature_flags / FlagShihTzu).
 - name: case_commercial
-  enabled: true # 2026-12-03: de base (migración 20261209110000)
+  enabled: true # 2026-12-03: de base (migración 20261209130000)
 # @tickets_cases — Clase de caso «Orden de trabajo» (trabajo planeado: programación,
 # técnico, horas, materiales, conformidad). Off por defecto; requiere case_management.
 # IMPORTANTE: agregar SIEMPRE al final (la posición define el bit en feature_flags / FlagShihTzu).
 - name: case_work_order
-  enabled: true # 2026-12-03: de base (migración 20261209110000)
+  enabled: true # 2026-12-03: de base (migración 20261209130000)
 # @tickets_cases — Clase de caso «Proyecto» (trabajo por fases: fecha objetivo,
 # presupuesto, avance; agrupa órdenes y tickets). Desde 2026-12-03 es de base: prendida para todos
-# (migración 20261209110000); requiere case_management.
+# (migración 20261209130000); requiere case_management.
 # IMPORTANTE: agregar SIEMPRE al final (la posición define el bit en feature_flags / FlagShihTzu).
 - name: case_project
   enabled: true
