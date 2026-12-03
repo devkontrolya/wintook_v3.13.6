@@ -302,8 +302,9 @@ export default {
 </script>
 
 <template>
-  <div class="flex-1 overflow-auto p-4">
-    <div class="flex flex-col max-w-5xl gap-5 mx-auto">
+  <!-- A todo lo ancho, alineado a la izquierda como Mi resumen (antes centrado con max-w-5xl). -->
+  <div class="flex-1 px-6 pt-5 pb-6 overflow-auto">
+    <div class="flex flex-col w-full gap-5">
       <p class="m-0 text-sm text-slate-600 dark:text-slate-300">
         {{ t('INTRO') }}
       </p>
