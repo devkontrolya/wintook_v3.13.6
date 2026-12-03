@@ -22,10 +22,16 @@ import {
   canDispatch,
   canSeeArea,
   getUserAccess,
+  seesAllBudget,
+  seesOwnBudget,
 } from 'dashboard/helper/accessHelper';
 
 // Ítems con `accessCheck`: permisos que no son un área completa.
-const ACCESS_CHECKS = { dispatch: canDispatch };
+const ACCESS_CHECKS = {
+  dispatch: canDispatch,
+  budgetAll: seesAllBudget,
+  budgetOwn: seesOwnBudget,
+};
 
 export default {
   components: {
@@ -544,7 +550,7 @@ export default {
       if (item.showOnlyOnCloud) {
         return this.isOnChatwootCloud;
       }
-      // Ítem de otra área (p. ej. Inicio › Presupuesto es de Ventas): solo si el rol la ve.
+      // Ítem de otra área (p. ej. Inicio › Reportes es de Agenda): solo si el rol la ve.
       if (
         item.area &&
         !canSeeArea(getUserAccess(this.currentUser, this.accountId), item.area)

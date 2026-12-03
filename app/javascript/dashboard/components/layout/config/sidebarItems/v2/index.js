@@ -524,6 +524,7 @@ const inicio = accountId => ({
     'gestorTickets_task_reports',
     'field_route',
     'google_calendar',
+    'my_sales_budget',
   ],
   // Las notificaciones son una pestaña de Mi resumen (?tab=notifications); su página
   // de siempre (/notifications) sigue abriendo y marca Inicio.
@@ -560,6 +561,15 @@ const inicio = accountId => ({
       toState: frontendURL(`accounts/${accountId}/tickets/summary`),
       toStateName: 'gestorTickets_business_summary',
       visibleGetter: 'caseTickets/getCanViewBusinessSummary',
+    },
+    // Mi presupuesto: mis metas y mi avance (Vendedor, Técnico, Consulta); Administrador y Supervisor lo ven en Ventas.
+    {
+      icon: 'arrow-trending-lines',
+      label: 'MY_SALES_BUDGET',
+      featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
+      accessCheck: 'budgetOwn',
+      toState: frontendURL(`accounts/${accountId}/tickets/my-budget`),
+      toStateName: 'my_sales_budget',
     },
     // Antes en Agenda (2026-12-03); los ve quien tiene el área Agenda.
     // Reportes de cierre y llegadas, en dos pestañas.
@@ -644,12 +654,12 @@ const ventas = accountId => {
         toStateName: 'gestorTickets_quotes',
         activeRoutes: ['gestorTickets_quote_new', 'gestorTickets_quote'],
       },
-      // Presupuesto de ventas (antes en Inicio): avance (todos los de Ventas) y captura (Ventas en «Todo»).
+      // Presupuesto de ventas: el de todos, para Administrador y Supervisor (los demás, «Mi presupuesto» en Inicio).
       {
         icon: 'arrow-trending-lines',
         label: 'SALES_BUDGET',
         featureFlag: FEATURE_FLAGS.CASE_MANAGEMENT,
-        area: 'sales',
+        accessCheck: 'budgetAll',
         toState: frontendURL(`accounts/${accountId}/tickets/budget`),
         toStateName: 'gestorTickets_sales_budgets',
       },

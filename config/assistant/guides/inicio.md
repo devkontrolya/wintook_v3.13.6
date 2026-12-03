@@ -18,7 +18,7 @@ Inicio es tu punto de partida: te dice qué tienes que hacer hoy, qué te avisar
 
 ## Dónde está
 - Inicio, el primer ícono del menú de la izquierda. El logo de tu empresa, arriba a la izquierda, también lleva a Inicio.
-- Su menú tiene: «Mi resumen», «Agenda» (el calendario, si tu empresa lo tiene; también está el atajo «Calendario» arriba), «Mis visitas», «Mi negocio» (solo si te toca), «Reportes» (Mis visitas y Reportes estaban en Agenda; los ves si tienes Agenda), «Mi capacitación» y «Probar agentes». «Presupuesto» está en Ventas.
+- Su menú tiene: «Mi resumen», «Agenda» (el calendario, si tu empresa lo tiene; también está el atajo «Calendario» arriba), «Mis visitas», «Mi negocio» (solo si te toca), «Mi presupuesto» (tus metas y tu avance; si eres Administrador o Supervisor está en Ventas › Presupuesto), «Reportes» (Mis visitas y Reportes estaban en Agenda; los ves si tienes Agenda), «Mi capacitación» y «Probar agentes». «Presupuesto» está en Ventas.
 - Si tienes avisos sin leer, el número sale sobre el ícono de Inicio y en la pestaña «Notificaciones».
 
 ## Cómo se hace

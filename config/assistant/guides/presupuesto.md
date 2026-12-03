@@ -13,13 +13,14 @@ reviewed: 2026-12-03
 El presupuesto de ventas son las metas de venta de cada vendedor (y, si quieres, de cada cliente), mes por mes. Sirve para comparar lo que se lleva vendido contra lo que se esperaba.
 
 ## Dónde está
-- Ventas › Presupuesto (la pantalla se llama «Presupuesto de ventas»).
+- Administrador y Supervisor: Ventas › Presupuesto (la pantalla se llama «Presupuesto de ventas»); ven el de todos y capturan.
+- Vendedor, Técnico y Consulta: Inicio › Mi presupuesto; ven solo sus metas y su avance, sin capturar.
 - Tiene tres pestañas: Avance, Por vendedor y Por vendedor y cliente. Quien no captura metas solo ve Avance.
 - Arriba eliges la «Moneda» y, en las pestañas de captura, el «Año» (el pasado, el actual o el siguiente).
 
 ## Cómo se hace
 ### Ver el avance
-1. Entra a Ventas › Presupuesto, pestaña Avance.
+1. Entra a Ventas › Presupuesto (o Inicio › Mi presupuesto), pestaña Avance.
 2. Elige el rango: Este mes, Trimestre o Año, o fechas en Desde y Hasta.
 3. Arriba ves Presupuesto, Logrado, Avance y Diferencia; luego «Por mes» (pasa el mouse por una barra para ver su detalle) y la tabla con Vendedor, Presupuesto, Logrado, Avance y Diferencia. Lo ganado sin responsable sale como «Sin vendedor».
 4. Pulsa un vendedor para ver sus clientes con meta y «Otros clientes (sin meta)».

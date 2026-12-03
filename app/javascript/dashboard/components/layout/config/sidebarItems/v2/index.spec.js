@@ -447,6 +447,7 @@ describe('Menú v2', () => {
       'AGENDA',
       'FIELD_ROUTE',
       'MY_BUSINESS',
+      'MY_SALES_BUDGET',
       'TASK_REPORTS',
       'ACADEMY',
       'AGENT_TESTER',
@@ -457,15 +458,25 @@ describe('Menú v2', () => {
     expect(menuFor(route('academy')).parentNav).toBe('inicio');
     // Probar agentes es de Inicio: cualquier usuario entra (ve los agentes «En prueba»).
     expect(menuFor(route('agent_tester')).parentNav).toBe('inicio');
-    // Presupuesto de ventas: pasó a Ventas (2026-12-03); solo lo ve quien tiene Ventas.
+    // Presupuesto de ventas: el de todos en Ventas (Administrador y Supervisor).
     const ventas = menuFor(route('gestorTickets_sales_budgets'));
     expect(ventas.parentNav).toBe('ventas');
     expect(
       ventas.menuItems.find(i => i.label === 'SALES_BUDGET')
     ).toMatchObject({
       toStateName: 'gestorTickets_sales_budgets',
-      area: 'sales',
+      accessCheck: 'budgetAll',
     });
+    // Los que solo ven lo suyo: «Mi presupuesto» en Inicio.
+    expect(
+      menuFor(route('my_summary')).menuItems.find(
+        i => i.label === 'MY_SALES_BUDGET'
+      )
+    ).toMatchObject({
+      toStateName: 'my_sales_budget',
+      accessCheck: 'budgetOwn',
+    });
+    expect(menuFor(route('my_sales_budget')).parentNav).toBe('inicio');
   });
 
   it('Inicio, Agenda, Agentes IA y Vista de bandeja', () => {

@@ -156,10 +156,18 @@ export const routes = [
     meta: AGENT,
     component: () => import('../../../views/obligations/ObligationTypes.vue'),
   },
-  // Presupuesto de ventas — Inicio › Presupuesto: avance y captura.
+  // Presupuesto de ventas — Ventas › Presupuesto (Administrador y Supervisor: todo, avance y captura).
   {
     path: frontendURL('accounts/:accountId/tickets/budget'),
     name: 'gestorTickets_sales_budgets',
+    meta: AGENT,
+    component: () =>
+      import('../../../views/gestorTickets/salesBudgets/SalesBudgets.vue'),
+  },
+  // Inicio › Mi presupuesto (Vendedor, Técnico, Consulta): la misma pantalla; el servidor solo da lo suyo.
+  {
+    path: frontendURL('accounts/:accountId/tickets/my-budget'),
+    name: 'my_sales_budget',
     meta: AGENT,
     component: () =>
       import('../../../views/gestorTickets/salesBudgets/SalesBudgets.vue'),
