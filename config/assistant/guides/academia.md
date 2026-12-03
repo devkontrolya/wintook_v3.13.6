@@ -2,14 +2,13 @@
 key: academia
 title: Mi capacitación (lecciones y ejercicios)
 areas: []
-keywords: [capacitacion, mi capacitacion, academia, curso, cursos, aprender, aprender a usar, entrenamiento, ejercicio, ejercicios, leccion, lecciones, modulo, modulos, revisar ejercicio, hazlo, mi avance, avance, cliente de practica, practica, practicar, borrar mi practica, no me marca el ejercicio, no me cuenta, configura tu cuenta, configuracion inicial, configurar la cuenta, tu perfil, asi me sirve, indispensable, recomendado, deshacer]
-pages: [academy, conversations, contacts, account_settings, users, inboxes, profile]
+keywords: [capacitacion, revisa los modulos, modulos de tu empresa, asi esta bien, mi capacitacion, academia, curso, cursos, aprender, aprender a usar, entrenamiento, ejercicio, ejercicios, leccion, lecciones, modulo, modulos, revisar ejercicio, hazlo, mi avance, avance, cliente de practica, practica, practicar, borrar mi practica, no me marca el ejercicio, no me cuenta, configura tu cuenta, configuracion inicial, configurar la cuenta, tu perfil, asi me sirve, indispensable, recomendado, deshacer]
+pages: [academy, conversations, contacts, account_settings, business_modules, users, inboxes, profile]
 sources:
   - config/academy/modules.yml
   - app/services/academy/*.rb
   - app/controllers/api/v1/accounts/academy_controller.rb
   - app/javascript/dashboard/views/academy/*.vue
-  - app/javascript/dashboard/views/gestorTickets/home/MySummary.vue
 reviewed: 2026-12-03
 ---
 ## Para qué sirve
@@ -34,7 +33,7 @@ Para aprender Kontrolya haciendo. Cada módulo tiene lecciones cortas y ejercici
 
 ### Configura tu cuenta (administradores)
 Lo que hay que dejar listo para que el equipo trabaje. Cada paso dice si es «Indispensable», «Recomendado» o «Cuando estés listo»:
-- Indispensable: el nombre y el logo de la empresa (Ajustes › Tu empresa, pestaña «General»), conectar WhatsApp, invitar a tu equipo, darle a cada quien su rol (Ajustes › Usuarios), elegir quién atiende cada bandeja y revisar tus tipos de caso y sus etapas.
+- Indispensable: el nombre y el logo de la empresa (Ajustes › Tu empresa, pestaña «General»), revisar los módulos de tu empresa (Ajustes › Tu empresa › «Módulos»: vienen prendidos todos —Taller, Venta en ruta y reparto, y Despacho contable—; apaga los que no uses o confírmalo con «Así está bien»), conectar WhatsApp, invitar a tu equipo, darle a cada quien su rol (Ajustes › Usuarios), elegir quién atiende cada bandeja y revisar tus tipos de caso y sus etapas.
 - Recomendado: motivos de cierre, resultados de las tareas, respuestas predefinidas, plantillas de WhatsApp, horario de atención y productos con sus precios.
 - Cuando estés listo: el presupuesto de ventas, subir tus contactos, y las lecciones de Seguimiento IA y Agentes listos.
 
@@ -63,7 +62,7 @@ Tu foto, tu firma, conectar tu Google Calendar, instalar Dali en tu celular y pr
 - ¿Es obligatoria? No, es recomendada; puedes usar la plataforma sin terminarla.
 - «Dale a cada quien su rol» no se marca: hay compañeros que no son administradores con el rol de por omisión; elige el suyo en Ajustes › Usuarios o pulsa «Así me sirve».
 - «Elige quién atiende cada bandeja» no se marca: hay una bandeja sin agentes; agrégalos en la bandeja, pestaña de agentes.
-- ¿Dónde quedó «Primeros pasos»? Ahora es esta pantalla: el botón de Inicio dice «Mi capacitación».
+- ¿Dónde quedó «Primeros pasos»? Ahora es esta pantalla: en el menú de Inicio, «Mi capacitación».
 
 ## Quién puede
 Todos. Cada quien ve los módulos de las áreas de su rol y solo su propio avance. «Configura tu cuenta» solo lo ven los administradores, y su avance es de la cuenta.

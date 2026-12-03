@@ -9,7 +9,7 @@ sources:
   - app/services/usage_rules/*.rb
   - app/javascript/dashboard/views/gestorTickets/home/usageRules/*.vue
   - app/controllers/api/v1/accounts/usage_rules_audits_controller.rb
-reviewed: 2026-12-02
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
 Para decidir qué se le revisa a cada usuario y saber si trabaja con orden: que sus casos tengan siguiente paso, que sus oportunidades tengan agente de seguimiento, que no deje tareas vencidas, etc. Las reglas las elige el administrador; cada quien verá cómo va y supervisores y administradores verán a todo el equipo.

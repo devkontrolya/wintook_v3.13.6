@@ -2,8 +2,8 @@
 key: inicio
 title: Inicio, Mi resumen y notificaciones
 areas: []
-keywords: [inicio, mi resumen, resumen, pantalla de inicio, que tengo hoy, mi dia, notificaciones, avisos, avisos importantes, enterado, no leidas, marcar todo como hecho, ver todo, mi negocio, resumen del negocio, presupuesto, mi capacitacion, capacitacion, probar agentes, probador, logo, mi semana, mis casos, mis conversaciones, esperan tu respuesta, agenda de hoy, lo mas urgente, sla en riesgo, listos para pasar de etapa, promesas de pago, periodo, explicame la semana, al iniciar sesion]
-pages: [my_summary, my_day, notifications, business_summary, budget, academy, agent_tester, profile, business_summary_access]
+keywords: [inicio, mi resumen, mi presupuesto, quien soy, con quien entre, reportes, mis visitas, agenda, calendario, resumen, pantalla de inicio, que tengo hoy, mi dia, notificaciones, avisos, avisos importantes, enterado, no leidas, marcar todo como hecho, ver todo, mi negocio, resumen del negocio, presupuesto, mi capacitacion, capacitacion, probar agentes, probador, logo, mi semana, mis casos, mis conversaciones, esperan tu respuesta, agenda de hoy, lo mas urgente, sla en riesgo, listos para pasar de etapa, promesas de pago, periodo, explicame la semana, al iniciar sesion]
+pages: [my_summary, my_day, tasks, notifications, my_summary_rules, calendar, field_route, business_summary, my_budget, budget, task_reports, academy, agent_tester, profile, business_summary_access]
 sources:
   - app/javascript/dashboard/views/gestorTickets/home/MySummary.vue
   - app/javascript/dashboard/views/gestorTickets/tasks/MyDayNotices.vue
@@ -11,6 +11,7 @@ sources:
   - app/javascript/dashboard/views/gestorTickets/summary/BusinessSummary.vue
   - app/javascript/dashboard/components/layout/config/sidebarItems/v2/index.js
   - app/services/cases/my_summary.rb
+  - app/javascript/dashboard/routes/index.js
 reviewed: 2026-12-03
 ---
 ## Para qué sirve
@@ -18,7 +19,7 @@ Inicio es tu punto de partida: te dice qué tienes que hacer hoy, qué te avisar
 
 ## Dónde está
 - Inicio, el primer ícono del menú de la izquierda. El logo de tu empresa, arriba a la izquierda, también lleva a Inicio.
-- Su menú tiene: «Mi resumen», «Agenda» (el calendario, si tu empresa lo tiene; también está el atajo «Calendario» arriba), «Mis visitas», «Mi negocio» (solo si te toca), «Mi presupuesto» (tus metas y tu avance; si eres Administrador o Supervisor está en Ventas › Presupuesto), «Reportes» (Mis visitas y Reportes estaban en Agenda; los ves si tienes Agenda), «Mi capacitación» y «Probar agentes». «Presupuesto» está en Ventas.
+- Su menú tiene: «Mi resumen», «Agenda» (el calendario, si tu empresa lo tiene; también está el atajo «Calendario» arriba), «Mis visitas», «Mi negocio» (solo si te toca), «Mi presupuesto» (tus metas y tu avance; si eres Administrador o Supervisor está en Ventas › Presupuesto), «Reportes» (Mis visitas y Reportes estaban en Agenda; los ves si tienes Agenda), «Mi capacitación» y «Probar agentes». Ya no hay «Agenda» en el menú principal: todo eso quedó aquí.
 - Si tienes avisos sin leer, el número sale sobre el ícono de Inicio y en la pestaña «Notificaciones».
 
 ## Cómo se hace
@@ -50,8 +51,8 @@ Inicio es tu punto de partida: te dice qué tienes que hacer hoy, qué te avisar
 3. Arriba a la derecha eliges el «Período»: «Este mes», «Mes pasado», «Este trimestre», «Trimestre pasado», «Este año», «Año pasado» o «Personalizado» (con «Desde» y «Hasta»).
 4. «Explícame la semana» le pide a Dali un resumen de esas cifras. El detalle está en la guía de Informes.
 
-### Presupuesto
-Ventas › Presupuesto muestra el avance de las ventas contra la meta. Cómo se captura y se lee está en la guía de Presupuesto.
+### Mi presupuesto
+Inicio › Mi presupuesto muestra tus metas de venta y tu avance (solo lo tuyo, sin capturar). Si eres Administrador o Supervisor no sale aquí: ves el de todos en Ventas › Presupuesto. Detalle en la guía [[presupuesto]].
 
 ### Mi capacitación
 Inicio › Mi capacitación tiene tus lecciones y ejercicios, que la plataforma revisa sola. El detalle está en la guía de la Academia.
@@ -69,6 +70,7 @@ Inicio › Probar agentes es para platicar como cliente con un agente IA «En pr
 ## Quién puede
 - Mi resumen, Mi día y Notificaciones: todos; cada quien ve lo suyo. Quien ve la Agenda de todos (Administrador, Supervisor) puede ver el Mi día de otra persona en Inicio › Mi resumen › Mi día, con «Día de:».
 - Mi negocio: el Administrador, los roles que ven todos los Informes (como Supervisor y Consulta) y las personas que el administrador autorice en Ajustes › Casos y etapas › Resumen del negocio: acceso.
-- Presupuesto: quien tiene acceso a Ventas.
+- Mi presupuesto: quien no ve el presupuesto de todos (Vendedor, Técnico, Consulta); cada quien ve solo lo suyo. El Administrador y quien tiene Ventas en «Todo» o «Ver» (como el Supervisor) lo ven en Ventas › Presupuesto.
+- Mis visitas y Reportes: quien tiene el área Agenda. Agenda (el calendario): todos, si tu empresa tiene el calendario activado.
 - Mi capacitación: todos; cada quien ve lo de su rol. «Configura tu cuenta» solo los administradores.
 - Probar agentes: todos pueden probar, dar 👎 y guardar pruebas. Aplicar correcciones, lotes y bitácora: solo quien puede cambiar agentes.

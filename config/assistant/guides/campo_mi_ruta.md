@@ -64,7 +64,7 @@ Son las tareas agendadas marcadas con «Es una visita al cliente» (por ejemplo,
 ## Dudas frecuentes
 - ¿Me rastrea todo el día? No. La ubicación se toma solo al pulsar «Llegué» y al terminar. Si no das permiso, se guarda sin ubicación («Sin ubicación: revisa el permiso del navegador»).
 - ¿Y si no tengo señal? En una orden de trabajo, «Llegué», las notas y «Terminé» se guardan en el celular y se mandan solos al volver la señal, con la hora real. Las fotos sí necesitan señal. Con «Enviar ahora» lo mandas a mano.
-- ¿Por qué no veo una orden? Salen las visitas de órdenes que se atienden en campo y que son tuyas (las agendaste o eres el responsable de la orden). Las órdenes sin visita se agendan en Servicio › Despacho.
+- ¿Por qué no veo una orden? Salen las visitas de órdenes que se atienden en campo y que son tuyas (las agendaste o eres el responsable de la orden). Las órdenes sin visita se agendan en Servicio › Agendar visitas.
 - «Voy en camino» marca error en una orden si el cliente no tiene ninguna conversación para avisarle.
 - Las llegadas de las visitas se consultan en Inicio › Reportes, pestaña Llegadas.
 

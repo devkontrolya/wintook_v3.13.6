@@ -2,9 +2,9 @@
 key: tu_empresa
 title: Tu empresa (módulos y capacidades)
 areas: [settings]
-keywords: [modulos, modulo, prender modulo, apagar modulo, tu empresa, a que se dedica, sector, giro, giro de mi empresa, tipo de negocio, capacidades, proyectos, prender, apagar, activar, desactivar, ocultar del menu, servicio tecnico, servicios profesionales, despacho contable, venta en ruta, taller, servicio en campo, contratos, renovaciones, no encuentro mi negocio]
-pages: [business_profile, business_modules, company_voice]
-sources: [app/javascript/dashboard/routes/dashboard/settings/businessProfile/BusinessProfile.vue, config/kontrolya/capabilities.yml, config/kontrolya/modules.yml, app/controllers/api/v1/accounts/business_profiles_controller.rb]
+keywords: [modulos, modulo, prender modulo, apagar modulo, tu empresa, a que se dedica, sector, giro, giro de mi empresa, tipo de negocio, capacidades, proyectos, prender, apagar, activar, desactivar, ocultar del menu, servicio tecnico, servicios profesionales, despacho contable, venta en ruta, taller, servicio en campo, contratos, renovaciones, no encuentro mi negocio, general, datos, marca, logo, idioma, nombre de la empresa, uso interno, asistente dali, licencia, codigo kya, viaticos]
+pages: [business_profile, business_modules, account_settings, company_voice, follow_up_presets]
+sources: [app/javascript/dashboard/routes/dashboard/settings/businessProfile/BusinessProfile.vue, config/kontrolya/capabilities.yml, config/kontrolya/modules.yml, app/controllers/api/v1/accounts/business_profiles_controller.rb, app/javascript/dashboard/routes/dashboard/settings/account/*.vue, app/services/kontrolya/modules.rb]
 reviewed: 2026-12-03
 ---
 ## Para qué sirve
@@ -40,9 +40,12 @@ reviewed: 2026-12-03
 - Una cuenta nueva trae todos los módulos prendidos; el Administrador apaga los que no usa para que no salgan en el menú. Revisarlos es un paso de Mi capacitación › Configura tu cuenta.
 
 ## Preguntas frecuentes
-- Me preguntan por el taller, la venta en ruta o las obligaciones del despacho y no lo veo: es un módulo y alguien lo apagó. El Administrador lo prende en Ajustes › Tu empresa › «Módulos».
+- Me preguntan por el taller, la venta en ruta, el control de viáticos o las obligaciones del despacho y no lo veo: es un módulo y alguien lo apagó (el control de viáticos viene con «Venta en ruta y reparto»; los documentos del mes del cliente, con «Despacho contable»). El Administrador lo prende en Ajustes › Tu empresa › «Módulos».
 - ¿Por qué ya no veo «Equipos»? Revisa en Módulos que «Taller» esté prendido. Las visitas de los técnicos («Agendar visitas»), los mantenimientos programados y el portal de servicio son de base: siempre están. Si están prendidos y aún no lo ves, pídeselo a Kontrolya: alguna parte está apagada para tu cuenta.
 - ¿Dónde elijo a qué se dedica mi empresa? Ya no se elige: prende en «Módulos» lo que usas.
 - Entré por una liga y dice «Esta parte está apagada»: su módulo está apagado. El Administrador lo prende en Ajustes › Tu empresa › Módulos; nada se borró.
 - ¿Por qué no puedo apagar Cobranza o Contratos? Son de base: van siempre.
 - ¿Dónde quedó «Pagos de clientes»? En Ventas, junto a Cobranza.
+- ¿Dónde cambio el nombre, el idioma o el logo de la cuenta? En la pestaña «General»: arriba «Cuenta» (guarda con «Actualizar configuración») y abajo «Logo y colores» (se guarda al momento). Detalle en la guía ajustes_catalogos.
+- ¿Dónde quedaron «Datos» y «Marca»? Juntas en la pestaña «General»; las ligas viejas llevan ahí.
+- ¿Me piden un código o una licencia para un módulo? Por ahora no: las licencias están apagadas y todos los módulos se pueden prender y apagar desde «Módulos».

@@ -2,11 +2,13 @@
 key: presupuesto
 title: Presupuesto de ventas
 areas: [sales]
-keywords: [presupuesto, presupuesto de ventas, meta, metas, cuota, avance, logrado, diferencia, por vendedor, por cliente, vendedor y cliente, capturar metas, copiar ano anterior, ajuste, ajuste en porcentaje, quitar cliente, otros clientes, sin vendedor, sin repartir, sin iva, vendido, como voy, meta del mes]
-pages: [budget, opportunities, quotes]
+keywords: [presupuesto, mi presupuesto, mis metas, mi meta, presupuesto de ventas, meta, metas, cuota, avance, logrado, diferencia, por vendedor, por cliente, vendedor y cliente, capturar metas, copiar ano anterior, ajuste, ajuste en porcentaje, quitar cliente, otros clientes, sin vendedor, sin repartir, sin iva, vendido, como voy, meta del mes]
+pages: [budget, my_budget, opportunities, quotes]
 sources:
   - app/javascript/dashboard/views/gestorTickets/salesBudgets/*.vue
   - app/javascript/dashboard/views/gestorTickets/salesBudgets/budgetHelpers.js
+  - app/controllers/api/v1/accounts/sales_budgets_controller.rb
+  - app/javascript/dashboard/helper/accessHelper.js
 reviewed: 2026-12-03
 ---
 ## Para qué sirve
@@ -45,7 +47,9 @@ El presupuesto de ventas son las metas de venta de cada vendedor (y, si quieres,
 - ¿Con qué fecha cuenta? La oportunidad, el día en que se ganó; la cotización suelta, el día en que se decidió. El vendedor y el cliente son los de la oportunidad (o los de la cotización suelta).
 - ¿Por qué no me suma una venta? Revisa que esté marcada como Ganada y que la moneda elegida arriba sea la de esa venta: las monedas nunca se suman entre sí.
 - ¿Cuál cotización cuenta si había varias? La que se eligió en «¿Cuál cotización aceptó el cliente?» al ganar la oportunidad.
+- No veo Ventas › Presupuesto: tu rol solo ve lo suyo; tus metas y tu avance están en Inicio › Mi presupuesto. Si no tienes metas ni ventas ganadas en el periodo, sale vacío.
 - Dali contesta «¿cómo vamos contra la meta?» o «¿quién va atrás de su meta?» con estas mismas cifras.
 
 ## Quién puede
-Ver el avance: quien tiene acceso a Ventas; con «Solo lo suyo» ve solo lo propio. Capturar metas (pestañas Por vendedor y Por vendedor y cliente): solo quien tiene Ventas en «Todo», por ejemplo el Administrador y el Supervisor.
+- Ver el avance: todos los usuarios. El Administrador y quien tiene Ventas en «Todo» o «Ver» (como el Supervisor) ven el de todos en Ventas › Presupuesto ([[budget]]); los demás (Vendedor, Técnico, Consulta) ven solo sus metas y su avance en Inicio › Mi presupuesto ([[my_budget]]).
+- Capturar metas (pestañas Por vendedor y Por vendedor y cliente): solo el Administrador y quien tiene Ventas en «Todo», como el Supervisor. Con Ventas en «Ver» se ve todo, pero sin capturar.

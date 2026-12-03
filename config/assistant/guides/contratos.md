@@ -16,7 +16,7 @@ sources:
   - app/services/contracts/renewals.rb
   - app/services/contracts/included.rb
   - app/models/contract_type.rb
-reviewed: 2026-12-01
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
 Un contrato es lo que un cliente paga o renueva cada cierto tiempo: monitoreos, igualas, licencias, pólizas, membresías… Lleva cuánto se cobra, cada cuánto, el próximo cobro y el plazo.
@@ -25,7 +25,8 @@ Un contrato es lo que un cliente paga o renueva cada cierto tiempo: monitoreos, 
 - Clientes › Contratos: todos, con pestañas por estado («Todos», «Al corriente», «Por renovar», «Pago vencido», «Terminado», «Suspendido», «Cancelado»), el buscador «Buscar por cliente o concepto» y el filtro «Todos los tipos» (o un tipo).
 - Columnas: «Cliente» (púlsalo para abrir su ficha), «Concepto», «Monto», «Próximo cobro», «Fin del plazo» («Sin plazo» si no tiene), «Estado», «Responsable» y el menú «⋯».
 - En la ficha del contacto y en la página de la organización: pestaña «Ventas» › «Contratos».
-- Los tipos se dan de alta en Catálogos › Tipos de contrato.
+- Los tipos se dan de alta en Catálogos › Tipos de contrato (grupo Ventas).
+- Contratos, renovaciones y lo incluido en la póliza vienen para todas las cuentas: no son un módulo.
 
 ## Cómo se hace
 ### Crear un contrato
@@ -39,7 +40,7 @@ Un contrato es lo que un cliente paga o renueva cada cierto tiempo: monitoreos, 
 8. Pulsa «Guardar». Al editar sale también «Estado»: Activo, Suspendido o Cancelado.
 
 ### Precio del catálogo o precio especial
-1. Al elegir un producto se marca «Usar el precio del producto»: si el precio cambia en Catálogos › Productos y servicios, el contrato se actualiza solo.
+1. Al elegir un producto se marca «Usar el precio del producto»: si el precio cambia en Catálogos › Productos y servicios, el contrato se actualiza solo. El precio del producto es el de su lista predeterminada («Precio de lista»).
 2. Desmárcala para darle a este cliente un precio especial.
 
 ### Registrar el pago, renovar y demás

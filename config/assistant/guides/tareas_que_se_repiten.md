@@ -8,6 +8,8 @@ sources:
   - app/javascript/dashboard/views/gestorTickets/recurring/*.vue
   - app/javascript/dashboard/components/recurrence/*.vue
   - app/javascript/dashboard/components/contacts/CaseTicket/CaseRecurrenceHistory.vue
+  - app/javascript/dashboard/components/contacts/CaseTicket/TicketTasks.vue
+  - app/javascript/dashboard/views/gestorTickets/Tasks.vue
   - app/javascript/dashboard/views/gestorTickets/TicketDetail.vue
   - app/javascript/dashboard/views/gestorTickets/tasks/QuickTaskModal.vue
   - app/services/task_recurrences/*.rb
@@ -18,7 +20,7 @@ reviewed: 2026-12-03
 Para un seguimiento fijo que hace una persona (no un agente IA): una tarea que das de alta una vez y que Kontrolya vuelve a crear sola cada cierto tiempo. Cada vez sale en el Mi día del responsable como cualquier tarea y se concluye con su reporte de cierre, así queda evidencia de cada seguimiento.
 
 ## Dónde está
-- Para crearla: «Tarea» (barra de arriba), «Nueva tarea» en Agenda o «Nueva tarea» dentro de un caso, marcando «Se repite».
+- Para crearla: «Tarea» (barra de arriba) o «Nueva tarea» dentro de un caso, marcando «Se repite»; o «Nueva tarea que se repite» en la pestaña «Que se repiten» (ya trae la casilla marcada).
 - Para verlas todas: Inicio › Mi resumen › Tareas, pestaña «Que se repiten» (entre «Mías» y «No asignadas»). Arriba a la derecha está el buscador (título, descripción, caso o cliente y responsable) y, si ves las de todo el equipo, el combo «Mías / Todas».
 
 ## Cómo se hace
@@ -44,7 +46,7 @@ En el caso, Pendientes tiene tres pestañas: «Tareas», «Tareas agendadas» y 
 - Si la anterior sigue pendiente, no se le amontona otra: en fecha fija cuenta como «no hecha» y le llega el aviso «No se hizo …» al responsable y a quien la programó; la siguiente sale cuando la concluya y llegue su fecha.
 
 ### Ver, pausar, editar o terminar
-En Inicio › Mi resumen › Tareas, pestaña «Que se repiten», ves cada una con su responsable, cada cuánto, la próxima fecha y el cumplimiento: cuántas se hicieron a tiempo, tarde y cuántas no se hicieron.
+En Inicio › Mi resumen › Tareas, pestaña «Que se repiten», ves cada una en un renglón: Tarea (con su cliente y «Programó: …» si la programó otra persona), Responsable, Se repite, Próxima («Cuando concluya la pendiente» si cuenta después de hacerla, o «En pausa») y Cumplimiento: cuántas se hicieron a tiempo, tarde, cuántas no se hicieron y si hay una pendiente. Al final del renglón están sus botones:
 - «Editar»: cambia título, responsable, hora, cuándo empieza, cada cuánto o cuándo termina; la próxima fecha se recalcula.
 - «Pausar»: deja de crearse hasta que pulses «Reanudar».
 - «Terminar»: ya no se vuelve a crear; las tareas que ya creó se quedan.
@@ -53,6 +55,8 @@ En Inicio › Mi resumen › Tareas, pestaña «Que se repiten», ves cada una c
 - ¿En qué se diferencia de un agente IA de seguimiento? Aquí lo hace una persona; el sistema solo le pone la tarea cada vez y mide si la hizo.
 - ¿Y de una «Serie» de tareas agendadas? La serie crea de una vez todas las citas de un tiempo fijo; la tarea que se repite se crea una por una cuando toca, puede no tener hora y puede contar desde la última vez.
 - ¿Cuándo aparece la del día? Al empezar el día (se revisa cada hora).
+- ¿Una tarea que se repite con hora sale en el calendario? Sí, pero solo el día que toca: ese día sale como tarea agendada. Para tener todas las fechas en la agenda de una vez, usa en el caso «Agendar tarea» › «Serie» (hasta 100 fechas).
+- No me deja ponerle vencimiento, participantes ni visita: una tarea que se repite no los lleva; cada vez vence el día que sale.
 
 ## Quién puede
 - Cada usuario puede crear las suyas. Con Agenda en «solo lo suyo», el responsable siempre es uno mismo.
