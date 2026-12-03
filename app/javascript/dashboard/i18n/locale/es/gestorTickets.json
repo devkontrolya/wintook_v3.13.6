@@ -3759,7 +3759,7 @@
     "ERROR": "No se pudo guardar",
     "IMPORT_DONE": "Importado: {created} nuevos, {updated} actualizados",
     "IMPORT_ERRORS": "{count} filas con error (fila {line}: {error})",
-    "IMPORT_HELP": "CSV con columnas: clave, nombre, tipo, categoria (Categoría › Subcategoría), unidad, precio, moneda, costo, descripcion, activo, impuesto, precio_con_impuesto (si/no), clave_sat, retenciones (Ret. IVA 10.67 %; Ret. ISR 10 %)",
+    "IMPORT_HELP": "CSV con las columnas de «Exportar»: clave, nombre, descripcion, inventariable (si/no), unidad, categoria, estatus, precio y moneda (lista predeterminada), «precio <lista>» por cada otra lista, impuesto, impuestos_adicionales, retenciones, clave_sat, costo, compra y peso, componentes («CLAVE x2; OTRA x1»). Se actualiza por clave o nombre; lo vacío no cambia.",
     "PICKER": {
       "PLACEHOLDER": "Buscar en el catálogo…",
       "EMPTY": "Sin resultados",

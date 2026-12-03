@@ -626,6 +626,8 @@ en:
     not_found: 'Product or service not found'
     import:
       no_file: 'Attach the catalog CSV file.'
+      invalid: 'Column «%{column}» is not valid: «%{value}»'
+      component_not_found: 'Component «%{value}» was not found (by key or name)'
     image:
       invalid: 'The photo must be PNG, JPG or WEBP up to 5 MB.'
   case_tasks:

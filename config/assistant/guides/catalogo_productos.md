@@ -4,7 +4,7 @@ title: Catálogo de productos y servicios
 areas: [sales, service]
 keywords: [moneda, monedas, catalogo de monedas, dolares, usd, kit, kits, componentes, juego, paquete de productos, lista de precios, listas de precios, mayoreo, precio por lista, por catalogar, catalogar, ieps, impuestos adicionales, estatus, de baja, suspendido, ventas suspendidas, compras suspendidas, inventariable, unidad de compra, contenido, peso, notas internas, nombre repetido, catalogo, productos, producto, servicios, servicio, refaccion, refacciones, precio, precio de venta, costo, margen, clave, sku, categoria, subcategoria, categorias, unidad, unidades de medida, impuesto, impuestos, iva, iva 16, iva 8, frontera, iva 0, exento, impuesto por omision, precio con iva, precio incluye iva, duracion, duracion del servicio, minutos, retencion, retenciones, retencion de iva, retencion de isr, isr, resico, fletes, persona moral, clave sat, parametros, moneda, importar, exportar, csv, lista de precios, desactivar, inactivo, alta de producto, borrar producto, eliminar producto]
 pages: [catalog, quotes, contracts]
-sources: [app/javascript/dashboard/views/gestorTickets/catalog/ProductCatalogs.vue, app/services/catalog_currencies.rb, app/services/catalog_price_lists.rb, app/models/concerns/catalog_item_zeus.rb, app/models/catalog_item_component.rb, app/models/catalog_item_price.rb, app/services/catalog_items/zeus_parts.rb, app/javascript/dashboard/views/gestorTickets/catalog/*.vue, app/javascript/dashboard/api/catalogItems.js, app/controllers/api/v1/accounts/catalog_items_controller.rb, app/controllers/api/v1/accounts/catalog_parameters_controller.rb, app/models/catalog_item.rb, app/models/concerns/catalog_item_parameters.rb, app/models/catalog_category.rb, app/models/catalog_unit.rb, app/models/tax_rate.rb, app/services/catalog_parameters.rb, app/services/quotes/withholdings.rb]
+sources: [app/services/catalog_items/csv_fields.rb, app/javascript/dashboard/views/gestorTickets/catalog/ProductCatalogs.vue, app/services/catalog_currencies.rb, app/services/catalog_price_lists.rb, app/models/concerns/catalog_item_zeus.rb, app/models/catalog_item_component.rb, app/models/catalog_item_price.rb, app/services/catalog_items/zeus_parts.rb, app/javascript/dashboard/views/gestorTickets/catalog/*.vue, app/javascript/dashboard/api/catalogItems.js, app/controllers/api/v1/accounts/catalog_items_controller.rb, app/controllers/api/v1/accounts/catalog_parameters_controller.rb, app/models/catalog_item.rb, app/models/concerns/catalog_item_parameters.rb, app/models/catalog_category.rb, app/models/catalog_unit.rb, app/models/tax_rate.rb, app/services/catalog_parameters.rb, app/services/quotes/withholdings.rb]
 reviewed: 2026-12-03
 ---
 ## Para qué sirve
@@ -77,11 +77,11 @@ En la pestaña «Compra y peso»: «Inventariable» (lleva existencias; los serv
 3. Quien edita el catálogo lo ve con el botón «Por catalogar (…)» de la lista. Al abrirlo sale un aviso amarillo: revisa sus datos y pulsa «Catalogar».
 
 ### Importar o exportar la lista
-1. «Exportar» descarga el catálogo completo (activos e inactivos) en un archivo CSV.
-2. «Importar» sube un CSV. La primera fila debe traer los nombres de las columnas, sin acentos: clave, nombre, tipo, categoria, unidad, precio, moneda, costo, descripcion, activo, impuesto, precio_con_impuesto, clave_sat, retenciones, duracion_min (las cinco últimas son opcionales; duracion_min son los minutos del servicio).
-3. Si el renglón ya existe (por clave o, si no tiene clave, por nombre) se actualiza; si no, se crea. Al terminar dice «Importado: … nuevos, … actualizados» y, si hubo, cuántas filas tuvieron error y cuál fue el primero.
-4. En «tipo» escribe producto, servicio o refaccion (lo que no se reconozca queda como Producto). En «activo», «no», «0» o «inactivo» lo desactivan; cualquier otra cosa lo deja activo.
-5. En «categoria» escribe «Categoría › Subcategoría» (o con >). La categoría o unidad que no exista en Catálogos › Catálogos para productos y servicios se crea. En «impuesto» va el nombre o el porcentaje (IVA 16 %, 16, exento); si no se reconoce, usa el de por omisión. En «precio_con_impuesto» escribe si o no. En «retenciones» van sus nombres o porcentajes separados por punto y coma (Ret. IVA 10.67 %; Ret. ISR 10 %); las que no existan se ignoran.
+1. «Exportar» descarga el catálogo completo (activos e inactivos) en un archivo CSV, con las mismas columnas que acepta «Importar»: exporta, corrige en Excel y vuelve a importar.
+2. Columnas (sin acentos, en el orden del formulario): clave, nombre, descripcion, inventariable (si/no), unidad, categoria, duracion_min, estatus (activo, baja, compras_suspendidas, ventas_suspendidas, suspendido), fecha_suspension, motivo_suspension, notas, precio y moneda (los de la lista predeterminada), precio_con_impuesto (si/no), una columna «precio <lista>» por cada otra lista de precios (por ejemplo «precio Mayoreo»), impuesto, impuestos_adicionales y retenciones (por nombre o %, separados por «;»), clave_sat, costo (solo con «Ver montos»), unidad_compra, contenido_unidad_compra, peso_unidad y componentes («FIL-01 x2; ACE-5 x1»: lo deja como kit).
+3. Si el renglón ya existe (por clave o, si no tiene clave, por nombre) se actualiza; si no, se crea. Lo vacío (o la columna que no viene) deja lo que tenía. Al terminar dice cuántos nuevos y actualizados y cada renglón con error y por qué; los buenos se guardan.
+4. Los archivos viejos siguen sirviendo: «tipo» (producto, servicio, refaccion) se toma como inventariable o no, y «activo» (si/no) como estatus activo o baja.
+5. En «categoria» escribe «Categoría › Subcategoría» (o con >). La categoría o unidad que no exista en Catálogos › Catálogos para productos y servicios se crea. Un impuesto adicional o un componente que no exista marca error en ese renglón.
 
 ### Dejar de usar un producto
 1. Abre el producto y en «Estatus» elige «De baja».
@@ -89,7 +89,7 @@ En la pestaña «Compra y peso»: «Inventariable» (lleva existencias; los serv
 
 ## Límites
 - No se pueden borrar productos, solo desactivar.
-- Al importar, una columna vacía en el CSV deja vacío ese dato en el producto (por ejemplo la descripción o la categoría). Exporta primero, cambia el archivo y vuelve a importarlo completo.
+- Al importar, una celda vacía no borra el dato: para quitar algo, hazlo desde el formulario.
 - El nombre no se puede repetir: si en el CSV pones una clave nueva con un nombre que ya existe, esa fila marca error.
 - En el CSV la «moneda» va con su clave (MXN, USD); si esa moneda no está en el catálogo, se crea.
 - El CSV no trae el estatus fino, los kits, los precios por lista ni los impuestos adicionales: esos se capturan en el formulario. En «activo», «no» lo da de baja.

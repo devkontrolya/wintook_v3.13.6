@@ -3748,7 +3748,7 @@
     "ERROR": "Could not save",
     "IMPORT_DONE": "Imported: {created} new, {updated} updated",
     "IMPORT_ERRORS": "{count} rows with errors (row {line}: {error})",
-    "IMPORT_HELP": "CSV with columns: clave, nombre, tipo, categoria (Category › Subcategory), unidad, precio, moneda, costo, descripcion, activo, impuesto, precio_con_impuesto (si/no), clave_sat, retenciones (Ret. IVA 10.67 %; Ret. ISR 10 %)",
+    "IMPORT_HELP": "CSV with the «Export» columns: clave, nombre, descripcion, inventariable (si/no), unidad, categoria, estatus, precio and moneda (default list), «precio <list>» for each other list, taxes, withholdings, clave_sat, costo, purchase and weight, componentes («KEY x2; OTHER x1»). Updated by key or name; empty cells keep the value.",
     "PICKER": {
       "PLACEHOLDER": "Search the catalog…",
       "EMPTY": "No results",
