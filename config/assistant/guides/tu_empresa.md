@@ -15,7 +15,7 @@ reviewed: 2026-12-03
 - Es del Administrador.
 
 ## Dónde está
-- Ajustes › «Tu empresa» ([[business_profile]]), con pestañas: «Datos» (la primera: nombre de la empresa, idioma, dominio, correo de soporte, «resolver automáticamente» después de N días, el ID de la cuenta y la versión; con su botón Guardar arriba a la derecha), «Marca» (logo y color), «Módulos» ([[business_modules]]), «Capacidades», «Cómo habla tu empresa», «Uso interno» y «Asistente» (el nombre del asistente y los modelos de IA que usa cada parte).
+- Ajustes › «Tu empresa» ([[business_profile]]), con pestañas: «Datos» (la primera: nombre de la empresa, idioma, dominio, correo de soporte, «resolver automáticamente» después de N días, el ID de la cuenta y la versión; con su botón Guardar arriba a la derecha), «Marca» (logo y color), «Módulos» ([[business_modules]]), «Capacidades», «Cómo habla tu empresa», «Uso interno» y «Asistente Dali» (el nombre del asistente y los modelos de IA que usa cada parte).
 - Ya no hay «A qué se dedica»: el giro ya no decide qué se ve; lo decide el Administrador en Módulos.
 - «Configuración de cuenta» ya no sale en el menú: su liga lleva a «Datos».
 - Las plantillas de seguimiento están en Catálogos › «Plantillas de seguimiento» ([[follow_up_presets]]).

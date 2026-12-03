@@ -13,7 +13,7 @@ reviewed: 2026-12-03
 
 ## Dónde está
 ### Ajustes
-- «Configuración de Cuenta»: nombre, idioma, «ID de la cuenta», «Marca de la empresa» y «Asistente» (ver abajo).
+- «Configuración de Cuenta»: nombre, idioma, «ID de la cuenta», «Marca de la empresa» y «Asistente Dali» (hoy están en Ajustes › Tu empresa; ver abajo).
 - «Usuarios» y «Roles»: quién entra y qué ve cada rol. Detalle en la guía usuarios_roles.
 - «Equipos», «Bandejas de Entrada» e «Integraciones»: los canales, quién los atiende y las conexiones con otras herramientas. Detalle en la guía bandejas_integraciones.
 - «Facturación»: tu plan y licencias (solo en la versión en la nube).
@@ -59,8 +59,8 @@ Más abajo, «ID de la cuenta» muestra el número de tu cuenta, que se usa para
 Se guarda al momento. El logo sale arriba del menú y el color es el de todo el equipo; cada quien puede elegir otro en su perfil (guía mi_perfil).
 
 ### Cambiar el nombre del asistente y ver qué modelos de IA se usan
-1. Entra a Ajustes › Configuración de Cuenta.
-2. Baja al apartado «Asistente».
+1. Entra a Ajustes › Tu empresa.
+2. Abre la pestaña «Asistente Dali».
 3. Escribe el «Nombre del asistente» (hasta 30 letras) o déjalo vacío para que se llame Dali.
 4. Pulsa «Guardar» de ese apartado.
 5. Abajo está la tabla «Modelos de IA de la plataforma»: qué modelo de OpenAI usa cada parte (Dali, Dali para cifras, agentes que atienden clientes, revisar y entrenar, escoger respuestas predefinidas, hojas de Google, agentes 1.0 y otras funciones). Es solo informativa: los modelos son los mismos para todas las cuentas y Kontrolya los cambia con una actualización cuando conviene; ya no se eligen por cuenta.

@@ -2450,33 +2450,38 @@ export default {
         <div class="flex flex-col gap-1 min-w-0">
           <!-- Plan Actividad del caso — primero QUIÉN: la organización (si hay) y el
                contacto; un clic abre su ficha. Interno sin contacto: el solicitante. -->
-          <button
+          <!-- «Uso interno» pegado al nombre, en el mismo renglón (antes quedaba sola y centrada abajo). -->
+          <div
             v-if="headerOrganization || contactDisplayName"
-            type="button"
-            class="flex items-baseline min-w-0 gap-1.5 p-0 text-left bg-transparent border-0 cursor-pointer hover:underline"
-            :title="$t('CASE_TICKETS.CONTACT_PANEL.OPEN')"
-            @click="openContactPanel"
+            class="flex items-center min-w-0 gap-2"
           >
-            <span
-              v-if="headerOrganization"
-              class="text-lg font-semibold truncate text-slate-800 dark:text-slate-100"
+            <button
+              type="button"
+              class="flex items-baseline min-w-0 gap-1.5 p-0 text-left bg-transparent border-0 cursor-pointer hover:underline"
+              :title="$t('CASE_TICKETS.CONTACT_PANEL.OPEN')"
+              @click="openContactPanel"
             >
-              {{ headerOrganization }}
-            </span>
-            <span
-              v-if="contactDisplayName"
-              class="truncate"
-              :class="
-                headerOrganization
-                  ? 'text-base text-slate-500 dark:text-slate-400'
-                  : 'text-lg font-semibold text-slate-800 dark:text-slate-100'
-              "
-            >
-              <template v-if="headerOrganization">· </template
-              >{{ contactDisplayName }}
-            </span>
-          </button>
-          <InternalUseTag v-if="internalOrg" class="self-center" />
+              <span
+                v-if="headerOrganization"
+                class="text-lg font-semibold truncate text-slate-800 dark:text-slate-100"
+              >
+                {{ headerOrganization }}
+              </span>
+              <span
+                v-if="contactDisplayName"
+                class="truncate"
+                :class="
+                  headerOrganization
+                    ? 'text-base text-slate-500 dark:text-slate-400'
+                    : 'text-lg font-semibold text-slate-800 dark:text-slate-100'
+                "
+              >
+                <template v-if="headerOrganization">· </template
+                >{{ contactDisplayName }}
+              </span>
+            </button>
+            <InternalUseTag v-if="internalOrg" class="flex-shrink-0" />
+          </div>
           <span
             v-else-if="ticket.is_internal"
             class="text-lg font-semibold text-slate-800 dark:text-slate-100"
