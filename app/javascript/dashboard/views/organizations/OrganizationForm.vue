@@ -8,6 +8,7 @@
   direcciones) se manejan en la ficha, pestaña «Domicilios».
 -->
 <script>
+import { getUserAccess, isDistributor } from 'dashboard/helper/accessHelper';
 import { mapGetters } from 'vuex';
 import { useAlert } from 'dashboard/composables';
 import OrganizationsAPI from 'dashboard/api/organizations';
@@ -74,6 +75,16 @@ export default {
     };
   },
   computed: {
+    // Rol «Distribuidor» (2026-12-03): sin convertir a cliente, importar/exportar ni condiciones de crédito
+    // (el servidor también lo cumple: Distributors).
+    distributor() {
+      return isDistributor(
+        getUserAccess(
+          this.$store.getters.getCurrentUser,
+          this.$store.getters.getCurrentAccountId
+        )
+      );
+    },
     ...mapGetters({
       agents: 'agents/getAgents',
       accountId: 'getCurrentAccountId',
@@ -410,7 +421,7 @@ export default {
                 </option>
               </select>
             </label>
-            <label>
+            <label v-if="!distributor">
               {{ $t('ORGANIZATIONS.FORM.SELLER') }}
               <select v-model="form.owner_id">
                 <option :value="null">
@@ -479,7 +490,7 @@ export default {
                 class="uppercase"
               />
             </label>
-            <label v-if="paymentTermOptions.length">
+            <label v-if="!distributor && paymentTermOptions.length">
               {{ $t('ORGANIZATIONS.FORM.PAYMENT_TERM') }}
               <select v-model="form.payment_term_id">
                 <option value="">
@@ -507,7 +518,7 @@ export default {
                 </option>
               </select>
             </label>
-            <label>
+            <label v-if="!distributor">
               {{ $t('CRM_ZEUS.FIELDS.CREDIT_LIMIT') }}
               <input
                 v-model.number="form.credit_limit"
@@ -517,7 +528,7 @@ export default {
                 class="text-right"
               />
             </label>
-            <label>
+            <label v-if="!distributor">
               {{ $t('CRM_ZEUS.FIELDS.CURRENCY') }}
               <select v-model="form.currency_id">
                 <option value="">—</option>
@@ -608,7 +619,7 @@ export default {
               </label>
             </div>
           </template>
-          <label v-if="billableHours">
+          <label v-if="billableHours && !distributor">
             {{ $t('ORGANIZATIONS.FORM.HOURLY_RATE') }}
             <input
               v-model="form.hourly_rate"

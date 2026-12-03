@@ -24,6 +24,7 @@ import {
   getUserAccess,
   seesAllBudget,
   seesOwnBudget,
+  distributorBlocked,
 } from 'dashboard/helper/accessHelper';
 
 // Ítems con `accessCheck`: permisos que no son un área completa.
@@ -557,6 +558,14 @@ export default {
       ) {
         return false;
       }
+      // Distribuidor: lo que no abre no sale en el menú.
+      if (
+        distributorBlocked(
+          getUserAccess(this.currentUser, this.accountId),
+          item.toStateName
+        )
+      )
+        return false;
       // Permiso que no es un área completa (p. ej. Despacho).
       if (
         item.accessCheck &&

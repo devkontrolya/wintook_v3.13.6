@@ -97,11 +97,23 @@ class Api::V1::Accounts::CatalogItemsController < Api::V1::Accounts::BaseControl
   def filtered
     items = catalog.search(params[:q]).of_kind(params[:kind])
     items = by_ids(by_category(items)).zeus_filtered(params[:catalog_status], params[:sellable])
+    items = items.where(id: CatalogItemPrice.where(price_list_id: distributor_list_id).select(:catalog_item_id)) if distributor?
     case params[:active].to_s
     when 'all' then items
     when 'false' then items.where(active: false)
     else items.active
     end
+  end
+
+  # Distribuidor (2026-12-03): solo los productos de su lista, con su precio, sin costo ni las otras listas.
+  def distributor? = access_grant.distributor?
+  def distributor_list_id = (@distributor_list_id ||= Distributors.price_list_id(Current.account_user))
+
+  def for_distributor(json, item)
+    row = item.list_prices.find_by(price_list_id: distributor_list_id)
+    price = row ? item.quote_unit_price(row.price).to_f : 0
+    mine = json['prices'].to_a.select { |p| p[:price_list_id] == distributor_list_id }
+    json.merge(price: row&.price.to_f, cost: nil, quote_price: price).merge('prices' => mine)
   end
 
   def set_item
@@ -130,7 +142,9 @@ class Api::V1::Accounts::CatalogItemsController < Api::V1::Accounts::BaseControl
     render json: { error: item.errors.full_messages }, status: :unprocessable_entity
   end
 
-  def item_json(item)
+  def item_json(item) = distributor? ? for_distributor(base_item_json(item), item) : base_item_json(item)
+
+  def base_item_json(item)
     {
       id: item.id, name: item.name, sku: item.sku, kind: item.kind, category: item.category, unit: item.unit,
       price: item.price.to_f, currency: item.currency, description: item.description, active: item.active,

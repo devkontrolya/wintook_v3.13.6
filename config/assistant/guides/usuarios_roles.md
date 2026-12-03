@@ -25,7 +25,7 @@ Ajustes › Usuarios y Ajustes › Roles. Ajustes solo lo ve el Administrador.
 
 ### Cambiar el rol o los datos de un usuario
 1. En Ajustes › Usuarios pulsa el botón «Editar» (lápiz) del usuario.
-2. En «Rol» elige uno de los cinco: Administrador, Supervisor, Vendedor, Técnico / Soporte o Consulta.
+2. En «Rol» elige uno de los seis: Administrador, Supervisor, Vendedor, Técnico / Soporte, Consulta o Distribuidor. Al Distribuidor elígele también su «Lista de precios del distribuidor» (ver [[distribuidores]]).
 3. «Teléfono de trabajo» (por ejemplo +52 55 1234 5678): sale con su nombre en las cotizaciones que tenga asignadas, si el formato de cotización lo pide.
 4. Si es técnico de campo, llena «Habilidades (separadas por coma)» (por ejemplo «A/C, Refrigeración, Eléctrico») y «Zona de trabajo» (por ejemplo «Norte, Centro…»); se usan para el despacho.
 5. Ajusta la «Disponibilidad» («En línea», «Ocupado» o «Desconectado») si hace falta.
@@ -38,7 +38,7 @@ Ajustes › Usuarios y Ajustes › Roles. Ajustes solo lo ve el Administrador.
 2. Confirma con «Sí, Eliminar …». No se puede eliminar a un Administrador ni a uno mismo (no sale el botón).
 
 ### Ajustar lo que ve un rol
-1. Entra a Ajustes › Roles y elige el rol en la lista de la izquierda: «Supervisor», «Vendedor», «Técnico / Soporte» o «Consulta» (cada uno dice cuántos usuarios lo tienen). «Administrador» sale, pero no se edita.
+1. Entra a Ajustes › Roles y elige el rol en la lista de la izquierda: «Supervisor», «Vendedor», «Técnico / Soporte», «Consulta» o «Distribuidor» (cada uno dice cuántos usuarios lo tienen). «Administrador» sale, pero no se edita.
 2. En «A qué entra y qué ve» elige el nivel de cada área: Conversaciones, Agenda, Ventas, Servicio, Clientes, Campañas, Agentes IA, Informes y Ajustes.
 3. En «Qué puede hacer» marca o desmarca las acciones.
 4. Cada cambio se guarda solo («Rol guardado»). Si te equivocas, «Restaurar como venía» (sale solo si el rol está cambiado) lo regresa a como venía de fábrica; pide confirmar porque se pierden tus cambios.
@@ -57,6 +57,7 @@ Ajustes › Usuarios y Ajustes › Roles. Ajustes solo lo ve el Administrador.
 - Vendedor: Ventas, sus conversaciones, su agenda y sus clientes, solo lo suyo. Toma no asignadas y ve montos.
 - Técnico / Soporte: Servicio, sus conversaciones, su agenda y sus clientes, solo lo suyo. Toma no asignadas; no ve montos.
 - Consulta: solo Informes (y Mi negocio) para mirar, con exportar y ver montos. Pensado para un socio o el contador.
+- Distribuidor: como el Vendedor pero más cerrado; sus conversaciones, su agenda, sus clientes, sus oportunidades y sus cotizaciones con su lista de precios. Sin Catálogos ni convertir a cliente (guía [[distribuidores]]).
 
 ## Dudas frecuentes
 - ¿Por qué al agregar solo salen Administrador y Supervisor? Así es el alta; los demás roles se ponen al editar el usuario.

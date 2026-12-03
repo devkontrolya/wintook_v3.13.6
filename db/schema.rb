@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2026_12_09_110000) do
+ActiveRecord::Schema[7.0].define(version: 2026_12_09_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -68,11 +68,13 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_09_110000) do
     t.bigint "access_role_id"
     t.jsonb "field_profile", default: {}, null: false
     t.string "phone"
+    t.bigint "price_list_id"
     t.index ["access_role_id"], name: "index_account_users_on_access_role_id"
     t.index ["account_id", "user_id"], name: "uniq_user_id_per_account_id", unique: true
     t.index ["account_id"], name: "index_account_users_on_account_id"
     t.index ["agent_contact_id"], name: "index_account_users_on_agent_contact_id"
     t.index ["custom_role_id"], name: "index_account_users_on_custom_role_id"
+    t.index ["price_list_id"], name: "index_account_users_on_price_list_id"
     t.index ["user_id"], name: "index_account_users_on_user_id"
   end
 
@@ -1941,6 +1943,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_09_110000) do
     t.datetime "updated_at", null: false
     t.string "erp_id"
     t.datetime "erp_synced_at"
+    t.boolean "for_distributors", default: false, null: false
     t.index "account_id, kind, lower((name)::text)", name: "index_crm_lookups_unique_name", unique: true
     t.index ["account_id", "kind", "erp_id"], name: "index_crm_lookups_on_erp_id", unique: true, where: "(erp_id IS NOT NULL)"
     t.index ["account_id"], name: "index_crm_lookups_on_account_id"
@@ -4227,6 +4230,7 @@ ActiveRecord::Schema[7.0].define(version: 2026_12_09_110000) do
   add_foreign_key "access_roles", "accounts"
   add_foreign_key "account_users", "access_roles", on_delete: :nullify
   add_foreign_key "account_users", "contacts", column: "agent_contact_id"
+  add_foreign_key "account_users", "crm_lookups", column: "price_list_id", on_delete: :nullify
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "agent_test_batches", "accounts"
