@@ -480,8 +480,34 @@ export const primaryMenuV2 = (accountId, route) => {
       toState: url('settings'),
       toStateName: 'settings_home',
     },
+    // Opciones ocultas (2026-12-03): herramientas nuestras que no ve el cliente en el menú. No se pinta el botón;
+    // se entra con Ctrl+Shift+H (atajo en Sidebar.vue). Por ahora: Demostraciones (solo Administrador).
+    {
+      icon: 'cloud-backup',
+      key: 'hidden_tools',
+      label: 'HIDDEN_TOOLS',
+      hidden: true,
+      toState: url('settings/demo-kits'),
+      toStateName: 'demo_kits',
+    },
   ];
 };
+
+// Opciones ocultas: su propio menú, solo se llega con Ctrl+Shift+H.
+const opcionesOcultas = accountId => ({
+  parentNav: 'hidden_tools',
+  routes: ['demo_kits'],
+  menuItems: [
+    // Demostraciones: exportar e importar kits de demo (agentes, catálogo, bandejas).
+    {
+      icon: 'cloud-backup',
+      label: 'DEMO_KITS',
+      toState: frontendURL(`accounts/${accountId}/settings/demo-kits`),
+      toStateName: 'demo_kits',
+      meta: { permissions: ['administrator'] },
+    },
+  ],
+});
 
 // Inicio: Mi resumen (con pestañas Resumen | Tareas | Notificaciones | Reglas de uso) y Mi negocio
 // (Presupuesto pasó a Ventas). Los avisos sin leer salen en el ícono de Inicio y en la pestaña.
@@ -1067,7 +1093,6 @@ const ajustes = accountId => {
         name => !MOVED_CASE_SETTINGS.includes(name)
       ),
       QUOTE_FORMATS,
-      'demo_kits',
       'business_profile',
       'kanban_types_list',
       SUPPORT_PORTALS,
@@ -1090,9 +1115,7 @@ const ajustes = accountId => {
         ),
         contactFunnelsItem(accountId)
       ),
-      ...caseSettingsItems(accountId, [TASK_SCORING], {
-        [TASK_SCORING]: 'TASK_SCORING',
-      }),
+      // «Puntaje de tareas» es una pestaña de Reglas de uso (ya no va suelto en el menú).
       // Portal de soporte: configuración, junto a «Casos y etapas».
       ...caseSettingsItems(accountId, [SUPPORT_PORTALS], {
         [SUPPORT_PORTALS]: 'SUPPORT_PORTAL',
@@ -1105,14 +1128,7 @@ const ajustes = accountId => {
         toState: frontendURL(`accounts/${accountId}/tickets/quotes/formats`),
         toStateName: QUOTE_FORMATS,
       },
-      // Demostraciones: exportar e importar kits de demo (agentes, catálogo, bandejas).
-      {
-        icon: 'cloud-backup',
-        label: 'DEMO_KITS',
-        toState: frontendURL(`accounts/${accountId}/settings/demo-kits`),
-        toStateName: 'demo_kits',
-        meta: { permissions: ['administrator'] },
-      },
+      // Demostraciones pasó a Opciones ocultas (Ctrl+Shift+H).
       ...(caseGroup
         ? [
             {
@@ -1188,6 +1204,7 @@ export const getSidebarItemsV2 = (accountId, route) => ({
     campanas(accountId),
     crmZeus(accountId),
     catalogos(accountId),
+    opcionesOcultas(accountId),
     ajustes(accountId),
   ],
 });

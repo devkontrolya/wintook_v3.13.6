@@ -5,7 +5,7 @@ areas: [settings]
 keywords: [ajustes, demostraciones, demo, armar una demo, kit de demo, importar demo, exportar demo, limpiar demo, configuracion, configuracion de cuenta, nombre de la cuenta, idioma, idioma del sitio, id de la cuenta, logo, marca, color de la empresa, nombre del asistente, modelo de openai, modelos de ia, que modelo usa, resolver automaticamente, facturacion, plan, licencias, catalogo, catalogos, etiquetas, crear etiqueta, atributos personalizados, campo extra, respuestas predefinidas, plantillas de whatsapp, productos y servicios, motivos de cierre, ganada, perdida, pospuesta, cancelada, resultados de tareas, tiempo dedicado, motivos de cancelacion, embudos de contactos, tipos de caso, clasificaciones, politicas sla, tipos de contrato, datos propios, puntaje de tareas, pesos, restaurar de fabrica, casos y etapas, folio]
 pages: [settings, demo_kits, catalog, account_settings, users, roles, teams, inboxes, integrations, billing, case_types, close_reasons, task_outcomes, labels, custom_attributes, canned_responses, whatsapp_templates, contact_funnels, contract_types, sla_policies, classifications, case_rules, task_scoring, sales_conditions, organization_catalogs]
 sources: [app/javascript/dashboard/components/layout/config/sidebarItems/v2/index.js, app/javascript/dashboard/routes/dashboard/settings/account/*.vue, app/javascript/dashboard/routes/dashboard/settings/billing/**/*.vue, app/javascript/dashboard/routes/dashboard/settings/labels/*.vue, app/javascript/dashboard/routes/dashboard/settings/attributes/*.vue, app/javascript/dashboard/views/gestorTickets/OutcomeReasonsConfig.vue, app/javascript/dashboard/views/gestorTickets/commercial/OutcomeReasons.vue, app/javascript/dashboard/views/gestorTickets/TaskOutcomesConfig.vue, app/javascript/dashboard/views/gestorTickets/TaskPriorityConfig.vue, app/javascript/dashboard/views/contracts/ContractTypes.vue, app/javascript/dashboard/i18n/locale/es/generalSettings.json, app/javascript/dashboard/i18n/locale/es/labelsMgmt.json, app/javascript/dashboard/i18n/locale/es/attributesMgmt.json]
-reviewed: 2026-12-02
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
 - Ajustes: la configuración de la cuenta y quién entra y cómo trabaja. Es del Administrador.
@@ -19,7 +19,7 @@ reviewed: 2026-12-02
 - «Facturación»: tu plan y licencias (solo en la versión en la nube).
 - «Reglas de uso»: qué se revisa a cada usuario (pestaña «Reglas a auditar», guía [[reglas_de_uso]]) y cómo se ordena «Mi día» (pestaña «Puntaje de tareas»).
 - «Formatos de cotización»: cómo se ven la cotización que abre el cliente y su PDF (bloques, logo, datos de tu empresa, datos bancarios); puedes tener varios y elegir uno por omisión. Detalle en la guía [[cotizaciones]].
-- «Demostraciones» (solo administradores): armar una demo en minutos (ver abajo).
+- «Demostraciones» ya no sale en el menú: es una opción oculta que se abre con Ctrl+Shift+H (solo administradores; ver abajo).
 - «Casos y etapas» (se despliega): Reglas de automatización, Inteligencia Artificial, Parámetros de ventas, Resumen del negocio: acceso, Ajustes del módulo y Configuración de folio. Las reglas se explican en la guía reglas_automatizacion_casos.
 
 ### Catálogos
@@ -115,7 +115,7 @@ Si un resultado tiene motivos activos, al marcar la oportunidad hay que elegir u
 4. Pulsa «Guardar». «Restaurar de fábrica» regresa los valores de fábrica (luego guarda). Valores permitidos: de -100 a 200.
 5. «Avisar «Nueva urgente» desde este puntaje» decide desde cuántos puntos se avisa una tarea urgente nueva.
 
-### Armar una demostración (Ajustes › Demostraciones)
+### Armar una demostración (opción oculta: Ctrl+Shift+H › Demostraciones)
 1. En «Importar una demo» elige una demo que trae Kontrolya (por ejemplo «Estética Bella Luz»: agente de Atención a clientes, 16 servicios con precio y duración, chat de la página) o «Subir un archivo .json» que exportaste de otra cuenta.
 2. Revisa qué va a crear y elige quién de tu cuenta va en cada lugar (quien atiende las citas o a quien el agente le pasa la plática; para agendar, alguien con Google conectado) y la bandeja (un chat de página nuevo o una que ya tengas).
 3. «Crear la demo». Si ya existe un producto con la misma clave o un agente con el mismo nombre, se actualiza (no se duplica).

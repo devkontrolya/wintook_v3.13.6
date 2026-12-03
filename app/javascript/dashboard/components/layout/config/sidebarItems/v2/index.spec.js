@@ -33,12 +33,16 @@ describe('Menú v2', () => {
       'reports',
       'catalogos',
       'settings',
+      'hidden_tools',
     ]);
   });
 
   it('CrmZeus va oculto (se entra con Ctrl+L) y es el único', () => {
     const primary = primaryMenuV2(ACCOUNT, route('home'));
-    expect(primary.filter(i => i.hidden).map(i => i.key)).toEqual(['crmzeus']);
+    expect(primary.filter(i => i.hidden).map(i => i.key)).toEqual([
+      'crmzeus',
+      'hidden_tools',
+    ]);
   });
 
   it('Ventas y Clientes abren la primera opción de su menú', () => {
@@ -334,19 +338,16 @@ describe('Menú v2', () => {
     );
   });
 
-  it('Puntaje de tareas en Ajustes (ya no hay menú de Agenda en el principal)', () => {
+  it('Puntaje de tareas dentro de Reglas de uso (y ya no hay Agenda en el menú principal)', () => {
     const primary = primaryMenuV2(ACCOUNT, route('home'));
     expect(primary.map(i => i.key)).not.toContain('agenda');
-    // El puntaje de tareas de «Mi día» es una regla: va en Ajustes, como opción
-    // propia (fuera de Casos y etapas) y justo antes de ese grupo.
+    // El puntaje de tareas de «Mi día» es una pestaña de Ajustes › Reglas de uso: su pantalla marca Ajustes,
+    // pero ya no es una opción suelta del menú.
     expect(menuFor(route('gestorTickets_task_settings')).parentNav).toBe(
       'settings'
     );
     const ajustes = menuFor(route('agent_list')).menuItems;
-    const labels = ajustes.map(i => i.label);
-    expect(labels.indexOf('TASK_SCORING')).toBe(
-      labels.indexOf('CASES_AND_STAGES') - 1
-    );
+    expect(ajustes.map(i => i.label)).not.toContain('TASK_SCORING');
     const grupo = ajustes.find(i => i.label === 'CASES_AND_STAGES');
     expect(grupo.children.map(c => c.toStateName)).not.toContain(
       'gestorTickets_task_settings'

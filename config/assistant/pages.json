@@ -27,7 +27,7 @@
     "contact_funnel": { "path": "kanban", "label": "Ventas › Embudo de contactos" },
     "quotes": { "path": "tickets/quotes", "label": "Ventas › Cotizaciones" },
     "quote_formats": { "path": "tickets/quotes/formats", "label": "Ajustes › Formatos de cotización" },
-    "demo_kits": { "path": "settings/demo-kits", "label": "Ajustes › Demostraciones" },
+    "demo_kits": { "path": "settings/demo-kits", "label": "Opciones ocultas (Ctrl+Shift+H) › Demostraciones" },
     "business_profile": { "path": "settings/business", "label": "Ajustes › Tu empresa" },
     "business_sector": { "path": "settings/business?section=sector", "label": "Ajustes › Tu empresa › A qué se dedica" },
     "obligations_board": { "path": "tickets/obligations", "label": "Clientes › Obligaciones" },
