@@ -17,6 +17,14 @@
     "EDIT": "Edit",
     "MARK_CUSTOMER": "Mark as customer",
     "BACK_TO_PROSPECT": "Back to prospect",
+    "CONVERT_CUSTOMER": "Convert to customer",
+    "STAGE_CONFIRM": {
+      "TO_CUSTOMER": "Convert «{name}» to a customer? It will be logged with your name.",
+      "TO_PROSPECT": "Move «{name}» back to prospect? It will be logged with your name.",
+      "YES_CUSTOMER": "Yes, convert",
+      "YES_PROSPECT": "Yes, move back",
+      "CANCEL": "Cancel"
+    },
     "DATA": "Details",
     "CONTACTS": "Contacts ({count})",
     "NO_CONTACTS": "No contacts linked yet.",

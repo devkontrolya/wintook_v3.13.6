@@ -17,6 +17,14 @@
     "EDIT": "Editar",
     "MARK_CUSTOMER": "Marcar como cliente",
     "BACK_TO_PROSPECT": "Regresar a prospecto",
+    "CONVERT_CUSTOMER": "Convertir a cliente",
+    "STAGE_CONFIRM": {
+      "TO_CUSTOMER": "¿Convertir a «{name}» en cliente? Quedará en la bitácora con tu nombre.",
+      "TO_PROSPECT": "¿Regresar a «{name}» a prospecto? Quedará en la bitácora con tu nombre.",
+      "YES_CUSTOMER": "Sí, convertir",
+      "YES_PROSPECT": "Sí, regresar",
+      "CANCEL": "Cancelar"
+    },
     "DATA": "Datos",
     "CONTACTS": "Contactos ({count})",
     "NO_CONTACTS": "Todavía no tiene contactos ligados.",

@@ -20,7 +20,7 @@ import {
   blankAddress,
   defaultId,
 } from 'dashboard/views/crmZeus/crmHelpers';
-import { KINDS, STAGES } from './organizationHelpers';
+import { KINDS } from './organizationHelpers';
 
 const TABS = ['general', 'address', 'admin', 'notes'];
 // Lo que se manda tal cual (vacío → null).
@@ -94,9 +94,6 @@ export default {
     kinds() {
       return KINDS;
     },
-    stages() {
-      return STAGES;
-    },
     lookupKinds() {
       return LOOKUP_KINDS.filter(kind => kind !== 'collector');
     },
@@ -129,7 +126,7 @@ export default {
       handler(open) {
         if (!open) return;
         this.tab = 'general';
-        this.stage = 'prospect';
+        this.stage = 'prospect'; // toda organización nueva nace como prospecto (no se pregunta)
         this.home = blankAddress();
         this.form = this.isEdit
           ? this.fromOrganization(this.organization)
@@ -394,14 +391,6 @@ export default {
           <label v-if="isCompany">
             {{ $t('CRM_ZEUS.FIELDS.LEGAL_NAME') }}
             <input v-model="form.legal_name" type="text" maxlength="100" />
-          </label>
-          <label v-if="!isEdit">
-            {{ $t('ORGANIZATIONS.FORM.STAGE') }}
-            <select v-model="stage">
-              <option v-for="key in stages" :key="key" :value="key">
-                {{ $t(`ORGANIZATIONS.STAGES.${key}`) }}
-              </option>
-            </select>
           </label>
 
           <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">

@@ -2,7 +2,7 @@
 key: organizaciones
 title: Organizaciones, prospectos y clientes
 areas: [clients]
-keywords: [organizacion, portal del cliente, eliminar organizacion, responsable de la organizacion, al enviar una cotizacion, al aceptarse una cotizacion, organizaciones, empresa, prospecto, prospectos, cliente, marcar como cliente, regresar a prospecto, publico en general, rfc, razon social, convertir en prospecto, ligar contacto, quitar de la organizacion, cambiar de organizacion, sustituto, agrupar contactos, importar organizaciones, csv, prospectos y clientes automaticos, bitacora, etapa, tarifa por hora, tarifa del cliente, clave, nombre comercial, uso cfdi, forma de pago sat, correo de facturacion, limite de credito, moneda, estatus, suspendida, morosa, baja, tipo de cliente, calificacion, zona, origen, cobrador, vendedor, respetar vendedor, domicilio, domicilios, consignatario, consignatarios, para facturar, catalogos de organizaciones]
+keywords: [organizacion, portal del cliente, eliminar organizacion, responsable de la organizacion, al enviar una cotizacion, al aceptarse una cotizacion, organizaciones, empresa, prospecto, prospectos, cliente, marcar como cliente, convertir a cliente, regresar a prospecto, publico en general, rfc, razon social, convertir en prospecto, ligar contacto, quitar de la organizacion, cambiar de organizacion, sustituto, agrupar contactos, importar organizaciones, csv, prospectos y clientes automaticos, bitacora, etapa, tarifa por hora, tarifa del cliente, clave, nombre comercial, uso cfdi, forma de pago sat, correo de facturacion, limite de credito, moneda, estatus, suspendida, morosa, baja, tipo de cliente, calificacion, zona, origen, cobrador, vendedor, respetar vendedor, domicilio, domicilios, consignatario, consignatarios, para facturar, catalogos de organizaciones]
 pages: [organizations, organization, contact, commercial_settings, clients_dashboard, organization_catalogs]
 sources:
   - app/javascript/dashboard/views/organizations/*.vue
@@ -31,7 +31,7 @@ Una organización es la empresa (o el público en general) detrás de tus contac
 ### Crear una organización
 1. En Clientes › Organizaciones pulsa «Nueva organización».
 2. Elige el «Tipo»: Empresa o Público en general.
-3. Pestaña «General»: el «Nombre comercial» (en Público en general dice «Nombre»; es obligatorio y no se puede repetir entre empresas), la «Clave» (opcional, única), la «Razón social» (si es Empresa) y la «Etapa» (Prospecto o Cliente; solo al crearla, después se cambia con los botones de la página). Elige Tipo de cliente, Calificación, Giro, Origen y Zona, el «Vendedor (responsable)» y si se debe «Respetar vendedor en las ventas»; «Teléfono», «Correo», «Sitio web» y «Dominio de correo» (ej. empresa.com).
+3. Pestaña «General»: el «Nombre comercial» (en Público en general dice «Nombre»; es obligatorio y no se puede repetir entre empresas), la «Clave» (opcional, única), la «Razón social» (si es Empresa) (no pregunta la etapa: toda organización nueva nace como Prospecto; después se cambia con los botones de la página). Elige Tipo de cliente, Calificación, Giro, Origen y Zona, el «Vendedor (responsable)» y si se debe «Respetar vendedor en las ventas»; «Teléfono», «Correo», «Sitio web» y «Dominio de correo» (ej. empresa.com).
 4. Pestaña «Domicilio»: calle, números, colonia, población, referencia, ciudad (búscala o agrégala si no existe) y código postal. Las demás direcciones (consignatarios) se agregan después en la página, pestaña «Domicilios».
 5. Pestaña «Administración»: «RFC» (opcional, se puede completar al facturar), «Condición de pago», «Cobrador», «Límite de crédito», «Moneda» y «Estatus» (Activo, Suspensión de crédito, Suspensión de ventas, Moroso o Baja; si no está activo pide fecha y causa). Si es Empresa, «Cobrar impuestos», «Retiene impuestos», «Uso CFDI», «Forma de pago SAT» y «Correo de envío» (para las facturas).
 6. Pestaña «Notas». Pulsa «Guardar».
@@ -52,8 +52,8 @@ Una organización es la empresa (o el público en general) detrás de tus contac
 4. Desde una conversación: en el panel del contacto, bajo su nombre, sale el botón «Convertirlo en prospecto» si aún no tiene organización (abre la misma ventana). Ya ligado, ahí sale el nombre de su organización; al pulsarlo abre su página.
 
 ### Cambiar la etapa
-1. En la página de la organización pulsa «Marcar como cliente» o «Regresar a prospecto».
-2. Solo cambia la etapa; queda en la Bitácora con quién lo hizo.
+1. En la página de la organización pulsa «Convertir a cliente» o «Regresar a prospecto».
+2. Pide confirmarlo («Sí, convertir» o «Sí, regresar»). Solo cambia la etapa; queda en la Bitácora con quién lo hizo.
 
 ### Agregar o quitar contactos
 1. En la página de la organización, en «Ligar un contacto», busca y elige al contacto. Solo se puede ligar uno que no tenga organización; si ya es de otra, te avisa que uses «Cambiar de organización» en su ficha.
