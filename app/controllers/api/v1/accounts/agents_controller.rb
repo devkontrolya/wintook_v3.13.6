@@ -101,12 +101,20 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
   # Plan-Roles-Permisos — el combo «Rol» manda la clave (supervisor, seller…).
   # Plan-Trabajo-Campo R3 — y el perfil de campo (habilidades y zona).
   def access_role_attributes
-    attrs = field_profile_attributes
+    attrs = field_profile_attributes.merge(price_list_attributes)
     key = params.dig(:agent, :access_role_key).presence
     return attrs unless key
 
     role = AccessRole.for_account(Current.account).find { |access_role| access_role.key == key }
     role ? attrs.merge(access_role: role) : attrs
+  end
+
+  # Distribuidor (2026-12-03): con qué lista de precios cotiza (vacío = la primera «Para distribuidores»).
+  def price_list_attributes
+    return {} unless params[:agent]&.key?(:price_list_id)
+
+    id = params.dig(:agent, :price_list_id).presence
+    { price_list_id: id && Distributors.lists(Current.account).where(id: id).pick(:id) }
   end
 
   def field_profile_attributes

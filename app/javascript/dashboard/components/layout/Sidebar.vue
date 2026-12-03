@@ -15,6 +15,7 @@ import {
 } from '../../helper/permissionsHelper';
 import {
   PRIMARY_AREAS,
+  isDistributor,
   canSeeArea,
   getUserAccess,
 } from '../../helper/accessHelper';
@@ -193,6 +194,8 @@ export default {
       const access = getUserAccess(this.currentUser, this.accountId);
       return menuItems.filter(menuItem => {
         if (!canSeeArea(access, PRIMARY_AREAS[menuItem.key])) return false;
+        // Distribuidor: sin Catálogos.
+        if (menuItem.key === 'catalogos' && isDistributor(access)) return false;
         if (
           menuItem.key === 'contacts' &&
           this.currentRole === 'agent' &&

@@ -716,6 +716,12 @@ export default {
                   size="16"
                   class="text-amber-500"
                 />
+                <span
+                  v-if="item.for_distributors"
+                  class="ml-1 text-xs text-woot-600 dark:text-woot-300"
+                >
+                  {{ $t('CRM_ZEUS.CATALOGS.DISTRIBUTORS_BADGE') }}
+                </span>
               </td>
               <td v-if="hasActive" class="px-3 py-2">
                 <fluent-icon
@@ -1115,6 +1121,19 @@ export default {
                   : 'CRM_ZEUS.CATALOGS.IS_DEFAULT'
               )
             }}
+          </label>
+          <!-- Rol «Distribuidor» (2026-12-03): la lista con la que cotizan los distribuidores -->
+          <label
+            v-if="current.kind === 'price_list'"
+            class="flex items-center gap-2 mt-2"
+          >
+            <input
+              v-model="form.for_distributors"
+              type="checkbox"
+              class="!m-0"
+              data-test="price-list-for-distributors"
+            />
+            {{ $t('CRM_ZEUS.CATALOGS.FOR_DISTRIBUTORS') }}
           </label>
           <p
             v-if="isWarehouses"

@@ -74,3 +74,33 @@ export const areaForRoute = (route, secondaryMenu) => {
   );
   return (menu && PRIMARY_AREAS[menu.parentNav]) || null;
 };
+
+// Rol «Distribuidor» (2026-12-03): vende como el vendedor pero más cerrado. Lo que NO abre (su lista blanca está en
+// app/services/distributors.rb y en la guía de Dali «distribuidores»): sin Catálogos, embudo, ruta, viáticos,
+// cobranza, horas por cobrar, contratos, obligaciones, Mi negocio, Reportes ni Probar agentes.
+export const DISTRIBUTOR_BLOCKED = [
+  'gestorTickets_business_summary',
+  'gestorTickets_task_reports',
+  'agent_tester',
+  'kanban_dashboard',
+  'route_today',
+  'travel_expenses',
+  'collections',
+  'billable_hours',
+  'contracts_list',
+  'obligations_board',
+  'gestorTickets_catalog',
+  'product_catalogs',
+  'organization_catalogs',
+  'sales_conditions',
+  'contract_types',
+  'follow_up_presets',
+  'obligation_types',
+  'route_fleet',
+  'workshop_equipment_types',
+  'canned_list',
+];
+export const isDistributor = access =>
+  !!access && access.role === 'distributor';
+export const distributorBlocked = (access, routeName) =>
+  isDistributor(access) && DISTRIBUTOR_BLOCKED.includes(routeName);
