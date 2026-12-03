@@ -622,6 +622,10 @@ en:
     not_found: 'Not found in the list.'
     in_use: 'It is in use: deactivate it so it is no longer offered.'
     default_tax: 'It is the default tax: mark another one before deleting it.'
+  kontrolya:
+    modules:
+      unknown: 'That module does not exist'
+      trial_used: 'You already tried or have this module: ask Kontrolya'
   catalog_items:
     not_found: 'Product or service not found'
     import:

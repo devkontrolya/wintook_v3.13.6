@@ -50,6 +50,17 @@ class SuperAdmin::AccountsController < SuperAdmin::ApplicationController
     # rubocop:enable Rails/I18nLocaleTexts
   end
 
+  # Módulos de Kontrolya: activo, prueba (con días) o apagado (Kontrolya::Modules).
+  def set_module
+    Kontrolya::Modules.new(requested_resource).set!(params[:module_key], params[:module_status],
+                                                    days: params[:module_days].presence&.to_i)
+    # rubocop:disable Rails/I18nLocaleTexts
+    redirect_back(fallback_location: [namespace, requested_resource], notice: 'Módulo actualizado')
+    # rubocop:enable Rails/I18nLocaleTexts
+  rescue ArgumentError => e
+    redirect_back(fallback_location: [namespace, requested_resource], alert: e.message)
+  end
+
   def reset_cache
     requested_resource.reset_cache_keys
     # rubocop:disable Rails/I18nLocaleTexts

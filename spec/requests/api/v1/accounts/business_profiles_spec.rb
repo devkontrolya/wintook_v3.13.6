@@ -76,4 +76,20 @@ RSpec.describe 'Business profile API' do
     get "/api/v1/accounts/#{account.id}", headers: admin.create_new_auth_token, as: :json
     expect(response.parsed_body['capabilities']).to include('workshop', 'contracts')
   end
+
+  it 'módulos: el administrador activa la prueba una vez; la capacidad se prende; otro rol no' do
+    account.update!(custom_attributes: { 'kontrolya' => { 'sector' => 'general', 'modules' => {} } })
+    get url, headers: admin.create_new_auth_token, as: :json
+    taller = response.parsed_body['modules'].find { |m| m['key'] == 'workshop' }
+    expect(taller).to include('state' => 'off', 'can_trial' => true)
+    expect(caps['workshop']).to include('on' => false, 'module' => 'workshop', 'module_open' => false)
+
+    post "#{url}/start_trial", params: { module: 'workshop' }, headers: agent.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:unauthorized).or have_http_status(:forbidden)
+    post "#{url}/start_trial", params: { module: 'workshop' }, headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body['modules'].find { |m| m['key'] == 'workshop' }).to include('state' => 'trial', 'can_trial' => false)
+    expect(caps['workshop']['on']).to be(true)
+    post "#{url}/start_trial", params: { module: 'workshop' }, headers: admin.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:unprocessable_entity)
+  end
 end

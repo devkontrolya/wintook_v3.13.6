@@ -1,0 +1,28 @@
+<%# Módulos de Kontrolya (config/kontrolya/modules.yml): activo, prueba o apagado. %>
+<% modules = Kontrolya::Modules.new(page.resource) %>
+<section class="main-content__body">
+  <hr/>
+  <h2>Módulos</h2>
+  <% if modules.legacy? %>
+    <p>Cuenta de antes: tiene todos los módulos (sin registrar). Al cambiar uno, se registran.</p>
+  <% end %>
+  <table>
+    <thead><tr><th>Módulo</th><th>Estado</th><th>Cambiar</th></tr></thead>
+    <tbody>
+      <% Kontrolya::Modules::CATALOG.each do |key, mod| %>
+        <tr>
+          <td><strong><%= mod['name'] %></strong><br><small><%= Array(mod['capabilities']).join(', ') %></small></td>
+          <td><%= { 'active' => 'Activo', 'trial' => "Prueba hasta #{modules.trial_until(key)}", 'expired' => "Prueba vencida (#{modules.trial_until(key)})", 'off' => 'Apagado' }[modules.state(key)] %></td>
+          <td>
+            <%= form_with url: set_module_super_admin_account_path(page.resource), method: :post, local: true do %>
+              <%= hidden_field_tag :module_key, key %>
+              <%= select_tag :module_status, options_for_select([['Activo', 'active'], ['Prueba', 'trial'], ['Apagado', 'off']], modules.state(key) == 'expired' ? 'off' : modules.state(key)) %>
+              <%= number_field_tag :module_days, mod['trial_days'], min: 1, max: 365, style: 'width:5rem', title: 'Días de prueba' %>
+              <%= submit_tag 'Guardar' %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</section>

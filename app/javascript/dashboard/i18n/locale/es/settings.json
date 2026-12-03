@@ -673,6 +673,7 @@
       "datos": "Datos",
       "marca": "Marca",
       "sector": "A qué se dedica",
+      "modulos": "Módulos",
       "capacidades": "Capacidades",
       "voz": "Cómo habla tu empresa",
       "interno": "Uso interno",
@@ -711,6 +712,22 @@
       "HINT": "Tu empresa, sus sucursales o áreas. Quedan fuera de ventas, cobranza, campañas y embudo, los agentes de IA no tratan a sus contactos como clientes y, con «Taller de uso interno», sus equipos se atienden sin avisos al cliente ni cotización. En Clientes se ven con la etiqueta «Uso interno».",
       "EMPTY": "Aún no marcas ninguna. Búscala arriba (primero dala de alta en Clientes › Organizaciones)."
     },
+    "MODULES": {
+      "HINT": "Tu plan incluye lo de todos los giros. Los módulos son paquetes que se contratan aparte; puedes probar cada uno gratis una vez.",
+      "TRY": "Probar {days} días",
+      "TRIAL_CONFIRM": "¿Probar «{name}» {trial_days} días? Al terminar se apaga solo; lo que captures se queda.",
+      "TRIAL_STARTED": "Listo: ya puedes usar «{name}». Sus opciones aparecen en el menú.",
+      "ERROR": "No se pudo activar la prueba.",
+      "FOR": "Para: {who}",
+      "INCLUDES": "Incluye: {list}",
+      "ASK": "Para seguir usándolo, pide a Kontrolya que lo active.",
+      "STATES": {
+        "active": "Activo",
+        "trial": "En prueba hasta {until}",
+        "expired": "Prueba terminada ({until})",
+        "off": "Disponible"
+      }
+    },
     "CAPS": {
       "GENERAL": "Incluidas para todos",
       "GENERAL_HINT": "Van prendidas en cualquier sector: cotización, agenda, cobranza, clientes, informes y campañas.",
@@ -724,7 +741,8 @@
       "CUSTOM_HINT": "Palomeadas las que tienes prendidas. Marca o desmarca las que quieras; las de tu sector vienen marcadas.",
       "FROM_SECTOR": "De tu sector",
       "BETA": "Beta",
-      "BETA_HINT": "Es nueva: ya se puede usar y la seguimos afinando con lo que nos digas."
+      "BETA_HINT": "Es nueva: ya se puede usar y la seguimos afinando con lo que nos digas.",
+      "MODULE_OFF": "Es parte del módulo «{name}»: actívalo o pruébalo en la pestaña Módulos."
     }
   }
 }

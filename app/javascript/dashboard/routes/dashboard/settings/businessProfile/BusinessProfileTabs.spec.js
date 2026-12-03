@@ -20,6 +20,7 @@ describe('BusinessProfile — pestañas', () => {
       'datos',
       'marca',
       'sector',
+      'modulos',
       'capacidades',
       'voz',
       'interno',

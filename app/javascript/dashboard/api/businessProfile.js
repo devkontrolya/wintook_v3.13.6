@@ -15,6 +15,11 @@ class BusinessProfileAPI extends ApiClient {
   save(data) {
     return axios.patch(this.url, data);
   }
+
+  // Módulos: el administrador activa la prueba de un módulo (una vez).
+  startTrial(moduleKey) {
+    return axios.post(`${this.url}/start_trial`, { module: moduleKey });
+  }
 }
 
 export default new BusinessProfileAPI();

@@ -2,10 +2,10 @@
 key: tu_empresa
 title: Tu empresa (sector y capacidades)
 areas: [settings]
-keywords: [tu empresa, a que se dedica, sector, giro, giro de mi empresa, tipo de negocio, capacidades, prender, apagar, activar, desactivar, ocultar del menu, servicio tecnico, servicios profesionales, comercializacion, servicios con cita, taller, contratos, renovaciones, no encuentro mi negocio]
+keywords: [modulos, modulo, modulo adicional, probar gratis, prueba, contratar, tu empresa, a que se dedica, sector, giro, giro de mi empresa, tipo de negocio, capacidades, prender, apagar, activar, desactivar, ocultar del menu, servicio tecnico, servicios profesionales, comercializacion, servicios con cita, taller, contratos, renovaciones, no encuentro mi negocio]
 pages: [business_profile, company_voice]
-sources: [app/javascript/dashboard/routes/dashboard/settings/businessProfile/BusinessProfile.vue, config/kontrolya/sectors.yml, config/kontrolya/capabilities.yml, app/controllers/api/v1/accounts/business_profiles_controller.rb]
-reviewed: 2026-12-01
+sources: [app/javascript/dashboard/routes/dashboard/settings/businessProfile/BusinessProfile.vue, config/kontrolya/sectors.yml, config/kontrolya/capabilities.yml, config/kontrolya/modules.yml, app/controllers/api/v1/accounts/business_profiles_controller.rb]
+reviewed: 2026-12-03
 ---
 ## Para qué sirve
 - Decirle a Kontrolya a qué se dedica tu empresa (su sector) para que prenda lo que más te sirve y oculte lo que no usas.
@@ -27,6 +27,13 @@ reviewed: 2026-12-01
 3. Arriba sale lo que trae ese sector («Se suma» en lo que aún no tenías). Las opcionales las puedes desmarcar; las «Siempre prendida en este sector» no.
 4. Pulsa «Elegir este sector». Si ya tenías otro sector, lo que tenías prendido se queda; si no lo usas, apágalo en «Capacidades».
 
+### Módulos (lo que se contrata aparte)
+1. Ajustes › Tu empresa › «Módulos». Tu plan incluye todo lo de «Incluidas para todos»; los módulos son paquetes que se contratan aparte: «Taller», «Servicio en campo», «Venta en ruta y reparto», «Despacho contable» y «Servicios profesionales».
+2. Cada módulo dice para quién es, qué incluye y su estado: «Activo», «En prueba hasta …», «Prueba terminada» o «Disponible».
+3. El administrador puede probar cada módulo gratis una vez con «Probar 30 días»: se prende al momento y sus opciones salen en el menú. Al terminar la prueba se apaga solo; lo que capturaste se queda.
+4. Para seguir usándolo después de la prueba, pide a Kontrolya que lo active.
+5. Las capacidades de un módulo que no tienes salen en «Capacidades» con «Es parte del módulo …» y no se pueden prender hasta activarlo o probarlo.
+
 ### Prender o apagar una parte
 1. Ajustes › Tu empresa › «Capacidades».
 2. Primero vienen las «Incluidas para todos» (cotizaciones, agenda, cobranza, clientes, contratos, informes, eventos…): van prendidas en cualquier sector y no se apagan.
@@ -47,10 +54,11 @@ reviewed: 2026-12-01
 ## Reglas y límites
 - Apagar solo oculta: no se borra ningún dato. Al prenderla otra vez todo sigue ahí.
 - Algunas partes las activa Kontrolya (dice «Se activa con Kontrolya»), por ejemplo Proyectos.
-- Las cuentas de antes quedan en «General», con todo prendido como siempre.
+- Las cuentas de antes quedan en «General», con todo prendido como siempre, y con activos los módulos que ya usaban.
 - Una cuenta nueva arranca solo con lo «Incluido para todos» (cotizaciones, agenda, cobranza, contratos, clientes, campañas, Dali…) para no llenarse de opciones. Arriba de Tu empresa sale «Todavía no eliges a qué se dedica tu empresa» con el botón «Elegir a qué se dedica»; al elegir el giro se prende lo suyo. También es un paso de Mi capacitación › Configura tu cuenta. Si quiere todo, puede elegir «General».
 
 ## Preguntas frecuentes
+- Me preguntan por el taller, la venta en ruta o las obligaciones del despacho y no lo veo: es un módulo adicional. Míralo en Ajustes › Tu empresa › «Módulos»; el administrador puede probarlo gratis 30 días.
 - ¿Por qué ya no veo «Agendar visitas» o «Equipos»? Revisa en Capacidades si «Servicio en campo» o «Equipos del cliente» están prendidos.
 - ¿Cambiar de sector borra algo? No, solo cambia qué se ve.
 - Entré por una liga y dice «Esta parte está apagada»: esa capacidad está apagada en Ajustes › Tu empresa › Capacidades. El administrador la prende con «Prenderla en Tu empresa»; nada se borró.

@@ -16,6 +16,14 @@ class Api::V1::Accounts::BusinessProfilesController < Api::V1::Accounts::BaseCon
     render json: profile_json
   end
 
+  # Módulos (Kontrolya::Modules): el administrador activa la prueba de un módulo (una vez; se apaga sola al vencer).
+  def start_trial
+    Kontrolya::Modules.new(Current.account).start_trial!(params[:module], Current.user)
+    render json: profile_json(Current.account.reload)
+  rescue ArgumentError => e
+    render json: { error: e.message }, status: :unprocessable_entity
+  end
+
   def update
     attrs = Current.account.custom_attributes.to_h
     Current.account.update!(custom_attributes: attrs.merge(Kontrolya::Capabilities::KEY => profile_data(attrs)))

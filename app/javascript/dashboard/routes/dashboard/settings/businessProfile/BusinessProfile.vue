@@ -24,6 +24,7 @@ const SECTIONS = [
   'datos',
   'marca',
   'sector',
+  'modulos',
   'capacidades',
   'voz',
   'interno',
@@ -186,7 +187,34 @@ export default {
       );
     },
     fixed(cap) {
-      return cap.role === 'base' || cap.role === 'general' || cap.locked;
+      return (
+        cap.role === 'base' ||
+        cap.role === 'general' ||
+        cap.locked ||
+        (cap.module && !cap.module_open)
+      );
+    },
+    moduleName(key) {
+      const mod = (this.profile.modules || []).find(m => m.key === key);
+      return mod ? mod.name : key;
+    },
+    // Módulos: la prueba la activa el administrador una vez; se apaga sola al vencer.
+    async startTrial(mod) {
+      // eslint-disable-next-line no-alert
+      if (!window.confirm(this.t('MODULES.TRIAL_CONFIRM', mod))) return;
+      this.saving = true;
+      try {
+        const { data } = await BusinessProfileAPI.startTrial(mod.key);
+        this.profile = data;
+        useAlert(this.t('MODULES.TRIAL_STARTED', { name: mod.name }));
+      } catch (error) {
+        useAlert(error?.response?.data?.error || this.t('MODULES.ERROR'));
+      } finally {
+        this.saving = false;
+      }
+    },
+    moduleState(mod) {
+      return this.t(`MODULES.STATES.${mod.state}`, { until: mod.until || '' });
     },
     toggle(cap) {
       if (this.fixed(cap)) return;
@@ -224,6 +252,8 @@ export default {
     },
     hint(cap) {
       if (cap.locked) return this.t('CAPS.LOCKED');
+      if (cap.module && !cap.module_open)
+        return this.t('CAPS.MODULE_OFF', { name: this.moduleName(cap.module) });
       if (cap.role === 'general') return '';
       if (cap.role === 'base') return this.t('CAPS.BASE');
       if (cap.source === 'company') return this.t('CAPS.COMPANY');
@@ -493,6 +523,71 @@ export default {
             />
           </li>
         </ul>
+      </section>
+
+      <!-- Módulos: lo que se contrata aparte del plan base (Kontrolya::Modules) -->
+      <section
+        v-else-if="section === 'modulos'"
+        class="flex flex-col gap-3"
+        data-test="modules"
+      >
+        <p class="m-0 text-sm text-slate-500 dark:text-slate-400">
+          {{ t('MODULES.HINT') }}
+        </p>
+        <div
+          v-for="mod in profile.modules || []"
+          :key="mod.key"
+          class="flex flex-col gap-2 p-4 border rounded-lg border-slate-200 dark:border-slate-700"
+          :data-test="`module-${mod.key}`"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span
+              class="text-base font-semibold text-slate-800 dark:text-slate-100"
+            >
+              {{ mod.name }}
+              <span
+                class="ml-2 px-2 py-0.5 text-xs font-medium rounded-full"
+                :class="{
+                  'bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-300':
+                    mod.state === 'active',
+                  'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300':
+                    mod.state === 'trial',
+                  'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300':
+                    mod.state === 'off' || mod.state === 'expired',
+                }"
+              >
+                {{ moduleState(mod) }}
+              </span>
+            </span>
+            <woot-button
+              v-if="mod.can_trial"
+              size="small"
+              :is-loading="saving"
+              @click="startTrial(mod)"
+            >
+              {{ t('MODULES.TRY', { days: mod.trial_days }) }}
+            </woot-button>
+          </div>
+          <span class="text-sm text-slate-600 dark:text-slate-300">
+            {{ mod.about }}
+          </span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">
+            {{ t('MODULES.FOR', { who: mod.for }) }} ·
+            {{
+              t('MODULES.INCLUDES', {
+                list: mod.capabilities.map(capName).join(', '),
+              })
+            }}
+          </span>
+          <span
+            v-if="
+              mod.state === 'expired' || (!mod.can_trial && mod.state === 'off')
+            "
+            class="text-xs text-amber-700"
+          >
+            {{ t('MODULES.ASK') }}
+          </span>
+        </div>
       </section>
 
       <!-- Capacidades -->

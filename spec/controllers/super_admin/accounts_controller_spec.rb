@@ -76,4 +76,18 @@ RSpec.describe 'Super Admin accounts API', type: :request do
       end
     end
   end
+
+  describe 'Módulos de Kontrolya' do
+    it 'muestra los módulos y Kontrolya activa uno' do
+      account.update!(custom_attributes: { 'kontrolya' => { 'sector' => 'general', 'modules' => {} } })
+      sign_in(super_admin, scope: :super_admin)
+      get "/super_admin/accounts/#{account.id}"
+      expect(response.body).to include('Módulos', 'Taller', 'Apagado')
+
+      sign_in(super_admin, scope: :super_admin)
+      post "/super_admin/accounts/#{account.id}/set_module", params: { module_key: 'workshop', module_status: 'active' }
+      expect(Kontrolya::Modules.new(account.reload).state(:workshop)).to eq('active')
+      expect(account.capability?(:workshop)).to be(true)
+    end
+  end
 end

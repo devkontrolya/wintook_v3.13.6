@@ -607,6 +607,10 @@ es:
     not_found: 'No se encontró en la lista.'
     in_use: 'Está en uso: desactívalo para que ya no se ofrezca.'
     default_tax: 'Es el impuesto por omisión: marca otro antes de borrarlo.'
+  kontrolya:
+    modules:
+      unknown: 'Ese módulo no existe'
+      trial_used: 'Ya probaste o ya tienes este módulo: pídelo a Kontrolya'
   catalog_items:
     not_found: 'Producto o servicio no encontrado'
     import:

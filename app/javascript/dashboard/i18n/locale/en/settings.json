@@ -673,6 +673,7 @@
       "datos": "Details",
       "marca": "Brand",
       "sector": "What it does",
+      "modulos": "Modules",
       "capacidades": "Capabilities",
       "voz": "How your company talks",
       "interno": "Internal use",
@@ -711,6 +712,22 @@
       "HINT": "Your company, its branches or areas. They are left out of sales, collections, campaigns and the funnel, AI agents don't treat their contacts as customers and, with «Internal-use workshop», their equipment is serviced without customer notices or quotes. In Clients they show the «Internal use» tag.",
       "EMPTY": "None marked yet. Search it above (first add it in Clients › Organizations)."
     },
+    "MODULES": {
+      "HINT": "Your plan includes what every business uses. Modules are add-on packages; you can try each one for free once.",
+      "TRY": "Try {days} days",
+      "TRIAL_CONFIRM": "Try «{name}» for {trial_days} days? It turns off by itself at the end; what you capture stays.",
+      "TRIAL_STARTED": "Done: «{name}» is ready. Its options are in the menu.",
+      "ERROR": "Could not start the trial.",
+      "FOR": "For: {who}",
+      "INCLUDES": "Includes: {list}",
+      "ASK": "To keep using it, ask Kontrolya to activate it.",
+      "STATES": {
+        "active": "Active",
+        "trial": "On trial until {until}",
+        "expired": "Trial ended ({until})",
+        "off": "Available"
+      }
+    },
     "CAPS": {
       "GENERAL": "Included for everyone",
       "GENERAL_HINT": "Always on in every sector: quotes, schedule, collections, clients, reports and campaigns.",
@@ -724,7 +741,8 @@
       "CUSTOM_HINT": "Checked ones are on. Check or uncheck what you want; your sector's come checked.",
       "FROM_SECTOR": "From your sector",
       "BETA": "Beta",
-      "BETA_HINT": "It's new: ready to use and we keep refining it with your feedback."
+      "BETA_HINT": "It's new: ready to use and we keep refining it with your feedback.",
+      "MODULE_OFF": "Part of the «{name}» module: activate or try it in the Modules tab."
     }
   }
 }

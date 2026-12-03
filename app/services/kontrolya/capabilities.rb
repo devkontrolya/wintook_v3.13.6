@@ -27,9 +27,11 @@ class Kontrolya::Capabilities
 
   def self.part_of(key) = CATALOG.dig(key.to_s, 'part_of')
 
-  def initialize(account)
+  # ignore_modules: lo que tendría prendido sin mirar los módulos (para la migración de las cuentas de antes).
+  def initialize(account, ignore_modules: false)
     @account = account
     @memo = {}
+    @modules = ignore_modules ? nil : Kontrolya::Modules.new(account)
   end
 
   attr_reader :account
@@ -88,7 +90,8 @@ class Kontrolya::Capabilities
   # Para Ajustes › Tu empresa y el súper administrador.
   def as_json(*)
     { sector: sector_key, sector_pending: sector_pending?, sectors: visible_sectors, sector_request: saved['sector_request'],
-      capabilities: CATALOG.reject { |_key, cap| cap['part_of'] }.map { |key, cap| capability_row(key, cap) } }
+      capabilities: CATALOG.reject { |_key, cap| cap['part_of'] }.map { |key, cap| capability_row(key, cap) },
+      modules: Kontrolya::Modules.new(account).as_json }
   end
 
   def summary
@@ -101,12 +104,18 @@ class Kontrolya::Capabilities
   # Existe, ya está hecha, su bandera está activa y lo que necesita está prendido.
   def available?(key, seen)
     cap = CATALOG[key]
-    return false unless cap && cap['status'] == 'ready' && seen.exclude?(key) && flag_on?(cap)
+    return false unless cap && cap['status'] == 'ready' && seen.exclude?(key) && flag_on?(cap) && module_open?(key)
 
     Array(cap['depends']).all? { |dep| on?(dep, seen + [key]) }
   end
 
   def flag_on?(cap) = cap['flag'].blank? || account.feature_enabled?(cap['flag'])
+
+  # La capacidad de un módulo (Kontrolya::Modules) solo con el módulo activo o en prueba.
+  def module_open?(key)
+    mod = Kontrolya::Modules.module_of(key)
+    mod.nil? || @modules.nil? || @modules.open?(mod)
+  end
 
   def chosen?(key)
     return true if %w[general base].include?(role(key))
@@ -116,8 +125,10 @@ class Kontrolya::Capabilities
   end
 
   def capability_row(key, cap)
+    mod = Kontrolya::Modules.module_of(key)
     { key: key, code: Array(cap['code']).join(', '), name: cap['name'], about: cap['about'], depends: Array(cap['depends']),
-      role: role(key), on: on?(key), source: source(key), locked: !flag_on?(cap), beta: cap['beta'] == true }
+      role: role(key), on: on?(key), source: source(key), locked: !flag_on?(cap), beta: cap['beta'] == true,
+      module: mod, module_open: module_open?(key) }
   end
 
   def visible_sectors
