@@ -218,89 +218,98 @@ export default {
 <template>
   <!-- min-w-0: la tabla ancha de Tareas no ensancha la página (si no, el encabezado se recorre al cambiar de pestaña) -->
   <div class="flex flex-col flex-1 min-w-0 min-h-0 overflow-hidden">
-    <div class="flex-shrink-0 w-full px-6 pt-5">
-      <header class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1
-            class="m-0 text-2xl font-semibold text-slate-800 dark:text-slate-100"
-          >
-            {{ greeting }}
-          </h1>
-          <p class="m-0 text-sm text-slate-500 dark:text-slate-400">
-            {{ t('SUBTITLE') }}
-          </p>
-          <!-- Con quién entraste: nombre, correo, rol y cuenta (2026-12-03). -->
-          <p
-            class="m-0 mt-1 text-xs text-slate-500 dark:text-slate-400"
-            data-test="who-am-i"
-          >
-            {{ whoAmI }}
-          </p>
-        </div>
-        <woot-button
-          size="small"
-          variant="smooth"
-          icon="book"
-          data-test="open-training"
-          @click="openTraining"
+    <!-- Encabezado en dos renglones (2026-12-04): saludo + quién entró; pestañas + avisos de Mi día
+         y «Mi capacitación». Lo de la derecha baja a otro renglón en pantalla chica. -->
+    <div class="flex-shrink-0 w-full px-6 pt-4">
+      <header class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+        <h1
+          class="m-0 text-xl font-semibold text-slate-800 dark:text-slate-100"
         >
-          {{ trainingLabel }}
-        </woot-button>
+          {{ greeting }}
+        </h1>
+        <!-- Con quién entraste: nombre, correo, rol y cuenta (2026-12-03). -->
+        <span
+          class="text-xs truncate text-slate-500 dark:text-slate-400"
+          data-test="who-am-i"
+        >
+          {{ whoAmI }}
+        </span>
       </header>
-      <woot-tabs
-        v-if="hasCases"
-        class="mt-3"
-        :index="tabIndex"
-        @change="setTab"
-      >
-        <woot-tabs-item
-          :index="0"
-          :name="t('TAB_MY_DAY')"
-          :show-badge="false"
-        />
-        <woot-tabs-item :index="1" :name="t('TAB_TASKS')" :show-badge="false" />
-        <woot-tabs-item
-          :index="2"
-          :name="t('TAB_NOTIFICATIONS')"
-          :count="unreadNotifications"
-          :show-badge="unreadNotifications > 0"
-        />
-        <woot-tabs-item :index="3" :name="t('TAB_RULES')" :show-badge="false" />
-      </woot-tabs>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-1">
+        <woot-tabs
+          v-if="hasCases"
+          class="summary-tabs"
+          :index="tabIndex"
+          @change="setTab"
+        >
+          <woot-tabs-item
+            :index="0"
+            :name="t('TAB_MY_DAY')"
+            :show-badge="false"
+          />
+          <woot-tabs-item
+            :index="1"
+            :name="t('TAB_TASKS')"
+            :show-badge="false"
+          />
+          <woot-tabs-item
+            :index="2"
+            :name="t('TAB_NOTIFICATIONS')"
+            :count="unreadNotifications"
+            :show-badge="unreadNotifications > 0"
+          />
+          <woot-tabs-item
+            :index="3"
+            :name="t('TAB_RULES')"
+            :show-badge="false"
+          />
+        </woot-tabs>
+        <div class="flex flex-wrap items-center gap-2 ml-auto">
+          <template v-if="tab === 'my_day'">
+            <button
+              v-if="waitingCount"
+              type="button"
+              class="summary-pill summary-pill--warn"
+              data-test="summary-waiting"
+              @click="goConversations"
+            >
+              {{ t('STRIP.CONVERSATIONS', { count: waitingCount }) }}
+            </button>
+            <button
+              v-if="hasCaseBlock"
+              type="button"
+              class="summary-pill summary-pill--alert"
+              data-test="summary-cases"
+              @click="showCases = !showCases"
+            >
+              {{ t('STRIP.CASES', { count: casesCount }) }}
+              <fluent-icon
+                :icon="showCases ? 'chevron-up' : 'chevron-down'"
+                size="12"
+              />
+            </button>
+          </template>
+          <woot-button
+            size="tiny"
+            variant="smooth"
+            color-scheme="secondary"
+            icon="book"
+            data-test="open-training"
+            @click="openTraining"
+          >
+            {{ trainingLabel }}
+          </woot-button>
+        </div>
+      </div>
     </div>
 
-    <!-- Mi día (la principal). Arriba, lo que no está en Mi día: conversaciones que esperan tu
-         respuesta y casos que piden algo (SLA, pasar de etapa, promesas de pago). -->
+    <!-- Mi día (la principal). Sus avisos (conversaciones que esperan tu respuesta y casos que
+         piden algo: SLA, pasar de etapa, promesas de pago) van junto a las pestañas. -->
     <template v-if="tab === 'my_day'">
-      <div
-        v-if="waitingCount || hasCaseBlock"
-        class="flex-shrink-0 px-6 pt-3"
-        data-test="summary-strip"
-      >
-        <div class="flex flex-wrap gap-2">
-          <button
-            v-if="waitingCount"
-            type="button"
-            class="summary-pill summary-pill--warn"
-            @click="goConversations"
-          >
-            {{ t('STRIP.CONVERSATIONS', { count: waitingCount }) }}
-          </button>
-          <button
-            v-if="hasCaseBlock"
-            type="button"
-            class="summary-pill summary-pill--alert"
-            @click="showCases = !showCases"
-          >
-            {{ t('STRIP.CASES', { count: casesCount }) }}
-            <fluent-icon
-              :icon="showCases ? 'chevron-up' : 'chevron-down'"
-              size="12"
-            />
-          </button>
-        </div>
+      <!-- «Casos que piden algo»: se despliega al picar su aviso. -->
+      <div v-if="showCases && hasCaseBlock" class="flex-shrink-0 px-6 pt-2">
         <!-- Mis casos -->
-        <section v-if="showCases && hasCaseBlock" class="home-card mt-2">
+        <section class="home-card">
           <div class="home-card__head">
             <h2>{{ t('CASES') }}</h2>
           </div>
@@ -460,6 +469,10 @@ export default {
 
 .home-chip--warn {
   @apply bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200;
+}
+
+.summary-tabs {
+  @apply flex-shrink-0;
 }
 
 .summary-pill {
