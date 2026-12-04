@@ -11,9 +11,6 @@ tumba el servidor; se nota como lentitud ocasional. Con cientos de usuarios sí.
   - cada mensaje se aparta antes de enviarlo, así que dos corridas encimadas ya no lo mandan dos veces;
   - si falla, se suelta para reintentarlo.
 - **Recordatorios de evento y «Último aviso»:** se marca «ya avisado» **antes** de mandarlo (`TrackingCampaigns::ReminderClaim`). Antes se marcaba después, y una campaña grande le volvía a escribir a los mismos.
-- **Sidekiq:**
-  - proceso aparte para la cola `scheduled_jobs`: `Procfile` «scheduled» y `deployment/chatwoot-scheduled.1.service`;
-  - una cola llena de IA ya no detiene los seguimientos, los mensajes programados ni el SLA.
 - **13 índices**, en la migración `20261209140000_add_capacity_indexes`, creados CONCURRENTLY:
   - casos por responsable, por fecha de creación, SLA abiertos y resueltos;
   - seguimientos por plantilla;
@@ -60,6 +57,13 @@ tumba el servidor; se nota como lentitud ocasional. Con cientos de usuarios sí.
   - las 3 FK de `case_tasks` hacia columnas de etapa;
   - `case_tasks (due_at) WHERE status=0 AND audience=2`;
   - FK de `case_meetings` hacia users.
+
+### Pendiente si sube la latencia — Sidekiq aparte para tareas programadas
+- Producción tiene 20 hilos y Andrés no lo ve necesario por ahora (2026-12-04). Se quitó del PR.
+- **Cuándo hacerlo:** si en `/monitoring/sidekiq` › Colas la latencia de `scheduled_jobs` llega a varios minutos, sobre todo con campañas grandes.
+- **Cómo:** un segundo proceso del mismo Sidekiq, `bundle exec sidekiq -C config/sidekiq.yml -q scheduled_jobs -c 5`, como apoyo además de los 20 hilos. Es un servicio de systemd igual a `chatwoot-worker.1.service` con ese comando.
+- **Cuesta** ~300–500 MB de memoria y ~5 conexiones más a la base.
+- **Por qué:** las colas se atienden en orden estricto y `scheduled_jobs` va casi al final. Si hay más trabajos esperando arriba que hilos, las tareas programadas esperan.
 
 ### Paquete D — Errores encontrados de paso
 - `TrackingCampaigns::ProspectScoreJob:12` filtra `status: 'completed'`, que no existe, así que recalcula todas las campañas. Arreglo: `where(status: %w[running paused])`.
