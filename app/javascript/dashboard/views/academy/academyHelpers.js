@@ -37,14 +37,10 @@ export const TRAINING = 'training';
 export const modulesOf = (modules, tab) =>
   (modules || []).filter(mod => (mod.tab || TRAINING) === tab);
 
-// Con qué pestaña abre: la que pide la liga (?tab=welcome|training); si no, Bienvenida mientras
-// le falte algo de ahí, y si no, Mi capacitación.
-export const defaultTab = (modules, asked) => {
-  const welcome = modulesOf(modules, WELCOME);
-  if (asked === WELCOME && welcome.length) return WELCOME;
-  if (asked === TRAINING) return TRAINING;
-  return welcome.some(mod => mod.status !== 'done') ? WELCOME : TRAINING;
-};
+// Con qué pestaña abre: «Mi capacitación»; «Bienvenida» solo si la liga lo pide (?tab=welcome: la
+// primera vez en una cuenta nueva) y el usuario tiene módulos de ahí.
+export const defaultTab = (modules, asked) =>
+  asked === WELCOME && modulesOf(modules, WELCOME).length ? WELCOME : TRAINING;
 
 // Las tarjetas de «Cómo funciona Kontrolya»: la clave del texto y la guía de Dali que abre «Ver más».
 export const HOW_CARDS = [

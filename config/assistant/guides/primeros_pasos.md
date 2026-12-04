@@ -14,7 +14,7 @@ reviewed: 2026-12-04
 Saber por dónde empezar con Kontrolya. Los primeros pasos están en Inicio › Mi capacitación, pestaña «Bienvenida» (guía «Mi capacitación»): ahí cada paso se marca solo cuando ya lo hiciste. La primera vez que entras a una cuenta nueva te lleva sola ahí.
 
 ## Dónde está
-En el menú de Inicio, la opción «Mi capacitación».
+En el menú de Inicio, la opción «Mi capacitación», o el botón «Mi capacitación» de Inicio › Mi resumen (dice cuántos pasos llevas).
 
 ## Cómo se hace
 1. Si eres administrador, en la Bienvenida haz «Tus primeros pasos»: el nombre y el logo de tu empresa, revisar los módulos (vienen apagados; prende los que uses), dejar lista a Dali con tu cuenta de OpenAI (Ajustes › Integraciones › OpenAI), conectar WhatsApp e invitar a tu equipo.
@@ -25,7 +25,7 @@ En el menú de Inicio, la opción «Mi capacitación».
 6. En cada paso, «Hazlo» te lleva a la pantalla y «¿Cómo?» le pregunta a Dali cómo se hace.
 
 ## Dudas frecuentes
-- ¿Dónde quedó el panel «Primeros pasos»? Se juntó con Mi capacitación para que haya una sola lista. Ya no hay botón en Mi resumen: entra por el menú de Inicio › «Mi capacitación».
+- ¿Dónde quedó el panel «Primeros pasos»? Se juntó con Mi capacitación: la pestaña «Bienvenida» tiene los primeros pasos. Entra por el botón «Mi capacitación» de Mi resumen o por el menú de Inicio.
 - ¿Por qué Dali necesita mi cuenta de OpenAI? Dali, los agentes y los seguimientos con IA usan la cuenta de OpenAI de cada empresa; el consumo se cobra ahí. Sin la clave, Dali no contesta.
 - ¿Se marca con lo que hizo otro? En «Tus primeros pasos» y en «Configura tu cuenta», sí: es la configuración de la cuenta. En «Tu perfil» y en los ejercicios, tiene que ser tuyo.
 

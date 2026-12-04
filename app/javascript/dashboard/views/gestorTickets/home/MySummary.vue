@@ -12,6 +12,8 @@ import { mapGetters } from 'vuex';
 import { getUserAccess } from 'dashboard/helper/accessHelper';
 import CaseTasksAPI from 'dashboard/api/caseTasks';
 import MySummaryAPI from 'dashboard/api/mySummary';
+import AcademyAPI from 'dashboard/api/academy'; // botón «Mi capacitación» con su avance
+import { TRAINING, modulesOf } from 'dashboard/views/academy/academyHelpers';
 import { localDay, visibleReasons } from 'dashboard/helper/caseTaskPriority';
 import { formatDay } from 'dashboard/helper/caseCommercial';
 import MyDayNotices from '../tasks/MyDayNotices.vue';
@@ -37,6 +39,7 @@ export default {
       tasks: [],
       agenda: [],
       summary: null,
+      training: null, // { done, total } de Mi capacitación
     };
   },
   computed: {
@@ -46,6 +49,12 @@ export default {
       getAccount: 'accounts/getAccount',
       notificationMeta: 'notifications/getMeta',
     }),
+    trainingLabel() {
+      const { done, total } = this.training || {};
+      return total && done < total
+        ? this.t('ONBOARDING.BUTTON', { done, total })
+        : this.t('ONBOARDING.BUTTON_DONE');
+    },
     unreadNotifications() {
       return Number(this.notificationMeta.unreadCount) || 0;
     },
@@ -133,10 +142,32 @@ export default {
   },
   mounted() {
     this.$store.dispatch('caseTickets/fetchSettings');
+    this.loadTraining();
   },
   methods: {
     t(key, params) {
       return this.$t(`${T}.${key}`, params);
+    },
+    // El avance de Mi capacitación para el botón; si falla, el botón sale sin contador.
+    async loadTraining() {
+      try {
+        const { data } = await AcademyAPI.get();
+        // Lo mismo que dice la pestaña «Mi capacitación» (sin la Bienvenida).
+        const mods = modulesOf(data.modules, TRAINING);
+        this.training = {
+          done: mods.reduce((sum, mod) => sum + mod.done, 0),
+          total: mods.reduce((sum, mod) => sum + mod.total, 0),
+        };
+      } catch (_e) {
+        this.training = null;
+      }
+    },
+    openTraining() {
+      this.$router.push({
+        name: 'academy',
+        params: { accountId: this.accountId },
+        query: { tab: 'training' },
+      });
     },
     async load() {
       this.isLoading = true;
@@ -261,6 +292,15 @@ export default {
             {{ whoAmI }}
           </p>
         </div>
+        <woot-button
+          size="small"
+          variant="smooth"
+          icon="book"
+          data-test="open-training"
+          @click="openTraining"
+        >
+          {{ trainingLabel }}
+        </woot-button>
       </header>
       <woot-tabs
         v-if="hasCases"

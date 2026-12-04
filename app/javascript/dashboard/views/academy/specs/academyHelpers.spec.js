@@ -72,11 +72,10 @@ describe('Bienvenida (2026-12-04)', () => {
     expect(modulesOf(mods, TRAINING).map(m => m.key)).toEqual(['perfil']);
   });
 
-  it('abre en Bienvenida mientras le falte algo; si no, en Mi capacitación; la liga manda', () => {
-    expect(defaultTab([welcome(), training])).toBe(WELCOME);
-    expect(defaultTab([welcome('done'), training])).toBe(TRAINING);
+  it('abre en Mi capacitación; en Bienvenida solo si la liga lo pide', () => {
+    expect(defaultTab([welcome(), training])).toBe(TRAINING);
+    expect(defaultTab([welcome(), training], 'welcome')).toBe(WELCOME);
     expect(defaultTab([welcome('done'), training], 'welcome')).toBe(WELCOME);
-    expect(defaultTab([welcome(), training], 'training')).toBe(TRAINING);
     expect(defaultTab([training], 'welcome')).toBe(TRAINING);
   });
 

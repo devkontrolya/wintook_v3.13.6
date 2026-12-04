@@ -3271,7 +3271,8 @@
     },
     "HOME": {
       "ONBOARDING": {
-        "BUTTON": "My training {done}/{total}"
+        "BUTTON": "My training · {done} of {total}",
+        "BUTTON_DONE": "My training"
       },
       "GREETING": {
         "MORNING": "Good morning, {name}",

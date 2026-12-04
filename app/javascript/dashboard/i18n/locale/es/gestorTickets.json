@@ -3282,7 +3282,8 @@
     },
     "HOME": {
       "ONBOARDING": {
-        "BUTTON": "Mi capacitación {done}/{total}"
+        "BUTTON": "Mi capacitación · {done} de {total}",
+        "BUTTON_DONE": "Mi capacitación"
       },
       "GREETING": {
         "MORNING": "Buenos días, {name}",

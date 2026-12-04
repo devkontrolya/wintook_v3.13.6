@@ -105,12 +105,12 @@ const setupBoard = {
   ],
 };
 
-const mount = async (data = board) => {
+const mount = async (data = board, query = {}) => {
   AcademyAPI.get.mockResolvedValue({ data });
   const wrapper = shallowMount(AcademyIndex, {
     mocks: {
       $t: (key, params) => (params ? `${key} ${JSON.stringify(params)}` : key),
-      $route: { params: { accountId: 1 }, query: {} },
+      $route: { params: { accountId: 1 }, query },
       $store: {
         getters: {
           getCurrentUser: { name: 'Ana Ruiz' },
@@ -190,7 +190,7 @@ describe('AcademyIndex', () => {
     expect(AcademyAPI.confirm).toHaveBeenCalledWith('cuenta', 'motivos', true);
   });
 
-  it('Bienvenida: su pestaña abre primero con el gracias, sus pasos y cómo funciona', async () => {
+  it('Bienvenida: con ?tab=welcome abre con el gracias, sus pasos y cómo funciona', async () => {
     const welcomeBoard = {
       ...board,
       modules: [
@@ -215,7 +215,9 @@ describe('AcademyIndex', () => {
         ...board.modules,
       ],
     };
-    const wrapper = await mount(welcomeBoard);
+    const plain = await mount(welcomeBoard);
+    expect(plain.text()).toContain('Contesta a un cliente'); // sin liga: Mi capacitación
+    const wrapper = await mount(welcomeBoard, { tab: 'welcome' });
     const text = wrapper.text();
     expect(text).toContain('ACADEMY.TABS.WELCOME');
     expect(text).toContain('ACADEMY.WELCOME.TITLE {"name":"Ana"}');

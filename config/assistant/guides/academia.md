@@ -15,8 +15,9 @@ reviewed: 2026-12-04
 Para aprender Kontrolya haciendo. Cada módulo tiene lecciones cortas y ejercicios; la plataforma revisa sola si ya hiciste cada ejercicio, con lo que de verdad hay en la cuenta. No se palomea a mano.
 
 ## Dónde está
-- Inicio › Mi capacitación, con dos pestañas: «Bienvenida» y «Mi capacitación». Abre en Bienvenida mientras te falte algo de ahí.
-- La primera vez que entras a una cuenta nueva (de 14 días o menos), Kontrolya te lleva solo a la Bienvenida; después ya no.
+- Inicio › Mi capacitación, con dos pestañas: «Bienvenida» y «Mi capacitación». Abre en «Mi capacitación»; la Bienvenida queda a un clic para volver a verla.
+- En Inicio › Mi resumen, arriba a la derecha, el botón «Mi capacitación · 13 de 30» dice cuántos pasos llevas y te trae aquí.
+- La primera vez que entras a una cuenta nueva (de 14 días o menos), Kontrolya te lleva sola a la Bienvenida; las demás veces entras a Mi resumen.
 - En la pestaña «Mi capacitación», arriba ves cuántos pasos llevas; abajo, tu Cliente de práctica y los módulos.
 - Ves los módulos de las áreas de tu rol: Conversaciones, Contactos y organizaciones, y Casos y seguimiento. El que dice «Sigue con» es el primero que no terminaste.
 - Los administradores ven primero «Configura tu cuenta»; todos ven «Tu perfil».
