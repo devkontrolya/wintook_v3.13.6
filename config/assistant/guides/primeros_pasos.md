@@ -8,7 +8,7 @@ sources:
   - config/academy/modules.yml
   - app/javascript/dashboard/components/layout/config/sidebarItems/v2/index.js
   - app/javascript/dashboard/views/academy/AcademyIndex.vue
-reviewed: 2026-12-03
+reviewed: 2026-12-04
 ---
 ## Para qué sirve
 Saber por dónde empezar con Kontrolya. Los primeros pasos ahora están en Inicio › Mi capacitación (guía «Mi capacitación»): ahí cada paso se marca solo cuando ya lo hiciste.
@@ -17,7 +17,7 @@ Saber por dónde empezar con Kontrolya. Los primeros pasos ahora están en Inici
 En el menú de Inicio, la opción «Mi capacitación».
 
 ## Cómo se hace
-1. Si eres administrador, empieza por el módulo «Configura tu cuenta», en este orden: el nombre y el logo de tu empresa, revisar los módulos de tu empresa (vienen prendidos todos; apaga los que no uses), conectar WhatsApp, invitar a tu equipo, darle a cada quien su rol, elegir quién atiende cada bandeja y revisar tus tipos de caso y sus etapas. Después vienen los recomendados (motivos de cierre, resultados de tareas, respuestas predefinidas, plantillas de WhatsApp, horario y productos) y, cuando estés listo, el presupuesto de ventas y subir tus contactos.
+1. Si eres administrador, empieza por el módulo «Configura tu cuenta», en este orden: el nombre y el logo de tu empresa, revisar los módulos de tu empresa (vienen apagados; prende los que uses), conectar WhatsApp, invitar a tu equipo, darle a cada quien su rol, elegir quién atiende cada bandeja y revisar tus tipos de caso y sus etapas. Después vienen los recomendados (motivos de cierre, resultados de tareas, respuestas predefinidas, plantillas de WhatsApp, horario y productos) y, cuando estés listo, el presupuesto de ventas y subir tus contactos.
 2. Todos: el módulo «Tu perfil» (tu foto, tu firma, Google Calendar, Dali en el celular y tu primera pregunta a Dali).
 3. Luego los módulos de tu área: Conversaciones, Contactos y organizaciones, y Casos y seguimiento, con lecciones y ejercicios.
 4. En cada paso, «Hazlo» te lleva a la pantalla y «¿Cómo?» le pregunta a Dali cómo se hace.

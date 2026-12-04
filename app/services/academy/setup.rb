@@ -27,7 +27,7 @@ class Academy::Setup
   # ── La cuenta ──────────────────────────────────────────────────────────────
   def company? = @account.brand_logo.attached?
 
-  # Ya revisó sus módulos (2026-12-03: vienen prendidos; apaga los que no usa o dice «Así está bien»).
+  # Ya revisó sus módulos (2026-12-04: la cuenta nueva los trae apagados; prende los que usa o dice «Así está bien»).
   def sector? = Kontrolya::Modules.new(@account).reviewed?
 
   def whatsapp? = whatsapp_inboxes.exists?

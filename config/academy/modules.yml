@@ -43,7 +43,7 @@ modules:
         kind: setup
         level: required
         title: Revisa los módulos de tu empresa
-        text: En Ajustes › Tu empresa › «Módulos» vienen prendidos todos (taller, venta en ruta y reparto, y despacho contable). Apaga los que tu empresa no usa para que no salgan en el menú; si los quieres todos, márcalo con «Así está bien».
+        text: En Ajustes › Tu empresa › «Módulos» vienen apagados (taller, venta en ruta y reparto, y despacho contable). Prende los que tu empresa usa para que salgan en el menú; si no necesitas ninguno, márcalo con «Así está bien».
         page: business_modules
         check: sector
         confirm: Así está bien

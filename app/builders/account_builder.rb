@@ -60,6 +60,7 @@ class AccountBuilder
 
   def create_account
     @account = Account.create!(name: account_name, locale: account_locale)
+    Kontrolya::Modules.new(@account).start_off! # los módulos nacen apagados (2026-12-04)
     Current.account = @account
   end
 

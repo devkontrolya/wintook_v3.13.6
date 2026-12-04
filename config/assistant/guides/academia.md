@@ -9,7 +9,7 @@ sources:
   - app/services/academy/*.rb
   - app/controllers/api/v1/accounts/academy_controller.rb
   - app/javascript/dashboard/views/academy/*.vue
-reviewed: 2026-12-03
+reviewed: 2026-12-04
 ---
 ## Para qué sirve
 Para aprender Kontrolya haciendo. Cada módulo tiene lecciones cortas y ejercicios; la plataforma revisa sola si ya hiciste cada ejercicio, con lo que de verdad hay en la cuenta. No se palomea a mano.
@@ -33,7 +33,7 @@ Para aprender Kontrolya haciendo. Cada módulo tiene lecciones cortas y ejercici
 
 ### Configura tu cuenta (administradores)
 Lo que hay que dejar listo para que el equipo trabaje. Cada paso dice si es «Indispensable», «Recomendado» o «Cuando estés listo»:
-- Indispensable: el nombre y el logo de la empresa (Ajustes › Tu empresa, pestaña «General»), revisar los módulos de tu empresa (Ajustes › Tu empresa › «Módulos»: vienen prendidos todos —Taller, Venta en ruta y reparto, y Despacho contable—; apaga los que no uses o confírmalo con «Así está bien»), conectar WhatsApp, invitar a tu equipo, darle a cada quien su rol (Ajustes › Usuarios), elegir quién atiende cada bandeja y revisar tus tipos de caso y sus etapas.
+- Indispensable: el nombre y el logo de la empresa (Ajustes › Tu empresa, pestaña «General»), revisar los módulos de tu empresa (Ajustes › Tu empresa › «Módulos»: vienen apagados —Taller, Venta en ruta y reparto, y Despacho contable—; prende los que uses o confírmalo con «Así está bien»), conectar WhatsApp, invitar a tu equipo, darle a cada quien su rol (Ajustes › Usuarios), elegir quién atiende cada bandeja y revisar tus tipos de caso y sus etapas.
 - Recomendado: motivos de cierre, resultados de las tareas, respuestas predefinidas, plantillas de WhatsApp, horario de atención y productos con sus precios.
 - Cuando estés listo: el presupuesto de ventas, subir tus contactos, y las lecciones de Seguimiento IA y Agentes listos.
 
