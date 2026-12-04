@@ -3298,7 +3298,11 @@
       "TAB_MY_DAY": "Mi día",
       "TAB_TASKS": "Tareas",
       "TAB_NOTIFICATIONS": "Notificaciones",
-      "TAB_RULES": "Reglas de uso",
+      "TAB_RULES": "Cómo voy",
+      "STRIP": {
+        "CONVERSATIONS": "Esperan tu respuesta: {count}",
+        "CASES": "Casos que piden algo: {count}"
+      },
       "SEE_ALL": "Ver todo",
       "MY_DAY": "Lo más urgente de Mi día",
       "MY_DAY_EMPTY": "No tienes tareas pendientes. ¡Bien!",

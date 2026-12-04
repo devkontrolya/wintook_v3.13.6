@@ -27,7 +27,7 @@ Para decidir qué se le revisa a cada usuario y saber si trabaja con orden: que 
 5. Pulsa «Guardar». «Restaurar» regresa lo de fábrica (luego guarda).
 
 ### Ver cómo va cada quien
-1. Entra a Inicio › Mi resumen, pestaña «Reglas de uso».
+1. Entra a Inicio › Mi resumen, pestaña «Cómo voy» (arriba sale «Mi semana»; abajo, las reglas).
 2. Si tu rol solo ve lo suyo, ves tu tarjeta: un anillo con tu % de cumplimiento (verde 90 % o más, ámbar 70–89 %, rojo menos de 70 %) y una barra por regla con cuántas cosas están en orden («9/11»).
 3. Si eres supervisor o administrador (con «todo» o «ver» en el área de la regla), arriba ves «Cómo va el equipo» en cada regla y abajo una tarjeta por persona, la que va peor primero, con lo que incumple («3 · sin agente»). Filtra por equipo o marca «Solo los que incumplen». Pulsa una tarjeta para ver su detalle y «Ver a todo el equipo» para regresar.
 4. «Corregir» abre la lista de lo que no cumple (casos, tareas, agendadas o conversaciones); pulsa uno para abrirlo y arreglarlo.
