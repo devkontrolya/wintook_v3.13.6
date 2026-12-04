@@ -2262,6 +2262,24 @@
           "TITLE": "Por tipo",
           "NAME": "Tipo"
         },
+        "COMMITTED_BY_TYPE": {
+          "TITLE": "Comprometido por tipo de oportunidad",
+          "HELP": "Lo que el cliente ya se comprometió a pagar, por la fecha que prometió, contra lo abierto de cada tipo. Clic en un tipo para ver sus oportunidades comprometidas.",
+          "EMPTY": "No hay oportunidades abiertas.",
+          "TYPE": "Tipo",
+          "OPEN": "Abiertas",
+          "COMMITTED": "Comprometido",
+          "OVERDUE": "Vencido",
+          "THIS_WEEK": "Esta semana",
+          "REST_OF_MONTH": "Resto del mes",
+          "LATER": "Después",
+          "PROBABLE": "Probable",
+          "PROBABLE_HINT": "Lo no comprometido, ponderado por su probabilidad",
+          "PERCENT": "% compr.",
+          "TOTAL": "Total {currency}",
+          "NO_TYPE": "Sin tipo",
+          "OPEN_LIST": "Ver sus oportunidades comprometidas"
+        },
         "FORECAST": {
           "TITLE": "Pronóstico por mes de cierre estimado",
           "MONTH": "Mes",
@@ -2323,6 +2341,8 @@
           "WHY": "Por qué",
           "CLOSE_OVERDUE": "Cierre vencido ({date})",
           "STALE_DAYS": "{days} días sin moverse",
+          "COMMITTED_TOTAL": "Comprometido total",
+          "COMMITTED_TOTAL_SUB": "{count} oportunidades · {overdue} con la fecha vencida",
           "COMMITTED_WEEK": "Comprometido esta semana",
           "COMMITTED_WEEK_SUB": "{count} que el cliente prometió pagar esta semana",
           "COMMITTED_MONTH": "Comprometido este mes",
