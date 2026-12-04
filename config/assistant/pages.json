@@ -118,6 +118,7 @@
     "teams": { "path": "settings/teams/list", "label": "Ajustes › Equipos" },
     "inboxes": { "path": "settings/inboxes/list", "label": "Ajustes › Bandejas de entrada" },
     "integrations": { "path": "settings/integrations", "label": "Ajustes › Integraciones" },
+    "openai_integration": { "path": "settings/integrations/openai", "label": "Ajustes › Integraciones › OpenAI" },
     "billing": { "path": "settings/billing", "label": "Ajustes › Facturación" },
     "task_scoring": { "path": "tickets/task-settings?tab=puntaje", "label": "Inicio › Mi resumen › Reglas de uso › Puntaje de tareas" },
     "usage_rules": { "path": "tickets/task-settings?tab=reglas", "label": "Inicio › Mi resumen › Reglas de uso › Configurar reglas" },
