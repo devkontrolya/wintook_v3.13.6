@@ -436,8 +436,10 @@
       "TASK_NO_DATE": "Task with no date",
       "MEETING": "Scheduled · {date}",
       "MEETING_OVERDUE": "Overdue scheduled · {date}",
+      "RECURRING": "Repeats · {date}",
+      "AGENT": "Agent · {name}",
       "NONE": "No next step",
-      "NONE_HINT": "No pending tasks and nothing scheduled: add a task to keep it moving."
+      "NONE_HINT": "No pending tasks, nothing scheduled, no repeating tasks and no agent answering its conversation: add a task to keep it moving."
     },
     "SECTION_TITLE": "Case",
     "SIDEBAR": {
@@ -2686,7 +2688,7 @@
         "INVALID": "«From» must be before «To»"
       },
       "NO_NEXT_STEP": "No next step",
-        "NO_NEXT_STEP_HINT": "Only open cases with no pending tasks and nothing scheduled",
+        "NO_NEXT_STEP_HINT": "Only open cases with no pending tasks, nothing scheduled, no repeating tasks and no agent answering",
         "AGENT_WITH": "With agent",
         "AGENT_WITH_HINT": "Only open cases whose conversation an agent is handling (AI follow-up or AI Agents)",
         "AGENT_NONE": "No agent",

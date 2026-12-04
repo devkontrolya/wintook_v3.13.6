@@ -436,8 +436,10 @@
       "TASK_NO_DATE": "Tarea sin fecha",
       "MEETING": "Agendada · {date}",
       "MEETING_OVERDUE": "Agendada vencida · {date}",
+      "RECURRING": "Se repite · {date}",
+      "AGENT": "Agente · {name}",
       "NONE": "Sin siguiente paso",
-      "NONE_HINT": "No tiene tareas pendientes ni nada agendado: agrega una tarea para darle continuidad."
+      "NONE_HINT": "No tiene tareas pendientes, nada agendado, tareas que se repitan ni un agente contestando su conversación: agrega una tarea para darle continuidad."
     },
     "SECTION_TITLE": "Caso",
     "SIDEBAR": {
@@ -2697,7 +2699,7 @@
         "INVALID": "«Desde» debe ser antes de «Hasta»"
       },
       "NO_NEXT_STEP": "Sin siguiente paso",
-        "NO_NEXT_STEP_HINT": "Solo los casos abiertos sin tareas pendientes ni nada agendado",
+        "NO_NEXT_STEP_HINT": "Solo los casos abiertos sin tareas pendientes, nada agendado, tareas que se repitan ni un agente contestando",
         "AGENT_WITH": "Con agente",
         "AGENT_WITH_HINT": "Solo los casos abiertos cuya conversación atiende un agente (Seguimiento IA o Agentes IA)",
         "AGENT_NONE": "Sin agente",
