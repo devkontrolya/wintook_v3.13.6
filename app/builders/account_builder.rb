@@ -50,8 +50,16 @@ class AccountBuilder
     end
   end
 
+  # Idioma de la cuenta nueva (2026-12-04): el del sistema operativo que manda la pantalla (es o en); si no llega o
+  # es otro, español.
+  ACCOUNT_LOCALES = %w[es en].freeze
+
+  def account_locale
+    ACCOUNT_LOCALES.include?(@locale.to_s) ? @locale.to_s : 'es'
+  end
+
   def create_account
-    @account = Account.create!(name: account_name, locale: I18n.locale)
+    @account = Account.create!(name: account_name, locale: account_locale)
     Current.account = @account
   end
 
