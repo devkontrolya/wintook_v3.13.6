@@ -27,6 +27,9 @@
   - mailers
   - action_mailbox_routing
   - low
+  # Las tareas programadas (sidekiq-cron) tienen además su propio proceso (2026-12-04): Procfile «scheduled» /
+  # deployment/chatwoot-scheduled.1.service = sidekiq -C config/sidekiq.yml -q scheduled_jobs -c 5. Aquí se quedan
+  # como respaldo por si ese proceso no está.
   - scheduled_jobs
   - async_database_migration
   - active_storage_analysis
